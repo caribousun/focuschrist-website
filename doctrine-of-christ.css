@@ -1,0 +1,77 @@
+.dc-page {--dc-ink:var(--fc-text,#f3ede0)}
+.dc-hero-draft {background:linear-gradient(136deg,#26453c,#122d2b 75%) !important}
+.dc-continue,.dc-return {justify-content:center}
+.dc-main {padding-block:var(--fc-body-section-space)}
+.dc-main [id] {scroll-margin-top:var(--fc-anchor-offset,6rem)}
+.dc-directory {text-align:center}
+.dc-chapter-links {justify-content:center;gap:.65rem;flex-wrap:wrap;margin-block:1rem 0}
+.dc-film {margin-block:var(--fc-body-section-gap);text-align:center}
+.dc-film .fc-actions{justify-content:center}
+.dc-chapter {margin-block-start:var(--fc-body-section-gap)}
+.dc-chapter > header {border-bottom:1px solid var(--fc-panel-border,#7b6948);padding-block-end:.85rem;margin-block-end:1.35rem}
+.dc-reading-grid,.dc-related {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,1.75rem)}
+.dc-reading {border-block-start:1px solid var(--fc-panel-border,#7b6948);padding-block:.85rem 1.4rem}
+.dc-reading-grid > :last-child:nth-child(odd) {grid-column:1 / -1}
+.dc-reading h3,.dc-related h3,.dc-reflection h3 {margin:0 0 .55rem;line-height:1.25}
+.dc-reading p,.dc-related p,.dc-reflection p {margin:.45rem 0 .8rem}
+.dc-reflection {margin-block-start:.9rem}
+.dc-table table {width:100%;table-layout:fixed;border-collapse:collapse;font:inherit}
+.dc-table th,.dc-table td {text-align:start;vertical-align:top;padding:.8rem .55rem;border-bottom:1px solid var(--fc-panel-border,#7b6948);overflow-wrap:anywhere}
+.dc-table th:first-child {width:38%}
+.dc-return {margin-block-start:1.35rem}
+@media (max-width:600px) {.dc-reading-grid,.dc-related {grid-template-columns:minmax(0,1fr)}}
+.dc-page .dc-hero-reviewed {display:block;position:relative}
+.dc-page .dc-hero-reviewed::before,.dc-page .dc-hero-reviewed::after {content:none!important}
+.dc-page .dc-hero-reviewed picture {position:absolute;inset:0;display:block}
+.dc-page .dc-hero-reviewed img {width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
+@media(max-width:700px) {.dc-page .dc-hero-reviewed img {object-position:center center}}
+.dc-scene {margin:0 0 1.05rem}
+.dc-scene > a {display:block}
+.dc-scene img {display:block;width:100%;height:auto;border-radius:.35rem}
+.dc-scene figcaption {padding-block:.55rem;line-height:1.5}
+.dc-scene figcaption > strong {display:none}
+@media (max-width:700px) and (orientation: landscape) {
+ .dc-page .dc-hero-reviewed {background:#473d2a}
+ .dc-page .dc-hero-reviewed img {object-fit:contain}
+}
+
+.dc-scene-sources {display:flex;flex-wrap:wrap;gap:.45rem .85rem}
+
+/* Home only shows its Continue pill on narrow screens. The study keeps a
+   desktop Continue in the established centered slot with that same styling. */
+@media (min-width:701px) {
+ body.fc-site.fc-topic-page.dc-page .fc-topic-opening .fc-page-intro .dc-home-continue,
+ body.fc-site.fc-topic-page.dc-page .fc-topic-opening .fc-page-intro .dc-home-continue:is(:hover,:focus-visible) {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:fit-content;
+    max-width:calc(100% - 32px);
+    min-height:44px;
+    padding:10px 16px;
+    box-sizing:border-box;
+    color:#e8b54d;
+    white-space:normal;
+    text-align:center;
+    font:700 .73rem/1.3 'Segoe UI', sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    text-decoration:none;
+    border:1px solid rgba(240,195,106,.45);
+    border-radius:999px;
+    background:rgba(10,28,36,.3);
+    opacity:1;
+    transform:none;
+    transition:none;
+ }
+ body.fc-site.fc-topic-page.dc-page .fc-topic-opening .fc-page-intro .dc-home-continue span:last-child {
+    font-size:1.2rem;
+    line-height:inherit;
+    flex:0 0 auto;
+ }
+ body.fc-site.fc-topic-page.dc-page .fc-topic-opening .fc-page-intro .dc-home-continue:focus-visible {
+    outline:2px solid currentColor;
+    outline-offset:3px;
+ }
+}
