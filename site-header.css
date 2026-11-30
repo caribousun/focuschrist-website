@@ -213,12 +213,19 @@
 }
 
 @media (max-width: 1020px) {
+    /* Stay in normal layout at the top, then remain visible while reading. */
     .nav[data-focuschrist-header="standard"] {
-        position: relative !important;
+        position: sticky !important;
         min-height: 62px;
         padding: 16px 20px !important;
         background: #102b36 !important;
         border-bottom: 1px solid rgba(134,175,200,.12) !important;
+    }
+
+    /* Existing anchor fallbacks should clear the pinned standard phone bar.
+       Timeline pages retain their own measured, taller dock clearance. */
+    body.fc-site:not(.fc-timeline-experience):has(> .nav[data-focuschrist-header="standard"]) {
+        --fc-anchor-offset: calc(62px + 16px);
     }
 
     .nav[data-focuschrist-header="standard"] .nav-links {
