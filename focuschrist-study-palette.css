@@ -1,0 +1,29 @@
+/* Use the same opening surface as the Home and Ask introductions. This
+   shared paint layer changes no hero, type, navigation, or reading geometry. */
+body.fc-site:is(.cfm-page,.gc-page) {
+    --fc-shared-study-intro:
+        radial-gradient(circle at 50% 0%, rgba(240,195,106,.085), transparent 24rem),
+        radial-gradient(circle at 92% 40%, rgba(134,175,200,.09), transparent 25rem),
+        linear-gradient(180deg, var(--fc-bg-warm,#1c3743) 0%, #19323e 100%);
+}
+body.fc-site.cfm-page .cfm-hero,
+body.fc-site.gc-page .gc-page-opening {
+    overflow-x:clip;
+}
+body.fc-site.cfm-page .cfm-hero > .cfm-hero__copy,
+body.fc-site.gc-page .gc-page-opening > div:first-child {
+    position:relative;
+    isolation:isolate;
+}
+body.fc-site.cfm-page .cfm-hero > .cfm-hero__copy::before,
+body.fc-site.gc-page .gc-page-opening > div:first-child::before {
+    content:"";
+    position:absolute;
+    inset-block:0;
+    inset-inline-start:50%;
+    width:100vw;
+    transform:translateX(-50%);
+    background:var(--fc-shared-study-intro);
+    pointer-events:none;
+    z-index:-1;
+}
