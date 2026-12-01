@@ -449,7 +449,12 @@
     function alphabetizeNavigationMenu(menu) {
         const collator = new Intl.Collator('en', { sensitivity: 'base', ignorePunctuation: true });
         const entries = Array.from(menu.querySelectorAll(':scope > a[href]'));
-        const about = link => new URL(link.href, location.href).pathname === '/about.html';
+        const rank = link => {
+            const url = new URL(link.href, location.href);
+            if (url.origin !== location.origin) return 1;
+            if (url.pathname === '/' || url.pathname === '/index.html') return 0;
+            return url.pathname === '/about.html' ? 2 : 1;
+        };
         const canonical = new Map();
         entries.forEach(link => {
             const key = link.href;
@@ -461,7 +466,7 @@
             } else link.remove();
         });
         const ordered = Array.from(canonical.values()).sort((first, second) =>
-            (Number(about(first)) - Number(about(second))) ||
+            (rank(first) - rank(second)) ||
             collator.compare(first.textContent.trim(), second.textContent.trim()));
         const current = Array.from(menu.querySelectorAll(':scope > a[href]'));
         if (ordered.some((link, index) => link !== current[index])) ordered.forEach(link => menu.append(link));
