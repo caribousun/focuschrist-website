@@ -103,3 +103,63 @@ body.fc-site.fc-atonement-page .fc-visual-hero::before { display: none; }
   .atonement-path > .fc-button { min-height: 50px; padding: 9px 10px; font-size: .86rem; }
 }
 @media (max-width: 340px) { .atonement-path { grid-template-columns: minmax(0, 1fr); } }
+
+/* Atonement invitation and chapter directory: use the approved Home surface. */
+body.fc-site.fc-atonement-page .atonement-main > .atonement-invitation {
+  box-sizing: border-box;
+  background: var(--fc-panel-fill);
+  border: 1px solid var(--fc-panel-border);
+  border-radius: var(--fc-radius-lg);
+  padding: clamp(22px, 4vw, 52px);
+  box-shadow: var(--fc-panel-shadow);
+  text-align: left;
+}
+body.fc-site .atonement-invitation > :is(h2,p) {max-inline-size: 67ch; margin-inline: 0; }
+body.fc-site .atonement-invitation > h2 {
+  color: #fff0dc;
+  font-size: clamp(1.85rem, 4.15vw, 3rem);
+  text-wrap: balance;
+  margin-block: 10px 18px;
+}
+body.fc-site .atonement-invitation > p {color: #f3ece1; margin-block: 12px; }
+body.fc-site .atonement-invitation > .fc-eyebrow {color: #fff0dc; margin: 0; }
+body.fc-site .atonement-invitation > p a {color: #fff0dc; text-decoration-color: #d5b376; text-underline-offset: .17em; }
+body.fc-site .atonement-invitation > .atonement-invitation__actions {
+  justify-content: flex-start;
+  gap: 10px 12px;
+  margin-block-start: clamp(18px, 2.2vw, 27px);
+}
+body.fc-site .atonement-invitation__actions > .fc-button {min-block-size: 44px;}
+body.fc-site.fc-atonement-page .atonement-main > .atonement-directory {
+  margin-block: var(--atonement-space);
+  scroll-margin-block-start: var(--fc-anchor-offset, 78px);
+  padding-block: clamp(14px, 2.2vw, 24px) clamp(20px, 2.8vw, 36px);
+  border-block: 1px solid var(--fc-panel-border);
+}
+body.fc-site .atonement-directory > h2 {color: #fff0dc; margin: 0 0 18px; font-size: clamp(1.55rem,3vw,2rem);}
+body.fc-site .atonement-directory .atonement-path {margin-block: 0;}
+body.fc-site.fc-atonement-page .atonement-main > .atonement-related {
+  margin-block: var(--atonement-space);
+}
+@media (max-width: 520px) {
+  body.fc-site .atonement-invitation > .atonement-invitation__actions {display: grid; grid-template-columns: minmax(0,1fr);}
+  body.fc-site .atonement-invitation__actions > .fc-button {width:100%; white-space:normal; text-align:center;}
+}
+
+/* Make beginning the study the clear primary action. */
+body.fc-site.fc-atonement-page .atonement-invitation__actions > a.fc-button.fc-button--secondary {
+  color: #fff0dc !important;
+  background: #172e31 !important;
+  border-color: #b5a581 !important;
+  box-shadow: none !important;
+}
+body.fc-site.fc-atonement-page .atonement-invitation__actions > a.fc-button.fc-button--secondary:is(:hover,:focus-visible) {
+  color: #fff3e2 !important;
+  background: #213b3d !important;
+  border-color: #dbc49a !important;
+}
+
+body.fc-site.fc-atonement-page .atonement-main > .atonement-invitation > p:not(.fc-eyebrow) {
+  max-inline-size: 67ch;
+  margin-inline: 0;
+}
