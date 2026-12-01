@@ -16,8 +16,8 @@
       },
       {
         "slot": "gate-3",
-        "asset": "assets/doctrine-of-christ/doctrine-gate-3.webp",
-        "sha256": "be471eebdfd40c18500636722197243071fc3ed8380a838efd2435bbf9dbb6f6",
+        "asset": "assets/doctrine-of-christ/journey-font.webp",
+        "sha256": "4b15016c92ec59ac2e621356a09f9dade7c63969242e0d52d56bfb987dac7448",
         "width": 1536,
         "height": 1024,
         "reviewed": true,
@@ -352,6 +352,71 @@
         ],
         "scene_source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/18?lang=eng&id=p1-p11#p1",
         "identity_reference": "assets/heroes/home-christ-signature-approved-20260907.png"
+      },
+      {
+        "slot": "gather-nephi",
+        "asset": "assets/doctrine-of-christ/journey-family-nephi.webp",
+        "sha256": "36bcaea1ab1d41ae8f62247922647a7293aacdbb6bec6089f7f1f2f54ec09274",
+        "width": 1536,
+        "height": 1024,
+        "reviewed": true,
+        "reviewers": [
+          "Fermi",
+          "Newton"
+        ],
+        "scene_source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/31?lang=eng&id=p9-p13#p9"
+      },
+      {
+        "slot": "gather-gate",
+        "asset": "assets/doctrine-of-christ/journey-family-gate.webp",
+        "sha256": "be239d96f33ca65e63bf584520a4d7db3884713169858a857f6886c1ad036759",
+        "width": 1536,
+        "height": 1024,
+        "reviewed": true,
+        "reviewers": [
+          "Fermi",
+          "Newton"
+        ],
+        "scene_source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/31?lang=eng&id=p16-p19#p16"
+      },
+      {
+        "slot": "gather-path",
+        "asset": "assets/doctrine-of-christ/journey-family-path-r2.webp",
+        "sha256": "841f73696795bca4247feacb2fee767bceb1605ff014994cc38137eae45022c7",
+        "width": 1536,
+        "height": 1024,
+        "reviewed": true,
+        "reviewers": [
+          "Fermi",
+          "Newton"
+        ],
+        "scene_source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/32?lang=eng&id=p3-p9#p3"
+      },
+      {
+        "slot": "gather-savior",
+        "asset": "assets/doctrine-of-christ/journey-family-savior.webp",
+        "sha256": "230472db66fb35a1533bfdae1a08ecff966aee76aad4a9bae760f55d40b7488e",
+        "width": 1536,
+        "height": 1024,
+        "reviewed": true,
+        "reviewers": [
+          "Fermi",
+          "Newton"
+        ],
+        "scene_source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/32?lang=eng&id=p6#p6"
+      },
+      {
+        "slot": "gather-today",
+        "asset": "assets/doctrine-of-christ/journey-family-today-r2.webp",
+        "sha256": "0b7cdd242284406f7931a033786a70059804547807afe52af9e6ac15b5fe8aaf",
+        "width": 1536,
+        "height": 1024,
+        "reviewed": true,
+        "reviewers": [
+          "Fermi",
+          "Newton"
+        ],
+        "scene_source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/31?lang=eng&id=p19-p21#p19"
       }
     ],
     "answers/aaronic-priesthood-restoration.html": [
