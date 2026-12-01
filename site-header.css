@@ -624,3 +624,31 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .hamburger-me
 @container fc-desktop-navigation (max-width:64em) {
  html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:not(.fc-nav-atonement) {display:none!important}
 }
+
+/* Protect the gap above and beside the floating rail once reading starts. */
+@media(min-width:1021px) {
+ html body.fc-site:has(.nav[data-focuschrist-header="standard"].fc-header-past-top)::before {
+    content:"";
+    position:fixed;
+    z-index:999;
+    inset:0 0 auto;
+    block-size:calc(22px + max(68px,4.25rem));
+    background:#0c1826;
+    pointer-events:none;
+ }
+}
+@media(min-width:1021px) and (scripting:none) {
+ html body.fc-site:has(.nav[data-focuschrist-header="standard"])::before {
+    content:"";position:fixed;z-index:999;inset:0 0 auto;block-size:22px;
+    background:#0c1826;pointer-events:none;
+ }
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu a {
+    color:#e5c58b!important;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu :is(a:hover,a:focus-visible,a.active,a[aria-current="page"]) {
+    color:#fff0d5!important;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu .fc-nav-menu-group-title {
+    color:#eed6aa!important;
+}
