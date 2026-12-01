@@ -1,0 +1,152 @@
+/* Page-only narrative enhancements; no hero, header or shared layout changes. */
+body.fc-site.fc-atonement-page .atonement-path--journey {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:auto; align-items:start; gap:12px;
+}
+body.fc-site .atonement-path__movement {
+  border:1px solid var(--fc-panel-border); border-radius:var(--fc-radius);
+  background:var(--fc-panel-fill); padding:clamp(14px,2vw,23px);
+}
+body.fc-site .atonement-path__movement > h3 {
+  color:#fff0dc; font:400 clamp(1.08rem,2vw,1.25rem)/1.28 var(--fc-font-display);
+  margin:0 0 12px;
+}
+body.fc-site .atonement-path__links { display:grid; gap:7px; }
+body.fc-site .atonement-path__links > a.fc-button {
+  margin:0; min-height:44px; width:100%; white-space:normal; text-align:center;
+}
+body.fc-site .atonement-chapter-heading > .atonement-movement {
+  color:#fff0dc; padding:12px 0; margin:0 0 14px;
+  border-top:1px solid var(--fc-panel-border);
+  font:400 clamp(1.1rem,2.2vw,1.55rem)/1.3 var(--fc-font-display);
+}
+body.fc-site .atonement-story-intro > p,
+body.fc-site .atonement-story-bridge {
+  width:min(100%,70ch); margin-inline:auto; line-height:1.72;
+}
+body.fc-site .atonement-story-intro {margin-block:0 var(--atonement-space)}
+body.fc-site .atonement-story-intro > p {color:#fff0dc;font-size:clamp(1.03rem,1.4vw,1.17rem)}
+body.fc-site .atonement-story-bridge {
+  padding:14px 18px; margin-block:var(--atonement-space) 0;
+  border-inline-start:2px solid #b9a57c; color:#fff0dc; background:rgba(11,31,38,.45);
+  box-sizing:border-box;
+}
+body.fc-site .atonement-optional-resources {
+  border-block-start:1px solid var(--fc-panel-border); margin-block-start:var(--atonement-space);
+  padding-block-start:var(--atonement-space);
+}
+body.fc-site .atonement-optional-resources > h3 {color:#fff0dc}
+body.fc-site .atonement-optional-art {
+  padding:12px 16px; border-radius:var(--fc-radius); border:1px solid var(--fc-panel-border);
+  background:#162f36; margin-block:var(--atonement-space);
+}
+body.fc-site .atonement-optional-art > summary {
+  cursor:pointer; color:#fff0dc; font-weight:650; min-height:44px; align-content:center;
+}
+body.fc-site .atonement-chapter:target > .atonement-chapter-heading {
+  box-shadow:inset 0 1px 0 #c4b68e;
+}
+@media(max-width:760px) {
+  body.fc-site.fc-atonement-page .atonement-path--journey {grid-template-columns:minmax(0,1fr)}
+  body.fc-site .atonement-path__links {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:340px) {
+  body.fc-site .atonement-path__links {grid-template-columns:minmax(0,1fr)}
+}
+
+/* The Resurrection witnesses are one visual sequence, not unrelated cards. */
+body.fc-site.fc-atonement-page .atonement-chapter#resurrection .atonement-scene-sequence {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start;
+  gap:clamp(12px,2vw,26px);
+  padding:clamp(14px,2.5vw,32px);
+  margin-block:var(--atonement-space);
+  border-block:1px solid var(--fc-panel-border);
+  background:radial-gradient(ellipse at center top,rgba(228,188,118,.11),transparent 70%);
+}
+body.fc-site.fc-atonement-page .atonement-scene-sequence > .atonement-art.fc-study-visual {
+  grid-template-columns:minmax(0,1fr); display:grid;
+  margin:0; border:0; background:none; box-shadow:none; align-content:start;
+}
+body.fc-site.fc-atonement-page .atonement-scene-sequence > .atonement-art.fc-study-visual > a {
+  display:grid; align-items:center; min-width:0;
+  aspect-ratio:3/2; border-radius:var(--fc-radius); background:#142e37;
+  border:1px solid var(--fc-panel-border);
+}
+body.fc-site.fc-atonement-page .atonement-scene-sequence > .atonement-art.fc-study-visual img {
+  width:100%; height:100%; aspect-ratio:3/2; object-fit:contain;
+}
+body.fc-site.fc-atonement-page .atonement-scene-sequence > .atonement-art.fc-study-visual figcaption {
+  padding:14px 2px 0; text-align:left;
+}
+body.fc-site.fc-atonement-page .atonement-scene-sequence > .atonement-art.fc-study-visual .fc-study-visual-sources {justify-content:flex-start}
+@media(max-width:760px) {
+  body.fc-site.fc-atonement-page .atonement-chapter#resurrection .atonement-scene-sequence {
+    grid-template-columns:minmax(0,1fr); row-gap:26px;
+  }
+}
+
+/* One continuous atmosphere around the text and original artwork; no spacer divs. */
+body.fc-site.fc-atonement-page .atonement-movement-band {
+  box-sizing:border-box; display:flow-root;
+  position:relative; isolation:isolate;
+  --journey-top:#152f3b; --journey-bottom:#1b3439;
+}
+body.fc-site.fc-atonement-page .atonement-movement-band::before {
+  position:absolute; inset:0 calc(-1 * var(--fc-body-gutter,16px));
+  z-index:-1; content:""; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 14% 12%, var(--journey-halo, #7a9a8325), transparent 58%),
+    linear-gradient(180deg,var(--journey-top),var(--journey-bottom));
+}
+body.fc-site.fc-atonement-page [data-journey-movement="witness"] {
+  --journey-top:#1b3439; --journey-bottom:#16303d; --journey-halo:#1b1e3b70;
+}
+body.fc-site.fc-atonement-page [data-journey-movement="remembrance"] {
+  --journey-top:#16303d; --journey-bottom:#152f3b; --journey-halo:#a7834330;
+}
+body.fc-site.fc-atonement-page .atonement-movement-band .atonement-chapter > .atonement-reading:not(:has(> article, > figure, > video)) {
+  max-inline-size:70ch; margin-inline:auto;
+}
+body.fc-site.fc-atonement-page .atonement-main > .atonement-directory {
+  position:relative; isolation:isolate;
+  padding:clamp(16px,2.5vw,34px);
+  border:1px solid var(--fc-panel-border); border-radius:var(--fc-radius-lg);
+  background:linear-gradient(132deg,#1c3b47,#122a36);
+}
+body.fc-site.fc-atonement-page .atonement-directory .atonement-path__movement {
+  background:#183640;
+}
+@supports (backdrop-filter: blur(5px)) or (-webkit-backdrop-filter: blur(5px)) {
+  @media(min-width:1021px) and (forced-colors:none) and (prefers-reduced-transparency:no-preference) {
+    body.fc-site.fc-atonement-page .atonement-main > .atonement-directory {
+      background:linear-gradient(132deg,#27444ac9,#142e3aeb);
+      -webkit-backdrop-filter:blur(5px);
+      backdrop-filter:blur(5px);
+      box-shadow:inset 0 1px 0 #fff0dc19,0 12px 35px #061c273e;
+    }
+    body.fc-site.fc-atonement-page .atonement-directory .atonement-path__movement {
+      background:rgba(15,41,51,.54);
+    }
+  }
+}
+@media(forced-colors:active) {
+  body.fc-site.fc-atonement-page .atonement-movement-band::before {display:none}
+  body.fc-site.fc-atonement-page .atonement-directory,
+  body.fc-site.fc-atonement-page .atonement-path__movement,
+  body.fc-site.fc-atonement-page .atonement-story-bridge {
+    background:Canvas; color:CanvasText; border-color:ButtonText;
+  }
+}
+
+/* Fade atmosphere at the edge of the content frame; never mask artwork or text. */
+@supports (mask-image:linear-gradient(90deg,transparent,#000)) {
+  body.fc-site.fc-atonement-page .atonement-movement-band::before {
+    --journey-feather:clamp(16px,4vw,68px);
+    mask-image:linear-gradient(90deg,transparent,#000 var(--journey-feather),#000 calc(100% - var(--journey-feather)),transparent);
+  }
+}
+
+/* The legacy Continue fragment now lands on the invitation instead of repeated copy. */
+body.fc-site.fc-atonement-page .atonement-invitation#fc-opening-retained {
+  scroll-margin-block-start: min(42px, var(--fc-anchor-offset, 78px));
+}
