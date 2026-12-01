@@ -426,95 +426,65 @@ body.fc-site .fc-history-message--assistant {
         padding-top: max(52px, 3.25rem) !important;
     }
 }
-
-/* Desktop reading navigation. The same five destinations occupy the same
-   slots on every page; the original menu retains every secondary link. */
+/* The featured Atonement link stays centered independently of the two wings. */
 @media (min-width:1021px) {
-    body.fc-site .nav[data-focuschrist-header="standard"] {
-        grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);
-        border-bottom:1px solid rgba(240,195,106,.28) !important;
-        transition:box-shadow 180ms ease;
-    }
     body.fc-site .nav[data-focuschrist-header="standard"] .nav-links:has(.fc-nav-atonement),
-    body.fc-site .nav[data-focuschrist-header="standard"].fc-nav-compact > .nav-links,
-    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links {
-        display:flex!important;
-        align-items:center;
-        gap:clamp(.9rem,2vw,2rem)!important;
-        width:max-content;
+    body.fc-site .nav[data-focuschrist-header="standard"].fc-nav-compact > .nav-links {
+        display:grid!important;
+        grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+        width:min(64vw,62rem);
         max-width:none;
-        white-space:nowrap;
+        align-self:center;
+        margin-block:0!important;
+        padding-block:0!important;
+        column-gap:clamp(14px,2vw,32px)!important;
     }
-    body.fc-site .nav[data-focuschrist-header="standard"] .fc-nav-side {display:contents}
-    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a {
-        display:none!important;
+    body.fc-site .nav[data-focuschrist-header="standard"] {grid-template-rows:minmax(0,1fr)}
+    body.fc-site .nav[data-focuschrist-header="standard"] > :is(.nav-logo,.hamburger-wrap) {align-self:center}
+    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a {display:none!important}
+    body.fc-site .nav[data-focuschrist-header="standard"] .fc-nav-side {
+        display:flex;
+        gap:clamp(12px,1.5vw,23px);
     }
-    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="ask.html"],[href$="answers.html"],[href$="art.html"],[href$="atonement.html"]):not([data-focuschrist-generated-topic]) {
+    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="ask.html"],[href$="answers.html"],[href$="art.html"],[href$="missionary.html"],[href$="church-history.html"],[href$="pioneers.html"],[href$="watch.html"],[href$="timeline.html"]):not([data-focuschrist-generated-topic]) {
         display:inline-flex!important;
         align-items:center;
-        position:relative;
         min-height:44px;
-        padding:0!important;
-        border:0!important;
-        border-radius:0!important;
-        background:none!important;
-        color:#fff2dc!important;
-        font-size:.9rem!important;
-        font-weight:400!important;
-        letter-spacing:.025em!important;
-        text-transform:none;
-        text-decoration:none!important;
-        white-space:nowrap!important;
+        position:relative;
+
     }
-    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is(.active,[aria-current="page"],[aria-current="location"]) {
-        color:#f0c36a!important;
-        text-shadow:none;
+    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement {
+        display:inline-flex!important;
+        align-items:center;
+        justify-content:center;
+        grid-column:2;
+        margin:0!important;
     }
-    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is(.active,[aria-current="page"],[aria-current="location"])::after {
-        position:absolute;
-        content:"";
-        height:1px;
-        inset-inline:0;
-        bottom:5px;
-        background:#f0c36a;
-        border-radius:1px;
-    }
-    body.fc-site .nav[data-focuschrist-header="standard"] .hamburger-menu.show {
-        width:min(350px,calc(100vw - 3rem))!important;
-        max-height:min(76svh,660px);
-        padding:16px!important;
-        border-radius:16px!important;
-        border-color:rgba(240,195,106,.45)!important;
-    }
-    body.fc-site .nav[data-focuschrist-header="standard"] .hamburger-menu.show::before {
-        content:"Explore FocusChrist";
-        color:#f0c36a;
-        font:600 .75rem/1.5 'Segoe UI',sans-serif;
-        letter-spacing:.13em;
-        text-transform:uppercase;
-        padding:2px 12px 8px;
-    }
-    body.fc-site .nav[data-focuschrist-header="standard"] .hamburger-menu .menu-label {
-        color:#f0c36a!important;
-        font-size:.75rem!important;
-        letter-spacing:.13em!important;
-        text-transform:uppercase;
-    }
+    body.fc-site .nav[data-focuschrist-header="standard"] .fc-nav-side--before {grid-column:1;grid-row:1;justify-content:flex-end}
+    body.fc-site .nav[data-focuschrist-header="standard"] .fc-nav-side--after {grid-column:3;grid-row:1;justify-content:flex-start}
 }
-@media (min-width:1021px) and (max-width:72rem) {
-    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="art.html"]):not([data-focuschrist-generated-topic]) {display:none!important}
+@media (min-width:1021px) and (max-width:78rem) {
+    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="art.html"],[href$="missionary.html"],[href$="pioneers.html"],[href$="timeline.html"]):not([data-focuschrist-generated-topic]) {display:none!important}
+}
+.nav[data-focuschrist-header="standard"] .hamburger-menu[data-fc-alphabetized] :is(hr,.menu-label) {display:none!important}
+@media (max-width:1020px) {
+    .nav[data-focuschrist-header="standard"] .hamburger-menu a {-webkit-tap-highlight-color:transparent}
+    .nav[data-focuschrist-header="standard"] .hamburger-menu a:active {background:#294651!important}
 }
 
+/* Text-only zoom changes rem sizes even when the viewport does not shrink. */
 @media(min-width:1021px) {
     body.fc-site .nav[data-focuschrist-header="standard"] {
-        grid-template-rows:minmax(0,1fr);
-        align-content:center;
+        container:fc-desktop-navigation / inline-size;
+        font-size:1rem;
     }
-    body.fc-site .nav[data-focuschrist-header="standard"] > :is(.nav-logo,.nav-links,.hamburger-wrap) {
-        align-self:center;
-    }
-    body.fc-site .nav[data-focuschrist-header="standard"] > .nav-links {
-        padding-block:0!important;
-        margin-block:0!important;
-    }
+}
+@container fc-desktop-navigation (max-width:78em) {
+    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="art.html"],[href$="missionary.html"],[href$="pioneers.html"],[href$="timeline.html"]):not([data-focuschrist-generated-topic]) {display:none!important}
+}
+
+/* At very large text sizes, keep the centerpiece and use the full menu
+   instead of forcing the side labels to overlap the logo or Search. */
+@container fc-desktop-navigation (max-width:51em) {
+    body.fc-site .nav[data-focuschrist-header="standard"] .nav-links .fc-nav-side a[href] {display:none!important}
 }

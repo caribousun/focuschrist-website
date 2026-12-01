@@ -446,6 +446,28 @@
         appendExternalMenuLink(menu, '@theRisen636', 'https://www.youtube.com/@theRisen636');
     }
 
+    function alphabetizeNavigationMenu(menu) {
+        const collator = new Intl.Collator('en', { sensitivity: 'base', ignorePunctuation: true });
+        const entries = Array.from(menu.querySelectorAll(':scope > a[href]'));
+        const about = link => new URL(link.href, location.href).pathname === '/about.html';
+        const canonical = new Map();
+        entries.forEach(link => {
+            const key = link.href;
+            const existing = canonical.get(key);
+            if (!existing) { canonical.set(key, link); return; }
+            if (link.hasAttribute('aria-current') && !existing.hasAttribute('aria-current')) {
+                existing.remove();
+                canonical.set(key, link);
+            } else link.remove();
+        });
+        const ordered = Array.from(canonical.values()).sort((first, second) =>
+            (Number(about(first)) - Number(about(second))) ||
+            collator.compare(first.textContent.trim(), second.textContent.trim()));
+        const current = Array.from(menu.querySelectorAll(':scope > a[href]'));
+        if (ordered.some((link, index) => link !== current[index])) ordered.forEach(link => menu.append(link));
+        menu.setAttribute('data-fc-alphabetized', '');
+    }
+
     function initNavigation() {
         const trigger = document.querySelector('.hamburger');
         const menu = document.getElementById('hamburgerMenu');
@@ -467,9 +489,22 @@
             }
         });
         menu.addEventListener('click', function (event) {
-            if (!event.target.closest('a')) return;
+            const link = event.target.closest('a[href]');
+            if (!link) return;
+            const next = new URL(link.href, location.href);
+            const sameDocument = next.pathname === location.pathname && next.search === location.search && !!next.hash;
+            const leavesPage = next.origin === location.origin && !sameDocument &&
+                (!link.target || link.target === '_self') && !link.hasAttribute('download') &&
+                !event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+            // A same-tab navigation replaces this whole document. Keep the
+            // current menu painted until that happens rather than flashing
+            // the previous page beneath it for one frame.
+            if (leavesPage && matchMedia('(max-width:1020px)').matches) return;
             menu.classList.remove('show');
             syncExpanded();
+        });
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) { menu.classList.remove('show'); syncExpanded(); }
         });
         document.addEventListener('click', function (event) {
             if (!menu.classList.contains('show')) return;
@@ -484,7 +519,11 @@
                 trigger.focus();
             }
         });
-        new MutationObserver(syncExpanded).observe(menu, { attributes: true, attributeFilter: ['class'] });
+        new MutationObserver(function () {
+            if (menu.classList.contains('show')) alphabetizeNavigationMenu(menu);
+            syncExpanded();
+        }).observe(menu, { attributes: true, attributeFilter: ['class'] });
+        alphabetizeNavigationMenu(menu);
         syncExpanded();
     }
 
