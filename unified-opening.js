@@ -80,11 +80,35 @@
       queued = false;
       optional.forEach(({el,marker}) => marker.after(el));
       opening.style.setProperty('--unified-opening-border', getComputedStyle(opening).borderBottomWidth);
-      const top = opening.getBoundingClientRect().top + scrollY;
-      const value = `${top}px`;
-      if (opening.style.getPropertyValue('--unified-opening-top') !== value) opening.style.setProperty('--unified-opening-top', value);
+      const refreshOpeningTop = () => {
+        const value = `${opening.getBoundingClientRect().top + scrollY}px`;
+        if (opening.style.getPropertyValue('--unified-opening-top') !== value) opening.style.setProperty('--unified-opening-top', value);
+      };
+      // Use the natural layout everywhere it fits. Only a shared image-first
+      // hero may give back space on a short desktop; bespoke layouts keep
+      // their own formatting and optional text always remains accessible.
+      const isSimpleHero = !mobile.matches && hero.matches('.fc-visual-hero,.cfm-desktop-picture')
+          && !opening.contains(hero) && !document.body.classList.contains('fc-gallery-format');
+      if (hero.hasAttribute('data-fc-fit-hero')) {
+        hero.removeAttribute('data-fc-fit-hero');
+        hero.style.removeProperty('--fc-fit-hero-height');
+      }
+      refreshOpeningTop();
       for (const {el} of optional) {
         if (cue.getBoundingClientRect().bottom + scrollY > innerHeight - 20 + 1) retain(el);
+      }
+      if (isSimpleHero) {
+        const actualBottom = cue.getBoundingClientRect().bottom + scrollY;
+        if (actualBottom > innerHeight + 1) {
+          const over = Math.ceil(actualBottom - innerHeight + 20);
+          const originalHeroHeight = hero.getBoundingClientRect().height;
+          const height = Math.max(140, Math.floor(originalHeroHeight - over));
+          if (height < originalHeroHeight) {
+            hero.style.setProperty('--fc-fit-hero-height', height + 'px');
+            hero.setAttribute('data-fc-fit-hero', '');
+            refreshOpeningTop();
+          }
+        }
       }
       if (continuation) continuation.hidden = !continuation.children.length;
       destination();

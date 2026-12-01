@@ -124,3 +124,46 @@ body.fc-site .fc-unified-opening-continuation > :is(.fc-actions,.cfm-actions,.fc
     margin-block-start: auto !important;
   }
 }
+
+/* A real-height correction activates only when the shared opening needs it.
+   Keep the complete scene and fade its outside edges into existing site color. */
+body.fc-site .fc-visual-hero[data-fc-fit-hero][data-fc-fit-hero][data-fc-fit-hero][data-fc-fit-hero] {
+  height:var(--fc-fit-hero-height) !important;
+  min-height:var(--fc-fit-hero-height) !important;
+  max-height:var(--fc-fit-hero-height) !important;
+  aspect-ratio:auto !important;
+}
+body.fc-site .fc-visual-hero[data-fc-fit-hero]::before {
+  left:50% !important;right:auto !important;
+  width:min(100%,calc(var(--fc-fit-hero-height) * 3)) !important;
+  max-width:none !important;
+  transform:translateX(-50%) !important;
+  background-size:contain !important;
+  background-position:center !important;
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+}
+body.fc-site .fc-visual-hero[data-fc-fit-hero] :is(img,picture img) {
+  object-fit:contain !important;
+}
+body.fc-site .cfm-desktop-picture[data-fc-fit-hero] {
+  height:var(--fc-fit-hero-height) !important;
+  min-height:0 !important;
+  aspect-ratio:auto !important;
+}
+body.fc-site .cfm-desktop-picture[data-fc-fit-hero] img {object-fit:contain !important;}
+/* Some approved heroes use responsive picture elements instead of background
+   art. Feather their physical image edge at the same width as the panorama. */
+body.fc-site .fc-visual-hero[data-fc-fit-hero] > img,
+body.fc-site .fc-visual-hero[data-fc-fit-hero] > picture > img {
+  left:50% !important;right:auto !important;
+  width:min(100%,calc(var(--fc-fit-hero-height) * 3)) !important;
+  height:100% !important;max-width:none !important;
+  transform:translateX(-50%) !important;
+  object-position:center !important;
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+}
+body.fc-site .cfm-desktop-picture[data-fc-fit-hero] img {
+  width:min(100%,calc(var(--fc-fit-hero-height) * 3)) !important;
+  margin-inline:auto;
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+}
