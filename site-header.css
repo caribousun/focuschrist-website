@@ -634,3 +634,9 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMen
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu .fc-nav-menu-group-title {
     color:#eed6aa!important;
 }
+
+/* Approved richer gold dropdown, desktop and mobile. */
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu {background:#0c1825!important; scrollbar-color:#6e604b #0b1622; border-color:#a48554!important;}
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu a {color:#ffd278!important;background:#132333!important;font-weight:600;}
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu :is(a:hover,a:focus-visible,a.active,a[aria-current="page"]) {color:#ffe0a0!important;background:#253144!important;border-color:#c49b58!important;}
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu .fc-nav-menu-group-title {color:#ffd278!important;}
