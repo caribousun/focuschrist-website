@@ -488,3 +488,24 @@ body.fc-site .fc-history-message--assistant {
 @container fc-desktop-navigation (max-width:51em) {
     body.fc-site .nav[data-focuschrist-header="standard"] .nav-links .fc-nav-side a[href] {display:none!important}
 }
+
+/* Keep the existing hamburger shell; give each destination family a heading. */
+body.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu[data-fc-grouped] .fc-nav-menu-group {
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+body.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu[data-fc-grouped] .fc-nav-menu-group + .fc-nav-menu-group {
+    margin-block-start:8px;
+    padding-block-start:8px;
+    border-block-start:1px solid rgba(240,195,106,.28);
+}
+body.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu[data-fc-grouped] .fc-nav-menu-group-title {
+    padding:3px 12px 5px;
+    color:#fff2dc;
+    font:600 .74rem/1.4 'Segoe UI',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.11em;
+    overflow-wrap:anywhere;
+}

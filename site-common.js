@@ -446,31 +446,69 @@
         appendExternalMenuLink(menu, '@theRisen636', 'https://www.youtube.com/@theRisen636');
     }
 
-    function alphabetizeNavigationMenu(menu) {
-        const collator = new Intl.Collator('en', { sensitivity: 'base', ignorePunctuation: true });
-        const entries = Array.from(menu.querySelectorAll(':scope > a[href]'));
-        const rank = link => {
-            const url = new URL(link.href, location.href);
-            if (url.origin !== location.origin) return 1;
+    function organizeNavigationMenu(menu) {
+        const alphabet = new Intl.Collator('en', { sensitivity: 'base', ignorePunctuation: true });
+        const destinations = new Map();
+        menu.querySelectorAll('a[href]').forEach(link => {
+            const prior = destinations.get(link.href);
+            if (!prior) destinations.set(link.href, link);
+            else if (link.hasAttribute('aria-current') && !prior.hasAttribute('aria-current')) {
+                prior.remove();
+                destinations.set(link.href, link);
+            } else link.remove();
+        });
+        const groups = new Map([
+            ['focuschrist', { title: 'FocusChrist', rows: [] }],
+            ['church', { title: 'Official Church Resources', rows: [] }],
+            ['byu', { title: 'BYU Study Resources', rows: [] }],
+            ['video', { title: 'Video Channels', rows: [] }],
+            ['other', { title: 'Other Resources', rows: [] }]
+        ]);
+        const hostIs = (hostname, domain) => hostname === domain || hostname.endsWith('.' + domain);
+        const localRank = url => {
             if (url.pathname === '/' || url.pathname === '/index.html') return 0;
             return url.pathname === '/about.html' ? 2 : 1;
         };
-        const canonical = new Map();
-        entries.forEach(link => {
-            const key = link.href;
-            const existing = canonical.get(key);
-            if (!existing) { canonical.set(key, link); return; }
-            if (link.hasAttribute('aria-current') && !existing.hasAttribute('aria-current')) {
-                existing.remove();
-                canonical.set(key, link);
-            } else link.remove();
+        destinations.forEach(link => {
+            const url = new URL(link.href, location.href);
+            const key = url.origin === location.origin ? 'focuschrist' :
+                hostIs(url.hostname, 'churchofjesuschrist.org') ? 'church' :
+                hostIs(url.hostname, 'byu.edu') ? 'byu' :
+                hostIs(url.hostname, 'youtube.com') || url.hostname === 'youtu.be' ? 'video' : 'other';
+            groups.get(key).rows.push({ link, rank: key === 'focuschrist' ? localRank(url) : 1 });
         });
-        const ordered = Array.from(canonical.values()).sort((first, second) =>
-            (rank(first) - rank(second)) ||
-            collator.compare(first.textContent.trim(), second.textContent.trim()));
-        const current = Array.from(menu.querySelectorAll(':scope > a[href]'));
-        if (ordered.some((link, index) => link !== current[index])) ordered.forEach(link => menu.append(link));
-        menu.setAttribute('data-fc-alphabetized', '');
+        const plan = [...groups].filter(([, group]) => group.rows.length).map(([key, group]) => ({
+            key, title: group.title, links: group.rows.sort((a, b) => a.rank - b.rank ||
+                alphabet.compare(a.link.textContent.trim(), b.link.textContent.trim())).map(row => row.link)
+        }));
+        const existing = [...menu.children];
+        const alreadyGrouped = plan.length === existing.length && plan.every((item, i) =>
+            existing[i].dataset.fcNavMenuGroup === item.key &&
+            item.links.every((link, j) => existing[i].children[j + 1] === link) &&
+            existing[i].children.length === item.links.length + 1
+        );
+        if (alreadyGrouped) return;
+        const top = menu.scrollTop;
+        const focused = menu.contains(document.activeElement) && document.activeElement;
+        const fragment = document.createDocumentFragment();
+        plan.forEach(item => {
+            const group = document.createElement('div');
+            group.className = 'fc-nav-menu-group';
+            group.dataset.fcNavMenuGroup = item.key;
+            group.setAttribute('role', 'group');
+            const heading = document.createElement('div');
+            heading.className = 'fc-nav-menu-group-title';
+            heading.id = 'fc-nav-menu-heading-' + item.key;
+            heading.textContent = item.title;
+            group.setAttribute('aria-labelledby', heading.id);
+            group.append(heading, ...item.links);
+            fragment.append(group);
+        });
+        menu.removeAttribute('data-fc-alphabetized');
+        menu.setAttribute('data-fc-grouped', '');
+        menu.replaceChildren(fragment);
+        menu.scrollTop = top;
+        if (focused && menu.contains(focused)) focused.focus({ preventScroll: true });
     }
 
     function initNavigation() {
@@ -525,10 +563,11 @@
             }
         });
         new MutationObserver(function () {
-            if (menu.classList.contains('show')) alphabetizeNavigationMenu(menu);
+            if (menu.classList.contains('show')) organizeNavigationMenu(menu);
             syncExpanded();
         }).observe(menu, { attributes: true, attributeFilter: ['class'] });
-        alphabetizeNavigationMenu(menu);
+        organizeNavigationMenu(menu);
+        window.addEventListener('hashchange', function () { organizeNavigationMenu(menu); });
         syncExpanded();
     }
 
