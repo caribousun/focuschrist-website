@@ -341,23 +341,12 @@
         ensureAskEntryStyles();
         card.id = 'ask-question';
 
-        if (!intro.querySelector('[data-focuschrist-top-ask-cta]')) {
-            const actions = document.createElement('div');
-            actions.className = 'fc-actions fc-actions--center';
-            actions.setAttribute('data-focuschrist-top-ask-cta', 'true');
-
-            const link = document.createElement('a');
-            link.className = 'fc-button fc-button--primary';
-            link.href = '#ask-question';
-            link.textContent = 'Ask a Question';
-            link.addEventListener('click', function (event) {
-                event.preventDefault();
-                focusAskComposer(true);
-            });
-            actions.appendChild(link);
-            intro.appendChild(actions);
-        }
-
+        const link = document.querySelector('[data-focuschrist-top-ask-cta] a');
+        link?.addEventListener('click', function (event) {
+            if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            focusAskComposer(true);
+        });
         input.addEventListener('focus', function () {
             document.documentElement.setAttribute('data-focuschrist-ask-entry-active', 'true');
         });
