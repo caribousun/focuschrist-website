@@ -2529,3 +2529,20 @@ body.fc-site:not(.cfm-page) :is(.fc-study-visual-sources, .pioneer-source-links)
         font-weight: 400; text-align: center;
     }
 }
+
+/* FocusChrist: distinguish interactive text without underlining it. */
+html body.fc-site.fc-site.fc-site :is(a[href],button,summary,u,ins,abbr) {
+  text-decoration-line: none !important;
+}
+body.fc-site :where(p,dd,blockquote) a[href]:not(:is(.fc-button,.fc-scroll-cue,.fc-unified-continue,[role="button"])) {
+  font-weight: 650;
+  border-radius: .22em;
+}
+body.fc-site :where(p,dd,blockquote) a[href]:not(:is(.fc-button,.fc-scroll-cue,.fc-unified-continue,[role="button"])):is(:hover,:focus-visible) {
+  background-color: #263f48;
+  color: #fff2dc;
+}
+body.fc-site :where(p,dd,blockquote) a[href]:not(:is(.fc-button,.fc-scroll-cue,.fc-unified-continue,[role="button"])):focus-visible {
+  outline: 2px solid #c4b68e;
+  outline-offset: 3px;
+}
