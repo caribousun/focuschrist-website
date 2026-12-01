@@ -511,6 +511,17 @@
         if (focused && menu.contains(focused)) focused.focus({ preventScroll: true });
     }
 
+    function initFocusChristWordmark() {
+        document.querySelectorAll('.nav[data-focuschrist-header="standard"] > a.nav-logo').forEach(function (link) {
+            if (link.children.length || link.textContent.trim() !== 'focusChrist') return;
+            const christ = document.createElement('span');
+            christ.className = 'fc-wordmark-christ';
+            christ.textContent = 'Christ';
+            link.replaceChildren(document.createTextNode('focus'), christ);
+            link.setAttribute('data-fc-split-wordmark', '');
+        });
+    }
+
     function initNavigation() {
         const trigger = document.querySelector('.hamburger');
         const menu = document.getElementById('hamburgerMenu');
@@ -1412,6 +1423,7 @@
         initOfficialResourceMenu();
         organizeFeaturedNavigation();
         initCurrentStudyNavigation();
+        initFocusChristWordmark();
         initNavigation();
         initPioneerDisclosures();
         window.setTimeout(loadStudyJourney, 0);
