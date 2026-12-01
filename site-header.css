@@ -640,3 +640,33 @@ html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamb
 html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu a {color:#ffd278!important;background:#132333!important;font-weight:600;}
 html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu :is(a:hover,a:focus-visible,a.active,a[aria-current="page"]) {color:#ffe0a0!important;background:#253144!important;border-color:#c49b58!important;}
 html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu .fc-nav-menu-group-title {color:#ffd278!important;}
+
+/* Approved desktop editorial navigation. Mobile and dropdown styles are unchanged. */
+@media (min-width:1021px) {
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] {
+  height:max(59px,3.6875rem)!important; min-height:max(59px,3.6875rem)!important; padding-block:4px!important;
+  border-radius:0 0 15px 15px!important; border-top:0!important; border-color:rgba(228,196,147,.31)!important;
+  background:linear-gradient(180deg,#111e2c,#0c1825)!important;box-shadow:0 8px 26px rgba(4,11,19,.28)!important;
+}
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement {
+ min-height:49px;border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important; color:#fff0d9!important;
+ position:relative; gap:1px; padding-bottom:6px!important;
+}
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::before {
+ font-weight:500;font-size:1.48rem;letter-spacing:.005em;
+}
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::after {
+ color:#efdcc3; font-size:.61rem; letter-spacing:.18em;
+ background:linear-gradient(90deg,transparent,#cfaa6a,transparent) bottom center / 100% 1px no-repeat;
+ padding-bottom:6px;
+}
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is(.active,[aria-current="page"]):not(.fc-nav-atonement) {
+ background:linear-gradient(90deg,transparent,#d7b479,transparent) center calc(100% - 3px)/78% 1px no-repeat!important; color:#fff2dc!important;
+}
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > :is(.hamburger,.fc-search-trigger) {
+ background:transparent!important; border-color:transparent!important; padding-inline:6px!important;
+}
+html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > .hamburger {
+ border-left-color:rgba(224,194,149,.3)!important;border-radius:0!important;padding-left:13px!important;
+}
+}
