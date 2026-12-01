@@ -699,10 +699,5 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > a.nav-logo[
      --fc-wordmark-edge:2.441em;
    }
   }
-  @media(max-width:1020px) {
-   html body.fc-site.fc-site .nav.fc-has-current-study[data-focuschrist-header="standard"] > a.nav-logo:not([data-fc-split-wordmark]) {
-     --fc-wordmark-edge:calc(2.166em + 10px);
-   }
-  }
  }
 }
