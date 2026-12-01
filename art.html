@@ -329,6 +329,36 @@
             .hamburger-menu.show { display: flex; flex-direction: column; gap: 10px; }
             .hamburger-menu a { color: #c9a961; font-size: 0.9em; }
         }
+        /* Collection treatments are local to this page. The opening and shared styles stay intact. */
+        body.fc-site .fc-art-curation {
+            scroll-margin-block-start:var(--fc-anchor-offset,5rem);
+            padding-block:clamp(1.25rem,3.3vw,2.6rem) clamp(1.5rem,4vw,2.9rem);
+        }
+        .fc-art-exhibit {text-align:center}
+        .fc-art-exhibit h2 {margin:0 0 clamp(.95rem,2vw,1.5rem)}
+        .fc-art-feature-pair,.fc-art-collection-grid {display:grid;align-items:start;gap:clamp(.75rem,2.2vw,1.5rem)}
+        .fc-art-feature-pair {grid-template-columns:minmax(0,1.265fr) minmax(0,1fr)}
+        .fc-art-collection-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+        body.fc-site .fc-art-curation .gallery-item {
+            min-width:0;aspect-ratio:auto;border-color:rgba(240,195,106,.48);
+            background:#112c37;transition:box-shadow .2s ease,border-color .2s ease;
+        }
+        body.fc-site .fc-art-curation .gallery-item:is(:hover,:focus-visible) {transform:none;border-color:#e9bd65}
+        body.fc-site .fc-art-curation .gallery-item:focus-visible {outline:2px solid #e9bd65;outline-offset:3px}
+        body.fc-site .fc-art-curation .gallery-item img {height:auto;object-fit:contain}
+        body.fc-site .fc-art-collection .gallery-item img {aspect-ratio:16/10;background:#0d2631}
+        body.fc-site .fc-art-curation .gallery-item .caption {
+            position:static;opacity:1;transform:none;background:#1b3943;
+            border-block-start:1px solid rgba(240,195,106,.32);
+            text-align:center;color:var(--fc-cream,#f7e8ca);
+            font:400 clamp(1rem,2.2vw,1.38rem)/1.28 Georgia,serif;
+            padding:.7rem .52rem;letter-spacing:normal;
+        }
+        .fc-art-browse {margin:clamp(1.2rem,3vw,1.8rem) 0 0}
+        .fc-art-collection {border-block-start:1px solid rgba(240,195,106,.31);margin-block-start:clamp(1.8rem,4vw,3rem);padding-block-start:clamp(1rem,2.8vw,1.75rem)}
+        .fc-art-collection h2 {text-align:center;margin:0 0 .85rem;font-size:clamp(1.4rem,3vw,2.1rem)}
+        @media(max-width:700px){.fc-art-feature-pair{grid-template-columns:minmax(0,1fr)}}
+        @media(max-width:360px){.fc-art-collection-grid{gap:.62rem}}
     </style>
     <script src="site-common.js?v=20261021-continue-motion-1" defer></script>
     <link rel="stylesheet" href="site-header.css?v=20260926-toolbar-readability-1">
@@ -389,12 +419,61 @@
         </div>
     </section>
     
-    <!-- Gallery Grid -->
-    <div class="gallery" id="art-gallery">
+    <main id="art-gallery" class="fc-container--standard fc-art-curation">
+        <section class="fc-art-exhibit" aria-labelledby="art-featured-pair">
+            <h2 class="fc-section-heading" id="art-featured-pair">He Walks With Us</h2>
+            <div class="fc-art-feature-pair">
+        <div class="gallery-item" onclick="openModal(this)">
+            <img src="art/thumbs/Let-It-Go.webp" data-full-src="art/Let-It-Go.png" alt="Jesus rests a hand on a troubled man&#x27;s shoulder as they walk along a hillside path at sunset." width="640" height="338" loading="lazy" decoding="async">
+            <div class="caption">Let It Go</div>
+        </div>
+        <div class="gallery-item" id="gallery-original-be-still" onclick="openModal(this)">
+            <img src="art/thumbs/Be-Still.webp" data-full-src="art/Be-Still.png" alt="Jesus walks beside a man in a dark T-shirt on a crowded city street, resting a hand on his shoulder." width="640" height="427" loading="lazy" decoding="async">
+            <div class="caption">Be Still</div>
+        </div>
+            </div>
+            <div class="fc-art-browse"><a class="fc-button fc-button--primary" href="art-gallery.html">Browse All Artwork</a></div>
+        </section>
+        <section class="fc-art-collection" aria-labelledby="comfort-healing">
+            <h2 id="comfort-healing" class="fc-section-heading">Comfort and Healing</h2>
+            <div class="fc-art-collection-grid">
+        <div class="gallery-item" onclick="openModal(this)">
+            <img src="art/thumbs/Jesus-leper.webp" data-full-src="art/Jesus-leper.jpg" alt="Jesus kneels beside a man in worn clothing and rests a hand on his head as others watch." loading="lazy" decoding="async">
+            <div class="caption">The Healing Touch of Jesus</div>
+        </div>
+        <div class="gallery-item" id="gallery-original-suffer-the-little-children" onclick="openModal(this)">
+            <img src="art/thumbs/Suffer-the-Little-Children-approved-20260929.webp" data-full-src="art/Suffer-the-Little-Children-approved-20260929.webp" alt="Jesus sits among six smiling children beside olive trees, with two children holding small white flowers." loading="lazy" decoding="async">
+            <div class="caption">Suffer the Little Children</div>
+        </div>
+            </div>
+        </section>
+        <section class="fc-art-collection" aria-labelledby="life-of-christ">
+            <h2 id="life-of-christ" class="fc-section-heading">The Life of Christ</h2>
+            <div class="fc-art-collection-grid">
+        <div class="gallery-item" onclick="openModal(this)">
+            <img src="art/thumbs/Jesus-baptized.webp" data-full-src="art/Jesus-baptized.png" alt="John baptizes Jesus in a river as a white dove flies above and people watch from the bank." loading="lazy" decoding="async">
+            <div class="caption">Jesus Baptized</div>
+        </div>
+        <div class="gallery-item" onclick="openModal(this)">
+            <img src="art/thumbs/Jesus-boat.webp" data-full-src="art/Jesus-boat.png" alt="Jesus stands smiling in a wooden boat surrounded by disciples as waves rise around them." loading="lazy" decoding="async">
+            <div class="caption">Jesus with His Disciples at Sea</div>
+        </div>
+            </div>
+        </section>
+        <section class="fc-art-collection" aria-labelledby="faith-in-everyday-life">
+            <h2 id="faith-in-everyday-life" class="fc-section-heading">Faith in Everyday Life</h2>
+            <div class="fc-art-collection-grid">
         <div class="gallery-item" onclick="openModal(this)">
             <img src="art/thumbs/Divine-Push.webp" data-full-src="art/Divine-Push.png" alt="Jesus helps a woman pull a handcart carrying two resting children along a rocky trail." loading="lazy" decoding="async">
             <div class="caption">Divine Push</div>
         </div>
+        <div class="gallery-item" onclick="openModal(this)">
+            <img src="art/thumbs/Never-Alone.webp" data-full-src="art/Never-Alone.png" alt="Jesus sits beside a woman resting in a hospital bed, his hand on her shoulder." loading="lazy" decoding="async">
+            <div class="caption">Never Alone</div>
+        </div>
+            </div>
+        </section>
+        <div hidden data-art-catalog-only>
         <div class="gallery-item" onclick="openModal(this)">
             <img src="art/thumbs/Forever-Friends.webp" data-full-src="art/Forever-Friends.png" alt="Jesus walks beside a smiling man in a blue suit, resting a hand on his shoulder along a sunlit forest path." loading="lazy" decoding="async">
             <div class="caption">Forever Friends</div>
@@ -406,14 +485,6 @@
         <div class="gallery-item" onclick="openModal(this)">
             <img src="art/thumbs/Jesus-and-Mary-his-mom.webp" data-full-src="art/Jesus-and-Mary-his-mom.jpg" alt="Jesus and Mary embrace among olive trees in the warm light of sunset." loading="lazy" decoding="async">
             <div class="caption">Jesus and His Mother Mary</div>
-        </div>
-        <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Jesus-baptized.webp" data-full-src="art/Jesus-baptized.png" alt="John baptizes Jesus in a river as a white dove flies above and people watch from the bank." loading="lazy" decoding="async">
-            <div class="caption">Jesus Baptized</div>
-        </div>
-        <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Jesus-boat.webp" data-full-src="art/Jesus-boat.png" alt="Jesus stands smiling in a wooden boat surrounded by disciples as waves rise around them." loading="lazy" decoding="async">
-            <div class="caption">Jesus with His Disciples at Sea</div>
         </div>
         <div class="gallery-item" onclick="openModal(this)">
             <img src="art/thumbs/Jesus-feeding-people.webp" data-full-src="art/Jesus-feeding-people.png" alt="Jesus offers bread from a basket of bread and fish to a large crowd gathered on a hillside beside the water." loading="lazy" decoding="async">
@@ -432,10 +503,6 @@
             <div class="caption">Jesus in Africa</div>
         </div>
         <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Jesus-leper.webp" data-full-src="art/Jesus-leper.jpg" alt="Jesus kneels beside a man in worn clothing and rests a hand on his head as others watch." loading="lazy" decoding="async">
-            <div class="caption">The Healing Touch of Jesus</div>
-        </div>
-        <div class="gallery-item" onclick="openModal(this)">
             <img src="art/thumbs/Jesus-seven-times-seven.webp" data-full-src="art/Jesus-seven-times-seven.png" alt="Jesus walks with his arm around a man and gestures as they talk, with other men gathered behind them." loading="lazy" decoding="async">
             <div class="caption">Learning to Forgive</div>
         </div>
@@ -452,10 +519,6 @@
             <div class="caption">Little Friends</div>
         </div>
         <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Never-Alone.webp" data-full-src="art/Never-Alone.png" alt="Jesus sits beside a woman resting in a hospital bed, his hand on her shoulder." loading="lazy" decoding="async">
-            <div class="caption">Never Alone</div>
-        </div>
-        <div class="gallery-item" onclick="openModal(this)">
             <img src="art/thumbs/Now-I-see.webp" data-full-src="art/Now-I-see.png" alt="Jesus touches an older man&#x27;s closed eyes while several men watch in a stone passageway." loading="lazy" decoding="async">
             <div class="caption">Now I See</div>
         </div>
@@ -466,10 +529,6 @@
         <div class="gallery-item" onclick="openModal(this)">
             <img src="art/thumbs/Posterity.webp" data-full-src="art/Posterity.png" alt="Jesus stands with his arms around a smiling older man and woman against golden clouds and a distant crowd." loading="lazy" decoding="async">
             <div class="caption">Posterity</div>
-        </div>
-        <div class="gallery-item" id="gallery-original-suffer-the-little-children" onclick="openModal(this)">
-            <img src="art/thumbs/Suffer-the-Little-Children-approved-20260929.webp" data-full-src="art/Suffer-the-Little-Children-approved-20260929.webp" alt="Jesus sits among six smiling children beside olive trees, with two children holding small white flowers." loading="lazy" decoding="async">
-            <div class="caption">Suffer the Little Children</div>
         </div>
         <div class="gallery-item" onclick="openModal(this)">
             <img src="art/thumbs/The-Garden.webp" data-full-src="art/The-Garden.png" alt="Jesus kneels in prayer with clasped hands against an olive tree while three men rest behind him at night." loading="lazy" decoding="async">
@@ -491,19 +550,9 @@
             <img src="art/thumbs/Widows-Mite.webp" data-full-src="art/Widows-Mite.jpg" alt="Jesus stands beside an older woman placing a coin into a stone offering box as people gather around." loading="lazy" decoding="async">
             <div class="caption">The Widow's Mite</div>
         </div>
-        <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Let-It-Go.webp" data-full-src="art/Let-It-Go.png" alt="Jesus rests a hand on a troubled man&#x27;s shoulder as they walk along a hillside path at sunset." loading="lazy" decoding="async">
-            <div class="caption">Let It Go</div>
         </div>
-        <div class="gallery-item" id="gallery-original-be-still" onclick="openModal(this)">
-            <img src="art/thumbs/Be-Still.webp" data-full-src="art/Be-Still.png" alt="Jesus walks beside a man in a dark T-shirt on a crowded city street, resting a hand on his shoulder." loading="lazy" decoding="async">
-            <div class="caption">Be Still</div>
-        </div>
-
-    </div>
-    
-    <section class="fc-gallery-entry" aria-label="Complete artwork gallery" style="max-width:1200px;margin:24px auto 32px;padding:0 30px;text-align:center;">
-        <a class="fc-button fc-button--primary" href="art-gallery.html">Browse All Artwork</a>
+    </main>
+    <section class="fc-gallery-entry" aria-label="Related studies" style="max-width:1200px;margin:24px auto 32px;padding:0 30px;text-align:center;">
         <p style="max-width:820px;margin:20px auto 12px;line-height:1.7;">Follow the story behind the pictures: the coming forth of the Book of Mormon, the people who helped, and the faith that sustained them.</p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
             <a class="fc-button" href="book-of-mormon-evidences.html">Book of Mormon Evidences</a>
@@ -578,7 +627,7 @@
     </footer>
     
     <script>
-        var galleryImages = [];
+        var galleryImages = [], galleryAlt = [];
         var currentIndex = 0;
         var requestedIndex = 0, imageRequest = 0;
         var galleryReturnFocus = null;
@@ -604,9 +653,14 @@
         function openModal(element) {
             imageRequest++;
             galleryReturnFocus = element;
-            const galleryElements = Array.from(document.querySelectorAll('.gallery-item img'));
+            const selected = element.querySelector('img');
+            const selectedIsCatalogOnly = Boolean(element.closest('[data-art-catalog-only]'));
+            const galleryElements = Array.from(document.querySelectorAll('#art-gallery .gallery-item img'))
+                .filter(img => selectedIsCatalogOnly || !img.closest('[data-art-catalog-only]'));
             galleryImages = galleryElements.map(img => img.dataset.fullSrc || img.src);
-            currentIndex = galleryElements.indexOf(element.querySelector('img'));
+            galleryAlt = galleryElements.map(img => img.alt);
+            currentIndex = galleryElements.indexOf(selected);
+            if (currentIndex < 0) return;
             requestedIndex = currentIndex;
             showImage(currentIndex);
             document.getElementById('imageModal').classList.add('active');
@@ -616,7 +670,7 @@
         
         function showImage(index) {
             currentIndex = ((index % galleryImages.length) + galleryImages.length) % galleryImages.length;
-            document.getElementById('modalImage').alt = document.querySelectorAll('.gallery-item img')[currentIndex].alt;
+            document.getElementById('modalImage').alt = galleryAlt[currentIndex];
             document.getElementById('imageCounter').textContent = (currentIndex + 1) + ' / ' + galleryImages.length;
             document.getElementById('modalImage').src = galleryImages[currentIndex];
         }
@@ -655,7 +709,11 @@
             requestedIndex = currentIndex;
             document.getElementById('imageModal').classList.remove('active');
             document.body.style.overflow = 'auto';
-            if (galleryReturnFocus && galleryReturnFocus.isConnected) galleryReturnFocus.focus({ preventScroll: true });
+            if (galleryReturnFocus && galleryReturnFocus.isConnected) {
+                const target = galleryReturnFocus.closest('[data-art-catalog-only]')
+                    ? document.querySelector('.fc-art-browse a') : galleryReturnFocus;
+                if (target) target.focus({ preventScroll: true });
+            }
             galleryReturnFocus = null;
         }
         
@@ -726,5 +784,21 @@
     });
 })();
 </script>
+<script>
+(() => {
+    const opening = document.querySelector('.fc-page-intro');
+    if (!opening) return;
+    const directContinue = () => opening
+        .querySelectorAll('.fc-art-continue,.fc-mobile-scroll-cue,.fc-unified-continue')
+        .forEach(cue => {
+            if (cue.getAttribute('href') !== '#art-gallery') cue.setAttribute('href','#art-gallery');
+        });
+    new MutationObserver(directContinue).observe(opening,{
+        childList:true,subtree:true,attributes:true,attributeFilter:['href']
+    });
+    directContinue();
+})();
+</script>
+<script src="/art-gallery-bridge.js" defer></script>
 </body>
 </html>
