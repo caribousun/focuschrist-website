@@ -747,7 +747,12 @@
         }
         window.addEventListener('resize', syncActionLayout);
 
-        const observer = new MutationObserver(function () {
+        const observer = new MutationObserver(function (records) {
+            const updated = records.some(function (record) {
+                if (record.type === 'attributes') return record.target === modal || record.target.id === 'modalImage';
+                return record.target === modal && Array.from(record.addedNodes).some(node => node.id === 'modalImage');
+            });
+            if (!updated) return;
             if (modal.classList.contains('active')) {
                 syncActionLayout();
                 refreshModalRoute(drawer);
@@ -757,8 +762,7 @@
                 button.setAttribute('aria-expanded', 'false');
             }
         });
-        observer.observe(modalImage, { attributes: true, attributeFilter: ['src'] });
-        observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+        observer.observe(modal, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'src'] });
     }
 
     function restoreRequestedArtwork() {
