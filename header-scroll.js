@@ -41,7 +41,7 @@
         var position = header && window.getComputedStyle(header).position;
         // Timelines retain their sticky phone header; other phone pages use a
         // header in normal flow. Measure the actual rule, not a viewport guess.
-        var offset = (position === 'fixed' || position === 'sticky' ? Math.ceil(header.getBoundingClientRect().height) : 0) + 16;
+        var offset = (position === 'fixed' || position === 'sticky' ? Math.ceil(header.getBoundingClientRect().bottom) : 0) + 16;
         if (ownedTimelineLanding && target.closest('[data-timeline-pane]')) {
             var dock = document.querySelector('.timeline-map-dock');
             var dockPosition = dock && window.getComputedStyle(dock).position;

@@ -627,6 +627,20 @@
         return null;
     }
 
+    function organizeFeaturedNavigation() {
+        const nav = document.querySelector('.nav[data-focuschrist-header="standard"] .nav-links');
+        if (!nav) return;
+        const after = nav.querySelector('.fc-nav-side--after');
+        if (!after) return;
+        const lookup = slug => Array.from(nav.querySelectorAll('a[href]')).find(link =>
+            new URL(link.href, location.href).pathname === '/' + slug + '.html' &&
+            !link.hasAttribute('data-focuschrist-generated-topic'));
+        const art = lookup('art'), mission = lookup('missionary'), featured = lookup('atonement');
+        if (mission) after.prepend(mission);
+        if (art) after.prepend(art);
+        if (featured) featured.setAttribute('aria-label', 'The Atonement of Jesus Christ');
+    }
+
     function initCurrentStudyNavigation() {
         const style = document.createElement('link');
         style.rel = 'stylesheet';
@@ -1396,6 +1410,7 @@
         ensurePrimaryStudyNavigation();
         ensureConferenceTopicShortcut();
         initOfficialResourceMenu();
+        organizeFeaturedNavigation();
         initCurrentStudyNavigation();
         initNavigation();
         initPioneerDisclosures();

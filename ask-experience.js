@@ -289,7 +289,7 @@
         if (!header) return 20;
         const style = window.getComputedStyle(header);
         if (style.position !== 'fixed') return 20;
-        return Math.ceil(header.getBoundingClientRect().height) + 24;
+        return Math.ceil(header.getBoundingClientRect().bottom) + 24;
     }
 
     function scrollPageToElement(element) {

@@ -126,7 +126,7 @@
                     target.focus({ preventScroll: true });
                     const header = document.querySelector('.nav[data-focuschrist-header="standard"]');
                     const position = header && window.getComputedStyle(header).position;
-                    const clearance = (position === 'fixed' || position === 'sticky' ? Math.ceil(header.getBoundingClientRect().height) : 0) + 16;
+                    const clearance = (position === 'fixed' || position === 'sticky' ? Math.ceil(header.getBoundingClientRect().bottom) : 0) + 16;
                     const top = window.scrollY + target.getBoundingClientRect().top - clearance;
                     const maximum = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
                     if (window.FocusContinueScroll) window.FocusContinueScroll.to(target, { offset: clearance });

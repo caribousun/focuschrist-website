@@ -19,7 +19,7 @@
         const header = document.querySelector('.nav[data-focuschrist-header="standard"]');
         if (!header) return 20;
         const style = window.getComputedStyle(header);
-        return style.position === 'fixed' ? Math.ceil(header.getBoundingClientRect().height) + 22 : 18;
+        return style.position === 'fixed' ? Math.ceil(header.getBoundingClientRect().bottom) + 22 : 18;
     }
 
     function scrollToTarget(target, focusInput, behaviorOverride) {

@@ -509,3 +509,118 @@ body.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu[data-fc-gro
     letter-spacing:.11em;
     overflow-wrap:anywhere;
 }
+
+/* Approved floating desktop navigation. The 52px opening layout reserve is
+   unchanged; the reading controller clears the actual floating bar below. */
+@media(min-width:1021px) {
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] {
+ position:fixed!important;inset:22px auto auto 50%!important;transform:translateX(-50%);
+ padding:7px 20px!important; width:min(calc(100% - 58px),1450px)!important;
+ height:max(68px,4.25rem)!important;min-height:max(68px,4.25rem)!important;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr);column-gap:20px;
+ border:1px solid rgba(247,232,211,.26)!important;border-radius:22px!important;
+ background:linear-gradient(180deg,rgba(28,38,54,.985),rgba(10,20,32,.99))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 30px rgba(4,11,19,.37)!important;
+ color:#f7ede0!important;font-family:'Segoe UI',Tahoma,sans-serif;
+ --fc-modern-label:#f1e7db;--fc-modern-center-width:max(220px,13.75rem);
+}
+html body.fc-site.fc-site:has(.nav[data-focuschrist-header="standard"]) {
+  --fc-anchor-offset:calc(max(68px,4.25rem) + 38px);
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .nav-logo {
+ color:#f3ddbb!important;font:400 1.69rem/1 Georgia,serif!important;letter-spacing:.055em!important;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .nav-links:has(.fc-nav-atonement),
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"].fc-nav-compact > .nav-links {
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) var(--fc-modern-center-width) repeat(3,minmax(0,1fr));
+ width:min(54vw,730px);gap:4px!important;min-width:0!important;max-width:none!important;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links .fc-nav-side {display:contents!important}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a {display:none!important}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="ask.html"],[href$="answers.html"],[href$="art.html"],[href$="missionary.html"],[href$="watch.html"]):not([data-focuschrist-generated-topic]) {
+ display:inline-flex!important;align-items:center;justify-content:center;justify-self:center;align-self:center;
+ min-height:40px;box-sizing:border-box;padding:0 9px!important;border:1px solid transparent;border-radius:10px;
+ color:var(--fc-modern-label)!important;font:550 .875rem/1.2 'Segoe UI',Tahoma,sans-serif!important;
+ letter-spacing:.016em!important;text-decoration:none!important;text-shadow:none!important;
+ white-space:nowrap!important;grid-row:1;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is(.active,[aria-current="page"]):not(.fc-nav-atonement) {
+  background:rgba(241,225,204,.105)!important;color:#fff2e0!important;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href="/"],
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="index.html"] {grid-column:1}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="ask.html"] {grid-column:2;font-size:0!important}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="answers.html"] {grid-column:3;font-size:0!important}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="art.html"] {grid-column:5}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="missionary.html"] {grid-column:6;font-size:0!important}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="watch.html"] {grid-column:7}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href$="ask.html"],[href$="answers.html"],[href$="missionary.html"])::before {
+  font:550 .875rem/1.2 'Segoe UI',Tahoma,sans-serif;letter-spacing:.016em
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="ask.html"]::before {content:"Ask"}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="answers.html"]::before {content:"Answers"}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="missionary.html"]::before {content:"Missionary"}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement {
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+ grid-area:1/4;min-height:max(46px,2.875rem);box-sizing:border-box;
+ gap:1px;padding:5px 12px!important;margin:0!important;border:1px solid #e4d2b4!important;border-radius:14px!important;
+ color:#152232!important;background:linear-gradient(150deg,#f7eee2,#e8d8bc)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.72),0 3px 9px rgba(6,11,22,.4);font-size:0!important;line-height:0;
+ text-decoration:none!important;text-shadow:none!important;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::before {
+ content:"The Atonement";font:600 1.31rem/1.05 Georgia,serif;letter-spacing:-.018em;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::after {
+ content:"of Jesus Christ";font:650 .565rem/1.2 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#39414e;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap {display:flex!important;align-items:center;gap:7px}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > :is(.hamburger,.fc-search-trigger) {
+ display:flex!important;position:relative!important;align-items:center;justify-content:center;
+ margin:0!important;gap:7px;height:40px!important;min-height:40px;width:auto;
+ padding:0 10px!important;border:1px solid rgba(243,229,208,.18)!important;border-radius:11px;
+ background:rgba(242,227,207,.035)!important;color:#f7ede0!important;
+ font:500 .81rem/1.15 'Segoe UI',sans-serif!important;text-shadow:none!important;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > .hamburger {
+ background:rgba(242,227,207,.10)!important;border-color:rgba(243,229,208,.28)!important;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > .hamburger::before {
+ width:16px!important;height:1px!important;margin:0!important;background:#f7ede0!important;box-shadow:0 -4px #f7ede0,0 4px #f7ede0!important;
+}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > .hamburger::after {content:"Menu"}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .fc-search-trigger .fc-search-trigger-label,
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .fc-search-trigger .fc-search-icon {color:#f7ede0!important}
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .hamburger-menu {
+ top:calc(100% + 15px)!important;max-height:min(76svh,calc(100svh - max(68px,4.25rem) - 58px),620px)
+}
+}
+@container fc-desktop-navigation (max-width:75em) {
+ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="missionary.html"]) {display:none!important}
+}
+@container fc-desktop-navigation (max-width:64em) {
+ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:not(.fc-nav-atonement) {display:none!important}
+}
+@container fc-desktop-navigation (max-width:44em) {
+ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .nav-logo {font-size:1.22rem!important}
+ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > .hamburger::after {content:none}
+ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .fc-search-trigger .fc-search-trigger-label {display:none!important}
+}
+@container fc-desktop-navigation (max-width:75em) {
+ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:not(.fc-nav-atonement) {padding-inline:4px!important}
+}
+@media(min-width:1021px) {
+ html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:not(.fc-nav-atonement):not([href="/"]):not([href$="index.html"]):not([href$="ask.html"]):not([href$="answers.html"]):not([href$="art.html"]):not([href$="missionary.html"]):not([href$="watch.html"]),
+ html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[data-focuschrist-generated-topic] {display:none!important}
+ html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href$="ask.html"],[href$="answers.html"],[href$="missionary.html"]) {font-size:0!important;line-height:0!important}
+ html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > .fc-search-trigger {
+    inset:auto!important;transform:none!important;translate:none!important;
+ }
+}
+@container fc-desktop-navigation (max-width:75em) {
+ html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="missionary.html"]):not(.fc-nav-atonement) {display:none!important}
+}
+@container fc-desktop-navigation (max-width:64em) {
+ html body.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:not(.fc-nav-atonement) {display:none!important}
+}

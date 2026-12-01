@@ -435,7 +435,7 @@
         if (!header) return 20;
         const style = window.getComputedStyle(header);
         if (style.position !== 'fixed') return 20;
-        return Math.ceil(header.getBoundingClientRect().height) + 24;
+        return Math.ceil(header.getBoundingClientRect().bottom) + 24;
     }
 
     function scrollPageToElement(element) {
@@ -616,7 +616,7 @@
         // question and the beginning of its answer are visible together.
         box.scrollTo({ top: internalTop, behavior: 'auto' });
         const header = document.querySelector('.nav[data-focuschrist-header="standard"]');
-        const headerHeight = header && getComputedStyle(header).position === 'fixed' ? header.getBoundingClientRect().height : 0;
+        const headerHeight = header && getComputedStyle(header).position === 'fixed' ? header.getBoundingClientRect().bottom : 0;
         const safeTop = headerHeight + 18;
         const boxRect = box.getBoundingClientRect();
         if (boxRect.top < safeTop || boxRect.top > window.innerHeight * 0.72) {
