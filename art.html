@@ -329,36 +329,90 @@
             .hamburger-menu.show { display: flex; flex-direction: column; gap: 10px; }
             .hamburger-menu a { color: #c9a961; font-size: 0.9em; }
         }
-        /* Collection treatments are local to this page. The opening and shared styles stay intact. */
+        /* Art exhibit only. The existing site's rail and opening remain intact. */
         body.fc-site .fc-art-curation {
             scroll-margin-block-start:var(--fc-anchor-offset,5rem);
-            padding-block:clamp(1.25rem,3.3vw,2.6rem) clamp(1.5rem,4vw,2.9rem);
+            padding-block:clamp(.7rem,2vw,1.25rem) clamp(1.5rem,4vw,2.9rem);
         }
-        .fc-art-exhibit {text-align:center}
-        .fc-art-exhibit h2 {margin:0 0 clamp(.95rem,2vw,1.5rem)}
-        .fc-art-feature-pair,.fc-art-collection-grid {display:grid;align-items:start;gap:clamp(.75rem,2.2vw,1.5rem)}
-        .fc-art-feature-pair {grid-template-columns:minmax(0,1.265fr) minmax(0,1fr)}
-        .fc-art-collection-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-        body.fc-site .fc-art-curation .gallery-item {
-            min-width:0;aspect-ratio:auto;border-color:rgba(240,195,106,.48);
-            background:#112c37;transition:box-shadow .2s ease,border-color .2s ease;
+        .fc-art-exhibit,.fc-art-collection {
+            --panel-light:#24444a;
+            --panel-dark:#102b36;
+            --panel-halo:rgba(225,192,116,.13);
+            --frame-edge:rgba(237,195,115,.6);
+            --panel-pad:clamp(1rem,3vw,2.25rem);
+            position:relative; isolation:isolate;
+            padding:var(--panel-pad);
+            border:1px solid var(--frame-edge); border-radius:1.05rem;
+            background:radial-gradient(ellipse at 50% 0%,var(--panel-halo),transparent 64%),linear-gradient(147deg,var(--panel-light),var(--panel-dark) 70%);
+            box-shadow:0 14px 34px rgba(5,19,25,.24),inset 0 1px rgba(255,226,162,.17);
         }
-        body.fc-site .fc-art-curation .gallery-item:is(:hover,:focus-visible) {transform:none;border-color:#e9bd65}
-        body.fc-site .fc-art-curation .gallery-item:focus-visible {outline:2px solid #e9bd65;outline-offset:3px}
-        body.fc-site .fc-art-curation .gallery-item img {height:auto;object-fit:contain}
-        body.fc-site .fc-art-collection .gallery-item img {aspect-ratio:16/10;background:#0d2631}
-        body.fc-site .fc-art-curation .gallery-item .caption {
-            position:static;opacity:1;transform:none;background:#1b3943;
-            border-block-start:1px solid rgba(240,195,106,.32);
-            text-align:center;color:var(--fc-cream,#f7e8ca);
-            font:400 clamp(1rem,2.2vw,1.38rem)/1.28 Georgia,serif;
-            padding:.7rem .52rem;letter-spacing:normal;
+        .fc-art-exhibit {--frame-edge:#bd9552;--panel-light:#2c4a50;--panel-dark:#102b36;--panel-halo:rgba(238,198,114,.17);text-align:center}
+        .fc-art-exhibit::before,.fc-art-collection::before {
+            content:"";position:absolute;inset:5px;pointer-events:none;border-radius:.78rem;
+            border:1px solid rgba(237,195,115,.17);
         }
-        .fc-art-browse {margin:clamp(1.2rem,3vw,1.8rem) 0 0}
-        .fc-art-collection {border-block-start:1px solid rgba(240,195,106,.31);margin-block-start:clamp(1.8rem,4vw,3rem);padding-block-start:clamp(1rem,2.8vw,1.75rem)}
-        .fc-art-collection h2 {text-align:center;margin:0 0 .85rem;font-size:clamp(1.4rem,3vw,2.1rem)}
-        @media(max-width:700px){.fc-art-feature-pair{grid-template-columns:minmax(0,1fr)}}
-        @media(max-width:360px){.fc-art-collection-grid{gap:.62rem}}
+        .fc-art-exhibit::after {
+            content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;
+            background:linear-gradient(90deg,transparent,#f3d395 50%,transparent) center top/61% 1px no-repeat,
+                       linear-gradient(90deg,transparent,#d0a55d 50%,transparent) center bottom/36% 1px no-repeat;
+        }
+        .fc-art-curation .fc-art-exhibit h2,.fc-art-curation .fc-art-collection h2 {
+            color:#f0ce91;margin:0 0 clamp(.95rem,2vw,1.55rem);line-height:1.12;
+        }
+        .fc-art-exhibit h2::after,.fc-art-collection--life h2::after {
+            content:"";display:block;width:5rem;height:10px;margin:.55rem auto 0;
+            background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1l4 4-4 4-4-4z' fill='%23263e43' stroke='%23eac782'/%3E%3C/svg%3E") center/10px 10px no-repeat,
+                       linear-gradient(90deg,transparent,#c79e62,transparent) center/100% 1px no-repeat;
+        }
+        .fc-art-feature-pair,.fc-art-collection-grid {display:grid;grid-template-columns:var(--exhibit-columns);align-items:end;gap:clamp(.9rem,2.1vw,1.4rem)}
+        .fc-art-feature-pair {--exhibit-columns:minmax(0,1.265fr) minmax(0,1fr)}
+        .fc-art-collection {margin-block-start:clamp(1.1rem,3vw,2rem)}
+        .fc-art-collection--comfort {--panel-light:#304844;--panel-dark:#142f36;--panel-halo:rgba(231,192,123,.14);--exhibit-columns:minmax(0,1.43fr) minmax(0,1fr)}
+        .fc-art-collection--life {--panel-light:#214555;--panel-dark:#112a38;--panel-halo:rgba(131,177,194,.16);--exhibit-columns:repeat(2,minmax(0,1fr))}
+        .fc-art-collection--faith {--panel-light:#344748;--panel-dark:#182f38;--panel-halo:rgba(219,178,106,.10);--exhibit-columns:minmax(0,1.21fr) minmax(0,1fr)}
+        .fc-art-curation .fc-art-collection h2 {font-size:clamp(1.42rem,2.7vw,2.12rem)}
+        .fc-art-collection--comfort h2,.fc-art-collection--faith h2 {display:flex;align-items:center;gap:.8rem;text-align:left}
+        .fc-art-collection--comfort h2::after,.fc-art-collection--faith h2::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(225,188,117,.62),transparent)}
+        .fc-art-collection--life h2 {text-align:center}
+        body.fc-site .fc-art-curation :is(.fc-art-exhibit,.fc-art-collection) .gallery-item {
+            min-width:0;aspect-ratio:auto;padding:clamp(.24rem,.56vw,.42rem) clamp(.24rem,.56vw,.42rem) 0;
+            border:1px solid rgba(234,195,123,.56);border-radius:.72rem;
+            background:linear-gradient(#172c32,#132e38);
+            box-shadow:0 6px 15px rgba(0,0,0,.25),inset 0 1px rgba(255,227,166,.19);
+            transition:box-shadow .2s ease,border-color .2s ease;
+        }
+        body.fc-site .fc-art-curation :is(.fc-art-exhibit,.fc-art-collection) .gallery-item:is(:hover,:focus-visible) {
+            transform:none;border-color:#f0cd85;box-shadow:0 7px 16px rgba(0,0,0,.35),0 0 0 1px rgba(233,189,101,.3);
+        }
+        body.fc-site .fc-art-curation .gallery-item:focus-visible {outline:2px solid #f0cd85;outline-offset:3px}
+        body.fc-site .fc-art-curation :is(.fc-art-exhibit,.fc-art-collection) .gallery-item img {
+            display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:.37rem;
+            box-shadow:0 0 0 1px rgba(242,209,151,.25);
+        }
+        body.fc-site .fc-art-curation :is(.fc-art-exhibit,.fc-art-collection) .gallery-item .caption {
+            position:static;opacity:1;transform:none;background:none;border:0;
+            text-align:center;color:#f6e7cd;
+            font:400 clamp(1.03rem,2vw,1.32rem)/1.25 Georgia,serif;
+            padding:.74rem .33rem .79rem;letter-spacing:normal;
+        }
+        .fc-art-browse {margin:clamp(1rem,2vw,1.38rem) 0 0;text-align:center}
+        body.fc-site .fc-art-browse .fc-art-browse-link {
+            display:inline-flex;align-items:center;justify-content:center;gap:.58rem;min-height:44px;
+            width:auto;max-width:100%;padding:.48rem 1rem;border:1px solid #bb965a;border-radius:999px;
+            background:#132d37;color:#f1ce8d;text-decoration:none;font-weight:600;
+            box-shadow:inset 0 1px rgba(255,225,169,.08);
+        }
+        .fc-art-browse-link svg {width:1rem;height:1rem;flex:none}
+        body.fc-site .fc-art-browse .fc-art-browse-link:is(:hover,:focus-visible) {background:#2b4347;border-color:#f1ce8d;color:#ffe2a9}
+        body.fc-site .fc-art-browse .fc-art-browse-link:focus-visible {outline:2px solid #f1ce8d;outline-offset:3px}
+        @media(min-width:830px) {
+            .fc-art-collection--faith {display:grid;grid-template-columns:minmax(9rem,1fr) minmax(0,3.5fr);align-items:center;gap:1.2rem}
+            .fc-art-curation .fc-art-collection--faith h2 {display:block;margin:0;text-align:left}
+            .fc-art-collection--faith h2::after {display:block;width:60%;margin-top:.75rem}
+        }
+        @media(max-width:700px) {
+            .fc-art-feature-pair,.fc-art-collection-grid {--exhibit-columns:minmax(0,1fr)}
+        }
     </style>
     <script src="site-common.js?v=20261021-continue-motion-1" defer></script>
     <link rel="stylesheet" href="site-header.css?v=20260926-toolbar-readability-1">
@@ -432,43 +486,43 @@
             <div class="caption">Be Still</div>
         </div>
             </div>
-            <div class="fc-art-browse"><a class="fc-button fc-button--primary" href="art-gallery.html">Browse All Artwork</a></div>
+            <div class="fc-art-browse"><a class="fc-art-browse-link" href="art-gallery.html">Browse All Artwork<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
         </section>
-        <section class="fc-art-collection" aria-labelledby="comfort-healing">
+        <section class="fc-art-collection fc-art-collection--comfort" aria-labelledby="comfort-healing">
             <h2 id="comfort-healing" class="fc-section-heading">Comfort and Healing</h2>
             <div class="fc-art-collection-grid">
         <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Jesus-leper.webp" data-full-src="art/Jesus-leper.jpg" alt="Jesus kneels beside a man in worn clothing and rests a hand on his head as others watch." loading="lazy" decoding="async">
+            <img src="art/thumbs/Jesus-leper.webp" data-full-src="art/Jesus-leper.jpg" alt="Jesus kneels beside a man in worn clothing and rests a hand on his head as others watch." width="640" height="338" loading="lazy" decoding="async">
             <div class="caption">The Healing Touch of Jesus</div>
         </div>
         <div class="gallery-item" id="gallery-original-suffer-the-little-children" onclick="openModal(this)">
-            <img src="art/thumbs/Suffer-the-Little-Children-approved-20260929.webp" data-full-src="art/Suffer-the-Little-Children-approved-20260929.webp" alt="Jesus sits among six smiling children beside olive trees, with two children holding small white flowers." loading="lazy" decoding="async">
+            <img src="art/thumbs/Suffer-the-Little-Children-approved-20260929.webp" data-full-src="art/Suffer-the-Little-Children-approved-20260929.webp" alt="Jesus sits among six smiling children beside olive trees, with two children holding small white flowers." width="480" height="362" loading="lazy" decoding="async">
             <div class="caption">Suffer the Little Children</div>
         </div>
             </div>
         </section>
-        <section class="fc-art-collection" aria-labelledby="life-of-christ">
+        <section class="fc-art-collection fc-art-collection--life" aria-labelledby="life-of-christ">
             <h2 id="life-of-christ" class="fc-section-heading">The Life of Christ</h2>
             <div class="fc-art-collection-grid">
         <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Jesus-baptized.webp" data-full-src="art/Jesus-baptized.png" alt="John baptizes Jesus in a river as a white dove flies above and people watch from the bank." loading="lazy" decoding="async">
+            <img src="art/thumbs/Jesus-baptized.webp" data-full-src="art/Jesus-baptized.png" alt="John baptizes Jesus in a river as a white dove flies above and people watch from the bank." width="640" height="338" loading="lazy" decoding="async">
             <div class="caption">Jesus Baptized</div>
         </div>
         <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Jesus-boat.webp" data-full-src="art/Jesus-boat.png" alt="Jesus stands smiling in a wooden boat surrounded by disciples as waves rise around them." loading="lazy" decoding="async">
+            <img src="art/thumbs/Jesus-boat.webp" data-full-src="art/Jesus-boat.png" alt="Jesus stands smiling in a wooden boat surrounded by disciples as waves rise around them." width="640" height="338" loading="lazy" decoding="async">
             <div class="caption">Jesus with His Disciples at Sea</div>
         </div>
             </div>
         </section>
-        <section class="fc-art-collection" aria-labelledby="faith-in-everyday-life">
+        <section class="fc-art-collection fc-art-collection--faith" aria-labelledby="faith-in-everyday-life">
             <h2 id="faith-in-everyday-life" class="fc-section-heading">Faith in Everyday Life</h2>
             <div class="fc-art-collection-grid">
         <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Divine-Push.webp" data-full-src="art/Divine-Push.png" alt="Jesus helps a woman pull a handcart carrying two resting children along a rocky trail." loading="lazy" decoding="async">
+            <img src="art/thumbs/Divine-Push.webp" data-full-src="art/Divine-Push.png" alt="Jesus helps a woman pull a handcart carrying two resting children along a rocky trail." width="640" height="338" loading="lazy" decoding="async">
             <div class="caption">Divine Push</div>
         </div>
         <div class="gallery-item" onclick="openModal(this)">
-            <img src="art/thumbs/Never-Alone.webp" data-full-src="art/Never-Alone.png" alt="Jesus sits beside a woman resting in a hospital bed, his hand on her shoulder." loading="lazy" decoding="async">
+            <img src="art/thumbs/Never-Alone.webp" data-full-src="art/Never-Alone.png" alt="Jesus sits beside a woman resting in a hospital bed, his hand on her shoulder." width="640" height="426" loading="lazy" decoding="async">
             <div class="caption">Never Alone</div>
         </div>
             </div>
