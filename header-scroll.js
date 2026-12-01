@@ -180,7 +180,6 @@
         var header = document.querySelector('.nav[data-focuschrist-header="standard"]');
         if (!header) return;
         header.classList.toggle('fc-header-scrolled', window.scrollY > 24);
-        header.classList.toggle('fc-header-past-top', window.scrollY > 0);
     }
 
     function schedule() {
