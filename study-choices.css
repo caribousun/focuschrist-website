@@ -1,0 +1,80 @@
+/* Art for authored choices; no replacement of their copy or destinations. */
+[data-fc-choice-layout]{
+    --fc-choice-cream:#fff1df;
+    --fc-choice-height:clamp(215px,19vw,270px);
+    display:grid !important;
+    grid-template-columns:repeat(var(--fc-choice-cols,3),minmax(0,1fr)) !important;
+    gap:12px !important;
+    align-items:stretch;
+    margin-block:clamp(15px,2vw,24px);
+}
+[data-fc-choice-layout="feature"]{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) !important;}
+[data-fc-choice-layout="feature"]:has(>:only-child){grid-template-columns:minmax(0,1fr) !important;}
+[data-fc-choice-layout] > [data-fc-choice-card]{
+    position:relative;
+    isolation:isolate;
+    box-sizing:border-box;
+    display:block;
+    min-inline-size:0;
+    min-block-size:var(--fc-choice-height);
+    padding:clamp(95px,10vw,145px) clamp(14px,1.8vw,22px) 49px !important;
+    border:1px solid #d0b38b73 !important;
+    border-radius:15px;
+    background:#1a333f;
+    color:var(--fc-choice-cream);
+    text-decoration:none;
+    overflow-wrap:anywhere;
+}
+[data-fc-choice-layout] > [data-fc-choice-card]::before{
+    content:'';position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,#0b1c261c 8%,#0a1c266b 34%,#0d232de8 65%,#102730 100%);
+}
+.fc-choice-media{
+    display:block;position:absolute;z-index:-2;inset:0;overflow:hidden;border-radius:inherit;
+    background:radial-gradient(ellipse at 50% 10%,#4c625e,#19343e 85%);
+}
+.fc-choice-media img{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:center 33%;
+    margin:0;border:0;
+}
+.fc-choice-media img[hidden]{display:none;}
+[data-fc-choice-card]:is(:hover,:focus-within,:focus-visible){
+    border-color:#f0d6a8 !important;
+}
+[data-fc-choice-card]:focus-within {outline:2px solid #edc891;outline-offset:3px;}
+[data-fc-choice-card] :is(h2,h3,h4,.jj-card-title){
+    margin:0 0 6px;
+    color:#fff0d8;
+    font:400 clamp(1.15rem,2vw,1.53rem)/1.17 var(--fc-font-display,Georgia,serif);
+}
+[data-fc-choice-card] p{margin:0 0 6px;color:#f2e7d6;line-height:1.48;}
+[data-fc-choice-card] [data-fc-choice-link],
+a[data-fc-choice-card] {color:#fff0d8 !important;text-decoration:none !important;}
+[data-fc-choice-card][data-fc-choice-stretch] [data-fc-choice-link]::after{
+    content:'';position:absolute;inset:0;z-index:1;
+}
+.fc-choice-pill {
+    position:absolute;inset-inline-start:clamp(14px,1.8vw,22px);bottom:12px;
+    display:inline-block;padding:4px 10px;border:1px solid #ddbf91;
+    border-radius:99px;background:#18323d;color:#fbe9ca;
+    font:650 .71rem/1.4 var(--fc-font-body,'Segoe UI',sans-serif);white-space:nowrap;
+}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="lead"]{grid-row:span 2;}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="lead"]:only-child{grid-row:auto;min-block-size:192px;}
+[data-fc-choice-card="lead"] .fc-choice-pill{color:#18323d;background:#f1d9b0;}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"]{
+    min-block-size:103px;padding-block-start:13px !important;padding-inline-start:calc(30% + 13px) !important;
+}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"]::before{background:linear-gradient(90deg,transparent 22%,#17323f 31%);}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] .fc-choice-media{inset-inline-end:68%;}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] .fc-choice-pill{inset-inline-start:calc(30% + 13px);}
+@media (max-width:780px){
+    [data-fc-choice-layout]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+    [data-fc-choice-layout="feature"]{grid-template-columns:minmax(0,1fr) !important;}
+    [data-fc-choice-layout="feature"] > [data-fc-choice-card="lead"]{grid-row:auto;}
+}
+@media (max-width:570px){
+    [data-fc-choice-layout]{grid-template-columns:minmax(0,1fr) !important;}
+    [data-fc-choice-layout] > [data-fc-choice-card]{min-block-size:166px;padding-block-start:76px !important;}
+    [data-fc-choice-layout="feature"] > [data-fc-choice-card="option"]{padding-block-start:13px !important;}
+}
