@@ -1430,3 +1430,124 @@
         window.setTimeout(loadStudyIntelligence, 0);
     });
 })();
+
+/* FocusChrist Continue: retain the authored fragment, but clear the outgoing cue. */
+(() => {
+    const cueClasses = '.fc-unified-continue,.fc-scroll-cue,.fc-mobile-scroll-cue,.fc-art-continue,.fc-covenant-continue,.timeline-opening-continue';
+    function topOfContent(target) {
+        const top = target.getBoundingClientRect().top;
+        if (target.matches('h1,h2,h3,a,button')) return top;
+        const children = target.querySelectorAll('h1,h2,h3,[role="heading"],p,a,button,summary');
+        for (const node of children) {
+            const r = node.getBoundingClientRect();
+            if (r.height && r.top >= top - 1 && r.top - top <= 96 && getComputedStyle(node).visibility !== 'hidden') return r.top;
+        }
+        return top;
+    }
+    let sequence = 0;
+    const altered = new WeakMap();
+    function clearResidualCue(cue, rail) {
+        const visibility = cue.style.getPropertyValue('visibility');
+        const priority = cue.style.getPropertyPriority('visibility');
+        cue.style.setProperty('visibility', 'hidden', 'important');
+        const restore = () => {
+            if (cue.getBoundingClientRect().top < rail + 10) return;
+            if (visibility) cue.style.setProperty('visibility', visibility, priority);
+            else cue.style.removeProperty('visibility');
+            window.removeEventListener('scroll', restore);
+            window.removeEventListener('hashchange', restore);
+        };
+        window.addEventListener('scroll', restore, {passive: true});
+        window.addEventListener('hashchange', restore);
+    }
+    for (const type of ['wheel','touchstart','touchmove','pointerdown','keydown']) {
+        window.addEventListener(type, () => { sequence++; }, {capture: true, passive: true});
+    }
+    document.addEventListener('click', (event) => {
+        const attempt = ++sequence;
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const cue = event.target instanceof Element && event.target.closest('a[href^="#"]');
+        if (!cue || cue.hasAttribute('download') || (cue.target && cue.target !== '_self')) return;
+        const label = cue.textContent.trim();
+        const isButton = cue.matches('.fc-button,.cta,.scrollcue,[role="button"]');
+        if (!cue.matches(cueClasses) && !/^continue(?:\s*[↓→])?$/i.test(label) && !((isButton || cue.getAttribute('href') === '#continue-study') && /^continue\b/i.test(label))) return;
+        const hash = cue.getAttribute('href');
+        let id;
+        try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return; }
+        const target = id && document.getElementById(id);
+        if (!target || target.contains(cue) || !target.getClientRects().length) return;
+        const from = cue.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+        if (!from.height || to.top <= from.top) return;
+        const nav = document.querySelector('nav.nav[data-focuschrist-header],nav.nav,.sitenav');
+        const navStyle = nav && getComputedStyle(nav);
+        const fixed = navStyle && ['sticky','fixed'].includes(navStyle.position);
+        const headerBottom = fixed ? nav.getBoundingClientRect().height + Math.max(0, parseFloat(navStyle.top) || 0) : 0;
+        const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const style = target.style;
+        const previous = altered.get(target);
+        if (previous) {
+            if (previous.old) style.setProperty('scroll-margin-top', previous.old, previous.priority);
+            else style.removeProperty('scroll-margin-top');
+            altered.delete(target);
+        }
+        const original = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const gap = to.top - from.bottom;
+        const required = headerBottom + gap - 5;
+        const inset = Math.min(32, Math.max(0, topOfContent(target) - to.top));
+        const lower = headerBottom + 5 - inset;
+        const needsMargin = padding + original > required || padding + original < lower;
+        // Use the top of the intended target below the nav, and keep an air gap
+        // when the space between this pill and its destination allows it.
+        const offset = Math.max(lower, Math.min(headerBottom + 16, required));
+        const old = style.getPropertyValue('scroll-margin-top');
+        const priority = style.getPropertyPriority('scroll-margin-top');
+        const now = Math.round(offset - padding) + 'px';
+        if (needsMargin) {
+            altered.set(target, {attempt, old, priority});
+            style.setProperty('scroll-margin-top', now, 'important');
+        }
+        // Some legacy layouts add a second native inset. Measure the settled
+        // result, preserving focus, the fragment, and normal Back behavior.
+        window.setTimeout(() => {
+            if (altered.get(target)?.attempt === attempt) {
+                altered.delete(target);
+                if (style.getPropertyValue('scroll-margin-top') === now && style.getPropertyPriority('scroll-margin-top') === 'important') {
+                    if (old) style.setProperty('scroll-margin-top', old, priority);
+                    else style.removeProperty('scroll-margin-top');
+                }
+            }
+            if (attempt !== sequence || !location.hash || !target.isConnected) return;
+            try { if (decodeURIComponent(location.hash.slice(1)) !== id) return; } catch (_) { return; }
+            const after = target.getBoundingClientRect();
+            const outgoing = cue.getBoundingClientRect();
+            const top = fixed ? nav.getBoundingClientRect().bottom : 0;
+            const contentTop = topOfContent(target);
+            if (contentTop >= top + 3 && outgoing.bottom <= top - 1) return;
+            if (!target.getClientRects().length || after.top <= outgoing.top) return;
+            const contentInset = Math.min(32, Math.max(0, contentTop - after.top));
+            const correct = Math.max(top + 5 - contentInset, Math.min(top + 16, top + after.top - outgoing.bottom - 5));
+            const scrollTo = window.scrollY + after.top - correct;
+            const root = document.scrollingElement;
+            const shortage = root ? Math.ceil(scrollTo - (root.scrollHeight - innerHeight)) : 0;
+            if (shortage > 2 && shortage < innerHeight / 2 && after.top > correct) {
+                // A short final section cannot reach the rail unless there is
+                // enough document below it. Add only the space the click needs.
+                const spacer = document.createElement('div');
+                spacer.setAttribute('aria-hidden', 'true');
+                spacer.style.cssText = 'display:block;pointer-events:none;height:' + (shortage + 2) + 'px';
+                document.body.append(spacer);
+                const initial = window.scrollY;
+                const remove = () => {
+                    if (window.scrollY > initial - 15) return;
+                    spacer.remove();
+                    window.removeEventListener('scroll', remove);
+                };
+                window.addEventListener('scroll', remove, {passive: true});
+            }
+            if (Math.abs(after.top - correct) > 2) window.scrollTo({top: scrollTo, behavior: 'instant'});
+            const edge = cue.getBoundingClientRect();
+            if (edge.top < top && edge.bottom > top && topOfContent(target) > top + 2) clearResidualCue(cue, top);
+        }, 560);
+    }, true);
+})();
