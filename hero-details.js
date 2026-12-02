@@ -2,6 +2,11 @@
     'use strict';
     if (typeof HTMLDialogElement === 'undefined' || document.getElementById('heroDetailDialog')) return;
     const records = {
+        'doctrine-of-christ': {
+            title: 'Come sit with Nephi',
+            paragraphs: ['Older Nephi listens to a boy while families gather around him on a wooded hillside.', 'Nephi’s teaching is preserved in 2 Nephi 31.'],
+            source: 'https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/31?lang=eng', sourceLabel: 'Read 2 Nephi 31', study: 'jesus-christ/doctrine-of-christ.html#fc-opening-retained', studyLabel: 'Begin the Doctrine of Christ Study'
+        },
         'joseph-gateway-20261004': {
             title: 'Joseph beside the river',
             paragraphs: ['Joseph stands beside the river in a black coat and white neckcloth. His gaze invites us to pause and meet the person whose life we are about to explore.', 'Follow Joseph and Emma through the family stories, or begin with the portraits and written accounts that help us look more closely at his face.'],
@@ -406,6 +411,9 @@
     const ask = dialog.querySelector('[data-hero-ask-link]');
     const fullImage = dialog.querySelector('[data-full-image-viewer]');
     let returnFocus = null;
+    study.addEventListener('click', function () {
+        if (returnFocus && returnFocus.dataset.heroRecord === 'doctrine-of-christ') dialog.close();
+    });
 
     function getRecordKey(trigger) {
         if (trigger.dataset.heroRecord && records[trigger.dataset.heroRecord]) return trigger.dataset.heroRecord;

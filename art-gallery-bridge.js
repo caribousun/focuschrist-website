@@ -27,7 +27,7 @@
     try { embedded = params.get('gallery-embed') === '1' && parent !== window && parent.location.origin === location.origin && parent.location.pathname.endsWith('/art-gallery.html'); } catch (_) {}
     function tell(action, extra) { if (embedded) parent.postMessage(Object.assign({ channel: 'focuschrist-art-gallery', action }, extra || {}), location.origin); }
     try {
-        const response = await fetch('/art-gallery.json?v=20261010-emma-identity-links-1');
+        const response = await fetch('/art-gallery.json?v=20261202-doctrine-art');
         if (!response.ok) throw new Error('Gallery index unavailable');
         const catalog = await response.json();
         const source = catalog.artworks.flatMap(art => art.occurrences).find(item => item.id === requested);
@@ -42,6 +42,10 @@
             sensitiveGate.scrollIntoView({block: 'center', behavior: 'instant'});
             sensitiveGate.querySelector('summary').focus({preventScroll: true});
             return;
+        }
+        if (source.page === '/jesus-christ/doctrine-of-christ.html') {
+            const details = trigger.closest('details.dc-art-expand');
+            if (details) details.open = true;
         }
         if (params.has('gallery-position')) {
             trigger.scrollIntoView({block: 'center', behavior: 'instant'});

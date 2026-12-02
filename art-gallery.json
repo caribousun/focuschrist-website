@@ -50,6 +50,7 @@
     "/history/john-tanner.html",
     "/index.html",
     "/jesus-christ/before-bethlehem.html",
+    "/jesus-christ/doctrine-of-christ.html",
     "/jesus-christ/miracles-and-compassion.html",
     "/jesus-christ/mortal-ministry.html",
     "/jesus-christ/parables/barren-fig.html",
@@ -178,6 +179,28 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/plan-of-salvation/bedside-care-full.webp\"]:has(img[src=\"/assets/page-art/plan-of-salvation/bedside-care-800.webp\"])",
           "title": "A body worth caring for"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "A boy and his family listen as Nephi turns toward him.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/journey-family-gate.webp",
+      "fullImage": "/assets/doctrine-of-christ/journey-family-gate.webp",
+      "alt": "A boy and his family listen as Nephi turns toward him.",
+      "id": "art-22c9b336227e",
+      "occurrences": [
+        {
+          "id": "source-409c29ea8d55",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/journey-family-gate.webp\"]:has(img[src=\"/assets/doctrine-of-christ/journey-family-gate.webp\"])",
+          "title": "A boy and his family listen as Nephi turns toward him."
         }
       ],
       "categories": [
@@ -1769,6 +1792,28 @@
       ]
     },
     {
+      "title": "A paddler in a sit-on-top kayak crosses open water off Oʻahu toward two offshore islets.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-today-3.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-today-3.webp",
+      "alt": "A paddler in a sit-on-top kayak crosses open water off Oʻahu toward two offshore islets.",
+      "id": "art-79a7faf12a4a",
+      "occurrences": [
+        {
+          "id": "source-300976f695c5",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-today-3.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-today-3.webp\"])",
+          "title": "A paddler in a sit-on-top kayak crosses open water off Oʻahu toward two offshore islets."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "A path through the sea",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/jesus-journey/bb-sea-crossing-960.webp",
@@ -1878,6 +1923,28 @@
       ],
       "categories": [
         "Church History"
+      ]
+    },
+    {
+      "title": "A person kneels to pray in a quiet bedroom.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-path-4.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-path-4.webp",
+      "alt": "A person kneels to pray in a quiet bedroom.",
+      "id": "art-fcd4558d5a0e",
+      "occurrences": [
+        {
+          "id": "source-a63fd1d9edd5",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-path-4.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-path-4.webp\"])",
+          "title": "A person kneels to pray in a quiet bedroom."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
       ]
     },
     {
@@ -2563,6 +2630,28 @@
       ]
     },
     {
+      "title": "A small group gathers on the far side of a wooded cove.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-beginnings-3.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-beginnings-3.webp",
+      "alt": "A small group gathers on the far side of a wooded cove.",
+      "id": "art-07775f095480",
+      "occurrences": [
+        {
+          "id": "source-91bf654eac09",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-beginnings-3.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-beginnings-3.webp\"])",
+          "title": "A small group gathers on the far side of a wooded cove."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "A small smile changes the face",
       "category": "Gospel Studies",
       "thumbnail": "/assets/research/joseph-originals/expression-mouth-cheek-comparison-1536.webp",
@@ -3144,6 +3233,28 @@
       ]
     },
     {
+      "title": "A woman and a man dressed in white stand in a baptismal font, both faces visible.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/journey-font.webp",
+      "fullImage": "/assets/doctrine-of-christ/journey-font.webp",
+      "alt": "A woman and a man dressed in white stand in a baptismal font, both faces visible.",
+      "id": "art-f7cb48c9f49b",
+      "occurrences": [
+        {
+          "id": "source-2d81e42c8646",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/journey-font.webp\"]:has(img[src=\"/assets/doctrine-of-christ/journey-font.webp\"])",
+          "title": "A woman and a man dressed in white stand in a baptismal font, both faces visible."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "A woman and an older man meet each other’s eyes while sharing a covered meal in a community kitchen.",
       "category": "Gospel Studies",
       "thumbnail": "/assets/heroes/topics/christian-full.webp",
@@ -3386,6 +3497,28 @@
       ]
     },
     {
+      "title": "Adam and Eve look out over a broad valley.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-beginnings-1.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-beginnings-1.webp",
+      "alt": "Adam and Eve look out over a broad valley.",
+      "id": "art-36bc306e8067",
+      "occurrences": [
+        {
+          "id": "source-d0b4fddd9bc1",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-beginnings-1.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-beginnings-1.webp\"])",
+          "title": "Adam and Eve look out over a broad valley."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "After the basin, an invitation to serve",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/first-topic-completion/christian-identity-01-960.webp",
@@ -3445,6 +3578,28 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/bible-together/alma-preserves-abinadi-full.webp\"]:has(img[src=\"../assets/page-art/bible-together/alma-preserves-abinadi-960.webp\"])",
           "title": "Alma keeps Abinadi’s words"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Alma sits on a woven mat and looks toward the daylight as he prays.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/alma-remembers-christ.webp",
+      "fullImage": "/assets/doctrine-of-christ/alma-remembers-christ.webp",
+      "alt": "Alma sits on a woven mat and looks toward the daylight as he prays.",
+      "id": "art-91f5a04de24e",
+      "occurrences": [
+        {
+          "id": "source-8ba4ac4d7134",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/alma-remembers-christ.webp\"]:has(img[src=\"/assets/doctrine-of-christ/alma-remembers-christ.webp\"])",
+          "title": "Alma sits on a woven mat and looks toward the daylight as he prays."
         }
       ],
       "categories": [
@@ -6878,6 +7033,28 @@
       ]
     },
     {
+      "title": "Come sit with Nephi",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/gathering-wide.webp",
+      "fullImage": "/assets/doctrine-of-christ/gathering-wide.webp",
+      "alt": "Older Nephi listens to a boy while families gather around him on a wooded hillside.",
+      "id": "art-7b562493af68",
+      "occurrences": [
+        {
+          "id": "source-f42910727787",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "hero",
+          "selector": "a[data-hero-viewer][href=\"/assets/doctrine-of-christ/gathering-wide.webp\"]",
+          "title": "Come sit with Nephi"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "Come to Him and drink",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/first-topic-completion/melchizedek-priesthood-04-960.webp",
@@ -8171,6 +8348,28 @@
           "kind": "topic",
           "selector": "a[href=\"assets/page-art/bom-evidences/mary-whitmer-witness.webp\"]:has(img[src=\"assets/page-art/bom-evidences/mary-whitmer-witness-960.webp\"])",
           "title": "Encouragement amid the work"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Enoch speaks to people seated on a hillside.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-beginnings-2.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-beginnings-2.webp",
+      "alt": "Enoch speaks to people seated on a hillside.",
+      "id": "art-6d1c0b8c5290",
+      "occurrences": [
+        {
+          "id": "source-80bcd7fa49cf",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-beginnings-2.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-beginnings-2.webp\"])",
+          "title": "Enoch speaks to people seated on a hillside."
         }
       ],
       "categories": [
@@ -11268,6 +11467,28 @@
       ]
     },
     {
+      "title": "In a rocky wilderness, Moses holds up a pole topped with a brass serpent as families look toward it.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/numbers-brass-serpent.webp",
+      "fullImage": "/assets/doctrine-of-christ/numbers-brass-serpent.webp",
+      "alt": "In a rocky wilderness, Moses holds up a pole topped with a brass serpent as families look toward it.",
+      "id": "art-5fcb89020fb2",
+      "occurrences": [
+        {
+          "id": "source-17977237edc8",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/numbers-brass-serpent.webp\"]:has(img[src=\"/assets/doctrine-of-christ/numbers-brass-serpent.webp\"])",
+          "title": "In a rocky wilderness, Moses holds up a pole topped with a brass serpent as families look toward it."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "In Gethsemane",
       "category": "Gospel Studies",
       "thumbnail": "/assets/heroes/atonement-gethsemane-approved-20260914.webp",
@@ -11554,6 +11775,28 @@
       ]
     },
     {
+      "title": "Jesus and another person pause to talk along a path.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-today-5.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-today-5.webp",
+      "alt": "Jesus and another person pause to talk along a path.",
+      "id": "art-092d0b45eef3",
+      "occurrences": [
+        {
+          "id": "source-408b0acf79c2",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-today-5.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-today-5.webp\"])",
+          "title": "Jesus and another person pause to talk along a path."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "Jesus and His Mother Mary",
       "category": "Art & Study",
       "thumbnail": "/art/thumbs/Jesus-and-Mary-his-mom.webp",
@@ -11573,6 +11816,28 @@
       ],
       "categories": [
         "Art & Study"
+      ]
+    },
+    {
+      "title": "Jesus approaches John beside the Jordan River.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-nephi-3.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-nephi-3.webp",
+      "alt": "Jesus approaches John beside the Jordan River.",
+      "id": "art-af8c9825a70a",
+      "occurrences": [
+        {
+          "id": "source-b3b35c6ee4df",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-nephi-3.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-nephi-3.webp\"])",
+          "title": "Jesus approaches John beside the Jordan River."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
       ]
     },
     {
@@ -11981,6 +12246,94 @@
       ]
     },
     {
+      "title": "Jesus sits with an attentive family.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-nephi-2.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-nephi-2.webp",
+      "alt": "Jesus sits with an attentive family.",
+      "id": "art-6682dda1bd04",
+      "occurrences": [
+        {
+          "id": "source-7bf625def466",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-nephi-2.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-nephi-2.webp\"])",
+          "title": "Jesus sits with an attentive family."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Jesus speaks at eye level with several listeners.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-gate-2.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-gate-2.webp",
+      "alt": "Jesus speaks at eye level with several listeners.",
+      "id": "art-5474061454fc",
+      "occurrences": [
+        {
+          "id": "source-f5bd814134e8",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-gate-2.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-gate-2.webp\"])",
+          "title": "Jesus speaks at eye level with several listeners."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Jesus stands among people seated beneath trees.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-savior-3.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-savior-3.webp",
+      "alt": "Jesus stands among people seated beneath trees.",
+      "id": "art-88a132e4198b",
+      "occurrences": [
+        {
+          "id": "source-126e528d3eea",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-savior-3.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-savior-3.webp\"])",
+          "title": "Jesus stands among people seated beneath trees."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Jesus takes time to speak with two people beside a stone wall.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-gate-4.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-gate-4.webp",
+      "alt": "Jesus takes time to speak with two people beside a stone wall.",
+      "id": "art-2fe17a2105f7",
+      "occurrences": [
+        {
+          "id": "source-a3f217b2dd21",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-gate-4.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-gate-4.webp\"])",
+          "title": "Jesus takes time to speak with two people beside a stone wall."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "Jesus Walking Jerusalem",
       "category": "Art & Study",
       "thumbnail": "/art/thumbs/Jesus-walking-Jerusalem.webp",
@@ -12000,6 +12353,28 @@
       ],
       "categories": [
         "Art & Study"
+      ]
+    },
+    {
+      "title": "Jesus watches two fishermen cast their nets.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-nephi-4.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-nephi-4.webp",
+      "alt": "Jesus watches two fishermen cast their nets.",
+      "id": "art-bad4b1eec6b4",
+      "occurrences": [
+        {
+          "id": "source-323a20a1dd99",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-nephi-4.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-nephi-4.webp\"])",
+          "title": "Jesus watches two fishermen cast their nets."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
       ]
     },
     {
@@ -15219,6 +15594,28 @@
       ]
     },
     {
+      "title": "Nephi leans forward among a boy and two adults.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/journey-family-savior.webp",
+      "fullImage": "/assets/doctrine-of-christ/journey-family-savior.webp",
+      "alt": "Nephi leans forward among a boy and two adults.",
+      "id": "art-0d5cdbc764fd",
+      "occurrences": [
+        {
+          "id": "source-9ac636558e53",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/journey-family-savior.webp\"]:has(img[src=\"/assets/doctrine-of-christ/journey-family-savior.webp\"])",
+          "title": "Nephi leans forward among a boy and two adults."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "Nephi prays for his people",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/birth-of-christ/19-nephi-prays-800.webp",
@@ -15256,6 +15653,116 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/bible-together/nephi-reads-isaiah-full.webp\"]:has(img[src=\"../assets/page-art/bible-together/nephi-reads-isaiah-960.webp\"])",
           "title": "Nephi reads Isaiah to his brothers"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Nephi rests his hands while the families look toward him.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/journey-family-today-r2.webp",
+      "fullImage": "/assets/doctrine-of-christ/journey-family-today-r2.webp",
+      "alt": "Nephi rests his hands while the families look toward him.",
+      "id": "art-6d0c44aa727f",
+      "occurrences": [
+        {
+          "id": "source-e90aa6192e9d",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/journey-family-today-r2.webp\"]:has(img[src=\"/assets/doctrine-of-christ/journey-family-today-r2.webp\"])",
+          "title": "Nephi rests his hands while the families look toward him."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Nephi sits among adults and children beneath a woven canopy.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/journey-family-nephi.webp",
+      "fullImage": "/assets/doctrine-of-christ/journey-family-nephi.webp",
+      "alt": "Nephi sits among adults and children beneath a woven canopy.",
+      "id": "art-6696c5dc8591",
+      "occurrences": [
+        {
+          "id": "source-9bcdd95de6ca",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/journey-family-nephi.webp\"]:has(img[src=\"/assets/doctrine-of-christ/journey-family-nephi.webp\"])",
+          "title": "Nephi sits among adults and children beneath a woven canopy."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Nephi sits among families listening in the late-afternoon light.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/gathering-close.webp",
+      "fullImage": "/assets/doctrine-of-christ/gathering-close.webp",
+      "alt": "Nephi sits among families listening in the late-afternoon light.",
+      "id": "art-46019a4231a9",
+      "occurrences": [
+        {
+          "id": "source-41c659262003",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/gathering-close.webp\"]:has(img[src=\"/assets/doctrine-of-christ/gathering-close.webp\"])",
+          "title": "Nephi sits among families listening in the late-afternoon light."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Nephi turns toward a mother and children seated under a canopy.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/journey-family-path-r2.webp",
+      "fullImage": "/assets/doctrine-of-christ/journey-family-path-r2.webp",
+      "alt": "Nephi turns toward a mother and children seated under a canopy.",
+      "id": "art-b9a509e88778",
+      "occurrences": [
+        {
+          "id": "source-03901185b43f",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/journey-family-path-r2.webp\"]:has(img[src=\"/assets/doctrine-of-christ/journey-family-path-r2.webp\"])",
+          "title": "Nephi turns toward a mother and children seated under a canopy."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Nephi works with an engraving tool under a woven shade.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-nephi-1.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-nephi-1.webp",
+      "alt": "Nephi works with an engraving tool under a woven shade.",
+      "id": "art-a31bdfbe597f",
+      "occurrences": [
+        {
+          "id": "source-29002cf29901",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-nephi-1.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-nephi-1.webp\"])",
+          "title": "Nephi works with an engraving tool under a woven shade."
         }
       ],
       "categories": [
@@ -16052,6 +16559,28 @@
       ],
       "categories": [
         "Come, Follow Me"
+      ]
+    },
+    {
+      "title": "Peter looks toward Jesus on wind-rippled water.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-gate-1.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-gate-1.webp",
+      "alt": "Peter looks toward Jesus on wind-rippled water.",
+      "id": "art-9cd90023357b",
+      "occurrences": [
+        {
+          "id": "source-2ce42044b5d4",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-gate-1.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-gate-1.webp\"])",
+          "title": "Peter looks toward Jesus on wind-rippled water."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
       ]
     },
     {
@@ -18770,6 +19299,50 @@
       ]
     },
     {
+      "title": "Small pieces of bread rest in a tray on a white sacrament cloth.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-today-2.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-today-2.webp",
+      "alt": "Small pieces of bread rest in a tray on a white sacrament cloth.",
+      "id": "art-bdd7f50c55a8",
+      "occurrences": [
+        {
+          "id": "source-fff91ce80a5a",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-today-2.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-today-2.webp\"])",
+          "title": "Small pieces of bread rest in a tray on a white sacrament cloth."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Someone reads an open book of scripture in morning light.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-path-3.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-path-3.webp",
+      "alt": "Someone reads an open book of scripture in morning light.",
+      "id": "art-5a1755f8d652",
+      "occurrences": [
+        {
+          "id": "source-0d22e3db0498",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-path-3.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-path-3.webp\"])",
+          "title": "Someone reads an open book of scripture in morning light."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "Speak honestly in hardship",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/settle-heart/13-liberty-prayer-800.webp",
@@ -21362,6 +21935,28 @@
       ]
     },
     {
+      "title": "The risen Jesus turns toward someone approaching at Bountiful.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-savior-1.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-savior-1.webp",
+      "alt": "The risen Jesus turns toward someone approaching at Bountiful.",
+      "id": "art-24818f730ce1",
+      "occurrences": [
+        {
+          "id": "source-63c787274f19",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-savior-1.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-savior-1.webp\"])",
+          "title": "The risen Jesus turns toward someone approaching at Bountiful."
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
       "title": "The risen Lord and the covenant people",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/temples/temple-bountiful-covenant-960.webp",
@@ -21377,6 +21972,28 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/temples/temple-bountiful-covenant-full.webp\"]:has(img[src=\"../assets/page-art/temples/temple-bountiful-covenant-960.webp\"])",
           "title": "The risen Lord and the covenant people"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "The risen Savior looks warmly at His listeners.",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/doctrine-of-christ/doctrine-savior-2.webp",
+      "fullImage": "/assets/doctrine-of-christ/doctrine-savior-2.webp",
+      "alt": "The risen Savior looks warmly at His listeners.",
+      "id": "art-872b61e6a856",
+      "occurrences": [
+        {
+          "id": "source-ef028b536b45",
+          "page": "/jesus-christ/doctrine-of-christ.html",
+          "pageTitle": "The Doctrine of Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-savior-2.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-savior-2.webp\"])",
+          "title": "The risen Savior looks warmly at His listeners."
         }
       ],
       "categories": [
@@ -23750,14 +24367,14 @@
     }
   ],
   "stats": {
-    "artworks": 1069,
-    "occurrences": 1076,
+    "artworks": 1097,
+    "occurrences": 1104,
     "byKind": {
       "artwork": 69,
-      "hero": 45,
+      "hero": 46,
       "legacy": 39,
       "missionary": 13,
-      "topic": 963
+      "topic": 990
     }
   }
 }

@@ -129,7 +129,7 @@
             show();
         }
     });
-    fetch('art-gallery.json?v=20261010-emma-identity-links-1').then(response => {
+    fetch('art-gallery.json?v=20261202-doctrine-art').then(response => {
         if (!response.ok) throw new Error('Gallery unavailable');
         return response.json();
     }).then(catalog => {

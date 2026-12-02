@@ -669,6 +669,20 @@
           "evidence": "docs/sitewide-artwork-review.json explicit generated portrait recomposition"
         }
       ]
+    },
+    {
+      "route": "jesus-christ/doctrine-of-christ.html",
+      "selector": "a.dc-hero-link[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/doctrine-of-christ/gathering-wide.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/doctrine-of-christ/gathering-phone.webp",
+          "condition": "max-width:700px",
+          "mechanism": "picture img.currentSrc",
+          "evidence": "Paired visual compositions in the approved Doctrine of Christ study"
+        }
+      ]
     }
   ]
 }
