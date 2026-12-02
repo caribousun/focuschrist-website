@@ -85,25 +85,6 @@ a[data-fc-choice-card] {color:#fff0d8 !important;text-decoration:none !important
     grid-area:auto !important;
     text-align:start;
 }
-@media (min-width:781px) {
-    /* The current eight-card group gets 3 + 3 + 2, with the last pair
-       sharing a complete row instead of leaving a spare cell. */
-    [data-fc-choice-layout="gallery"]:has(> :nth-child(8):last-child) {
-        grid-template-columns:repeat(6,minmax(0,1fr)) !important;
-    }
-    [data-fc-choice-layout="gallery"]:has(> :nth-child(8):last-child) > [data-fc-choice-card] {
-        grid-column:span 2 !important;
-    }
-    [data-fc-choice-layout="gallery"]:has(> :nth-child(8):last-child) > [data-fc-choice-card]:nth-last-child(-n+2) {
-        grid-column:span 3 !important;
-    }
-}
-@media (min-width:571px) and (max-width:780px) {
-    [data-fc-choice-layout="gallery"] > [data-fc-choice-card]:last-child:nth-child(odd) {
-        grid-column:1 / -1 !important;
-    }
-}
-
 /* A private layer inside our image wrapper cannot be replaced by older
    card pseudo-elements. Keep every heading and description off the photo. */
 [data-fc-choice-layout] > [data-fc-choice-card] {
@@ -157,4 +138,35 @@ body.fc-site .fc-continuation-grid[data-fc-choice-layout] > [data-fc-choice-card
 }
 .fc-choice-media img:is([src$="/shepherd-carries-lamb.webp"],[src$="/children-gather-close.webp"],[src$="/still-storm-boat.webp"]) {
     object-position:center top;
+}
+
+/* Every multi-choice card uses the same-size cell. No last tile spans. */
+[data-fc-choice-layout="gallery"] {
+    grid-template-columns:repeat(var(--fc-choice-cols),minmax(0,1fr)) !important;
+    grid-auto-rows:1fr;
+}
+[data-fc-choice-layout="gallery"][data-fc-choice-count] > [data-fc-choice-card] {
+    grid-area:auto !important;
+}
+[data-fc-choice-layout="gallery"][data-fc-choice-count="8"] > [data-fc-choice-card] {
+    grid-column:auto !important;
+}
+@media (min-width:781px) and (max-width:1079px){
+    [data-fc-choice-layout="gallery"][data-fc-choice-count="8"] {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    }
+}
+@media (max-width:780px){
+    [data-fc-choice-layout="gallery"][data-fc-choice-count] {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    }
+    [data-fc-choice-layout="gallery"][data-fc-choice-count="3"] {
+        grid-template-columns:minmax(0,1fr) !important;
+    }
+}
+@media (max-width:570px){
+    [data-fc-choice-layout="gallery"][data-fc-choice-count] {
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-auto-rows:auto;
+    }
 }
