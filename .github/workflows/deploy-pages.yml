@@ -34,7 +34,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./
+          name: github-pages-${{ github.run_attempt }}
+
+      # Artifact upload finalization can precede visibility to the Pages API.
+      - name: Let Pages artifact metadata propagate
+        run: sleep 45
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
