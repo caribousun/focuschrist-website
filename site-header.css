@@ -701,3 +701,23 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > a.nav-logo[
   }
  }
 }
+
+/* Full-width desktop paint with the existing centered navigation measure. */
+@media (min-width:1021px) {
+  html body.fc-site.fc-site.fc-site.fc-site > .nav[data-focuschrist-header="standard"] {
+    width:100% !important;
+    padding-inline:calc(21px + max(29px, (100% - 1450px) / 2)) !important;
+    border-inline:0 !important;
+    border-radius:0 0 15px 15px !important;
+    background:linear-gradient(180deg,#111e2c,#0c1825) !important;
+    box-shadow:0 9px 24px rgba(4,11,19,.2) !important;
+  }
+}
+@media (min-width:1021px) and (not (forced-colors:active)) {
+  @supports (backdrop-filter: blur(14px)) {
+    html body.fc-site.fc-site.fc-site.fc-site > .nav[data-focuschrist-header="standard"] {
+      background:linear-gradient(180deg,rgba(17,30,44,.94),rgba(12,24,37,.96)) !important;
+      backdrop-filter:blur(14px) saturate(88%);
+    }
+  }
+}
