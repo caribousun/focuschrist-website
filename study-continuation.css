@@ -1,0 +1,73 @@
+/* Contextual study cards. The existing footer and page opening are untouched. */
+.fc-study-continuation {
+    box-sizing: border-box;
+    inline-size: min(calc(100% - 2 * var(--fc-body-gutter, 16px)), var(--fc-standard, 1040px));
+    max-inline-size: 100%;
+    margin: clamp(30px, 5vw, 62px) auto clamp(26px, 4vw, 46px);
+    padding-block-start: clamp(17px, 2.6vw, 28px);
+    border-block-start: 1px solid var(--fc-line-warm, #8f7652);
+    text-align: start;
+}
+.fc-study-continuation > h2 {
+    margin: 0 0 clamp(13px, 2vw, 19px);
+    color: var(--fc-cream, #fff2dc);
+    font: 400 clamp(1.35rem, 2.45vw, 1.85rem)/1.2 var(--fc-font-display, Georgia, serif);
+}
+.fc-study-continuation > .fc-study-continuation-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(8px, 1.45vw, 14px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.fc-study-continuation-list > li {
+    display: flex;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+}
+.fc-study-continuation .fc-study-continuation-card {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-block-size: 54px;
+    min-inline-size: 0;
+    padding: clamp(11px, 1.6vw, 17px) clamp(13px, 2vw, 19px);
+    border: 1px solid var(--fc-line, #8f7652);
+    border-radius: 14px;
+    background: linear-gradient(150deg, #26454a, #18343f);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+.fc-study-continuation .fc-study-continuation-card:hover,
+.fc-study-continuation .fc-study-continuation-card:focus-visible {
+    border-color: var(--fc-gold-light, #f3cf83);
+    background: linear-gradient(150deg, #335551, #20434b);
+    text-decoration: none;
+}
+.fc-study-continuation .fc-study-continuation-card:focus-visible {
+    outline: 2px solid var(--fc-gold-light, #f3cf83);
+    outline-offset: 3px;
+}
+.fc-study-continuation-name {
+    color: var(--fc-gold-light, #f3cf83);
+    font: 650 clamp(.95rem, 1.6vw, 1.04rem)/1.32 var(--fc-font-body, 'Segoe UI', sans-serif);
+}
+.fc-study-continuation-cue {
+    color: var(--fc-text, #f0e8d9);
+    font: 400 .875rem/1.42 var(--fc-font-body, 'Segoe UI', sans-serif);
+}
+@media (max-width: 690px) {
+    .fc-study-continuation > .fc-study-continuation-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fc-study-continuation .fc-study-continuation-card { transition: none; }
+}

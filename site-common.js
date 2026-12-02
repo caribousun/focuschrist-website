@@ -1417,6 +1417,9 @@
         appendScript(relativeAssetHref('header-scroll.js?v=20261202-single-continue'), 'data-focuschrist-header-scroll');
         ensureMainLandmark();
         normalizeFooterIdentity();
+        if (!/[?&]gallery-embed=1(?:&|$)/.test(location.search)) {
+            appendScript(relativeAssetHref('study-continuation.js?v=20261202-1'), 'data-focuschrist-study-continuation');
+        }
         initFooterTop();
         ensurePrimaryStudyNavigation();
         ensureConferenceTopicShortcut();
