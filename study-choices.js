@@ -50,7 +50,7 @@
             });
         });
     }
-    const css=document.createElement('link');css.rel='stylesheet';css.href='/study-choices.css?v=20261202-1';
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/study-choices.css?v=20261202-balanced-rows';
     css.addEventListener('load',paint,{once:true});
     document.head.appendChild(css);
 }());

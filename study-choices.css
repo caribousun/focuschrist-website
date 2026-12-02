@@ -78,3 +78,83 @@ a[data-fc-choice-card] {color:#fff0d8 !important;text-decoration:none !important
     [data-fc-choice-layout] > [data-fc-choice-card]{min-block-size:166px;padding-block-start:76px !important;}
     [data-fc-choice-layout="feature"] > [data-fc-choice-card="option"]{padding-block-start:13px !important;}
 }
+
+/* Own placement only inside enhanced choices. Legacy optional wide-card
+   rules were sized for two tracks and could leave a hole in this grid. */
+[data-fc-choice-layout="gallery"] > [data-fc-choice-card] {
+    grid-area:auto !important;
+    text-align:start;
+}
+@media (min-width:781px) {
+    /* The current eight-card group gets 3 + 3 + 2, with the last pair
+       sharing a complete row instead of leaving a spare cell. */
+    [data-fc-choice-layout="gallery"]:has(> :nth-child(8):last-child) {
+        grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    }
+    [data-fc-choice-layout="gallery"]:has(> :nth-child(8):last-child) > [data-fc-choice-card] {
+        grid-column:span 2 !important;
+    }
+    [data-fc-choice-layout="gallery"]:has(> :nth-child(8):last-child) > [data-fc-choice-card]:nth-last-child(-n+2) {
+        grid-column:span 3 !important;
+    }
+}
+@media (min-width:571px) and (max-width:780px) {
+    [data-fc-choice-layout="gallery"] > [data-fc-choice-card]:last-child:nth-child(odd) {
+        grid-column:1 / -1 !important;
+    }
+}
+
+/* A private layer inside our image wrapper cannot be replaced by older
+   card pseudo-elements. Keep every heading and description off the photo. */
+[data-fc-choice-layout] > [data-fc-choice-card] {
+    --fc-choice-art-height:clamp(95px,10vw,145px);
+    background:#102730 !important;
+    padding-block-start:var(--fc-choice-art-height) !important;
+}
+[data-fc-choice-layout] > [data-fc-choice-card]::before {content:none !important;}
+[data-fc-choice-layout] > [data-fc-choice-card] > .fc-choice-media {
+    inset:0 0 auto;
+    block-size:var(--fc-choice-art-height);
+}
+[data-fc-choice-card] > .fc-choice-media::after {
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent 28%,#10273038 53%,#102730 100%);
+}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] {padding-block-start:13px !important;}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] > .fc-choice-media {
+    inset:0 68% 0 0;block-size:auto;
+}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] > .fc-choice-media::after {
+    background:linear-gradient(90deg,transparent 65%,#102730 100%);
+}
+@media (max-width:570px) {
+    [data-fc-choice-layout] > [data-fc-choice-card] {--fc-choice-art-height:112px;}
+}
+
+[data-fc-choice-layout="gallery"] > [data-fc-choice-card] :is(h2,h3,h4,p,.jj-card-title) {
+    text-align:start !important;
+    margin-inline:0;
+}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] {
+    grid-area:auto !important;
+    padding-inline-start:calc(30% + 13px) !important;
+}
+[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] > .fc-choice-media {
+    inset-inline-end:71%;
+}
+
+/* The original Art & Study article skin uses an important background. */
+body.fc-site .fc-continuation-grid[data-fc-choice-layout] > [data-fc-choice-card] {
+    background:#102730 !important;
+}
+
+/* Two-up cards have room for a deeper art window. Anchor the three taller
+   Art & Study scenes above the crop so faces stay in the visible frame. */
+@media (min-width:781px) {
+    [data-fc-choice-layout="gallery"]:has(> :nth-child(4):last-child) > [data-fc-choice-card] {
+        --fc-choice-art-height:clamp(172px,15vw,202px);
+    }
+}
+.fc-choice-media img:is([src$="/shepherd-carries-lamb.webp"],[src$="/children-gather-close.webp"],[src$="/still-storm-boat.webp"]) {
+    object-position:center top;
+}
