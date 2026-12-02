@@ -1418,7 +1418,7 @@
         ensureMainLandmark();
         normalizeFooterIdentity();
         if (!/[?&]gallery-embed=1(?:&|$)/.test(location.search)) {
-            appendScript(relativeAssetHref('study-continuation.js?v=20261202-1'), 'data-focuschrist-study-continuation');
+            appendScript(relativeAssetHref('study-continuation.js?v=20261202-featured'), 'data-focuschrist-study-continuation');
         }
         initFooterTop();
         ensurePrimaryStudyNavigation();
