@@ -63,18 +63,51 @@
     }
 
     // Only Continue controls animate. Ordinary navigation keeps an immediate landing.
-    var motionFrame = 0, motionToken = 0;
+    var motionFrame = 0, motionToken = 0, runway = null, runwayOrigin = 0, runwayUsed = false, runwayHash = '';
     var immediateStyle = document.createElement('style');
     immediateStyle.textContent = 'html,.fc-history-chat{scroll-behavior:auto!important}';
     document.head.appendChild(immediateStyle);
     function isContinue(link) {
         return !!link && (link.matches('.fc-unified-continue,.fc-scroll-cue,.fc-mobile-scroll-cue,.fc-art-continue,.fc-covenant-continue,.timeline-opening-continue,.scrollcue') ||
-            (link.matches('.fc-button,.cta') && /^Continue(?:\s|$)/i.test(link.textContent.trim())));
+            ((link.matches('.fc-button,.cta') || link.getAttribute('href') === '#continue-study') && /^Continue\b/i.test(link.textContent.trim())) ||
+            /^Continue\s*[↓→]?$/i.test(link.textContent.trim()));
     }
     function cancelMotion() {
         motionToken++;
         cancelAnimationFrame(motionFrame);
     }
+    function runwayFor(top, start) {
+        var root = document.scrollingElement || document.documentElement;
+        var previous = runway ? runway.offsetHeight : 0;
+        var missing = Math.ceil(top - Math.max(0, root.scrollHeight - window.innerHeight - previous));
+        if (missing <= 1 || missing >= window.innerHeight / 2) return;
+        if (!runway) {
+            runway = document.createElement('div');
+            runway.setAttribute('aria-hidden', 'true');
+            runway.style.pointerEvents = 'none';
+            document.body.appendChild(runway);
+        }
+        runway.style.height = (missing + 2) + 'px';
+        runwayOrigin = start;
+        runwayHash = location.hash;
+        runwayUsed = false;
+    }
+    window.addEventListener('scroll', function () {
+        if (!runway) return;
+        if (window.scrollY > runwayOrigin + 30) runwayUsed = true;
+        if (runwayUsed && window.scrollY <= runwayOrigin + 2) {
+            runway.remove();
+            runway = null;
+        }
+    }, { passive: true });
+
+    window.addEventListener('popstate', function () {
+        if (runway && location.hash !== runwayHash) {
+            runway.remove();
+            runway = null;
+        }
+    });
+
     function continueTo(target, options) {
         if (!target || !target.isConnected) return;
         options = options || {};
@@ -92,18 +125,32 @@
             target.focus({ preventScroll: true });
         }
         var start = window.scrollY, started = performance.now();
+        var authoredOffset = typeof options.offset === 'function' ? options.offset() : options.offset;
+        var offset = authoredOffset == null
+            ? Math.max(landingOffset(target, false), parseFloat(getComputedStyle(target).scrollMarginTop) || 0)
+            : authoredOffset;
         var duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 560;
+        if (options.from) {
+            // Use the real boundary of the next section, flush with the sticky rail.
+            // Do not expose even a strip of the opening and do not re-read a margin
+            // another component might update while the browser is scrolling.
+            offset = Math.max(0, landingOffset(target, false) - 16);
+            runwayFor(start + target.getBoundingClientRect().top - offset, start);
+        }
+        var last = start;
+        var forward = start + target.getBoundingClientRect().top - offset >= start;
         function destination() {
-            var offset = typeof options.offset === 'function' ? options.offset() : options.offset;
-            if (offset == null) offset = Math.max(landingOffset(target, false), parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
-            return Math.max(0, Math.min(window.scrollY + target.getBoundingClientRect().top - offset,
+            return Math.max(0, Math.min(Math.ceil(window.scrollY + target.getBoundingClientRect().top - offset),
                 Math.max(0, document.documentElement.scrollHeight - window.innerHeight)));
         }
         function step(now) {
             if (token !== motionToken || !target.isConnected || document.querySelector('dialog[open]')) return;
             var progress = duration ? Math.min(1, (now - started) / duration) : 1;
             var eased = progress < .5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-            window.scrollTo({ top: start + (destination() - start) * eased, behavior: 'instant' });
+            var position = start + (destination() - start) * eased;
+            if (options.from) position = forward ? Math.max(last, position) : Math.min(last, position);
+            window.scrollTo({ top: position, behavior: 'instant' });
+            last = position;
             if (progress < 1) motionFrame = requestAnimationFrame(step);
         }
         if (duration) motionFrame = requestAnimationFrame(step); else step(started);
@@ -210,7 +257,7 @@
             if (!continuation) return;
             event.preventDefault();
             if (location.hash !== url.hash) history.pushState(null, '', url.hash);
-            continueTo(continuation);
+            continueTo(continuation, { from: link });
             return;
         }
         cancelMotion();
