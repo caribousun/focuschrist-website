@@ -107,7 +107,10 @@
             const heading = chapters[current].querySelector('h2');
             heading.tabIndex = -1;
             heading.focus({ preventScroll: true });
-            toolbar.scrollIntoView({ block: 'start', behavior: 'instant' });
+            const landing = toolbar.hasAttribute('data-jj-mobile-chapter-landing') && window.matchMedia('(max-width: 700px)').matches
+                ? chapters[current]
+                : toolbar;
+            landing.scrollIntoView({ block: 'start', behavior: 'instant' });
         }
     }
     links.forEach((link, index) => link.addEventListener('click', event => {
