@@ -49,6 +49,34 @@
         });
     }
 
+    function approvedBankAnswer(question) {
+        const lane = window.FocusChristAnswerBankLane;
+        if (!lane || typeof lane.answer !== 'function') return null;
+        let hit;
+        try {
+            hit = lane.answer({ question_text: question, profile: 'church-history' });
+        } catch (_error) {
+            return null;
+        }
+        if (!hit || hit.status !== 'serve' || hit.mode !== 'focuschrist-answer-bank' ||
+            hit.provenance !== 'reviewed-bank' || !/^sha256:[a-f0-9]{64}$/.test(hit.pin || '') ||
+            !hit.record_id || typeof hit.answer !== 'string' || !hit.answer.trim() ||
+            !Array.isArray(hit.sources)) return null;
+        const sources = hit.sources.filter(function (item) {
+            if (!item || !item.url) return false;
+            try { return new URL(item.url, window.location.href).protocol === 'https:'; }
+            catch (_error) { return false; }
+        }).map(function (item) { return { label: item.text || 'Source', url: item.url }; });
+        if (!sources.length) return null;
+        return {
+            answer: hit.answer,
+            sources: sources,
+            id: hit.record_id,
+            contextQuestion: hit.canonicalQuestion || question,
+            bankRecordId: hit.record_id
+        };
+    }
+
     function preferredScrollBehavior() {
         return 'instant';
     }
@@ -412,9 +440,10 @@
         appendMessage(createMessage('user', question));
         if (input) input.value = '';
         const contextResolution = resolveHistoryContext(question);
-        const reviewed = reviewedHistoryKnowledge(question, contextResolution);
+        const reviewed = approvedBankAnswer(question) || reviewedHistoryKnowledge(question, contextResolution);
         if (reviewed) {
             const message = createMessage('assistant', reviewed.answer);
+            if (reviewed.bankRecordId) message.dataset.focuschristReviewedBankRecord = reviewed.bankRecordId;
             appendVerifiedSources(message, reviewed.sources || []);
             appendMessage(message);
             historyConversation.push({
