@@ -732,8 +732,16 @@ main .fc-handcart-mileposts thead th + th::before {content:"·" / "";display:inl
       var first=STOPS[group.indices[0]],latlng=[first.lat,first.lng];
       var icon=L.divIcon({className:'handcart-cluster-icon',iconSize:[44,44],iconAnchor:[22,22],html:'<span class="handcart-cluster" aria-hidden="true">'+group.indices.length+'<small>stops</small></span>'});
       var cluster=L.marker(latlng,{icon:icon,keyboard:true,autoPanOnFocus:false,title:group.indices.length+' nearby journey stops'}).addTo(leafletMap);
-      cluster.on('click',function(){clusterChoice(group.indices,latlng,generation);});
+      function openNearbyStops(){clusterChoice(group.indices,latlng,generation);}
+      cluster.on('click',openNearbyStops);
       labelMarker(cluster,group.indices.length+' nearby stops. Open the numbered stop list.',group.indices.indexOf(currentIndex)!==-1);
+      var clusterEl=cluster.getElement();
+      if(clusterEl) clusterEl.addEventListener('keydown',function(event){
+        if((event.key!=='Enter' && event.key!==' ') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)return;
+        event.preventDefault();
+        event.stopPropagation();
+        if(!event.repeat)openNearbyStops();
+      });
       clusterMarkers.push(cluster);
     });
   }
