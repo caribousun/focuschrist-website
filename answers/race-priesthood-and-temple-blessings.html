@@ -11,7 +11,47 @@
 <link href="../site-search.css?v=20260929-result-hitbox-1" rel="stylesheet"/>
 <link href="../complete-card-rows.css?v=20260920-1" rel="stylesheet"/>
 <link href="../priesthood-history-study.css?v=20260930-enriched-4" rel="stylesheet"/>
-<script defer="" src="../site-common.js?v=20261021-continue-motion-1"></script><script defer="" src="../site-search.js?v=20260919-focused-answers-1"></script><link href="../artwork-details.css?v=20260909-warm" rel="stylesheet"/><link href="../artwork-actions.css?v=20261004-explicit-grid-1" rel="stylesheet"/><link href="../topic-artwork-details.css?v=20260927-anchor-alignment-1" rel="stylesheet"/><link href="../full-image-viewer.css?v=20261007-viewer-controls-1" rel="stylesheet"/></head><body class="fc-site fc-topic-page fc-source-history">
+<script defer="" src="../site-common.js?v=20261021-continue-motion-1"></script><script defer="" src="../site-search.js?v=20260919-focused-answers-1"></script><link href="../artwork-details.css?v=20260909-warm" rel="stylesheet"/><link href="../artwork-actions.css?v=20261004-explicit-grid-1" rel="stylesheet"/><link href="../topic-artwork-details.css?v=20260927-anchor-alignment-1" rel="stylesheet"/><link href="../full-image-viewer.css?v=20261007-viewer-controls-1" rel="stylesheet"/><style data-focused-visual-audit>
+/* Page-local editorial list treatment. No wording, link, or shared-token changes. */
+main .fc-visual-audit-grid {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;
+ gap:.75rem;padding:0;margin:1.15rem 0 1.3rem;inline-size:100%;max-inline-size:none;
+}
+main .fc-visual-audit-grid>li {
+ min-inline-size:0;margin:0;overflow-wrap:anywhere;list-style:none;
+ border-radius:.72rem;border:1px solid #65767a;background:#17343f;color:#f1ecdf;
+}
+main .fc-audit-links>li:has(a) {padding:0;}
+main .fc-audit-links>li>a {
+ display:flex;align-items:center;justify-content:space-between;gap:.65em;
+ height:100%;min-height:48px;padding:.75rem .9rem;
+ color:#f2cf90!important;font-weight:640;text-decoration:none!important;border-radius:inherit;
+}
+main .fc-audit-links>li>a:hover {background:#274753;}
+main .fc-audit-links>li>a:focus-visible {outline:2px solid #f2cf90;outline-offset:3px;}
+main .fc-audit-links>li>a::after {content:"";border-top:1.5px solid #f2cf90;border-right:1.5px solid #f2cf90;width:.5rem;height:.5rem;flex:none;transform:rotate(10deg);}
+main .fc-audit-steps {counter-reset:steps;}
+main .fc-audit-steps>li {
+ counter-increment:steps;position:relative;padding:.85rem 1rem .85rem 3.3rem;
+}
+main .fc-audit-steps>li::before {
+ content:counter(steps,decimal-leading-zero) / "";position:absolute;left:.8rem;top:.85rem;
+ display:grid;place-items:center;box-sizing:border-box;border-radius:50%;
+ inline-size:1.85rem;block-size:1.85rem;background:#263f45;border:1px solid #ad9565;
+ color:#f2cf90;font:650 .7rem/1 system-ui,sans-serif;
+}
+main .fc-audit-steps>li>strong {display:block;margin-bottom:.19rem;color:#f2cf90;}
+@media(max-width:650px){main .fc-audit-steps {grid-template-columns:minmax(0,1fr);}}
+@media(max-width:389px){main .fc-audit-links {grid-template-columns:minmax(0,1fr);}}
+@media(min-width:390px) and (max-width:650px){
+ main .fc-audit-links>li>a{font-size:.9rem;padding:.65rem .7rem;line-height:1.4;}
+}
+main .fc-inquiry-practice > ol.fc-visual-audit-grid.fc-audit-steps > li {
+ padding:.9rem 1rem .9rem 3.4rem !important;
+}
+main .fc-inquiry-practice > ol.fc-visual-audit-grid.fc-audit-steps > li::before {top:.85rem;left:.82rem;}
+</style>
+</head><body class="fc-site fc-topic-page fc-source-history">
 <nav aria-label="Primary navigation" class="nav" data-focuschrist-header="standard">
 <a class="nav-logo" href="../index.html">focusChrist</a>
 <div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a aria-current="page" class="active" href="../answers.html">Answers Library</a><a href="../art.html">Art</a><a data-focuschrist-primary-missionary="true" href="../missionary.html">Mission</a></span><a aria-label="Christ’s Atonement" class="fc-nav-atonement" href="../atonement.html">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a data-focuschrist-primary-history="true" href="../church-history.html">History</a><a href="../pioneers.html">Pioneers</a><a data-focuschrist-primary-watch="true" href="../watch.html">Watch</a><a href="../timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="../about.html">About</a></span></div>
@@ -108,7 +148,7 @@
 <p><a class="fc-inline-scripture" href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/od/2?lang=eng" rel="noopener noreferrer" target="_blank">Official Declaration 2</a> · Read the First Presidency’s letter and the record of the Church’s sustaining vote.</p>
 <p><a class="fc-inline-scripture" href="https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/26?lang=eng&amp;id=p24-p33#p24" rel="noopener noreferrer" target="_blank">2 Nephi 26:24–33</a> · Consider the invitation to come unto Christ and the declaration that all are alike unto God.</p>
 <p><a class="fc-inline-scripture" href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/121?lang=eng&amp;id=p34-p46#p34" rel="noopener noreferrer" target="_blank">Doctrine and Covenants 121:34–46</a> · Reflect on persuasion, gentleness, love, and the warning against unrighteous dominion.</p>
-</section><section class="fc-deep-study" id="guided-practice"><h2>Pause and reflect</h2><p>These optional questions are invitations to personal study. Take the time you need.</p><details><summary>Remember the person</summary><p>What did you learn about Elijah’s or Jane’s service, family, and desire to worship? Which part of the official biography would you like to understand more fully?</p></details><details><summary>Read the revelation carefully</summary><p>What does the June 8 letter say about prayer, faithfulness, priesthood, and temple blessings? Keep its words beside the historical account as you study.</p></details><details><summary>Let learning deepen compassion</summary><p>How could this study help you listen more carefully to someone’s experience? What can you do to welcome others and respond to prejudice with courage and kindness?</p></details></section><section class="fc-deep-study" id="study-resources"><h2>Continue with the official sources</h2><p>All historical and doctrinal sources in this study are published by The Church of Jesus Christ of Latter-day Saints. The biographies and global histories are later accounts; <a class="fc-inline-scripture" href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/od/2?lang=eng" rel="noopener noreferrer" target="_blank">Official Declaration 2</a> preserves the 1978 letter and conference presentation. The illustrated films are Church storytelling, while the conference recording documents the public proceedings.</p><ul>
+</section><section class="fc-deep-study" id="guided-practice"><h2>Pause and reflect</h2><p>These optional questions are invitations to personal study. Take the time you need.</p><details><summary>Remember the person</summary><p>What did you learn about Elijah’s or Jane’s service, family, and desire to worship? Which part of the official biography would you like to understand more fully?</p></details><details><summary>Read the revelation carefully</summary><p>What does the June 8 letter say about prayer, faithfulness, priesthood, and temple blessings? Keep its words beside the historical account as you study.</p></details><details><summary>Let learning deepen compassion</summary><p>How could this study help you listen more carefully to someone’s experience? What can you do to welcome others and respond to prejudice with courage and kindness?</p></details></section><section class="fc-deep-study" id="study-resources"><h2>Continue with the official sources</h2><p>All historical and doctrinal sources in this study are published by The Church of Jesus Christ of Latter-day Saints. The biographies and global histories are later accounts; <a class="fc-inline-scripture" href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/od/2?lang=eng" rel="noopener noreferrer" target="_blank">Official Declaration 2</a> preserves the 1978 letter and conference presentation. The illustrated films are Church storytelling, while the conference recording documents the public proceedings.</p><ul role="list" class="fc-visual-audit-grid fc-audit-links">
 <li><a class="" href="https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/race-and-the-priesthood?lang=eng" rel="noopener noreferrer" target="_blank">Race and the Priesthood: Gospel Topics Essay</a></li>
 <li><a class="" href="https://www.churchofjesuschrist.org/study/manual/gospel-topics/race-and-the-church-of-jesus-christ-of-latter-day-saints?lang=eng" rel="noopener noreferrer" target="_blank">Race and the Church: current questions and answers</a></li>
 <li><a class="" href="https://www.churchofjesuschrist.org/study/history/topics/elijah-able?lang=eng" rel="noopener noreferrer" target="_blank">Elijah Able: Church History Topics</a></li>
