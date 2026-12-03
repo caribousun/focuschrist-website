@@ -3211,7 +3211,9 @@ function closeDetail(){
   if (detailPageReturn && matchMedia("(max-width:900px)").matches) window.scrollTo({left:detailPageReturn.x,top:detailPageReturn.y,behavior:"instant"});
   detailPageReturn = null;
   detailHistory.length = 0; detailEntryIndex = null;
-  if (detailReturnFocus && document.contains(detailReturnFocus)) detailReturnFocus.focus({preventScroll:true});
+  const opener = detailReturnFocus;
+  detailReturnFocus = null;
+  if (opener && document.contains(opener)) opener.focus({preventScroll:true});
   else if (viewMode === "map"){ const lm = document.getElementById("leafmap"); if (lm) lm.focus(); }
 }
 function canonicalPlacementText(e){
@@ -3231,7 +3233,11 @@ function showDetail(e, navigation = {}){
   } else if (!navigation.restore){ detailHistory.length = 0; detailPageReturn = {x:scrollX,y:scrollY}; }
   detailEntryIndex = DATA.indexOf(e);
   const ae = document.activeElement;
-  if (ae && ae.tagName === "BUTTON" && !d.contains(ae)) detailReturnFocus = ae;
+  if (navigation.fromPlacementList){
+    detailReturnFocus = navigation.opener || null;
+  } else if (ae && ae.tagName === "BUTTON" && !d.contains(ae)){
+    detailReturnFocus = ae;
+  }
   const tags = e.cats.map(c=>`<span class="tag" style="background:${COLORS[c]}">${LABELS[c]}</span>`).join("") + (e.people ? `<span class="tag" style="background:#54707f">${e.people}</span>` : "");
   const place = [e.state, e.country, e.continent].filter(Boolean).join(", ");
   const when = e.start===null ? "Date not established" : (e.type==="span" ? fmtY(e.start)+" to "+fmtY(e.end) : fmtY(e.start));
@@ -3264,6 +3270,7 @@ function showDetail(e, navigation = {}){
     const target = d.querySelector(`.overlap button[data-i="${navigation.restore.focusIndex}"]`);
     if (target) target.focus({preventScroll:true});
   } else if (navigation.related){ d.querySelector('h2').focus({preventScroll:true}); }
+  else if (navigation.fromPlacementList){ d.focus({preventScroll:true}); }
   if (viewMode === "map" && matchMedia("(max-width:900px)").matches) d.scrollIntoView({behavior:"instant",block:"center"});
   else if (viewMode !== "map" && !navigation.restore) d.scrollIntoView({behavior:"instant", block:"nearest"});
 }
@@ -3582,10 +3589,10 @@ function syncMomentSel(){
     if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
   });
 }
-function selectEntry(i, twinLL){
+function selectEntry(i, twinLL, navigation){
   state.selected = i;
   const e = DATA[i];
-  showDetail(e);
+  showDetail(e, navigation);
   const d = document.getElementById("detail");
   if (d) d.scrollIntoView({ behavior: "smooth", block: "nearest" });
   syncMomentSel();
@@ -3711,7 +3718,7 @@ function openClusterPopup(latlng, members, cat, openerEl, nearbyInfo){
     btn.setAttribute("data-phase", m.cls);
     btn.setAttribute("data-category", m.cat);
     setPlacementButtonContent(btn, m, cat ? "" : " · " + CATLABEL2[m.cat]);
-    btn.addEventListener("click", () => { leafMapObj.closePopup(); selectEntry(m.i, null); });
+    btn.addEventListener("click", () => { leafMapObj.closePopup(); selectEntry(m.i, null, { fromPlacementList:true, opener:openerEl }); });
     list.appendChild(btn);
   });
   div.appendChild(list);
@@ -3744,7 +3751,7 @@ function openNearbyPopup(bh, nearby, openerEl){
     btn.setAttribute("data-phase", m.cls);
     btn.setAttribute("data-category", m.cat);
     setPlacementButtonContent(btn, m, "");
-    btn.addEventListener("click", () => { leafMapObj.closePopup(); selectEntry(m.i, null); });
+    btn.addEventListener("click", () => { leafMapObj.closePopup(); selectEntry(m.i, null, { fromPlacementList:true, opener:openerEl }); });
     list.appendChild(btn);
   });
   div.appendChild(list);
