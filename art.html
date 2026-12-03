@@ -421,6 +421,35 @@
             font:400 clamp(1.03rem,2vw,1.32rem)/1.25 Georgia,serif;
             padding:.74rem .33rem .79rem;letter-spacing:normal;
         }
+        /* Only reveal this catalog-only original when its own fragment is requested. */
+        #art-gallery > [data-art-catalog-only]:has(> #gallery-original-the-good-shepherd:target) {
+            display:block!important;
+            margin:clamp(1.1rem,3vw,2rem) auto;
+            max-width:32rem;
+        }
+        #art-gallery > [data-art-catalog-only]:has(> #gallery-original-the-good-shepherd:target) > :not(#gallery-original-the-good-shepherd) {
+            display:none;
+        }
+        #gallery-original-the-good-shepherd:target {
+            aspect-ratio:auto;
+            border:1px solid rgba(234,195,123,.56);
+            background:#172c32;
+            scroll-margin-block-start:4.75rem;
+            transform:none;
+        }
+        #gallery-original-the-good-shepherd:target img {
+            display:block;
+            height:auto;
+            aspect-ratio:640 / 482;
+            object-fit:contain;
+        }
+        #gallery-original-the-good-shepherd:target .caption {
+            position:static;
+            opacity:1;
+            background:none;
+            text-align:center;
+            color:#f6e7cd;
+        }
         .fc-art-browse {margin:clamp(1rem,2vw,1.38rem) 0 0;text-align:center}
         body.fc-site .fc-art-browse .fc-art-browse-link {
             display:inline-flex;align-items:center;justify-content:center;gap:.58rem;min-height:44px;
@@ -810,7 +839,7 @@
             document.getElementById('imageModal').classList.remove('active');
             document.body.style.overflow = 'auto';
             if (galleryReturnFocus && galleryReturnFocus.isConnected) {
-                const target = galleryReturnFocus.closest('[data-art-catalog-only]')
+                const target = galleryReturnFocus.closest('[data-art-catalog-only]') && !galleryReturnFocus.matches(':target')
                     ? document.querySelector('.fc-art-browse a') : galleryReturnFocus;
                 if (target) target.focus({ preventScroll: true });
             }
