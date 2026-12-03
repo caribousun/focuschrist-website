@@ -196,6 +196,31 @@
 <link rel="stylesheet" href="../topic-art.css?v=20260909-warm">
 <link rel="stylesheet" href="../topic-artwork-details.css?v=20260927-anchor-alignment-1">
 <script src="../topic-artwork-details.js?v=20261021-continue-motion-1" defer></script>
+<style data-handcart-visual>
+main :is(.fc-handcart-stages,.fc-handcart-sources) {list-style:none;margin-inline:0;padding-inline:0;}
+main .fc-handcart-stages {display:grid;gap:.48rem;position:relative;}
+main .fc-handcart-stages>li {position:relative;margin:0;padding:.65rem .78rem .65rem 1.65rem;border:1px solid #63777a;border-radius:.64rem;background:#193541;color:#eee9db;}
+main .fc-handcart-stages>li::before {content:"";position:absolute;left:.63rem;top:1.15em;width:.42rem;height:.42rem;border-radius:50%;background:#e2c383;}
+main .fc-handcart-stages strong {color:#f2cf90;}
+main .fc-handcart-mileposts {overflow:visible;}
+main .fc-handcart-mileposts table {display:block;inline-size:100%;}
+main .fc-handcart-mileposts thead {display:block;}
+main .fc-handcart-mileposts thead tr {display:flex;justify-content:space-between;}
+main .fc-handcart-mileposts thead th {border:0;padding:.35rem .3rem;color:#f2cf90;}
+main .fc-handcart-mileposts tbody {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;}
+main .fc-handcart-mileposts tbody tr {display:grid;gap:.45rem;align-content:space-between;min-inline-size:0;background:#193541;border:1px solid #63777a;border-radius:.65rem;padding:.65rem .78rem;}
+main .fc-handcart-mileposts tbody td {display:block;min-inline-size:0;overflow-wrap:anywhere;border:0;padding:0;text-align:start;color:#eee9db;}
+main .fc-handcart-mileposts tbody td:last-child {color:#f2cf90;font-size:1.18em;font-weight:700;font-variant-numeric:tabular-nums;}
+main .fc-handcart-sources {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;}
+main .fc-handcart-sources>li {min-width:0;margin:0;overflow-wrap:anywhere;background:#193541;color:#eee9db;border:1px solid #63777a;border-radius:.65rem;padding:.72rem .85rem;}
+main .fc-handcart-sources>li:first-child {grid-column:1/-1;border-color:#a68e62;}
+main .fc-handcart-sources a {color:#f2cf90;font-weight:640;text-decoration:none!important;}
+main .fc-handcart-sources a:focus-visible {outline:2px solid #f2cf90;outline-offset:2px;}
+@media(max-width:750px){main .fc-handcart-mileposts tbody {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){main .fc-handcart-sources {grid-template-columns:minmax(0,1fr);}}
+main .fc-handcart-mileposts thead tr {justify-content:center;gap:.38rem;flex-wrap:wrap;}
+main .fc-handcart-mileposts thead th + th::before {content:"·" / "";display:inline-block;margin-inline-end:.65rem;color:#b7aa8c;}
+</style>
 </head>
 <body class="fc-site fc-timeline-experience">
 <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation"><a href="../index.html" class="nav-logo">focusChrist</a><div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html">Answers Library</a><a href="../art.html">Art</a><a href="../missionary.html" data-focuschrist-primary-missionary="true">Mission</a></span><a class="fc-nav-atonement" href="../atonement.html" aria-label="Christ’s Atonement">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a href="../church-history.html" data-focuschrist-primary-history="true">History</a><a href="../pioneers.html">Pioneers</a><a href="../watch.html" data-focuschrist-primary-watch="true">Watch</a><a href="../timeline.html" data-focuschrist-primary-timeline="true" aria-current="page" class="active">Timeline</a><a href="../about.html">About</a></span></div><div class="hamburger-wrap"><a class="fc-search-trigger" data-site-search-trigger href="../search.html" aria-label="Search focusChrist"><span class="fc-search-icon" aria-hidden="true"></span><span class="fc-search-trigger-label">Search</span></a><span class="hamburger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="hamburgerMenu"></span><div class="hamburger-menu" id="hamburgerMenu"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html">Answers Library</a><a href="../art.html">Art</a><a href="../pioneers.html">Pioneers</a><a href="../timeline.html" data-focuschrist-primary-timeline="true" aria-current="page" class="active">Timeline</a><a href="../about.html">About</a><hr><a href="https://www.churchofjesuschrist.org/?lang=eng" target="_blank" rel="noopener noreferrer">Church Website</a><a href="https://www.churchofjesuschrist.org/study?lang=eng&amp;platform=web" target="_blank" rel="noopener noreferrer">Gospel Library</a><a href="https://www.churchofjesuschrist.org/learn/come-follow-me?lang=eng" target="_blank" rel="noopener noreferrer">Come Follow Me</a><a href="https://www.churchofjesuschrist.org/temples?lang=eng" target="_blank" rel="noopener noreferrer">Temples</a><a href="https://www.churchofjesuschrist.org/welcome/our-history?lang=eng" target="_blank" rel="noopener noreferrer">Church History</a><a href="https://scriptures.byu.edu/" target="_blank" rel="noopener noreferrer">Citation Index</a><a href="https://www.churchofjesuschrist.org/tools?lang=eng&amp;activeTab=all" target="_blank" rel="noopener noreferrer">All Resources</a><hr><div class="menu-label">YouTube</div><a href="https://www.youtube.com/@theRisen636" target="_blank" rel="noopener noreferrer">@theRisen636</a></div></div></nav>
@@ -280,7 +305,7 @@
       <article class="co-card">
         <h3>Willie Company</h3>
         <p class="route-line">Ship <em>Thornton</em> · New York · rail to Iowa City · about 500 people</p>
-        <ul>
+        <ul class="fc-handcart-stages" role="list">
           <li>Sailed Liverpool <strong>May 4, 1856</strong>; arrived New York <strong>June 14</strong>; reached Iowa City <strong>June 26</strong>.</li>
           <li>Left Iowa City <strong>July 15</strong>. At Florence, about 100 people wintered near Omaha and Council Bluffs; <strong>404 continued</strong> on August 17.</li>
           <li>In early September, after passing Wood River, the Willie Company lost about 30 cattle. More flour had to be carried on the handcarts, adding to the burden of the journey.</li>
@@ -292,7 +317,7 @@
       <article class="co-card">
         <h3>Martin Company</h3>
         <p class="route-line">Ship <em>Horizon</em> · Boston · Albany &amp; Buffalo by rail · 576 people</p>
-        <ul>
+        <ul class="fc-handcart-stages" role="list">
           <li>Sailed Liverpool <strong>May 25, 1856</strong>; arrived Boston <strong>June 30</strong>; reached Iowa City <strong>July 8</strong>. Their rail journey passed through Albany and Buffalo before continuing west.</li>
           <li>Left Iowa City <strong>July 28</strong>, the last handcart company of the season, with the Hodgetts and Hunt wagon companies traveling behind them.</li>
           <li>Left Florence <strong>August 27</strong>, the last handcart company on the road that season, following the Willie Company along the same trail.</li>
@@ -345,28 +370,28 @@
   <section class="block" aria-labelledby="miles-h">
     <h2 id="miles-h">Trail mileposts</h2>
     <p class="sub">Miles west of Nauvoo, Illinois, along the Mormon Trail, the standard measuring line used by trail guides. Winter Quarters to the Salt Lake Valley accounts for just over a thousand of them.</p>
-    <div class="mile-table-wrap"><table class="mile-table">
-      <thead><tr><th scope="col">Landmark</th><th scope="col">Miles from Nauvoo</th></tr></thead>
-      <tbody>
-        <tr><td>Winter Quarters (Florence, Omaha)</td><td>266</td></tr>
-        <tr><td>Fort Kearny</td><td>469</td></tr>
-        <tr><td>Chimney Rock</td><td>718</td></tr>
-        <tr><td>Fort Laramie</td><td>788</td></tr>
-        <tr><td>Last crossing of the North Platte (near Casper)</td><td>914</td></tr>
-        <tr><td>Red Butte</td><td>940</td></tr>
-        <tr><td>Devil’s Gate</td><td>970</td></tr>
-        <tr><td>Martin’s Cove</td><td>993</td></tr>
-        <tr><td>Rocky Ridge</td><td>1,038</td></tr>
-        <tr><td>South Pass</td><td>1,065</td></tr>
-        <tr><td>Fort Bridger</td><td>1,183</td></tr>
-        <tr><td>Salt Lake Valley</td><td>1,297</td></tr>
+    <div class="mile-table-wrap fc-handcart-mileposts"><table role="table" class="mile-table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Landmark</th><th role="columnheader" scope="col">Miles from Nauvoo</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell">Winter Quarters (Florence, Omaha)</td><td role="cell">266</td></tr>
+        <tr role="row"><td role="cell">Fort Kearny</td><td role="cell">469</td></tr>
+        <tr role="row"><td role="cell">Chimney Rock</td><td role="cell">718</td></tr>
+        <tr role="row"><td role="cell">Fort Laramie</td><td role="cell">788</td></tr>
+        <tr role="row"><td role="cell">Last crossing of the North Platte (near Casper)</td><td role="cell">914</td></tr>
+        <tr role="row"><td role="cell">Red Butte</td><td role="cell">940</td></tr>
+        <tr role="row"><td role="cell">Devil’s Gate</td><td role="cell">970</td></tr>
+        <tr role="row"><td role="cell">Martin’s Cove</td><td role="cell">993</td></tr>
+        <tr role="row"><td role="cell">Rocky Ridge</td><td role="cell">1,038</td></tr>
+        <tr role="row"><td role="cell">South Pass</td><td role="cell">1,065</td></tr>
+        <tr role="row"><td role="cell">Fort Bridger</td><td role="cell">1,183</td></tr>
+        <tr role="row"><td role="cell">Salt Lake Valley</td><td role="cell">1,297</td></tr>
       </tbody>
     </table></div>
   </section>
 
   <section class="block" aria-labelledby="sources-h">
     <h2 id="sources-h">Sources</h2>
-    <ul class="sources">
+    <ul class="sources fc-handcart-sources" role="list">
       <li>Further reading: <a href="https://history.churchofjesuschrist.org/chd/transcript?lang=eng&name=transcript-for-james-g-willie-emigrating-company-journal-1856-may-november-16-53" target="_blank" rel="noopener noreferrer">Willie Company journal</a>; <a href="https://history.churchofjesuschrist.org/chd/transcript?lang=eng&name=transcript-for-joseph-b-elder-journals-1856-1857-1871-1879-21-28" target="_blank" rel="noopener noreferrer">Joseph Elder’s rescue account</a>; <a href="https://www.churchofjesuschrist.org/study/ensign/1997/08/remembering-the-rescue?lang=eng" target="_blank" rel="noopener noreferrer">Remembering the Rescue</a>; <a href="https://www.churchofjesuschrist.org/learn/history/sites/wyoming/discover/five-things-you-might-not-know-about-the-handcart-rescue?lang=eng" target="_blank" rel="noopener noreferrer">The handcart rescue effort</a>; <a href="https://home.nps.gov/places/big-mountain-pass.htm" target="_blank" rel="noopener noreferrer">Big Mountain Pass</a>; <a href="https://www.churchofjesuschrist.org/study/history/topics/handcart-companies?lang=eng" target="_blank" rel="noopener noreferrer">Handcart Companies</a>.</li>
       <li>Official Church chronology: <a href="https://history.churchofjesuschrist.org/timeline/historic-sites/wyoming/sixth-crossing?lang=eng" target="_blank" rel="noopener noreferrer">Rescues of the Willie and Martin companies</a>; <a href="https://www.churchofjesuschrist.org/learn/history/sites/wyoming/discover/fort-seminoe?lang=eng" target="_blank" rel="noopener noreferrer">Fort Seminoe and the passage at Devil’s Gate</a>. These sources distinguish the companies’ October and November passage dates.</li>
       <li>Dates, company sizes, and casualty figures follow the trail histories of the Willie and Martin handcart companies as documented by Wikipedia’s handcart company articles and The Church of Jesus Christ of Latter-day Saints’ Church History resources on the 1856 handcart rescue.</li>
