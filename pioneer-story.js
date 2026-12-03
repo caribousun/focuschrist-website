@@ -1,7 +1,12 @@
 /* Open the historical chapter surrounding a fragment without owning study controls. */
 (function () {
     'use strict';
-    let activeStory = null;
+    let activeStudy = null;
+    const musicStudies = new Set([
+        'pioneer-music-camp-song',
+        'pioneer-music-hope-on-trail',
+        'pioneer-music-redeemer-river'
+    ]);
     function revealFragment(hash) {
         if (!hash || hash === '#') return;
         let id;
@@ -28,12 +33,19 @@
         const trigger = element.closest('[data-artwork-detail]');
         const dialog = document.getElementById('artworkDetailDialog');
         if (trigger) {
-            activeStory = null;
-            if (!trigger.dataset.artworkDetail.startsWith('pioneer-story-') || !dialog || !dialog.open) return;
+            activeStudy = null;
+            if (!dialog || !dialog.open) return;
+            const key = trigger.dataset.artworkDetail;
+            if (musicStudies.has(key)) {
+                const musicCard = trigger.closest('.pioneer-music-card');
+                if (musicCard && musicCard.id === key) activeStudy = { key, trigger, music: true };
+                return;
+            }
+            if (!key.startsWith('pioneer-story-')) return;
             const card = trigger.closest('.pioneer-story-card');
             const copy = document.getElementById('artworkDetailCopy');
             if (!card || !copy) return;
-            activeStory = trigger.dataset.artworkDetail;
+            activeStudy = { key, trigger, music: false };
             const oldLinks = copy.querySelector('[data-pioneer-story-sources]');
             if (oldLinks) oldLinks.remove();
             const oldScriptures = copy.querySelector('[data-pioneer-scripture-links]');
@@ -67,31 +79,39 @@
             if (links.length) {
                 const paragraph = document.createElement('p');
                 paragraph.className = 'pioneer-source-links';
-                paragraph.setAttribute('data-pioneer-story-sources', activeStory);
+                paragraph.setAttribute('data-pioneer-story-sources', key);
                 links.forEach(function (link) { paragraph.appendChild(link.cloneNode(true)); });
                 copy.appendChild(paragraph);
             }
             return;
         }
         const returnLink = element.closest('#artworkDetailStudy');
-        if (!activeStory || !returnLink || !dialog || !dialog.open || event.defaultPrevented) return;
+        if (!activeStudy || !returnLink || !dialog || !dialog.open || event.defaultPrevented) return;
         let destination;
         try { destination = new URL(returnLink.href, window.location.href); } catch (_) { return; }
         if (destination.origin !== window.location.origin || destination.pathname !== window.location.pathname || !destination.hash) return;
         let target;
         try { target = document.getElementById(decodeURIComponent(destination.hash.slice(1))); } catch (_) { return; }
-        if (!target || target.id !== activeStory) return;
+        if (!target || target.id !== activeStudy.key) return;
+        const study = activeStudy;
         event.preventDefault();
         dialog.addEventListener('close', function () {
             window.requestAnimationFrame(function () {
                 // Preserve a gallery query and let the shared close handler restore focus first.
                 window.location.hash = destination.hash;
                 revealFragment(destination.hash);
-                target.scrollIntoView({ block: 'start', behavior: 'auto' });
+                if (!study.music) {
+                    target.scrollIntoView({ block: 'start', behavior: 'auto' });
+                    return;
+                }
+                const header = document.querySelector('.nav[data-focuschrist-header="standard"]');
+                const offset = Math.max(0, header ? header.getBoundingClientRect().bottom : 0) + 16;
+                study.trigger.focus({ preventScroll: true });
+                window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset, behavior: 'instant' });
             });
         }, { once: true });
         dialog.close();
-        activeStory = null;
+        activeStudy = null;
     });
     document.addEventListener('click', function (event) {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
