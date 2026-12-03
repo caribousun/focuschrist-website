@@ -927,6 +927,30 @@
         runDisclosure(element, mapped, 'Trail');
     };
 
+    function approvedPioneerBankAnswer(question) {
+        const lane = window.FocusChristAnswerBankLane;
+        if (!lane || typeof lane.answer !== 'function' || typeof lane.verifyPinnedServe !== 'function') return null;
+        try {
+            const hit = lane.answer({ question_text: question, profile: 'pioneers' });
+            if (!hit || hit.status !== 'serve' || hit.mode !== 'focuschrist-answer-bank' ||
+                hit.provenance !== 'reviewed-bank' || !hit.record_id ||
+                !Array.isArray(hit.sources) || !hit.sources.length ||
+                !lane.verifyPinnedServe(hit)) return null;
+            if (hit.sources.some(function (item) {
+                return !item || new URL(item.url, window.location.href).protocol !== 'https:' || safeSourceHref(item.url) === '#';
+            })) return null;
+            return {
+                answer: hit.answer,
+                sources: hit.sources.map(function (item) { return { label: item.text || 'Source', text: item.text || 'Source', url: item.url }; }),
+                contextEntryId: hit.record_id,
+                contextQuestion: hit.canonicalQuestion || question,
+                bankRecordId: hit.record_id
+            };
+        } catch (_error) {
+            return null;
+        }
+    }
+
     window.sendMessage = async function () {
         const input = userInput();
         const button = sendButton();
@@ -957,9 +981,11 @@
 
         try {
             const contextResolution = resolvePioneerContext(question);
-            const reviewed = directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution);
+            const reviewed = directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) ||
+                approvedPioneerBankAnswer(question);
             if (reviewed) {
                 const answer = window.addMessage(reviewed.answer, false, reviewed.sources || []);
+                if (answer && reviewed.bankRecordId) answer.dataset.focuschristReviewedBankRecord = reviewed.bankRecordId;
                 rememberExchange(question, reviewed.answer, reviewed);
                 setConversationMode(true);
                 positionAnswer(answer);
