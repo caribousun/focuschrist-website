@@ -29,3 +29,50 @@
 @media (max-width: 359px) {
     .fc-bom-evidences .bom-study-navigation { grid-template-columns: 1fr; }
 }
+
+
+/* Keep narrative subheads and the paragraphs they introduce on one reading rail.
+   A shared rem measure avoids different widths from h3 and paragraph ch units. */
+body.fc-bom-evidences .bom-reading > .fc-study-hub > :is(h3,p,ul,ol) {
+    box-sizing:border-box;
+    inline-size:min(100%,48rem);
+    max-inline-size:100%;
+    margin-inline:auto;
+    text-align:start;
+}
+body.fc-bom-evidences .bom-reading > .fc-study-hub > h3 {
+    margin-block:clamp(1.55rem,3vw,2.75rem) .65rem;
+    font-family:var(--fc-font-display,Georgia,serif);
+    font-size:clamp(1.23rem,2vw,1.58rem);
+    font-weight:500;
+    line-height:1.25;
+    color:var(--fc-gold,#f2cf90);
+    text-wrap:balance;
+}
+body.fc-bom-evidences .bom-reading > .fc-study-hub > h3 + :is(p,ul,ol) {margin-block-start:0;}
+body.fc-bom-evidences .bom-reading > .fc-study-hub > :is(h2,p,ul,ol) + .fc-study-visual {
+    margin-block-start:clamp(1rem,2.2vw,1.8rem);
+}
+body.fc-bom-evidences .bom-reading > .fc-study-hub > .fc-study-visual + :is(p,ul,ol) {
+    margin-block-start:clamp(1rem,2.2vw,1.75rem);
+}
+body.fc-bom-evidences .bom-reading > .fc-study-hub > h2 {
+    text-wrap:balance;
+    margin-block-end:clamp(.6rem,1.3vw,1.1rem);
+}
+body.fc-bom-evidences .bom-reading > .fc-study-hub > h2 + h3 {
+    margin-block-start:clamp(.65rem,1.7vw,1.25rem);
+}
+body.fc-bom-evidences .bom-reading .fc-study-visual figcaption :is(h3,p,ul,ol) {
+    overflow-wrap:anywhere;
+}
+/* Only prose and figure citations on this study, not buttons and navigation. */
+body.fc-site.fc-bom-evidences .bom-reading :is(p,li,figcaption) a:is([href^="https://www.churchofjesuschrist.org/study/scriptures/"],[href^="https://churchofjesuschrist.org/study/scriptures/"]):not(.fc-button,.fc-pill,.fc-link-pill,.fc-choice-pill,[role="button"],nav a,.fc-actions a,.bom-study-navigation a) {
+ color:#f3cf83 !important;
+ font-weight:650 !important;
+ text-decoration:none !important;
+}
+body.fc-site.fc-bom-evidences .bom-reading :is(p,li,figcaption) a:is([href^="https://www.churchofjesuschrist.org/study/scriptures/"],[href^="https://churchofjesuschrist.org/study/scriptures/"]):not(.fc-button,.fc-pill,.fc-link-pill,.fc-choice-pill,[role="button"],nav a,.fc-actions a,.bom-study-navigation a):focus-visible {
+ outline:2px solid #f3cf83;
+ outline-offset:2px;
+}
