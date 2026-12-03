@@ -21,9 +21,43 @@
 <link rel="stylesheet" href="site-system.css?v=20261005-mobile-study-rows-1">
 <link rel="stylesheet" href="art-gallery.css?v=20261201-shared-opening">
 <script defer src="site-common.js?v=20261201-first-frame-1"></script>
-<script defer src="art-gallery.js?v=20261202-doctrine-art"></script>
+<script defer src="art-gallery.js?v=20261203-pager-bce8fdf30bc6"></script>
 <link rel="stylesheet" href="site-search.css?v=20260929-result-hitbox-1"><script src="site-search.js?v=20260919-focused-answers-1" defer></script><link rel="stylesheet" href="/unified-opening.css?v=20261006-balanced-opening-1">
 <link rel="stylesheet" href="/opening-main-first-frame.css?v=20261201-1">
+<style data-gallery-wayfinding>
+.fc-gallery-chunk {min-inline-size:0;}
+#artGalleryPageHeading {
+ margin:clamp(.85rem,2vw,1.6rem) 0 .8rem;color:#f2cf90;
+ font:500 clamp(1.35rem,3vw,2rem)/1.2 Georgia,serif;
+ scroll-margin-top:max(var(--fc-anchor-offset,0px),84px);
+}
+#artGalleryPageHeading:focus-visible {outline:2px solid #f2cf90;outline-offset:4px;border-radius:.35rem;}
+.fc-gallery-pager[hidden],#artGalleryPageHeading[hidden]{display:none!important;}
+.fc-gallery-pager {
+ display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);gap:clamp(.25rem,1vw,.75rem);
+ align-items:center;background:#132d39;border:1px solid #607177;border-radius:.8rem;padding:clamp(.35rem,1.2vw,.8rem);
+ margin-block:.65rem 1rem;color:#f3eddf;
+}
+.fc-gallery-pager .fc-button {font-size:clamp(.7rem,1.7vw,.86rem);min-height:44px;min-width:0;padding:.4rem .65rem;white-space:nowrap;justify-content:center;}
+.fc-gallery-pager .fc-button:disabled {opacity:.55;cursor:default;pointer-events:none;}
+.fc-gallery-pager .fc-button:focus-visible,.fc-gallery-pager input:focus-visible {outline:2px solid #f2cf90;outline-offset:2px;}
+.fc-gallery-page-go {display:flex;justify-content:center;align-items:center;gap:.35rem;min-width:0;}
+.fc-gallery-page-go label {font-size:clamp(.68rem,1.4vw,.84rem);}
+.fc-gallery-page-go input {
+ min-width:0;width:clamp(2.25rem,8vw,4rem);height:44px;text-align:center;appearance:textfield;
+ background:#0f2530;border:1px solid #758a8d;border-radius:.45rem;color:#fff;font:inherit;
+}
+.fc-gallery-page-go input::-webkit-inner-spin-button {appearance:none;}
+.fc-gallery-page-position {text-align:center;font-size:clamp(.78rem,1.6vw,.95rem);}
+.fc-gallery-grid .fc-gallery-card h3 {font-size:clamp(.95rem,1.7vw,1.12rem);color:#f2cf90;margin:0;line-height:1.35;overflow-wrap:anywhere;}
+@media(max-width:350px){
+ .fc-gallery-pager .fc-button {padding-inline:.44rem;}
+ .fc-gallery-page-go {gap:.22rem;}
+}
+.fc-gallery-pager .fc-gallery-page-go .fc-button {width:auto!important;flex:0 0 auto;min-width:2.55rem;}
+.fc-gallery-page-go label {white-space:nowrap;flex:0 0 auto;}
+.fc-gallery-page-go input {min-width:2.5rem;flex:0 0 auto;}
+</style>
 </head>
 <body class="fc-site fc-main-opening fc-gallery-format">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
@@ -69,9 +103,22 @@
 <button class="fc-button" type="button" id="artGalleryReset">Clear Filters</button>
 </div>
 <div class="fc-gallery-return"><a class="fc-button" href="art.html">Return to Art &amp; Study</a></div>
+<section class="fc-gallery-chunk" aria-labelledby="artGalleryPageHeading">
+<h2 id="artGalleryPageHeading" tabindex="-1" hidden>Browse artwork</h2>
 <p class="fc-gallery-count" id="artGalleryCount" role="status" aria-live="polite">Loading artwork…</p>
+<nav class="fc-gallery-pager" aria-label="Artwork pages above results" data-gallery-pager hidden>
+<button class="fc-button" type="button" data-gallery-direction="-1">Previous</button>
+<form class="fc-gallery-page-go" id="artGalleryPageForm"><label for="artGalleryPageInput">Page</label><input id="artGalleryPageInput" type="number" inputmode="numeric" min="1" value="1" required><button class="fc-button" type="submit">Go</button></form>
+<button class="fc-button" type="button" data-gallery-direction="1">Next</button>
+</nav>
 <div class="fc-gallery-grid" id="artGalleryGrid"></div>
-<p id="artGalleryEmpty" hidden>No artwork matches those words. Try a different search or clear the filters.</p>
+<nav class="fc-gallery-pager" aria-label="Artwork pages below results" data-gallery-pager hidden>
+<button class="fc-button" type="button" data-gallery-direction="-1">Previous</button>
+<span class="fc-gallery-page-position" data-gallery-position></span>
+<button class="fc-button" type="button" data-gallery-direction="1">Next</button>
+</nav>
+</section>
+<p id="artGalleryEmpty" hidden>No artwork matches. Try another word or category.</p>
 <noscript><p>Enable JavaScript to browse the complete gallery, or <a href="art.html">explore Art &amp; Study</a>.</p></noscript>
 </div>
 </div>

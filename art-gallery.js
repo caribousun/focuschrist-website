@@ -9,6 +9,16 @@
     const loading = document.getElementById('artGalleryLoading');
     const fallback = document.getElementById('artGalleryFallback');
     let artworks = [], returnFocus = null, timer, active = null;
+    const pageSize = 12;
+    const heading = document.getElementById('artGalleryPageHeading');
+    const pagers = [...document.querySelectorAll('[data-gallery-pager]')];
+    const number = document.getElementById('artGalleryPageInput');
+    const pagerButtons = [...document.querySelectorAll('[data-gallery-direction]')];
+    const positions = [...document.querySelectorAll('[data-gallery-position]')];
+    const searchIndex = new Map();
+    const initialPage = Number(new URLSearchParams(location.search).get('gallery-page'));
+    let page = Number.isSafeInteger(initialPage) && initialPage > 0 ? initialPage : 1;
+    let lastKey = null;
     // Keep previously shared picture links after reviewed image replacements.
     const pictureAliases = new Map([
         ['art-c2a7f9036414', 'art-fb9041593ebb'],
@@ -75,22 +85,58 @@
             show();
         }, 15000);
     }
-    function render() {
+    function matches() {
         const terms = clean(search.value).split(/\s+/).filter(Boolean);
-        let shown = 0;
-        grid.querySelectorAll('[data-gallery-card]').forEach(card => {
-            const match = (!category.value || JSON.parse(card.dataset.categories).includes(category.value))
-                && terms.every(term => card.dataset.search.includes(term));
-            card.hidden = !match;
-            if (match) shown++;
-        });
-        count.textContent = shown + (shown === 1 ? ' artwork' : ' artworks') + (shown !== artworks.length ? ' of ' + artworks.length : '');
-        document.getElementById('artGalleryEmpty').hidden = shown !== 0;
+        return artworks.filter(art => (!category.value || art.categories.includes(category.value))
+            && terms.every(term => searchIndex.get(art.id).includes(term)));
     }
-    search.addEventListener('input', render);
-    category.addEventListener('change', render);
+    function render() {
+        const results = matches();
+        const totalPages = Math.max(1, Math.ceil(results.length / pageSize));
+        page = Math.min(totalPages, Math.max(1, page));
+        const first = (page - 1) * pageSize;
+        const slice = results.slice(first, first + pageSize);
+        const key = slice.map(art => art.id).join('|');
+        if (lastKey !== key) {
+            grid.replaceChildren(...slice.map(createCard));
+            lastKey = key;
+        }
+        const scope = category.value || 'Browse artwork';
+        heading.textContent = scope;
+        heading.hidden = !results.length;
+        count.textContent = results.length ?
+            'Showing ' + (first + 1) + '-' + (first + slice.length) + ' of ' + results.length +
+                (results.length === 1 ? ' artwork' : ' artworks') + (results.length !== artworks.length ? ' (' + artworks.length + ' in the gallery)' : '') :
+            'No matching artwork';
+        pagers.forEach(x => { x.hidden = totalPages <= 1; });
+        positions.forEach(x => { x.textContent = 'Page ' + page + ' of ' + totalPages; });
+        pagerButtons.forEach(x => { x.disabled = x.dataset.galleryDirection === '-1' ? page === 1 : page === totalPages; });
+        number.value = String(page);
+        number.max = String(totalPages);
+        number.setAttribute('aria-description','of ' + totalPages + ' pages');
+        document.getElementById('artGalleryEmpty').hidden = results.length !== 0;
+    }
+    function changePage(value) {
+        if (!Number.isSafeInteger(value) || value < 1) return;
+        page = value; render();
+        const url = new URL(location.href);
+        if (page > 1) url.searchParams.set('gallery-page', String(page));
+        else url.searchParams.delete('gallery-page');
+        history.replaceState(null, '', url);
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    function changedFilter() {
+        page = 1;
+        const url = new URL(location.href);url.searchParams.delete('gallery-page');history.replaceState(null,'',url);
+        render();
+    }
+    pagerButtons.forEach(b => b.addEventListener('click', () => changePage(page + Number(b.dataset.galleryDirection))));
+    document.getElementById('artGalleryPageForm').addEventListener('submit', e => {e.preventDefault();changePage(Number(number.value));});
+    search.addEventListener('input', changedFilter);
+    category.addEventListener('change', changedFilter);
     document.getElementById('artGalleryReset').addEventListener('click', function () {
-        search.value = ''; category.value = ''; render(); search.focus();
+        search.value = ''; category.value = ''; changedFilter(); search.focus();
     });
     document.querySelectorAll('[data-gallery-close]').forEach(button => button.addEventListener('click', close));
     dialog.addEventListener('close', reset);
@@ -129,6 +175,41 @@
             show();
         }
     });
+    function createCard(art) {
+        const card = document.createElement('article');
+        card.className = 'fc-gallery-card'; card.dataset.galleryCard = art.id;
+        const link = document.createElement('a');
+        link.className = 'fc-gallery-picture'; link.href = originalURL(art.occurrences[0]);
+        link.setAttribute('aria-label', 'Explore artwork: ' + art.title);
+        link.setAttribute('aria-haspopup', 'dialog');
+        if (art.occurrences[0].sensitiveGate) {
+            link.removeAttribute('aria-haspopup');
+            link.setAttribute('aria-label', 'Sensitive scene: ' + art.title + '. Open the study to choose whether to view.');
+        }
+        const image = document.createElement('img');
+        image.src = art.thumbnail; image.alt = art.alt || art.title; image.loading = 'lazy'; image.decoding = 'async';
+        if (art.occurrences[0].sensitiveGate) image.alt = 'Sensitive scene: The Crucifixion. Open the study to choose whether to view.';
+        link.appendChild(image);
+        link.addEventListener('click', event => {
+            if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault(); open(art, link);
+        });
+        const heading = document.createElement('h3'); heading.textContent = art.title;
+        const origin = document.createElement('p'); origin.textContent = art.occurrences[0].pageTitle;
+        card.append(link, heading, origin);
+        if (art.occurrences.length > 1) {
+            const details = document.createElement('details');
+            const summary = document.createElement('summary'); summary.textContent = 'Also appears in ' + (art.occurrences.length - 1) + ' other ' + (art.occurrences.length === 2 ? 'study' : 'studies');
+            details.appendChild(summary);
+            art.occurrences.slice(1).forEach(source => {
+                const other = document.createElement('a'); other.href = originalURL(source); other.textContent = source.pageTitle;
+                other.addEventListener('click', event => { if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); open(art, other, source); });
+                details.appendChild(other);
+            });
+            card.appendChild(details);
+        }
+        return card;
+    }
     fetch('art-gallery.json?v=20261202-doctrine-art').then(response => {
         if (!response.ok) throw new Error('Gallery unavailable');
         return response.json();
@@ -137,49 +218,16 @@
         [...new Set(artworks.flatMap(art => art.categories))].sort().forEach(label => {
             const option = document.createElement('option'); option.value = label; option.textContent = label; category.appendChild(option);
         });
-        const fragment = document.createDocumentFragment();
-        artworks.forEach(art => {
-            const card = document.createElement('article');
-            card.className = 'fc-gallery-card'; card.dataset.galleryCard = art.id;
-            card.dataset.categories = JSON.stringify(art.categories);
-            card.dataset.search = clean([art.title, art.alt, ...art.categories, ...art.occurrences.map(source => source.pageTitle)].join(' '));
-            const link = document.createElement('a');
-            link.className = 'fc-gallery-picture'; link.href = originalURL(art.occurrences[0]);
-            link.setAttribute('aria-label', 'Explore artwork: ' + art.title);
-            link.setAttribute('aria-haspopup', 'dialog');
-            if (art.occurrences[0].sensitiveGate) {
-                link.removeAttribute('aria-haspopup');
-                link.setAttribute('aria-label', 'Sensitive scene: ' + art.title + '. Open the study to choose whether to view.');
-            }
-            const image = document.createElement('img');
-            image.src = art.thumbnail; image.alt = art.alt || art.title; image.loading = 'lazy'; image.decoding = 'async';
-            if (art.occurrences[0].sensitiveGate) image.alt = 'Sensitive scene: The Crucifixion. Open the study to choose whether to view.';
-            link.appendChild(image);
-            link.addEventListener('click', event => {
-                if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault(); open(art, link);
-            });
-            const heading = document.createElement('h2'); heading.textContent = art.title;
-            const origin = document.createElement('p'); origin.textContent = art.occurrences[0].pageTitle;
-            card.append(link, heading, origin);
-            if (art.occurrences.length > 1) {
-                const details = document.createElement('details');
-                const summary = document.createElement('summary'); summary.textContent = 'Also appears in ' + (art.occurrences.length - 1) + ' other ' + (art.occurrences.length === 2 ? 'study' : 'studies');
-                details.appendChild(summary);
-                art.occurrences.slice(1).forEach(source => {
-                    const other = document.createElement('a'); other.href = originalURL(source); other.textContent = source.pageTitle;
-                    other.addEventListener('click', event => { if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); open(art, other, source); });
-                    details.appendChild(other);
-                });
-                card.appendChild(details);
-            }
-            fragment.appendChild(card);
-        });
-        grid.replaceChildren(fragment); render();
+        artworks.forEach(art => searchIndex.set(art.id, clean([art.title, art.alt, ...art.categories, ...art.occurrences.map(source => source.pageTitle)].join(' '))));
+        render();
         const requested = new URLSearchParams(location.search).get('picture');
         if (requested) {
             const art = artworks.find(item => item.id === (pictureAliases.get(requested) || requested));
-            if (art) open(art, grid.querySelector('[data-gallery-card="' + art.id + '"] a'));
+            if (art) {
+                page = Math.floor(artworks.indexOf(art) / pageSize) + 1;
+                render();
+                open(art, grid.querySelector('[data-gallery-card="' + art.id + '"] a'));
+            }
             else count.textContent += '. That shared picture is no longer in the gallery.';
         }
     }).catch(() => { count.textContent = 'The gallery could not load. Please refresh or return to Art & Study.'; });
