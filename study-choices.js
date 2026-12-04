@@ -61,7 +61,7 @@
             });
         });
     }
-    const css=document.createElement('link');css.rel='stylesheet';css.href='/study-choices.css?v=20261202-equal-choices';
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/study-choices.css?v=20261203-contained-choice-art-1';
     css.addEventListener('load',paint,{once:true});
     document.head.appendChild(css);
 }());
