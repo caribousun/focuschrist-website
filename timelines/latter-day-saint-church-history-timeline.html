@@ -504,6 +504,15 @@ window.addEventListener('resize',sizeHistoryWorkspace);
 if(window.ResizeObserver)new ResizeObserver(sizeHistoryWorkspace).observe(document.querySelector('[data-focuschrist-header="standard"]'));
 arrangeHistoryDirectory();
 
+// Reveal the timeline before the shared keyboard skip action focuses it.
+document.addEventListener('click',function(event){
+  var skip=event.target.closest&&event.target.closest('a[data-focuschrist-skip-link][href="#timeline"]');
+  if(!skip)return;
+  var workspace=document.getElementById('historyWorkspace');
+  if(!workspace.classList.contains('timeline-mobile')||workspace.dataset.mobileView!=='events')return;
+  if(window.TimelineWorkspace&&typeof window.TimelineWorkspace.showStory==='function')window.TimelineWorkspace.showStory();
+},true);
+
 buildPills();
 buildProphets();
 render();
