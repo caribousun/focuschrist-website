@@ -89,7 +89,7 @@
     } catch (_) { /* Caption availability must never prevent playback. */ }
   }
   function pauseOutOfView(state) {
-    if (active === state && state.player && (!state.inView || document.hidden)) state.player.pauseVideo();
+    if (active === state && typeof state.player?.pauseVideo === 'function' && (!state.inView || document.hidden)) state.player.pauseVideo();
   }
   section.addEventListener('click', event => {
     const link = event.target.closest('[data-short-play]');
