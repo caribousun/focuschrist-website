@@ -102,3 +102,13 @@ body.fc-site.fc-gallery-format .fc-gallery-opening .fc-gallery-continue:focus-vi
 .fc-gallery-entry { max-width: 1200px; margin: 24px auto 32px; padding: 0 30px; text-align: center; }
 @media(max-width: 900px) { .fc-gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .fc-gallery-tools { grid-template-columns: 1fr 1fr; } .fc-gallery-tools > button { justify-self: start; } }
 @media(max-width: 540px) { .fc-gallery-results { padding-inline: 18px; } .fc-gallery-tools { grid-template-columns: 1fr; } .fc-gallery-grid { grid-template-columns: 1fr; gap: 20px; } .fc-gallery-picture { height: 290px; } }
+
+/* Match the loaded artwork's Close placement while a gallery item is opening. */
+.fc-gallery-dialog .fc-gallery-loading > [data-gallery-close] {
+    position: absolute;
+    inset-inline-end: max(16px, env(safe-area-inset-right));
+    inset-block-end: max(16px, env(safe-area-inset-bottom));
+    inline-size: fit-content;
+    max-inline-size: calc(100% - 32px);
+    min-block-size: 46px;
+}

@@ -21,7 +21,7 @@
     const dialog = document.createElement('dialog');
     dialog.className = 'fc-full-image-viewer';
     dialog.setAttribute('aria-label', 'Full-size artwork');
-    dialog.innerHTML = '<button class="fc-full-image-close" type="button" aria-label="Close full-size image"></button><div class="fc-full-image-stage"><img alt=""></div><div class="fc-full-image-tools"><label class="fc-full-image-version" hidden>Image version <select aria-label="Image version"></select></label><a class="fc-full-image-download" download hidden>Download image</a></div>';
+    dialog.innerHTML = '<div class="fc-full-image-stage"><img alt=""></div><div class="fc-full-image-tools"><label class="fc-full-image-version" hidden>Image version <select aria-label="Image version"></select></label><a class="fc-full-image-download" download hidden>Download image</a></div><button class="fc-full-image-close" type="button" aria-label="Close full-size image">Close</button>';
     document.body.appendChild(dialog);
 
     const stage = dialog.querySelector('.fc-full-image-stage');

@@ -177,3 +177,24 @@
 .fc-full-image-download{display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
 .fc-full-image-tools:has(.fc-full-image-version[hidden]){grid-template-columns:minmax(0,18rem)}
 @media(max-width:640px){.fc-full-image-tools{grid-template-columns:minmax(0,24rem);gap:12px}}
+
+/* Reserve a bottom-right Close row, rather than covering the image or tools. */
+.fc-full-image-viewer[open] { grid-template-rows: minmax(0, 1fr) auto auto; }
+.fc-full-image-viewer > .fc-full-image-stage { grid-row: 1; padding-block-start: max(16px, env(safe-area-inset-top)); }
+.fc-full-image-viewer > .fc-full-image-tools { grid-row: 2; }
+.fc-full-image-viewer > .fc-full-image-close {
+    position: relative;
+    inset: auto;
+    grid-row: 3;
+    justify-self: end;
+    inline-size: auto;
+    min-inline-size: 94px;
+    block-size: 46px;
+    margin: 0 max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) 16px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 700;
+}
+.fc-full-image-viewer > .fc-full-image-close::before,
+.fc-full-image-viewer > .fc-full-image-close::after { display: none; }
