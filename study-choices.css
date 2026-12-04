@@ -34,7 +34,7 @@
     background:radial-gradient(ellipse at 50% 10%,#4c625e,#19343e 85%);
 }
 .fc-choice-media img{
-    display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+    display:block;width:100%;height:100%;object-fit:cover;object-position:center 33%;
     margin:0;border:0;
 }
 .fc-choice-media img[hidden]{display:none;}
@@ -79,64 +79,40 @@ a[data-fc-choice-card] {color:#fff0d8 !important;text-decoration:none !important
     [data-fc-choice-layout="feature"] > [data-fc-choice-card="option"]{padding-block-start:13px !important;}
 }
 
-/* Own placement only inside enhanced choices. Legacy optional wide-card
-   rules were sized for two tracks and could leave a hole in this grid. */
+/* Keep equal, filled gallery cells without changing the approved blend. */
 [data-fc-choice-layout="gallery"] > [data-fc-choice-card] {
     grid-area:auto !important;
     text-align:start;
 }
-/* A private layer inside our image wrapper cannot be replaced by older
-   card pseudo-elements. Keep every heading and description off the photo. */
-[data-fc-choice-layout] > [data-fc-choice-card] {
-    --fc-choice-art-height:clamp(95px,10vw,145px);
-    background:#102730 !important;
-    padding-block-start:var(--fc-choice-art-height) !important;
-}
-[data-fc-choice-layout] > [data-fc-choice-card]::before {content:none !important;}
-[data-fc-choice-layout] > [data-fc-choice-card] > .fc-choice-media {
-    inset:0 0 auto;
-    block-size:var(--fc-choice-art-height);
-}
-/* Preserve the full authored image instead of cutting faces out of shallow banners. */
-[data-fc-choice-card] > .fc-choice-media::after {content:none;}
-[data-fc-choice-layout="feature"] > [data-fc-choice-card="lead"]:only-child {
-    --fc-choice-art-height:clamp(200px, 23vw, 320px);
-}
-[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] {padding-block-start:13px !important;}
-[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] > .fc-choice-media {
-    inset:0 68% 0 0;block-size:auto;
-}
-[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] > .fc-choice-media::after {
-    background:linear-gradient(90deg,transparent 65%,#102730 100%);
-}
-@media (max-width:570px) {
-    [data-fc-choice-layout] > [data-fc-choice-card] {--fc-choice-art-height:112px;}
-}
-
 [data-fc-choice-layout="gallery"] > [data-fc-choice-card] :is(h2,h3,h4,p,.jj-card-title) {
     text-align:start !important;
     margin-inline:0;
 }
-[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] {
-    grid-area:auto !important;
-    padding-inline-start:calc(30% + 13px) !important;
+/* Before Bethlehem: keep the full original on the crop-reported cards while
+   using the same fade into text instead of a separate image panel. */
+[data-fc-choice-full-art] > [data-fc-choice-card] {
+    --fc-choice-full-gutter:clamp(14px,1.8vw,22px);
+    padding-block-start:0 !important;
 }
-[data-fc-choice-layout="feature"] > [data-fc-choice-card="option"] > .fc-choice-media {
-    inset-inline-end:71%;
+[data-fc-choice-full-art] > [data-fc-choice-card]::before {content:none;}
+[data-fc-choice-full-art] > [data-fc-choice-card] > .fc-choice-media {
+    position:relative;
+    inset:auto;
+    margin:0 calc(-1 * var(--fc-choice-full-gutter)) -32px;
+    border-radius:14px 14px 0 0;
+    background:none;
 }
-
-/* The original Art & Study article skin uses an important background. */
-body.fc-site .fc-continuation-grid[data-fc-choice-layout] > [data-fc-choice-card] {
-    background:#102730 !important;
+[data-fc-choice-full-art] > [data-fc-choice-card] > .fc-choice-media:has(img[hidden]) {
+    margin-block-end:0;
+    min-block-size:1rem;
 }
-
-/* Two-up cards have room for a deeper uncropped art window. */
-@media (min-width:781px) {
-    [data-fc-choice-layout="gallery"]:has(> :nth-child(4):last-child) > [data-fc-choice-card] {
-        --fc-choice-art-height:clamp(172px,15vw,202px);
-    }
+[data-fc-choice-full-art] > [data-fc-choice-card] > .fc-choice-media img {
+    inline-size:100%;block-size:auto;object-fit:contain;
 }
-
+[data-fc-choice-full-art] > [data-fc-choice-card] > .fc-choice-media::after {
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent 44%,#102730c4 75%,#102730 100%);
+}
 /* Every multi-choice card uses the same-size cell. No last tile spans. */
 [data-fc-choice-layout="gallery"] {
     grid-template-columns:repeat(var(--fc-choice-cols),minmax(0,1fr)) !important;
@@ -166,4 +142,21 @@ body.fc-site .fc-continuation-grid[data-fc-choice-layout] > [data-fc-choice-card
         grid-template-columns:minmax(0,1fr) !important;
         grid-auto-rows:auto;
     }
+}
+
+/* Paint the approved blend inside the photo layer. Legacy cards also use
+   their outer pseudo-elements, so the artwork owns the fade directly. */
+[data-fc-choice-layout]:not([data-fc-choice-full-art]) > [data-fc-choice-card]::before {
+    content:none !important;
+}
+[data-fc-choice-layout]:not([data-fc-choice-full-art]) > [data-fc-choice-card] > .fc-choice-media::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background:linear-gradient(180deg,#0b1c261c 8%,#0a1c266b 32%,#0d232de8 63%,#102730 100%);
+}
+[data-fc-choice-layout="feature"]:not([data-fc-choice-full-art]) > [data-fc-choice-card="option"] > .fc-choice-media::after {
+    background:linear-gradient(90deg,transparent 69%,#17323f 97%);
 }

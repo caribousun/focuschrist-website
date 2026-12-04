@@ -45,6 +45,7 @@
             }
             if(boxes.length>1)mode='gallery';
             group.setAttribute('data-fc-choice-layout',mode);
+            if(route==='/jesus-christ/before-bethlehem.html') group.setAttribute('data-fc-choice-full-art','');
             group.dataset.fcChoiceCount=String(boxes.length);
             group.style.setProperty('--fc-choice-cols',boxes.length===4?2:boxes.length===8?4:Math.min(boxes.length,3));
             boxes.forEach(function (box,i) {
@@ -61,7 +62,7 @@
             });
         });
     }
-    const css=document.createElement('link');css.rel='stylesheet';css.href='/study-choices.css?v=20261203-contained-choice-art-1';
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/study-choices.css?v=20261203-painted-study-blend-2';
     css.addEventListener('load',paint,{once:true});
     document.head.appendChild(css);
 }());
