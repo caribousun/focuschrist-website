@@ -456,7 +456,19 @@ function buildDirectory(){
   }).join('');
   directory.querySelectorAll('button').forEach(function(button){
     button.addEventListener('click',function(){
-      selectHistoryEvent(Number(button.dataset.event.replace('history-event-','')));
+      var index=Number(button.dataset.event.replace('history-event-',''));
+      if(!selectHistoryEvent(index)||!historyDesktop.matches)return;
+      requestAnimationFrame(function(){
+        if(!historyDesktop.matches||historySelectedIndex!==index)return;
+        var event=document.getElementById('history-event-'+index);
+        var heading=event&&event.querySelector('.card-top');if(!heading)return;
+        var rect=heading.getBoundingClientRect();
+        var header=document.querySelector('[data-focuschrist-header="standard"]');
+        var inset=Math.max(0,header?header.getBoundingClientRect().bottom:0)+12;
+        if(rect.top<inset||rect.bottom>window.innerHeight){
+          window.scrollTo({top:Math.max(0,window.scrollY+rect.top-inset),behavior:'instant'});
+        }
+      });
     });
   });
 }
