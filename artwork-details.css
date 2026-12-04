@@ -262,9 +262,6 @@
 dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog) {
     --fc-dual-close-ready: 1;
 }
-dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog) [data-fc-dual-close] {
-    grid-template-rows: minmax(0, 1fr);
-}
 [data-fc-dual-close] > .fc-artwork-viewer-scroll {
     display: contents;
 }
@@ -302,11 +299,6 @@ dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)
 [data-fc-dual-close] > :is(.fc-artwork-detail-close,.fc-missionary-detail-close)::after {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
-dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)
-[data-fc-dual-close] .fc-artwork-viewer-scroll > :is(.fc-artwork-detail-body,.fc-missionary-detail-body) {
-    grid-row: 1;
-    padding-block-end: 76px;
-}
 [data-fc-dual-close] > .fc-artwork-viewer-close-row {
     position: absolute;
     inset-inline-end: 14px;
@@ -342,6 +334,11 @@ dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)
     outline-offset: 2px;
 }
 @media (max-width: 820px), (max-height: 700px) {
+    dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)
+    [data-fc-dual-close] .fc-artwork-viewer-scroll > :is(.fc-artwork-detail-body,.fc-missionary-detail-body) {
+        grid-row: 1;
+        padding-block-end: 76px;
+    }
     dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]:has([data-fc-dual-close]) {
         overflow: hidden;
     }
@@ -389,5 +386,21 @@ dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)
     [data-fc-dual-close] > :is(.fc-artwork-detail-close,.fc-missionary-detail-close)::after {
         inline-size: 13px;
         box-shadow: 0 0 3px #081a22, 0 0 2px #081a22;
+    }
+}
+
+/* Keep both close controls without replacing the original desktop content grid. */
+@media (min-width: 821px) and (min-height: 701px) {
+    dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)
+    [data-fc-dual-close] > .fc-artwork-viewer-close-row {
+        position: sticky;
+        inset: auto;
+        inset-block-end: 12px;
+        z-index: 4;
+        grid-column: 1 / -1;
+        grid-row: var(--fc-viewer-close-row);
+        justify-self: end;
+        align-self: end;
+        margin: 10px 14px 14px;
     }
 }
