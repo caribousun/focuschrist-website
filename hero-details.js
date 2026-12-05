@@ -411,7 +411,35 @@
     const ask = dialog.querySelector('[data-hero-ask-link]');
     const fullImage = dialog.querySelector('[data-full-image-viewer]');
     let returnFocus = null;
-    study.addEventListener('click', function () {
+    study.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const destination = new URL(study.href);
+        const current = window.location;
+        const samePage = destination.origin === current.origin &&
+            destination.pathname === current.pathname && destination.search === current.search;
+        const fragment = destination.hash.slice(1);
+        const target = samePage && fragment ? document.getElementById(fragment) : null;
+        if (target && dialog.open) {
+            // A same-document link does not unload the modal or release its scroll lock.
+            // Finish after the existing close cleanup, including when the hash is already set.
+            returnFocus = null;
+            dialog.addEventListener('close', function () {
+                requestAnimationFrame(function () {
+                    const heading = target.matches('h1,h2,h3,h4,h5,h6') ? target :
+                        (target.querySelector('h1,h2,h3,h4,h5,h6') || target);
+                    if (!heading.hasAttribute('tabindex')) {
+                        heading.setAttribute('tabindex', '-1');
+                        heading.addEventListener('blur', function () {
+                            heading.removeAttribute('tabindex');
+                        }, { once: true });
+                    }
+                    heading.focus({ preventScroll: true });
+                    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+                });
+            }, { once: true });
+            dialog.close();
+            return;
+        }
         if (returnFocus && returnFocus.dataset.heroRecord === 'doctrine-of-christ') dialog.close();
     });
 
