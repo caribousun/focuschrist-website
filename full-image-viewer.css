@@ -198,3 +198,28 @@
 }
 .fc-full-image-viewer > .fc-full-image-close::before,
 .fc-full-image-viewer > .fc-full-image-close::after { display: none; }
+
+/* Add the corner dismiss control without replacing or reflowing Close. */
+.fc-full-image-viewer > .fc-full-image-corner-x {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #b79a65;
+    border-radius: 50%;
+    background: #0b212b;
+    color: #fff2dc;
+    font: 400 28px/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+.fc-full-image-viewer > .fc-full-image-corner-x:hover { background: #173946; }
+.fc-full-image-viewer > .fc-full-image-corner-x:focus-visible {
+    outline: 2px solid #f0c36a;
+    outline-offset: 3px;
+}

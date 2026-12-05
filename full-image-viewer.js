@@ -21,12 +21,13 @@
     const dialog = document.createElement('dialog');
     dialog.className = 'fc-full-image-viewer';
     dialog.setAttribute('aria-label', 'Full-size artwork');
-    dialog.innerHTML = '<div class="fc-full-image-stage"><img alt=""></div><div class="fc-full-image-tools"><label class="fc-full-image-version" hidden>Image version <select aria-label="Image version"></select></label><a class="fc-full-image-download" download hidden>Download image</a></div><button class="fc-full-image-close" type="button" aria-label="Close full-size image">Close</button>';
+    dialog.innerHTML = '<button class="fc-full-image-corner-x" type="button" aria-label="Close full-size artwork (X)"><span aria-hidden="true">×</span></button><div class="fc-full-image-stage"><img alt=""></div><div class="fc-full-image-tools"><label class="fc-full-image-version" hidden>Image version <select aria-label="Image version"></select></label><a class="fc-full-image-download" download hidden>Download image</a></div><button class="fc-full-image-close" type="button" aria-label="Close full-size image">Close</button>';
     document.body.appendChild(dialog);
 
     const stage = dialog.querySelector('.fc-full-image-stage');
     const image = dialog.querySelector('img');
     const closeButton = dialog.querySelector('.fc-full-image-close');
+    const cornerClose = dialog.querySelector('.fc-full-image-corner-x');
     const versionLabel = dialog.querySelector('.fc-full-image-version');
     const versionSelect = dialog.querySelector('select');
     const download = dialog.querySelector('.fc-full-image-download');
@@ -133,9 +134,12 @@
         openImage(trigger);
     });
 
-    closeButton.addEventListener('click', function () {
+    function dismissFullImage() {
         dialog.close();
-    });
+    }
+
+    closeButton.addEventListener('click', dismissFullImage);
+    cornerClose.addEventListener('click', dismissFullImage);
 
     dialog.addEventListener('click', function (event) {
         if (event.target === dialog || event.target === stage) dialog.close();
