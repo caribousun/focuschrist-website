@@ -15,6 +15,7 @@
     const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
     const ask = document.createElement('a');
     ask.className = 'fc-button';
+    ask.setAttribute('data-artwork-detail-ask', '');
     ask.textContent = 'Ask About This Artwork';
     ask.hidden = true;
     if (fullImage) fullImage.before(ask);

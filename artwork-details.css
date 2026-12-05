@@ -683,3 +683,130 @@ dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)
         transform: translateY(-2px);
     }
 }
+
+/* Artwork detail dialogs on full-width desktops follow the image and copy,
+   not a fixed-height stage. Stay on the established desktop breakpoint. */
+@media (min-width: 1051px) and (min-height: 701px) {
+    html body dialog:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        :is(.fc-artwork-detail-shell,.fc-missionary-detail-shell)[data-fc-dual-close] {
+        box-sizing: border-box;
+        block-size: auto;
+        min-block-size: 0;
+        grid-template-columns: minmax(0,1.14fr) minmax(0,1fr);
+        grid-template-rows: auto auto;
+        column-gap: clamp(16px,2vw,34px);
+        row-gap: 0;
+        padding: clamp(20px,2vw,32px) clamp(20px,2vw,32px) 0;
+        align-items: center;
+        --fc-viewer-close-row: 2;
+    }
+    html body dialog:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]:has([data-fc-dual-close]) {
+        inline-size: min(1230px,calc(100vw - 48px));
+        block-size: fit-content;
+        max-block-size: calc(100dvh - 48px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+    }
+    html body dialog:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] :is(.fc-artwork-detail-media,.fc-missionary-detail-media) {
+        align-self: center;
+        inline-size: 100%;
+        block-size: auto;
+        min-block-size: 0;
+        max-block-size: none;
+        background: transparent;
+        overflow: visible;
+        place-items: center;
+    }
+    html body dialog:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] :is(.fc-artwork-detail-media,.fc-missionary-detail-media) > img {
+        display: block;
+        inline-size: auto;
+        max-inline-size: 100%;
+        block-size: auto;
+        min-block-size: 0;
+        max-block-size: min(64dvh,640px);
+        margin-inline: auto;
+        object-fit: contain;
+        object-position: center;
+    }
+    html body dialog:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] :is(.fc-artwork-detail-body,.fc-missionary-detail-body) {
+        display: block;
+        align-self: center;
+        box-sizing: border-box;
+        min-block-size: 0;
+        padding: 14px 46px 14px 0;
+        background: none;
+    }
+    html body dialog:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] :is(.fc-artwork-detail-copy,.fc-missionary-detail-copy) {
+        overflow-y: visible;
+        scrollbar-gutter: auto;
+        padding-inline-end: 0;
+    }
+    html body dialog:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] :is(.fc-artwork-detail-actions,.fc-missionary-detail-actions) {
+        margin-block-start: clamp(14px,1.4vw,20px);
+        margin-block-end: 0;
+    }
+    html body dialog:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] > .fc-artwork-viewer-close-row {
+        margin: 0 0 15px;
+        inset-block-end: 12px;
+    }
+    /* Wide artwork reads better across the full dialog than in a tall pane.
+       Show the entire panorama, then group the reflection and actions below. */
+    html body dialog[data-fc-artwork-panorama]:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open] {
+        inline-size: min(1100px,calc(100vw - 48px));
+    }
+    html body dialog[data-fc-artwork-panorama]:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        :is(.fc-artwork-detail-shell,.fc-missionary-detail-shell)[data-fc-dual-close] {
+        grid-template-columns: minmax(0,1fr);
+        grid-template-rows: auto auto auto;
+        --fc-viewer-close-row: 3;
+        padding-block-start: 56px;
+    }
+    html body dialog[data-fc-artwork-panorama]:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] > :is(.fc-artwork-detail-close,.fc-missionary-detail-close) {
+        inset: 6px 32px auto auto;
+    }
+    html body dialog[data-fc-artwork-panorama]:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] :is(.fc-artwork-detail-media,.fc-missionary-detail-media) > img {
+        max-block-size: min(39dvh,420px);
+    }
+    html body dialog[data-fc-artwork-panorama]:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] :is(.fc-artwork-detail-body,.fc-missionary-detail-body) {
+        display: grid;
+        grid-template-columns: minmax(0,1.13fr) minmax(0,1fr);
+        grid-template-rows: auto auto auto;
+        gap: 0 clamp(20px,3vw,46px);
+        padding: clamp(14px,1.7vw,23px) 0 12px;
+    }
+    html body dialog[data-fc-artwork-panorama][open] [data-fc-dual-close]
+        :is(.fc-artwork-detail-body,.fc-missionary-detail-body) > :not(.fc-actions) {
+        grid-column: 1;
+    }
+    html body dialog[data-fc-artwork-panorama]:is(#heroDetailDialog,#artworkDetailDialog,#missionaryDetailDialog,
+        .fc-topic-artwork-detail,.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)[open]
+        [data-fc-dual-close] :is(.fc-artwork-detail-actions,.fc-missionary-detail-actions) {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: start;
+        margin-block-start: 18px;
+    }
+}

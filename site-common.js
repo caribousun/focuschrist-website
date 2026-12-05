@@ -1464,6 +1464,20 @@
         shell.insertBefore(scroll, media);
         scroll.append(media, body);
         shell.append(footer);
+        // A layout hint derived from decoded media only; dialog actions are unchanged.
+        const picture = media.querySelector('img');
+        if (picture) {
+            function syncArtworkShape() {
+                dialog.toggleAttribute('data-fc-artwork-panorama',
+                    picture.complete && picture.naturalHeight > 0 &&
+                    picture.naturalWidth / picture.naturalHeight >= 2.4);
+            }
+            picture.addEventListener('load', syncArtworkShape);
+            picture.addEventListener('error', syncArtworkShape);
+            new MutationObserver(syncArtworkShape).observe(picture,
+                {attributes: true, attributeFilter: ['src', 'srcset', 'sizes']});
+            syncArtworkShape();
+        }
         dialog.addEventListener("close", function () { scroll.scrollTop = 0; });
     }
     function scan() {

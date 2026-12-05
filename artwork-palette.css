@@ -1,65 +1,4 @@
-/* Approved FocusChrist Harbor Rose artwork palette, with coral View.
-   Paint only, except for the Art legacy viewer's additional X. */
-:root {
-    --fc-art-pearl-read: linear-gradient(142deg, #f9e2a2 0%, #f8db8b 52%, #f3cc73 100%);
-    --fc-art-pearl-study: linear-gradient(142deg, #b0c2d6 0%, #86a4c8 52%, #6890be 100%);
-    --fc-art-pearl-ask: linear-gradient(142deg, #a8e6dc 0%, #91e1d6 52%, #34bbba 100%);
-    --fc-art-pearl-view: linear-gradient(142deg, #e9a487 0%, #e38d6a 52%, #e59170 100%);
-    --fc-art-pearl-light: radial-gradient(ellipse 95% 95% at 27% -20%, #fffaf096 0%, #fffaf038 36%, #fffaf000 100%);
-    --fc-art-pearl-rim: linear-gradient(140deg, #fff2dc 0%, #f7cc70 24%, #b87d24 56%, #f0c36a 86%, #f7d77f 100%);
-}
-:is(.fc-artwork-detail-actions,.fc-missionary-detail-actions) > :is(
-    [data-hero-source-link],#artworkDetailSource,#missionaryDetailSource,[data-topic-art-source],[data-image-source],[data-image-basis]),
-#imageModal .fc-art-study-links > [data-art-picture-source] {
-    --fc-art-pearl-surface: var(--fc-art-pearl-read);
-}
-:is(.fc-artwork-detail-actions,.fc-missionary-detail-actions) > :is(
-    [data-hero-study-link],#artworkDetailStudy,[data-artwork-detail-continue],[data-topic-art-continue],
-    [data-image-entry],[data-image-continue],button[data-missionary-detail-close]:not(:last-child)),
-.fc-topic-artwork-detail .fc-artwork-detail-actions > a.fc-button--primary:not([data-topic-art-source]),
-#imageModal :is([data-focuschrist-art-study-button],[data-art-focus-study]),
-#artGalleryDialog #artGalleryFallback {
-    --fc-art-pearl-surface: var(--fc-art-pearl-study);
-}
-:is(.fc-artwork-detail-actions,.fc-missionary-detail-actions) > :is(
-    [data-hero-ask-link],a[href^="ask.html?art="],a[href^="/ask.html?art="]),
-#imageModal .fc-art-study-links > [data-art-ask] {
-    --fc-art-pearl-surface: var(--fc-art-pearl-ask);
-}
-:is(.fc-artwork-detail-actions,.fc-missionary-detail-actions) > [data-full-image-viewer],
-#imageModal #artSaveImage,
-.fc-full-image-viewer .fc-full-image-download {
-    --fc-art-pearl-surface: var(--fc-art-pearl-view);
-}
-/* Specificity deliberately covers the earlier mobile and Continue paint overrides.
-   Action semantics come from existing hooks, not the button's position or wording. */
-body.fc-site.fc-site.fc-site.fc-site.fc-site :is(
-    .fc-artwork-detail-actions,.fc-missionary-detail-actions,.fc-art-study-links,
-    .fc-art-viewer-actions,.fc-gallery-loading,.fc-full-image-tools
-) > :is(a,button):not([hidden]):not(
-    [data-hero-close],[data-artwork-detail-close],
-    button[data-missionary-detail-close]:last-child,[data-gallery-close],.close
-) {
-    background: var(--fc-art-pearl-light) padding-box,
-        var(--fc-art-pearl-surface, var(--fc-art-pearl-study)) padding-box,
-        var(--fc-art-pearl-rim) border-box !important;
-    border-color: transparent !important;
-    color: #000 !important;
-    box-shadow: inset 0 0 0 .4px #fffaf0 !important;
-    text-shadow: none !important;
-    font-family: "Liberation Serif", "Times New Roman", serif !important;
-    font-weight: 700 !important;
-}
-body.fc-site.fc-site.fc-site.fc-site.fc-site :is(
-    .fc-artwork-viewer-close-pill,.fc-full-image-close,
-    #imageModal .fc-art-viewer-actions > .close,#artGalleryDialog [data-gallery-close]
-) {
-    background: #fffaf0 !important;
-    border-color: #f0c36a !important;
-    color: #000 !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-}
+/* Retains the existing Art X; pill paint lives in focuschrist-pills.css. */
 body.fc-site.fc-site.fc-site.fc-site.fc-site #imageModal > .fc-art-gallery-x {
     position: absolute;
     inset: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) auto auto;
@@ -101,13 +40,7 @@ body.fc-site.fc-site.fc-site.fc-site.fc-site #imageModal > .fc-art-gallery-x:is(
     outline-offset: 2px;
 }
 @media (forced-colors: active) {
-    body.fc-site.fc-site.fc-site.fc-site.fc-site :is(
-        .fc-artwork-detail-actions,.fc-missionary-detail-actions,.fc-art-study-links,
-        .fc-art-viewer-actions,.fc-gallery-loading,.fc-full-image-tools
-    ) > :is(a,button):not([hidden]),
-    body.fc-site.fc-site.fc-site.fc-site.fc-site :is(
-        .fc-artwork-viewer-close-pill,.fc-full-image-close,#imageModal > .fc-art-gallery-x
-    ) {
+    body.fc-site.fc-site.fc-site.fc-site.fc-site #imageModal > .fc-art-gallery-x {
         background: ButtonFace !important;
         color: ButtonText !important;
         border-color: ButtonText !important;
