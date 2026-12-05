@@ -771,3 +771,11 @@ body.fc-site .ask-followup-note {
 @media(max-width:700px){
  body.fc-site .ask-emmaus-art.fc-content-artwork > figcaption{position:static;padding:16px 17px;background:#102b36;}
 }
+
+/* Ask topic disclosures use one Fired Enamel surface. */
+
+html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site [data-focuschrist-topic-explorer]:has(> #topic-heading) .ask-topic-card:not(.open) {border-color:transparent!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;}
+html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site [data-focuschrist-topic-explorer]:has(> #topic-heading) .ask-topic-card:not(.open) > .ask-topic-toggle:not(:focus-visible) {outline:1px solid #b79a65!important;outline-offset:-1px!important;}
+html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site [data-focuschrist-topic-explorer]:has(> #topic-heading) .ask-topic-card.open {border-radius:16px!important;}
+html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site:has(#ask-question) [data-focuschrist-topic-explorer]:has(> #topic-heading) .ask-topic-card.open > .ask-topic-toggle[aria-expanded="true"] {border-radius:15px 15px 0 0!important;}
+html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site [data-focuschrist-topic-explorer]:has(> #topic-heading) .ask-topic-card.open > .ask-topic-toggle:focus-visible {outline-offset:-4px!important;}
