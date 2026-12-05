@@ -223,3 +223,26 @@
     outline: 2px solid #f0c36a;
     outline-offset: 3px;
 }
+
+/* Center the close mark geometrically rather than on a font baseline. */
+.fc-full-image-viewer > .fc-full-image-corner-x > span {
+    display: none;
+}
+.fc-full-image-viewer > .fc-full-image-corner-x::before,
+.fc-full-image-viewer > .fc-full-image-corner-x::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    inline-size: 15px;
+    block-size: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    pointer-events: none;
+}
+.fc-full-image-viewer > .fc-full-image-corner-x::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.fc-full-image-viewer > .fc-full-image-corner-x::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
