@@ -680,6 +680,12 @@
             links.appendChild(focus);
         }
 
+        const ask = document.createElement('a');
+        ask.href = askUrl(route);
+        ask.textContent = 'Ask About This Artwork';
+        ask.setAttribute('data-art-ask', 'true');
+        links.appendChild(ask);
+
         drawer.appendChild(links);
     }
 
