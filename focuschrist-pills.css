@@ -23,42 +23,68 @@
     --fcp-pressed-shadow: inset 0 1px 4px #07162161;
     --fcp-face: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
-/* Component semantics, never the translated button label. Set all colors on the
-   same centralized paint rule, without changing headings or ordinary links. */
-:is(.fc-unified-continue,.fc-scroll-cue,.timeline-opening-continue,.fc-covenant-continue,
-    .scrollcue,.fc-gallery-continue,.cta.primary,.cfm-btn--gold,.fc-mobile-scroll-cue,
-    [data-artwork-detail-continue],[data-topic-art-continue],[data-fc-pill-role="progress"]),
-.fc-missionary-detail-actions > button[data-missionary-detail-close]:not(:last-child) {
-    --fcp-surface: var(--fcp-gold);
-    --fcp-label: var(--fcp-gold-ink);
-    --fcp-edge: #e2c477;
-}
-:is([data-hero-source-link][href]:not([href*="/gospel-topics/"][href*="-study-guide"]),
-    #artworkDetailSource,#missionaryDetailSource,[data-topic-art-source],
-    [data-art-picture-source],[data-fc-pill-role="reading"],.fc-inline-scripture,
-    a[href*="/study/scriptures/"],a[href^="#scripture-study"],a[href*="/revelations-in-context/"],
-    a.fc-button[href*="#picture-"],a.fc-button[href*="#study-"],a.fc-button[href*="speeches.byu.edu/talks/"]) {
+/* Fired Enamel functional color registry. All inference selectors are :where()
+   so later roles win regardless of selector shape, text, DOM order, or width.
+   Priority (low -> high): internal study, sources, inquiry, artwork, explicit
+   progression. Component-declared roles take precedence over inferred href
+   roles; the Close paint rule below is final for actual dismissal controls. */
+:where(
+    a:is([href^="https://"],[href^="http://"],[href^="//"]):not(
+        [href^="https://focuschrist.com/"],[href^="http://focuschrist.com/"],
+        [href^="https://www.focuschrist.com/"],[href^="http://www.focuschrist.com/"],
+        [href^="//focuschrist.com/"],[href^="//www.focuschrist.com/"]),
+    [data-hero-source-link][href],#artworkDetailSource,#missionaryDetailSource,
+    [data-topic-art-source],[data-art-picture-source],.fc-inline-scripture,.fc-scripture-source
+) {
     --fcp-surface: var(--fcp-reading);
-    --fcp-label: var(--fcp-ink);
-    --fcp-shadow: none;
     --fcp-edge: #b3a77d;
 }
-:is([data-hero-ask-link],[data-artwork-detail-ask],[data-art-ask],[data-fc-pill-role="ask"],
-    .ask-action,.ask-followup-button,#sendBtn,#historySendBtn,
+:where(
+    [data-hero-study-link],#artworkDetailStudy,[data-art-focus-study],
+    #topicArtworkDetailDialog .fc-artwork-detail-actions
+        > a:first-child:not([data-topic-art-source],[data-full-image-viewer],[data-topic-art-continue]):has(~ [data-full-image-viewer])
+) { --fcp-surface: var(--fcp-standard); }
+:where(
+    [data-hero-ask-link],[data-artwork-detail-ask],[data-art-ask],.ask-action,
+    #sendBtn,.view-btn,.ask-topic-toggle,.ask-followup-button,#historySendBtn,.fc-search-trigger,
     a:is([href="ask.html"],[href$="/ask.html"],[href^="ask.html?"],[href^="ask.html#"],
-         [href*="/ask.html?"],[href*="/ask.html#"])) {
+         [href*="/ask.html?"],[href*="/ask.html#"])
+) {
     --fcp-surface: var(--fcp-ask);
-    --fcp-label: var(--fcp-ink);
-    --fcp-shadow: none;
     --fcp-edge: #b7a877;
 }
-:is(.fc-artwork-detail-actions,.fc-missionary-detail-actions,.fc-full-image-tools)
-    > :is([data-full-image-viewer],#artworkDetailFullImage,#missionaryDetailFullImage),
-:is(#artSaveImage,.fc-art-browse-link,.view-btn,[data-fc-pill-role="view"]) {
+:where(
+    :is(.fc-artwork-detail-actions,.fc-missionary-detail-actions,.fc-full-image-tools)
+        > :is([data-full-image-viewer],#artworkDetailFullImage,#missionaryDetailFullImage,.fc-full-image-download),
+    #artSaveImage,[data-artwork-view],.fc-art-browse-link,
+    a:is([href$=".jpg" i],[href$=".jpeg" i],[href$=".webp" i],[href$=".png" i],[href$=".avif" i]),
+    a:is([href*=".jpg?" i],[href*=".jpeg?" i],[href*=".webp?" i],[href*=".png?" i],[href*=".avif?" i])
+) {
     --fcp-surface: var(--fcp-view);
     --fcp-edge: #b4975e;
     --fcp-label: #e9d4a7;
 }
+:where(
+    .fc-unified-continue,.fc-scroll-cue,.timeline-opening-continue,.fc-covenant-continue,
+    .scrollcue,.fc-gallery-continue,.fc-mobile-scroll-cue,
+    [data-artwork-detail-continue],[data-topic-art-continue],[data-focuschrist-continue],
+    .fc-missionary-detail-actions > button[data-missionary-detail-close]:not(:last-child),
+    a[href="#fc-opening-retained"],.cfm-btn[href="#study-start"],
+    .dc-next > a.fc-button[href^="#"]:not([href="#chapters"]),
+    .atonement-chapter-actions > a.fc-button[href^="#"]:not([href="#atonement-chapters"]),
+    .watch-feature-copy > a.fc-button--primary[href="#book-of-mormon"],
+    a.fc-button--primary[href="#liberty-jail-study"]
+) {
+    --fcp-surface: var(--fcp-gold);
+    --fcp-label: var(--fcp-gold-ink);
+    --fcp-edge: #e2c477;
+}
+/* Stable opt-in for new features when their intent cannot be inferred. */
+[data-fc-pill-role="study"]   { --fcp-surface: var(--fcp-standard); --fcp-label: var(--fcp-ink); --fcp-edge: var(--fcp-rim); }
+[data-fc-pill-role="reading"] { --fcp-surface: var(--fcp-reading); --fcp-label: var(--fcp-ink); --fcp-edge: #b3a77d; }
+[data-fc-pill-role="ask"]     { --fcp-surface: var(--fcp-ask); --fcp-label: var(--fcp-ink); --fcp-edge: #b7a877; }
+[data-fc-pill-role="view"]    { --fcp-surface: var(--fcp-view); --fcp-label: #e9d4a7; --fcp-edge: #b4975e; }
+[data-fc-pill-role="progress"] { --fcp-surface: var(--fcp-gold); --fcp-label: var(--fcp-gold-ink); --fcp-edge: #e2c477; }
 /* Explicitly scoped: icon-only X, arrow controls, map pins, form fields, passive
    badges and the text-only menu are not restyled as pills. */
 html body:is(.fc-site.fc-site.fc-site.fc-site.fc-site, :not(.fc-site))
@@ -67,14 +93,14 @@ html body:is(.fc-site.fc-site.fc-site.fc-site.fc-site, :not(.fc-site))
         .timeline-opening-continue,.fc-covenant-continue,.scrollcue,.fc-gallery-continue,
         .fc-nav-atonement,[data-focuschrist-current-study],.pill,.watch-theme-tab,.watch-back-top,
         .journal-action,.ask-action,.jj-card-action,.fbtn,.hintbtn,.nearbybtn,.backbtn,.mobile-timeline-toggle,
-        .cta,.cfm-btn,.ask-topic-toggle,.ask-followup-button,.fc-art-browse-link,.timeline-return,.watch-short-open,.journal-collection-link,.fc-mobile-scroll-cue,.view-btn,#sendBtn,#clearBtn,[data-artwork-detail-continue],[data-topic-art-continue]),
+        [data-fc-pill-role],.fc-scripture-source,.cta,.cfm-btn,.ask-topic-toggle,.ask-followup-button,.fc-art-browse-link,.timeline-return,.watch-short-open,.journal-collection-link,.fc-mobile-scroll-cue,.view-btn,#sendBtn,#clearBtn,[data-artwork-detail-continue],[data-topic-art-continue]),
     :is(.fc-artwork-detail-actions,.fc-missionary-detail-actions,.fc-art-study-links,
         .fc-art-viewer-actions,.fc-gallery-loading,.fc-full-image-tools,.chips,.mchips,.timeline-event-navigation,.controls-row) > :is(a,button),
     a:is(.fc-history-art-panel figcaption > a),
     .workspace-disclosure > summary,.controls > button.btn,.navGroup > button.navBtn,
     #viewer .cluster-pop .cplist button,.overlap button
 ):not([hidden],.fc-art-gallery-x,[data-hero-close],[data-artwork-detail-close],
-     button[data-missionary-detail-close]:last-child:not([data-fc-dual-close] .fc-missionary-detail-actions > button),[data-gallery-close],.close,.fc-full-image-close) {
+     button[data-missionary-detail-close]:last-child:not([data-fc-dual-close] .fc-missionary-detail-actions > button),[data-gallery-close],.close,.fc-full-image-close,[data-fc-pill-role="close"]) {
     background: var(--fcp-surface,var(--fcp-standard)) padding-box,var(--fcp-keyline) border-box !important;
     color: var(--fcp-label,var(--fcp-ink)) !important;
     border-color: transparent !important;
@@ -90,7 +116,7 @@ html body:is(.fc-site.fc-site.fc-site.fc-site.fc-site, :not(.fc-site))
 :is(.fc-artwork-viewer-close-pill,.fc-full-image-close,
     #imageModal .fc-art-viewer-actions > .close,#artGalleryDialog [data-gallery-close],
     .fc-search-close,button.sheet-close,button.detail-close,button.navClose,
-    button[data-topic-art-close]):not([hidden]) {
+    button[data-topic-art-close],[data-fc-pill-role="close"]):not([hidden]) {
     background: transparent !important;
     color: #fff4dc !important;
     border-color: #b29c73 !important;
@@ -104,7 +130,7 @@ html body:is(.fc-site.fc-site.fc-site.fc-site.fc-site,:not(.fc-site))
     .watch-theme-tab,.watch-back-top,.journal-action,.ask-action,.jj-card-action,.fbtn,.hintbtn,.nearbybtn,
     .backbtn,.mobile-timeline-toggle,.fc-artwork-viewer-close-pill,.fc-full-image-close,.fc-search-close,
     .close,.sheet-close,.detail-close,.navClose,[data-gallery-close],[data-topic-art-close],
-    .cta,.cfm-btn,.ask-topic-toggle,.ask-followup-button,.fc-art-browse-link,.timeline-return,.watch-short-open,.journal-collection-link,.fc-mobile-scroll-cue,.view-btn,#sendBtn,#clearBtn,[data-artwork-detail-continue],[data-topic-art-continue],
+    [data-fc-pill-role],.fc-scripture-source,.cta,.cfm-btn,.ask-topic-toggle,.ask-followup-button,.fc-art-browse-link,.timeline-return,.watch-short-open,.journal-collection-link,.fc-mobile-scroll-cue,.view-btn,#sendBtn,#clearBtn,[data-artwork-detail-continue],[data-topic-art-continue],
     :is(.fc-artwork-detail-actions,.fc-missionary-detail-actions,.fc-art-study-links,.fc-art-viewer-actions,
         .fc-gallery-loading,.fc-full-image-tools,.chips,.mchips,.timeline-event-navigation,.controls-row) > :is(a,button),
     a:is(.fc-history-art-panel figcaption > a),
@@ -119,7 +145,7 @@ html body:is(.fc-site.fc-site.fc-site.fc-site.fc-site,:not(.fc-site))
     .watch-theme-tab,.watch-back-top,.journal-action,.ask-action,.jj-card-action,.fbtn,.hintbtn,.nearbybtn,
     .backbtn,.mobile-timeline-toggle,.fc-artwork-viewer-close-pill,.fc-full-image-close,.fc-search-close,
     .close,.sheet-close,.detail-close,.navClose,[data-gallery-close],[data-topic-art-close],
-    .cta,.cfm-btn,.ask-topic-toggle,.ask-followup-button,.fc-art-browse-link,.timeline-return,.watch-short-open,.journal-collection-link,.fc-mobile-scroll-cue,.view-btn,#sendBtn,#clearBtn,[data-artwork-detail-continue],[data-topic-art-continue],
+    [data-fc-pill-role],.fc-scripture-source,.cta,.cfm-btn,.ask-topic-toggle,.ask-followup-button,.fc-art-browse-link,.timeline-return,.watch-short-open,.journal-collection-link,.fc-mobile-scroll-cue,.view-btn,#sendBtn,#clearBtn,[data-artwork-detail-continue],[data-topic-art-continue],
     :is(.fc-artwork-detail-actions,.fc-missionary-detail-actions,.fc-art-study-links,.fc-art-viewer-actions,
         .fc-gallery-loading,.fc-full-image-tools,.chips,.mchips,.timeline-event-navigation,.controls-row) > :is(a,button),
     a:is(.fc-history-art-panel figcaption > a),
@@ -134,7 +160,7 @@ html body:is(.fc-site.fc-site.fc-site.fc-site.fc-site,:not(.fc-site))
     .watch-theme-tab,.watch-back-top,.journal-action,.ask-action,.jj-card-action,.fbtn,.hintbtn,.nearbybtn,
     .backbtn,.mobile-timeline-toggle,.fc-artwork-viewer-close-pill,.fc-full-image-close,.fc-search-close,
     .close,.sheet-close,.detail-close,.navClose,[data-gallery-close],[data-topic-art-close],
-    .cta,.cfm-btn,.ask-topic-toggle,.ask-followup-button,.fc-art-browse-link,.timeline-return,.watch-short-open,.journal-collection-link,.fc-mobile-scroll-cue,.view-btn,#sendBtn,#clearBtn,[data-artwork-detail-continue],[data-topic-art-continue],
+    [data-fc-pill-role],.fc-scripture-source,.cta,.cfm-btn,.ask-topic-toggle,.ask-followup-button,.fc-art-browse-link,.timeline-return,.watch-short-open,.journal-collection-link,.fc-mobile-scroll-cue,.view-btn,#sendBtn,#clearBtn,[data-artwork-detail-continue],[data-topic-art-continue],
     :is(.fc-artwork-detail-actions,.fc-missionary-detail-actions,.fc-art-study-links,.fc-art-viewer-actions,
         .fc-gallery-loading,.fc-full-image-tools,.chips,.mchips,.timeline-event-navigation,.controls-row) > :is(a,button),
     a:is(.fc-history-art-panel figcaption > a),

@@ -88,7 +88,7 @@
     dialog.id = 'fc-scripture-reader';
     dialog.className = 'fc-scripture-reader';
     dialog.setAttribute('aria-labelledby', 'fc-scripture-title');
-    dialog.innerHTML = '<div class="fc-scripture-shell"><header class="fc-scripture-header"><div><p class="fc-scripture-eyebrow">Scripture study</p><h2 id="fc-scripture-title">Scripture</h2><p class="fc-scripture-context"></p></div><button type="button" class="fc-scripture-x" aria-label="Close scripture" autofocus>×</button></header><div class="fc-scripture-body" tabindex="0" aria-label="Scripture passage"><p class="fc-scripture-status" role="status" aria-live="polite"></p><div class="fc-scripture-verses"></div></div><footer class="fc-scripture-footer"><a class="fc-scripture-source" data-scripture-source href="https://www.churchofjesuschrist.org/study/scriptures?lang=eng" target="_blank" rel="noopener noreferrer">Go to source <span aria-hidden="true">↗</span><span class="fc-scripture-sr"> (opens in a new tab)</span></a><button type="button" class="fc-scripture-close">Close</button></footer></div>';
+    dialog.innerHTML = '<div class="fc-scripture-shell"><header class="fc-scripture-header"><div><p class="fc-scripture-eyebrow">Scripture study</p><h2 id="fc-scripture-title">Scripture</h2><p class="fc-scripture-context"></p></div><button type="button" class="fc-scripture-x" aria-label="Close scripture" autofocus>×</button></header><div class="fc-scripture-body" tabindex="0" aria-label="Scripture passage"><p class="fc-scripture-status" role="status" aria-live="polite"></p><div class="fc-scripture-verses"></div></div><footer class="fc-scripture-footer"><a class="fc-scripture-source" data-scripture-source href="https://www.churchofjesuschrist.org/study/scriptures?lang=eng" target="_blank" rel="noopener noreferrer">Go to source <span aria-hidden="true">↗</span><span class="fc-scripture-sr"> (opens in a new tab)</span></a><button type="button" class="fc-scripture-close" data-fc-pill-role="close">Close</button></footer></div>';
     document.body.appendChild(dialog);
     const title = dialog.querySelector('#fc-scripture-title');
     const context = dialog.querySelector('.fc-scripture-context');
@@ -99,7 +99,7 @@
     const close = dialog.querySelector('.fc-scripture-x');
     const footerClose = dialog.querySelector('.fc-scripture-close');
     const retry = document.createElement('button');
-    retry.type = 'button'; retry.className = 'fc-scripture-close'; retry.textContent = 'Try again'; retry.hidden = true;
+    retry.type = 'button'; retry.className = 'fc-scripture-close'; retry.dataset.fcPillRole = 'ask'; retry.textContent = 'Try again'; retry.hidden = true;
     dialog.querySelector('.fc-scripture-footer').insertBefore(retry, footerClose);
     const cache = new Map();
     let generation = 0, returnFocus = null, previouslyLocked = false, activeRef = null;
