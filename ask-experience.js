@@ -288,7 +288,7 @@
         const header = document.querySelector('.nav[data-focuschrist-header="standard"]');
         if (!header) return 20;
         const style = window.getComputedStyle(header);
-        if (style.position !== 'fixed') return 20;
+        if (style.position !== 'fixed' && style.position !== 'sticky') return 20;
         return Math.ceil(header.getBoundingClientRect().bottom) + 24;
     }
 
