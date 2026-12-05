@@ -34,6 +34,46 @@
     let returnFocus = null;
     let versions = [];
     let currentTitle = 'Artwork';
+    let artworkOffset = 0;
+
+    function clearCornerClearance() {
+        artworkOffset = 0;
+        dialog.classList.remove('fc-full-image-clearance-scroll');
+        dialog.style.removeProperty('--fc-full-image-art-offset');
+        dialog.style.removeProperty('--fc-full-image-tools-offset');
+    }
+
+    function keepCornerClear() {
+        if (!dialog.open || !image.complete || !image.naturalWidth) return;
+        const gap = 12;
+        const stageBounds = stage.getBoundingClientRect();
+        const imageBounds = image.getBoundingClientRect();
+        const buttonBounds = cornerClose.getBoundingClientRect();
+        const nativeTop = imageBounds.top - stageBounds.top - artworkOffset;
+        const edge = window.getComputedStyle(cornerClose).top;
+        const cornerBottom = (parseFloat(edge) || 16) + buttonBounds.height;
+        artworkOffset = imageBounds.right + gap <= buttonBounds.left
+            ? 0
+            : Math.max(0, Math.ceil(cornerBottom + gap - nativeTop));
+        const toolsOffset = artworkOffset
+            ? Math.max(0, Math.ceil(nativeTop + imageBounds.height + artworkOffset + gap - stageBounds.height))
+            : 0;
+        dialog.style.setProperty('--fc-full-image-art-offset', artworkOffset + 'px');
+        dialog.style.setProperty('--fc-full-image-tools-offset', toolsOffset + 'px');
+        dialog.classList.toggle('fc-full-image-clearance-scroll', toolsOffset > 0);
+        if (toolsOffset && !dialog.scrollTop && document.activeElement === closeButton
+            && closeButton.getBoundingClientRect().bottom > dialog.getBoundingClientRect().bottom) {
+            cornerClose.focus({ preventScroll: true });
+        }
+    }
+
+    image.addEventListener('load', keepCornerClear);
+    window.addEventListener('resize', keepCornerClear, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+        const clearanceObserver = new ResizeObserver(keepCornerClear);
+        clearanceObserver.observe(stage);
+        clearanceObserver.observe(image);
+    }
 
     function localImage(value) {
         try {
@@ -115,6 +155,7 @@
 
     function openImage(trigger) {
         if (!image || !closeButton || !trigger.href) return;
+        clearCornerClearance();
         returnFocus = trigger;
         imageVersions(trigger);
         currentTitle = imageTitle(trigger);
@@ -123,7 +164,9 @@
         document.body.classList.add('fc-full-image-open');
         dialog.showModal();
         dialog.scrollTop = 0;
-        closeButton.focus({ preventScroll: true });
+        keepCornerClear();
+        (dialog.classList.contains('fc-full-image-clearance-scroll') ? cornerClose : closeButton)
+            .focus({ preventScroll: true });
     }
 
     document.addEventListener('click', function (event) {
@@ -153,6 +196,7 @@
         // Ignore a queued close from an earlier opening of this shared viewer.
         if (dialog.open) return;
         document.body.classList.remove('fc-full-image-open');
+        clearCornerClearance();
         image.removeAttribute('src');
         image.alt = '';
         versions = [];

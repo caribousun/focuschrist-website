@@ -246,3 +246,33 @@
 .fc-full-image-viewer > .fc-full-image-corner-x::after {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
+
+/* Give the fixed X a clear gutter without reducing the artwork's fit box. */
+.fc-full-image-viewer > .fc-full-image-stage > img {
+    position: relative;
+    inset-block-start: var(--fc-full-image-art-offset, 0px);
+}
+.fc-full-image-viewer.fc-full-image-clearance-scroll {
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.fc-full-image-viewer.fc-full-image-clearance-scroll > .fc-full-image-corner-x {
+    position: absolute;
+}
+.fc-full-image-viewer.fc-full-image-clearance-scroll > .fc-full-image-tools {
+    position: relative;
+    inset-block-start: var(--fc-full-image-tools-offset, 0px);
+}
+.fc-full-image-viewer.fc-full-image-clearance-scroll > .fc-full-image-close {
+    inset-block-start: var(--fc-full-image-tools-offset, 0px);
+}
+/* Preserve a bottom gutter when a very short viewport must scroll. */
+.fc-full-image-viewer.fc-full-image-clearance-scroll::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: calc(100% + var(--fc-full-image-tools-offset, 0px) - 1px);
+    inline-size: 1px;
+    block-size: 1px;
+    pointer-events: none;
+}
