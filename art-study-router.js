@@ -501,20 +501,23 @@
 
     const SCENE_HINTS = [
         { match: ['Divine Push'], query: 'Jesus Christ guidance discipleship trust God' },
-        { match: ['Forever Friends', 'Forever', 'Posterity'], query: 'eternal families Jesus Christ resurrection family relationships' },
+        { match: ['Forever Friends'], query: 'Jesus Christ friendship friends John 15 love one another' },
+        { match: ['Forever', 'Posterity'], query: 'eternal families Jesus Christ resurrection family relationships' },
         { match: ['Jesus and Mary His Mom'], query: 'Mary mother of Jesus Christ New Testament' },
         { match: ['Jesus Baptized'], query: 'baptism of Jesus Christ Matthew 3' },
         { match: ['Jesus Boat'], query: 'Jesus Christ calms the storm Mark 4 faith' },
         { match: ['Jesus Feeding People'], query: 'Jesus Christ feeding five thousand John 6' },
         { match: ['Jesus Feeding the Fish'], query: "Jesus Christ kindness caring for God's creations" },
-        { match: ['Jesus Fun', 'Little Friends'], query: 'Jesus Christ joy children discipleship' },
+        { match: ['Jesus Fun'], query: 'Jesus Christ joy abide in my love John 15' },
+        { match: ['Little Friends'], query: 'Jesus Christ joy children discipleship' },
         { match: ['Jesus in Africa'], query: 'Jesus Christ all nations children of God' },
         { match: ['Jesus Leper', 'Now I See'], query: 'Jesus Christ healing miracles faith New Testament' },
-        { match: ['Jesus Seven Times Seven', 'Let It Go'], query: 'Jesus Christ forgiveness seventy times seven Matthew 18' },
+        { match: ['Jesus Seven Times Seven'], query: 'Jesus Christ forgiveness seventy times seven Matthew 18' },
+        { match: ['Let It Go'], query: 'Jesus Christ come unto me heavy laden burdens rest Matthew 11' },
         { match: ['Palms'], query: 'Jesus Christ Isaiah 49:16 remembered not forgotten' },
         { match: ['Jesus Walking Jerusalem'], query: 'Jesus Christ ministry Jerusalem disciples' },
         { match: ['Jesus with Apostles Sunflowers'], query: 'Jesus Christ Apostles disciples teachings' },
-        { match: ['Never Alone'], query: 'Jesus Christ comfort never alone Holy Ghost' },
+        { match: ['Never Alone'], query: 'Jesus Christ succor his people pains sicknesses Alma 7' },
         { match: ['Widows Mite'], query: "widow's mite Jesus Christ Mark 12 sacrifice" },
         { match: ['The Garden', 'There Is a Green Hill Far Away'], query: 'Jesus Christ Gethsemane Crucifixion Atonement Resurrection' },
         { match: ["The Savior's Invitation"], query: 'Jesus Christ invitation come unto me discipleship' },
@@ -527,7 +530,7 @@
         { match: ['There Is a Greater Victory Ahead'], query: 'Jesus Christ victory hope adversity faith' },
         { match: ['His Strength and Redeeming Power'], query: 'Jesus Christ redeeming power strength Atonement' },
         { match: ['God Will Feel After You'], query: 'God feel after you Joseph Smith seek God revelation' },
-        { match: ['Tranquil Morning'], query: 'Jesus Christ peace prayer stillness morning devotion' }
+        { match: ['Tranquil Morning'], query: 'Jesus Christ Father care birds lilies Matthew 6 gratitude' }
     ];
 
     function captionForItem(item) {
