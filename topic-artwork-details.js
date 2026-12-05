@@ -451,7 +451,33 @@
 
             actions.replaceChildren();
 
-            if (record.study) pill(record.studyLabel, record.study, true);
+            if (record.study) {
+
+                const studyLink = pill(record.studyLabel, record.study, true);
+
+                studyLink.addEventListener('click', function (event) {
+
+                    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+                    const destination = new URL(studyLink.href);
+
+                    if (destination.origin !== location.origin || destination.pathname !== location.pathname ||
+                        destination.search !== location.search || !destination.hash || !dialog.open) return;
+
+                    const target = document.getElementById(destination.hash.slice(1));
+
+                    if (!target) return;
+
+                    // Keep native fragment history and use the existing after-close alignment.
+
+                    continueTarget = target.matches('h1,h2,h3,h4,h5,h6') ? target :
+                        (target.querySelector('h1,h2,h3,h4,h5,h6') || target);
+
+                    dialog.close();
+
+                });
+
+            }
 
             record.sources.forEach(function (source, index) {
 
