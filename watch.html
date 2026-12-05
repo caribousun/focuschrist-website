@@ -57,6 +57,42 @@
   html[data-fc-mobile-opening-art="ready"] body.fc-site.fc-site .fc-visual-hero.fc-visual-hero--watch.fc-visual-hero--watch.fc-visual-hero--watch::before {background-image:url("/assets/heroes/mobile-scene/watch-20260920.webp") !important}
 }
 </style>
+<style id="watch-featured-media-blend">
+/* Use the artwork's native width-to-height ratio and blend into the card surface. */
+@media (max-width: 600px) {
+    .watch-featured-media {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0;
+        background: #102f3b;
+        isolation: isolate;
+    }
+    .watch-featured-media::before {
+        content: "";
+        grid-area: 1 / 1;
+        aspect-ratio: 2171 / 724;
+        align-self: start;
+        background:
+            linear-gradient(180deg, transparent 44%, rgba(16, 47, 59, 0.42) 73%, #102f3b 100%),
+            url('assets/heroes/watch.webp?v=20260906-approved') center / 100% auto no-repeat;
+        pointer-events: none;
+    }
+    .watch-featured-media::after { background: none; }
+    .watch-featured-media .watch-play {
+        grid-area: 1 / 1;
+        place-self: center;
+        position: relative;
+        inset: auto;
+        transform: none;
+        width: clamp(44px, 14vw, 64px);
+        height: clamp(44px, 14vw, 64px);
+    }
+    .watch-featured-media .watch-media-copy {
+        grid-area: 2 / 1;
+        margin: 12px 18px 20px;
+    }
+}
+</style>
 </head>
 <body class="fc-main-opening fc-site fc-watch-shorts">
 <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation"><a href="index.html" class="nav-logo">focusChrist</a><div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="index.html">Home</a><a href="ask.html">Ask (Chat)</a><a href="answers.html">Answers Library</a><a href="art.html">Art</a><a href="missionary.html" data-focuschrist-primary-missionary="true">Mission</a></span><a class="fc-nav-atonement" href="atonement.html" aria-label="Christ’s Atonement">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a href="church-history.html" data-focuschrist-primary-history="true">History</a><a href="pioneers.html">Pioneers</a><a href="watch.html" data-focuschrist-primary-watch="true" class="active" aria-current="page">Watch</a><a href="timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="about.html">About</a></span></div><div class="hamburger-wrap"><a class="fc-search-trigger" data-site-search-trigger href="search.html" aria-label="Search focusChrist"><span class="fc-search-icon" aria-hidden="true"></span><span class="fc-search-trigger-label">Search</span></a><span class="hamburger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="hamburgerMenu"></span><div class="hamburger-menu" id="hamburgerMenu"><a href="index.html">Home</a><a href="ask.html">Ask (Chat)</a><a href="answers.html">Answers Library</a><a href="art.html">Art</a><a href="church-history.html" data-focuschrist-primary-history="true">History</a><a href="pioneers.html">Pioneers</a><a href="watch.html" data-focuschrist-primary-watch="true" class="active" aria-current="page">Watch</a><a href="timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="about.html">About</a><hr><a href="https://www.churchofjesuschrist.org/?lang=eng" target="_blank" rel="noopener noreferrer">Church Website</a><a href="https://www.churchofjesuschrist.org/study?lang=eng&amp;platform=web" target="_blank" rel="noopener noreferrer">Gospel Library</a><a href="https://www.churchofjesuschrist.org/learn/come-follow-me?lang=eng" target="_blank" rel="noopener noreferrer">Come Follow Me</a><a href="https://www.churchofjesuschrist.org/temples?lang=eng" target="_blank" rel="noopener noreferrer">Temples</a><a href="https://www.churchofjesuschrist.org/welcome/our-history?lang=eng" target="_blank" rel="noopener noreferrer">Church History</a><a href="https://scriptures.byu.edu/" target="_blank" rel="noopener noreferrer">Citation Index</a><a href="https://www.churchofjesuschrist.org/tools?lang=eng&amp;activeTab=all" target="_blank" rel="noopener noreferrer">All Resources</a><hr><div class="menu-label">YouTube</div><a href="https://www.youtube.com/@theRisen636" target="_blank" rel="noopener noreferrer">@theRisen636</a></div></div></nav>
