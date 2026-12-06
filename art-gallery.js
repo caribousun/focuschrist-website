@@ -78,6 +78,8 @@
         count.textContent = 'Opening ' + art.title + '…';
         const share = new URL(location.href);
         share.searchParams.set('picture', art.id);
+        if (page > 1) share.searchParams.set('gallery-page', String(page));
+        else share.searchParams.delete('gallery-page');
         history.replaceState(null, '', share);
         url.searchParams.set('gallery-embed', '1');
         frame.src = url.href;
