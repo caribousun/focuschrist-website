@@ -76,6 +76,18 @@
     heading.focus({preventScroll:true});
     return true;
   }
+  // Preserve old story bookmarks and the non-script reading fallback.
+  const archive = document.querySelector('.fc-sacred-retellings');
+  function openBookmarkedStory() {
+    const id = location.hash.slice(1);
+    if (!/^story-[a-z]+-\d+$/.test(id)) return;
+    const opener = document.getElementById(id.replace(/^story-/, 'sacred-'))?.querySelector('a');
+    const fallback = document.querySelector('a[href="#sacred-collection"]');
+    if (!reader.open) show(id, opener?.getClientRects().length ? opener : fallback);
+  }
+  if (archive) archive.hidden = true;
+  window.addEventListener('hashchange', openBookmarkedStory);
+  window.addEventListener('pageshow', openBookmarkedStory);
   window.addEventListener('click', event => {
     if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     const link=event.target.closest('a[href]');if(!link)return;
