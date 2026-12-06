@@ -57,3 +57,14 @@
         scroll-margin-block-start: max(78px, var(--fc-anchor-offset, 78px));
     }
 }
+
+.fc-sacred-retellings {max-width:66ch;margin:clamp(2rem,5vw,4rem) auto 0;}
+.fc-sacred-retellings > h2 {text-align:center;color:#f6e6c6;}
+.fc-sacred-retelling {padding-block:clamp(1rem,3vw,1.7rem);border-top:1px solid #806137;}
+.fc-sacred-retelling h3 {color:#f6e7cb;scroll-margin-block-start:max(86px,var(--fc-anchor-offset,86px));overflow-wrap:anywhere;}
+.fc-sacred-retelling p {line-height:1.7;overflow-wrap:anywhere;}
+.fc-sacred-retelling-source {display:flex;flex-wrap:wrap;gap:.6rem}
+/* Keep the new reading action's hit area stable at the bottom edge on narrow pointer devices. */
+@media(max-width:820px) {
+    #topicArtworkDetailDialog .fc-artwork-detail-actions > a[href^="/art-study/sacred-stories.html#story-"]:hover {transform:none;}
+}

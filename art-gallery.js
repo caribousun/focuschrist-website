@@ -223,7 +223,7 @@
             return response.json();
         });
     }
-    const stories = loadCatalog('sacred-stories-gallery.json?v=20261206-1').catch(() => null);
+    const stories = loadCatalog('sacred-stories-gallery.json?v=20261206-24').catch(() => null);
     Promise.all([loadCatalog('art-gallery.json?v=20261202-doctrine-art'), stories]).then(([catalog, storyCatalog]) => {
         if (!storyCatalog && entry.get('collection') === 'sacred-stories') throw new Error('Sacred Stories unavailable');
         artworks = [...catalog.artworks, ...(storyCatalog?.artworks || [])];
