@@ -64,3 +64,92 @@
 }
 .fc-story-reader .fc-story-reader__x::before {transform:translate(-50%,-50%) rotate(45deg)}
 .fc-story-reader .fc-story-reader__x::after {transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* Private preview: an illustrated spread on the shared artwork-viewer cover. */
+.fc-story-reader,.fc-story-reader[data-theme] {
+ --sr-light:#f1e7ce;--sr-accent:#dfbc7c;--sr-muted:#deceb2;
+ background:#102832;border-color:#a38357;
+}
+.fc-story-reader__frame {
+ box-sizing:border-box;
+ background:linear-gradient(168deg,#183c31 0%,#14303a 55%,#102636 100%);
+ padding:clamp(1rem,2.5vw,2rem);
+}
+.fc-story-reader__head {margin:0 0 1rem;padding-inline-end:3.5rem}
+.fc-story-reader__head h2 {font-size:clamp(1.9rem,4.4vw,2.8rem)}
+.fc-story-reader__grid {
+ position:relative;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.09fr);
+ gap:0;align-items:stretch;
+ border:1px solid #a38357;border-radius:11px;
+ background:#102832;
+ scrollbar-width:thin;scrollbar-color:#ad8a55 #102832;
+ scrollbar-gutter:stable;padding:0;
+}
+.fc-story-reader__art {
+ display:flex;flex-direction:column;justify-content:center;
+ padding:clamp(1rem,2.6vw,2.1rem);
+ background:radial-gradient(ellipse at 40% 36%,#173946,#102832 78%);
+ position:relative;
+}
+.fc-story-reader__art::before{
+ content:"";position:absolute;inset:.6rem;border:1px solid #a383574a;
+ border-radius:6px;pointer-events:none;
+}
+.fc-story-reader__art img {border-radius:4px;box-shadow:0 8px 22px #0710138c}
+.fc-story-reader__art figcaption {text-align:center;padding-top:.9rem}
+.fc-story-reader__words {
+ box-sizing:border-box;max-inline-size:none;
+ padding:clamp(1.25rem,3.2vw,2.5rem) clamp(1.25rem,3vw,2.45rem);
+ color:#102832;
+ background:linear-gradient(90deg,#b79a68 0,#d8c09a 8px,#f1e7ce 24px,#f6e7cb 100%);
+ border-inline-start:1px solid #a38357;
+ font:400 clamp(1.04rem,1.4vw,1.15rem)/1.57 Georgia,serif;
+}
+.fc-story-reader__words p {color:inherit;margin:0 0 .88rem}
+.fc-story-reader__words p:first-child{color:inherit}
+.fc-story-reader__words [data-reader-body]>p:first-child::first-letter {
+ font-size:2.02em;line-height:.72;color:#183c31;
+}
+.fc-story-reader__actions {
+ margin-top:1rem;padding-top:.9rem;border-color:#a383577f;
+ font-family:system-ui,sans-serif;
+}
+.fc-story-reader__foot {padding-top:.65rem;margin-top:.7rem;border-color:#a3835766}
+@media(max-width:720px){
+ .fc-story-reader__frame {padding:1rem .85rem .75rem}
+ .fc-story-reader__grid {grid-template-columns:minmax(0,1fr);align-items:start}
+ .fc-story-reader__art {padding:.8rem}
+ .fc-story-reader__art img {width:min(100%,19rem);margin:auto}
+ .fc-story-reader__words {
+  border-inline-start:0;border-block-start:1px solid #a38357;
+  background:#f1e7ce;
+  padding:1.2rem 1.05rem;
+ }
+}
+
+/* Optional desktop art refinement. The reading page and mobile layout are unchanged. */
+@media(min-width:721px){
+ .fc-story-reader__art {padding-inline:clamp(.95rem,1.45vw,1.15rem)}
+}
+
+/* Small printer's ornaments, on the illustrated leaf only. */
+@media(min-width:721px){
+ .fc-story-reader__art::after {
+  --ornament:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20' viewBox='0 0 160 20'%3E%3Cg fill='none' stroke='%23c8a570' stroke-width='1'%3E%3Cpath d='M6 10h56m36 0h56M65 10q8 0 15-6 7 6 15 6-8 0-15 6-7-6-15-6Z'/%3E%3C/g%3E%3Cg fill='%23c8a570'%3E%3Ccircle cx='4' cy='10' r='1.6'/%3E%3Ccircle cx='156' cy='10' r='1.6'/%3E%3Cpath d='m80 7 3 3-3 3-3-3Z'/%3E%3C/g%3E%3C/svg%3E");
+  content:"";position:absolute;inset:1.7rem 1rem;
+  background:var(--ornament) center top / min(34%,10rem) auto no-repeat,
+             var(--ornament) center bottom / min(30%,9rem) auto no-repeat;
+  opacity:.78;pointer-events:none;
+ }
+}
+
+/* Give the illustrated leaf the extra desktop width, not the reading leaf. */
+@media(min-width:721px){
+ .fc-story-reader__grid {grid-template-columns:minmax(0,1.15fr) minmax(0,1.09fr)}
+}
+/* Keep the full art at narrow phone widths without changing the paper gutter. */
+@media(max-width:400px){
+ .fc-story-reader__grid {scrollbar-gutter:auto;scrollbar-width:none}
+ .fc-story-reader__art {padding-inline:.25rem}
+}
