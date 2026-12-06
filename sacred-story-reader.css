@@ -180,3 +180,16 @@
  .fc-story-reader__art::after {inset:1.15rem 1rem}
  .fc-story-reader__grid {min-block-size:min(25rem,52dvh)}
 }
+
+/* Tall portrait phones: the illustrated leaf stays above the scrolling text. */
+@media (max-width:720px) and (min-height:740px) and (orientation:portrait) {
+ .fc-story-reader__grid {
+  grid-template-rows:auto minmax(0,1fr);
+  min-block-size:0;overflow:hidden;scrollbar-gutter:auto;
+ }
+ .fc-story-reader__words {
+  align-self:stretch;
+  min-block-size:0;overflow:auto;overscroll-behavior:contain;
+ }
+ .fc-story-reader__words:focus-visible {outline:2px solid #826136;outline-offset:-3px}
+}

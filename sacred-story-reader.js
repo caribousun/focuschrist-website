@@ -10,8 +10,9 @@
   const heading = reader.querySelector('h2');
   const readingPage = reader.querySelector('.fc-story-reader__words');
   const desktopReader = window.matchMedia('(min-width: 721px)');
+  const tallPhoneReader = window.matchMedia('(max-width:720px) and (min-height:740px) and (orientation:portrait)');
   function syncReadingFocus() {
-    if (desktopReader.matches) {
+    if (desktopReader.matches || tallPhoneReader.matches) {
       readingPage.setAttribute('tabindex','0');
       readingPage.setAttribute('role','region');
     } else {
@@ -20,6 +21,7 @@
     }
   }
   desktopReader.addEventListener('change',syncReadingFocus);
+  tallPhoneReader.addEventListener('change',syncReadingFocus);
   syncReadingFocus();
   let previous;
   reader.querySelectorAll('[data-reader-close]').forEach(b=>b.addEventListener('click',()=>reader.close()));
