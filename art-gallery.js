@@ -16,7 +16,9 @@
     const pagerButtons = [...document.querySelectorAll('[data-gallery-direction]')];
     const positions = [...document.querySelectorAll('[data-gallery-position]')];
     const searchIndex = new Map();
-    const initialPage = Number(new URLSearchParams(location.search).get('gallery-page'));
+    const entry = new URLSearchParams(location.search);
+    const initialPage = Number(entry.get('gallery-page'));
+    const storiesLabel = 'Sacred Stories';
     let page = Number.isSafeInteger(initialPage) && initialPage > 0 ? initialPage : 1;
     let lastKey = null;
     // Keep previously shared picture links after reviewed image replacements.
@@ -128,7 +130,10 @@
     }
     function changedFilter() {
         page = 1;
-        const url = new URL(location.href);url.searchParams.delete('gallery-page');history.replaceState(null,'',url);
+        const url = new URL(location.href); url.searchParams.delete('gallery-page');
+        if (category.value === storiesLabel) url.searchParams.set('collection', 'sacred-stories');
+        else url.searchParams.delete('collection');
+        history.replaceState(null, '', url);
         render();
     }
     pagerButtons.forEach(b => b.addEventListener('click', () => changePage(page + Number(b.dataset.galleryDirection))));
@@ -178,6 +183,7 @@
     function createCard(art) {
         const card = document.createElement('article');
         card.className = 'fc-gallery-card'; card.dataset.galleryCard = art.id;
+        if (art.collection === 'sacred-stories') card.dataset.sacredStories = '';
         const link = document.createElement('a');
         link.className = 'fc-gallery-picture'; link.href = originalURL(art.occurrences[0]);
         link.setAttribute('aria-label', 'Explore artwork: ' + art.title);
@@ -195,7 +201,8 @@
             event.preventDefault(); open(art, link);
         });
         const heading = document.createElement('h3'); heading.textContent = art.title;
-        const origin = document.createElement('p'); origin.textContent = art.occurrences[0].pageTitle;
+        const origin = document.createElement('p');
+        origin.textContent = art.collection === 'sacred-stories' ? art.collectionLabel + ' · ' + art.theme : art.occurrences[0].pageTitle;
         card.append(link, heading, origin);
         if (art.occurrences.length > 1) {
             const details = document.createElement('details');
@@ -210,21 +217,29 @@
         }
         return card;
     }
-    fetch('art-gallery.json?v=20261202-doctrine-art').then(response => {
-        if (!response.ok) throw new Error('Gallery unavailable');
-        return response.json();
-    }).then(catalog => {
-        artworks = catalog.artworks;
+    function loadCatalog(url) {
+        return fetch(url).then(response => {
+            if (!response.ok) throw new Error('Gallery unavailable');
+            return response.json();
+        });
+    }
+    const stories = loadCatalog('sacred-stories-gallery.json?v=20261206-1').catch(() => null);
+    Promise.all([loadCatalog('art-gallery.json?v=20261202-doctrine-art'), stories]).then(([catalog, storyCatalog]) => {
+        if (!storyCatalog && entry.get('collection') === 'sacred-stories') throw new Error('Sacred Stories unavailable');
+        artworks = [...catalog.artworks, ...(storyCatalog?.artworks || [])];
         [...new Set(artworks.flatMap(art => art.categories))].sort().forEach(label => {
             const option = document.createElement('option'); option.value = label; option.textContent = label; category.appendChild(option);
         });
-        artworks.forEach(art => searchIndex.set(art.id, clean([art.title, art.alt, ...art.categories, ...art.occurrences.map(source => source.pageTitle)].join(' '))));
+        if (storyCatalog && entry.get('collection') === 'sacred-stories') category.value = storiesLabel;
+        artworks.forEach(art => searchIndex.set(art.id, clean([art.title, art.alt, art.searchTerms || '', ...art.categories, ...art.occurrences.map(source => source.pageTitle)].join(' '))));
         render();
         const requested = new URLSearchParams(location.search).get('picture');
         if (requested) {
             const art = artworks.find(item => item.id === (pictureAliases.get(requested) || requested));
             if (art) {
-                page = Math.floor(artworks.indexOf(art) / pageSize) + 1;
+                if (art.collection === 'sacred-stories') category.value = storiesLabel;
+                else if (!matches().includes(art)) category.value = '';
+                page = Math.floor(matches().indexOf(art) / pageSize) + 1;
                 render();
                 open(art, grid.querySelector('[data-gallery-card="' + art.id + '"] a'));
             }

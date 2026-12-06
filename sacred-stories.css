@@ -1,0 +1,59 @@
+.fc-sacred-section {
+    box-sizing:border-box;width:min(100%,1200px);margin:clamp(2.5rem,5vw,4.5rem) auto;
+    padding:0 clamp(18px,3vw,32px);color:#f5e6d3;
+}
+.fc-sacred-section.fc-sacred-landing {
+    margin-top:clamp(5.5rem,10vw,8rem);
+}
+.fc-sacred-eyebrow {
+    margin:0 auto .55rem;color:#dfbc80;font-size:.77rem;letter-spacing:.14em;
+    text-transform:uppercase;text-align:center;font-weight:650;
+}
+.fc-sacred-section > h1,.fc-sacred-section > h2 {
+    text-align:center;margin:0 auto .7rem;color:#f6e6c6;
+    font:500 clamp(1.9rem,4vw,3.1rem)/1.1 Georgia,serif;
+}
+.fc-sacred-intro {
+    max-width:42rem;text-align:center;margin:0 auto 1.65rem;
+    color:#e4d6c4;line-height:1.6;
+}
+.fc-sacred-grid {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px);
+}
+.fc-sacred-card {
+    display:block;min-width:0;margin:0;overflow:hidden;text-decoration:none;
+    border:1px solid #806137;border-radius:14px;background:#171d20;color:#f5e9d4;
+}
+.fc-sacred-card > a {display:block;}
+.fc-sacred-card img {
+    display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;
+    background:#10171a;border-bottom:1px solid #6c5130;
+}
+.fc-sacred-card figcaption {padding:0 0 1.05rem;}
+.fc-sacred-card h2,.fc-sacred-title {
+    display:block;margin:0;padding:0 .86rem .8rem;color:#f6e7cb;
+    font:500 clamp(1.02rem,1.75vw,1.28rem)/1.3 Georgia,serif;overflow-wrap:anywhere;
+}
+.fc-sacred-card figcaption > p:not(.fc-sacred-label) {padding-inline:.86rem;color:#e4d6c4;}
+.fc-sacred-card .fc-sacred-label {
+    display:block;margin:0;padding:.76rem .86rem .26rem;color:#e6bf83;
+    font:550 .75rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere;
+}
+.fc-sacred-card:focus-visible,.fc-sacred-card > a:focus-visible {
+    outline:3px solid #f5d094;outline-offset:-4px;
+}
+.fc-sacred-card[href]:hover,.fc-sacred-card:focus-within {border-color:#d7aa69;}
+.fc-sacred-cta {text-align:center;margin:1.45rem auto 0;}
+.fc-sacred-landing > .fc-sacred-cta {margin-bottom:1.45rem;}
+.fc-sacred-section figure {scroll-margin-top:88px;}
+.fc-gallery-card[data-sacred-stories] .fc-gallery-picture {height:auto;aspect-ratio:3/2;}
+@media(max-width:800px) {.fc-sacred-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px) {.fc-sacred-grid{grid-template-columns:minmax(0,1fr);}}
+
+/* Keep the whole lead painting below the pinned phone navigation on scroll-to. */
+@media (max-width:700px) {
+    #sacred-stories[data-sacred-stories-feature],
+    #sacred-stories[data-sacred-stories-feature] .fc-sacred-card:first-child {
+        scroll-margin-block-start: max(78px, var(--fc-anchor-offset, 78px));
+    }
+}
