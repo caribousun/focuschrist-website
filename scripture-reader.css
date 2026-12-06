@@ -60,10 +60,8 @@ dialog.fc-scripture-reader {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-/* Keep the mobile source label and arrow clear of the rounded pill ends. */
-@media (max-width: 520px) {
-    .fc-scripture-reader .fc-scripture-footer .fc-scripture-source {
-        padding-inline: 13px;
-        white-space: nowrap;
-    }
+/* Keep the source label and arrow clear of the rounded pill ends. */
+.fc-scripture-reader .fc-scripture-footer .fc-scripture-source {
+    padding-inline: 13px;
+    white-space: nowrap;
 }
