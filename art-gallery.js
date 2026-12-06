@@ -2,6 +2,8 @@
     'use strict';
     const grid = document.getElementById('artGalleryGrid');
     const search = document.getElementById('artGallerySearch');
+    const book = document.getElementById('artGalleryBook');
+    const theme = document.getElementById('artGalleryTheme');
     const category = document.getElementById('artGalleryCategory');
     const count = document.getElementById('artGalleryCount');
     const dialog = document.getElementById('artGalleryDialog');
@@ -63,6 +65,13 @@
     }
     function open(art, trigger, source) {
         source = source || art.occurrences[0];
+        if (art.collection === 'sacred-stories') {
+            const from = new URL(location.href);
+            from.searchParams.delete('picture');
+            history.replaceState(null, '', from);
+            location.assign(originalURL(source).href);
+            return;
+        }
         if (source.sensitiveGate) { location.assign(originalURL(source).href); return; }
         active = { art, source };
         returnFocus = trigger;
@@ -92,6 +101,8 @@
     function matches() {
         const terms = clean(search.value).split(/\s+/).filter(Boolean);
         return artworks.filter(art => (!category.value || art.categories.includes(category.value))
+            && (!book.value || art.collectionLabel === book.value)
+            && (!theme.value || art.theme === theme.value)
             && terms.every(term => searchIndex.get(art.id).includes(term)));
     }
     function render() {
@@ -135,15 +146,18 @@
         const url = new URL(location.href); url.searchParams.delete('gallery-page');
         if (category.value === storiesLabel) url.searchParams.set('collection', 'sacred-stories');
         else url.searchParams.delete('collection');
+        for (const [key, value] of [['section', category.value === storiesLabel ? '' : category.value], ['theme', theme.value], ['book', book.value], ['q', search.value]]) {
+            if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
+        }
         history.replaceState(null, '', url);
         render();
     }
     pagerButtons.forEach(b => b.addEventListener('click', () => changePage(page + Number(b.dataset.galleryDirection))));
     document.getElementById('artGalleryPageForm').addEventListener('submit', e => {e.preventDefault();changePage(Number(number.value));});
     search.addEventListener('input', changedFilter);
-    category.addEventListener('change', changedFilter);
+    [category,book,theme].forEach(el=>el.addEventListener('change',changedFilter));
     document.getElementById('artGalleryReset').addEventListener('click', function () {
-        search.value = ''; category.value = ''; changedFilter(); search.focus();
+        search.value = ''; category.value = ''; book.value = ''; theme.value = ''; changedFilter(); search.focus();
     });
     document.querySelectorAll('[data-gallery-close]').forEach(button => button.addEventListener('click', close));
     dialog.addEventListener('close', reset);
@@ -189,7 +203,7 @@
         const link = document.createElement('a');
         link.className = 'fc-gallery-picture'; link.href = originalURL(art.occurrences[0]);
         link.setAttribute('aria-label', 'Explore artwork: ' + art.title);
-        link.setAttribute('aria-haspopup', 'dialog');
+        if (art.collection !== 'sacred-stories') link.setAttribute('aria-haspopup', 'dialog');
         if (art.occurrences[0].sensitiveGate) {
             link.removeAttribute('aria-haspopup');
             link.setAttribute('aria-label', 'Sensitive scene: ' + art.title + '. Open the study to choose whether to view.');
@@ -225,14 +239,22 @@
             return response.json();
         });
     }
-    const stories = loadCatalog('sacred-stories-gallery.json?v=20261206-24').catch(() => null);
+    const stories = loadCatalog('sacred-stories-gallery.json?v=20261206-140').catch(() => null);
     Promise.all([loadCatalog('art-gallery.json?v=20261202-doctrine-art'), stories]).then(([catalog, storyCatalog]) => {
         if (!storyCatalog && entry.get('collection') === 'sacred-stories') throw new Error('Sacred Stories unavailable');
         artworks = [...catalog.artworks, ...(storyCatalog?.artworks || [])];
         [...new Set(artworks.flatMap(art => art.categories))].sort().forEach(label => {
             const option = document.createElement('option'); option.value = label; option.textContent = label; category.appendChild(option);
         });
+        for (const [select, key, field] of [[book,'book','collectionLabel'],[theme,'theme','theme']]) {
+            for (const value of [...new Set(artworks.map(art=>art[field]).filter(Boolean))].sort()) {
+                select.add(new Option(value,value));
+            }
+            if ([...select.options].some(o=>o.value===entry.get(key))) select.value=entry.get(key);
+        }
         if (storyCatalog && entry.get('collection') === 'sacred-stories') category.value = storiesLabel;
+        else if ([...category.options].some(o=>o.value===entry.get('section'))) category.value=entry.get('section');
+        search.value=entry.get('q')||'';
         artworks.forEach(art => searchIndex.set(art.id, clean([art.title, art.alt, art.searchTerms || '', ...art.categories, ...art.occurrences.map(source => source.pageTitle)].join(' '))));
         render();
         const requested = new URLSearchParams(location.search).get('picture');
@@ -240,7 +262,7 @@
             const art = artworks.find(item => item.id === (pictureAliases.get(requested) || requested));
             if (art) {
                 if (art.collection === 'sacred-stories') category.value = storiesLabel;
-                else if (!matches().includes(art)) category.value = '';
+                if (!matches().includes(art)) { search.value=''; book.value=''; theme.value=''; if (art.collection !== 'sacred-stories') category.value=''; }
                 page = Math.floor(matches().indexOf(art) / pageSize) + 1;
                 render();
                 open(art, grid.querySelector('[data-gallery-card="' + art.id + '"] a'));

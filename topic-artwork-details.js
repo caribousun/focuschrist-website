@@ -234,7 +234,7 @@
 
                     const sacredStorySource = location.pathname === '/art-study/sacred-stories.html'
                         && link.hasAttribute('data-sacred-stories-source')
-                        && ['https://rsc.byu.edu/laie-hawaii-temple-century-aloha/dedication-spiritual-feast-never-be-forgotten', 'https://heritage.uen.org/journals/Wca4d7f56c1ff3.shtml','https://www.churchhistorianspress.org/the-first-fifty-years-of-relief-society/part-1/1-2/1-2-1'].includes(url.origin + url.pathname);
+                        && new Set(['rsc.byu.edu', 'heritage.uen.org', 'www.churchhistorianspress.org', 'ca.churchofjesuschrist.org', 'www.nps.gov', 'home.nps.gov', 'www.familysearch.org']).has(url.hostname);
                     return url.protocol === 'https:' && (standardHost || sacredStorySource || (location.pathname === '/history/emma-hale-smith.html' && ['https://www.churchhistorianspress.org/the-first-fifty-years-of-relief-society/part-1/1-2/1-2-1','https://cofchrist.org/nauvoo-illinois-usa/'].includes(url.origin + url.pathname)) || researchedHistoryHost || tannerJournal || tannerBiography || hyrumBiography || familyArchive || portraitResearchScan || josephMaskCatalogue || josephByuStudy || josephReliefMinutes) && !link.querySelector('img');
 
                 } catch (error) { return false; }
