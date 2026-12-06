@@ -54,3 +54,13 @@
  --fcp-keyline:linear-gradient(120deg,#a7a194,#676d6b);
  --fcp-label:#fff5df;
 }
+
+/* Match the full-size viewer: center the mark, not a font's line box. */
+.fc-story-reader .fc-story-reader__x {font-size:0}
+.fc-story-reader .fc-story-reader__x::before,
+.fc-story-reader .fc-story-reader__x::after {
+ content:"";position:absolute;left:50%;top:50%;inline-size:14px;block-size:2px;
+ border-radius:1px;background:currentColor;pointer-events:none;
+}
+.fc-story-reader .fc-story-reader__x::before {transform:translate(-50%,-50%) rotate(45deg)}
+.fc-story-reader .fc-story-reader__x::after {transform:translate(-50%,-50%) rotate(-45deg)}

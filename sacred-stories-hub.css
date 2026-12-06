@@ -12,3 +12,37 @@ body.fc-site.fc-gallery-format .fc-gallery-hero.fc-sacred-page-hero::before {
   content:none;
 }
 .fc-sacred-gallery-return {margin-bottom:1rem;}
+
+/* Reserve the footer line for sources instead of letting captions position it. */
+.fc-sacred-collection .fc-sacred-grid > .fc-sacred-card:not([hidden]) {
+  display:flex;
+  flex-direction:column;
+}
+.fc-sacred-collection .fc-sacred-card > figcaption {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-inline-size:0;
+}
+.fc-sacred-collection .fc-sacred-card > figcaption > .fc-study-visual-sources {
+  margin-block-start:auto;
+  margin-block-end:0;
+  padding-block-start:.75rem;
+}
+
+/* Keep the existing grid measurements while fitting the visible citation. */
+#topicArtworkDetailDialog .fc-artwork-detail-actions > [data-sacred-scripture-pill] {
+  position:relative;
+}
+#topicArtworkDetailDialog .fc-sacred-scripture-measure {
+  visibility:hidden;
+}
+#topicArtworkDetailDialog .fc-sacred-scripture-label {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  pointer-events:none;
+}

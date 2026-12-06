@@ -490,7 +490,23 @@
 
                 link.rel = 'noopener noreferrer';
 
-                if (new URL(source.href).pathname.includes('/study/scriptures/')) link.classList.add('fc-inline-scripture');
+                if (new URL(source.href).pathname.includes('/study/scriptures/')) {
+                    link.classList.add('fc-inline-scripture');
+                    if (location.pathname === '/art-study/sacred-stories.html') {
+                        link.dataset.sacredScripturePill = '';
+                        const shortLabel = source.label.replace(/^Doctrine and Covenants /, 'D&C ');
+                        const measure = document.createElement('span');
+                        measure.className = 'fc-sacred-scripture-measure';
+                        measure.setAttribute('aria-hidden', 'true');
+                        measure.textContent = source.label;
+                        const visible = document.createElement('span');
+                        visible.className = 'fc-sacred-scripture-label';
+                        visible.textContent = shortLabel;
+                        link.replaceChildren(measure, visible);
+                        link.setAttribute('aria-label', shortLabel === source.label ? source.label : shortLabel + ' · ' + source.label);
+                        if (shortLabel !== source.label) link.title = source.label;
+                    }
+                }
 
                 link.dataset.topicArtSource = '';
 
@@ -517,7 +533,11 @@
 
 
             const sacredStory = location.pathname === '/art-study/sacred-stories.html';
-            const resume = pill(sacredStory ? 'Back to Collection' : 'Continue Lesson', '#' + record.target.id);
+            const sourceCard = sacredStory && (trigger.closest('.fc-sacred-card[id]')
+                || document.getElementById(trigger.dataset.sacredHeroArt || ''));
+            const cardOpener = sourceCard && sourceCard.querySelector(':scope > a[data-topic-artwork-detail]');
+            const returnTarget = cardOpener && cardOpener.getClientRects().length ? cardOpener : record.target;
+            const resume = pill(sacredStory ? 'Back to Collection' : 'Continue Lesson', '#' + (sourceCard || record.target).id);
             if (sacredStory) resume.dataset.fcPillRole = 'study';
 
             resume.dataset.topicArtContinue = '';
@@ -528,7 +548,7 @@
 
                 event.preventDefault();
 
-                continueTarget = record.target;
+                continueTarget = returnTarget;
 
                 dialog.close();
 
@@ -564,11 +584,10 @@
 
 
 
-        pictures.forEach(function (trigger, index) {
+        const heroOpener = location.pathname === '/art-study/sacred-stories.html'
+            && main.querySelector('a[data-sacred-hero-art]');
 
-            const record = recordFor(trigger, index);
-
-            if ((!record.sources.length && !record.study) || !record.paragraphs.length) return;
+        function connectOpener(trigger, record) {
 
             trigger.removeAttribute('data-full-image-viewer');
 
@@ -588,6 +607,15 @@
 
             });
 
+        }
+
+        pictures.forEach(function (trigger, index) {
+            const record = recordFor(trigger, index);
+            if ((!record.sources.length && !record.study) || !record.paragraphs.length) return;
+            connectOpener(trigger, record);
+            if (heroOpener && trigger.parentElement.id === heroOpener.dataset.sacredHeroArt) {
+                connectOpener(heroOpener, record);
+            }
         });
 
         close.addEventListener('click', function () { dialog.close(); });
