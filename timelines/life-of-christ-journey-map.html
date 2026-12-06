@@ -384,7 +384,24 @@ function showInternalMap(show){
 document.getElementById('bountifulEvents').addEventListener('click',function(){
   if(window.TimelineWorkspace)window.TimelineWorkspace.showChoices('Bountiful · modern location unknown',[29,30].map(function(i){return {index:i,label:(i+1)+'. '+STOPS[i].title};}),function(i){selectStop(i,false);});
 });
-rows.forEach(function(r,i){ r.addEventListener('click', function(){ if(window.TimelineWorkspace)window.TimelineWorkspace.clearGroup();selectStop(i, true); }); });
+function revealSelectedDesktopStory(heading){
+  if(!heading || !window.matchMedia('(min-width:901px)').matches) return;
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      if(!window.matchMedia('(min-width:901px)').matches) return;
+      var nav=document.querySelector('nav[data-focuschrist-header]');
+      var navBottom=nav ? Math.max(0,nav.getBoundingClientRect().bottom) : 0;
+      var topLimit=navBottom+12;
+      var bottomLimit=window.innerHeight-12;
+      var box=heading.getBoundingClientRect();
+      if(!box.height) return;
+      var delta=box.top<topLimit ? box.top-topLimit :
+        box.bottom>bottomLimit ? Math.min(box.bottom-bottomLimit,box.top-topLimit) : 0;
+      if(Math.abs(delta)>1) window.scrollBy({top:delta,left:0,behavior:'instant'});
+    });
+  });
+}
+rows.forEach(function(r,i){ r.addEventListener('click', function(){ if(window.TimelineWorkspace)window.TimelineWorkspace.clearGroup();selectStop(i, true);revealSelectedDesktopStory(document.getElementById('dTitle')); }); });
 function scrollJourneyRow(row){ if(window.TimelineWorkspace) window.TimelineWorkspace.scrollRow(row); else row.scrollIntoView({block:'nearest'}); }
 window.TimelineNavigationAdapter={visibleIndices:function(){return STOPS.map(function(s,i){return !rows[i].classList.contains('hidden')?i:-1;}).filter(function(i){return i>=0;});},current:function(){return current;},select:function(i){selectStop(i,true);if(!isNarrow())scrollJourneyRow(rows[i]);}};
 function goPrev(){if(window.TimelineWorkspace)window.TimelineWorkspace.stepEvent(-1);}

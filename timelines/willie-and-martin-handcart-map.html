@@ -621,6 +621,23 @@ main .fc-handcart-mileposts thead th + th::before {content:"·" / "";display:inl
     detailCloseBtn.hidden = true;
   });
 
+function revealSelectedDesktopStory(heading){
+  if(!heading || !window.matchMedia('(min-width:901px)').matches) return;
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      if(!window.matchMedia('(min-width:901px)').matches) return;
+      var nav=document.querySelector('nav[data-focuschrist-header]');
+      var navBottom=nav ? Math.max(0,nav.getBoundingClientRect().bottom) : 0;
+      var topLimit=navBottom+12;
+      var bottomLimit=window.innerHeight-12;
+      var box=heading.getBoundingClientRect();
+      if(!box.height) return;
+      var delta=box.top<topLimit ? box.top-topLimit :
+        box.bottom>bottomLimit ? Math.min(box.bottom-bottomLimit,box.top-topLimit) : 0;
+      if(Math.abs(delta)>1) window.scrollBy({top:delta,left:0,behavior:'instant'});
+    });
+  });
+}
   function buildRows(){
     listEl.innerHTML = "";
     var rows = [];
@@ -642,7 +659,7 @@ main .fc-handcart-mileposts thead th + th::before {content:"·" / "";display:inl
           '<span class="stop-meta">' + stop.meta + '</span>' +
           '<span class="tags"><span class="tag ' + stop.tag + '">' + stop.tagLabel + '</span>' + mileTag + '</span></span>' +
         '</span>';
-      card.addEventListener("click", function(){ selectStop(i, card, false); });
+      card.addEventListener("click", function(){ selectStop(i, card, false);revealSelectedDesktopStory(document.getElementById("detail-title")); });
       listEl.appendChild(card);
       rows.push({el: card, index: i});
     });
