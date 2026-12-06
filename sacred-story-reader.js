@@ -8,6 +8,19 @@
   reader.innerHTML = '<div class="fc-story-reader__frame"><header class="fc-story-reader__head"><p data-reader-label></p><h2 id="fc-story-reader-title" tabindex="-1" autofocus></h2><button class="fc-story-reader__x" type="button" data-reader-close aria-label="Close story">×</button></header><div class="fc-story-reader__grid"><figure class="fc-story-reader__art"><img width="480" height="320" alt=""><figcaption aria-hidden="true"></figcaption></figure><article class="fc-story-reader__words" aria-label="Story text"><div data-reader-body></div><div class="fc-story-reader__actions" data-reader-actions></div></article></div><footer class="fc-story-reader__foot"><button type="button" class="fc-button" data-fc-pill-role="close" data-reader-close>Close</button></footer></div>';
   document.body.appendChild(reader);
   const heading = reader.querySelector('h2');
+  const readingPage = reader.querySelector('.fc-story-reader__words');
+  const desktopReader = window.matchMedia('(min-width: 721px)');
+  function syncReadingFocus() {
+    if (desktopReader.matches) {
+      readingPage.setAttribute('tabindex','0');
+      readingPage.setAttribute('role','region');
+    } else {
+      readingPage.removeAttribute('tabindex');
+      readingPage.removeAttribute('role');
+    }
+  }
+  desktopReader.addEventListener('change',syncReadingFocus);
+  syncReadingFocus();
   let previous;
   reader.querySelectorAll('[data-reader-close]').forEach(b=>b.addEventListener('click',()=>reader.close()));
   reader.addEventListener('close', () => {
@@ -55,6 +68,7 @@
     if(citation){const link=citation.cloneNode(true);link.removeAttribute('id');actions.append(link);}
     reader.showModal();
     reader.querySelector('.fc-story-reader__grid').scrollTop=0;
+    readingPage.scrollTop=0;
     heading.focus({preventScroll:true});
     return true;
   }
