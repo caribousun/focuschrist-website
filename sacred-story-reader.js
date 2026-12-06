@@ -1,0 +1,69 @@
+(() => {
+  'use strict';
+  if (location.pathname !== '/art-study/sacred-stories.html') return;
+  const viewer = document.getElementById('topicArtworkDetailDialog');
+  const reader = document.createElement('dialog');
+  reader.className = 'fc-story-reader';
+  reader.setAttribute('aria-labelledby','fc-story-reader-title');
+  reader.innerHTML = '<div class="fc-story-reader__frame"><header class="fc-story-reader__head"><p data-reader-label></p><h2 id="fc-story-reader-title" tabindex="-1" autofocus></h2><button class="fc-story-reader__x" type="button" data-reader-close aria-label="Close story">×</button></header><div class="fc-story-reader__grid"><figure class="fc-story-reader__art"><img width="480" height="320" alt=""><figcaption aria-hidden="true"></figcaption></figure><article class="fc-story-reader__words" aria-label="Story text"><div data-reader-body></div><div class="fc-story-reader__actions" data-reader-actions></div></article></div><footer class="fc-story-reader__foot"><button type="button" class="fc-button" data-fc-pill-role="close" data-reader-close>Close</button></footer></div>';
+  document.body.appendChild(reader);
+  const heading = reader.querySelector('h2');
+  let previous;
+  reader.querySelectorAll('[data-reader-close]').forEach(b=>b.addEventListener('click',()=>reader.close()));
+  reader.addEventListener('close', () => {
+    if (previous?.isConnected) previous.focus({preventScroll:true});
+    previous = null;
+  });
+  function applyRoles() {
+    const panel = document.querySelector('#topicArtworkDetailDialog');
+    if (!panel) return;
+    const role = (sel,name) => { let e=panel.querySelector(sel); if(e && e.dataset.fcPillRole!==name)e.dataset.fcPillRole=name; };
+    role('a[href*="#story-"]','progress');
+    role('[data-topic-art-source]','reading');
+    role('[data-full-image-viewer]','view');
+    role('[data-topic-art-continue]','study');
+    role('[data-gallery-original]','view');
+    role('[data-artwork-detail-close]','close');
+    const share=panel.querySelector('[data-gallery-share]');
+    if (share) share.dataset.fcSacredUtility='';
+  }
+  const observer=new MutationObserver(applyRoles);
+  observer.observe(viewer || document.body, {childList:true,subtree:true});
+  applyRoles();
+  const mood = label => /Hope and Healing/.test(label) ? 'healing' : /Revelation and Witness/.test(label) ? 'witness' : /Service and Community/.test(label) ? 'service' : /Journey and Endurance/.test(label) ? 'journey' : /Christ and Creation/.test(label) ? 'creation' : 'faith';
+  function show(id, opener) {
+    const source=document.getElementById(id), figure=document.getElementById(id.replace(/^story-/,'sacred-'));
+    const article=source?.closest('article'), artwork=figure?.querySelector('img'), label=figure?.querySelector('.fc-sacred-label')?.textContent.trim();
+    if(!article||!artwork||!label||reader.open)return false;
+    previous=opener;
+    reader.dataset.theme=mood(label);
+    reader.querySelector('[data-reader-label]').textContent=label;
+    heading.textContent=source.textContent;
+    const img=reader.querySelector('img');
+    img.src=artwork.getAttribute('src');img.alt=artwork.alt;
+    reader.querySelector('figcaption').textContent=source.textContent;
+    const words=reader.querySelector('[data-reader-body]');
+    words.replaceChildren();
+    for(const p of article.querySelectorAll(':scope > p:not(.fc-sacred-retelling-source)')){
+      const para=document.createElement('p');
+      para.textContent=p.textContent;
+      words.append(para);
+    }
+    const actions=reader.querySelector('[data-reader-actions]');
+    actions.replaceChildren();
+    const citation=article.querySelector('[data-fc-pill-role="reading"]');
+    if(citation){const link=citation.cloneNode(true);link.removeAttribute('id');actions.append(link);}
+    reader.showModal();
+    reader.querySelector('.fc-story-reader__grid').scrollTop=0;
+    heading.focus({preventScroll:true});
+    return true;
+  }
+  window.addEventListener('click', event => {
+    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const link=event.target.closest('a[href]');if(!link)return;
+    const url=new URL(link.href);
+    if(url.origin!==location.origin||url.pathname!==location.pathname||!/^#story-[a-z]+-\d+$/.test(url.hash))return;
+    if(!show(url.hash.slice(1),link))return;
+    event.preventDefault();event.stopImmediatePropagation();
+  },true);
+})();
