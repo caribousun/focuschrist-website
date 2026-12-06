@@ -37,6 +37,9 @@ body.fc-site.fc-gallery-format .fc-gallery-hero.fc-sacred-page-hero::before {
 #topicArtworkDetailDialog .fc-sacred-scripture-measure {
   visibility:hidden;
 }
+#topicArtworkDetailDialog .fc-sacred-scripture-measure::before {
+  content:attr(data-sacred-scripture-measure);
+}
 #topicArtworkDetailDialog .fc-sacred-scripture-label {
   position:absolute;
   inset:0;

@@ -498,7 +498,7 @@
                         const measure = document.createElement('span');
                         measure.className = 'fc-sacred-scripture-measure';
                         measure.setAttribute('aria-hidden', 'true');
-                        measure.textContent = source.label;
+                        measure.dataset.sacredScriptureMeasure = source.label;
                         const visible = document.createElement('span');
                         visible.className = 'fc-sacred-scripture-label';
                         visible.textContent = shortLabel;

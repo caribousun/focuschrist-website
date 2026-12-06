@@ -64,8 +64,12 @@
     }
     const actions=reader.querySelector('[data-reader-actions]');
     actions.replaceChildren();
-    const citation=article.querySelector('[data-fc-pill-role="reading"]');
-    if(citation){const link=citation.cloneNode(true);link.removeAttribute('id');actions.append(link);}
+    for (const citation of article.querySelectorAll('[data-fc-pill-role="reading"]')) {
+      const link = citation.cloneNode(true);
+      link.removeAttribute('id');
+      if (actions.childNodes.length) actions.append(document.createTextNode(' '));
+      actions.append(link);
+    }
     reader.showModal();
     reader.querySelector('.fc-story-reader__grid').scrollTop=0;
     readingPage.scrollTop=0;
