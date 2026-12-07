@@ -209,6 +209,12 @@ body.fc-site.fc-main-opening .fc-visual-hero.fc-visual-hero--ask.fc-visual-hero-
  @media(max-width:700px) {body.fc-site.fc-main-opening .fc-visual-hero.fc-visual-hero--ask.fc-visual-hero--ask.fc-visual-hero--ask::before {background-image:url("assets/heroes/mobile-scene/ask-20260920.webp") !important}}
 }
 </style>
+<style id="fc-ask-study-fragment-clearance">
+/* Native fragment navigation needs room even before header-scroll.js runs. */
+body.fc-site #continue-heading {
+  scroll-margin-block-start: max(76px, calc(var(--fc-anchor-offset, 62px) + 8px));
+}
+</style>
 </head>
 <body class="fc-main-opening fc-site">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
