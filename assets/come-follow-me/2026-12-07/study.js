@@ -395,7 +395,7 @@ window.cfmLoadScriptureLibrary=load;load();
     dialog.id = 'cfm-scripture-reader';
     dialog.className = 'fc-scripture-reader';
     dialog.setAttribute('aria-labelledby', 'cfm-scripture-title');
-    dialog.innerHTML = '<div class="fc-scripture-shell"><header class="fc-scripture-header"><div><p class="fc-scripture-eyebrow">Scripture study</p><h2 id="cfm-scripture-title">Scripture</h2><p class="fc-scripture-context"></p></div><button type="button" class="fc-scripture-x" aria-label="Close scripture" autofocus>×</button></header><div class="fc-scripture-body" tabindex="0" aria-label="Scripture passage"><p class="fc-scripture-status" role="status" aria-live="polite"></p><div class="fc-scripture-verses"></div></div><footer class="fc-scripture-footer"><a class="fc-scripture-source" data-scripture-source href="https://www.churchofjesuschrist.org/study/scriptures?lang=eng" target="_blank" rel="noopener noreferrer">Open in Gospel Library <span aria-hidden="true">↗</span><span class="fc-scripture-sr"> (opens in a new tab)</span></a><button type="button" class="fc-scripture-close" data-fc-pill-role="close">Close</button></footer></div>';
+    dialog.innerHTML = '<div class="fc-scripture-shell"><header class="fc-scripture-header"><div><p class="fc-scripture-eyebrow">Scripture study</p><h2 id="cfm-scripture-title">Scripture</h2><p class="fc-scripture-context"></p></div><button type="button" class="fc-scripture-x" aria-label="Close scripture" autofocus>×</button></header><div class="fc-scripture-body" tabindex="0" aria-label="Scripture passage"><p class="fc-scripture-status" role="status" aria-live="polite"></p><div class="fc-scripture-verses"></div></div><footer class="fc-scripture-footer"><a class="fc-scripture-source" data-scripture-source hidden href="https://www.churchofjesuschrist.org/study/scriptures?lang=eng" target="_blank" rel="noopener noreferrer">Open in Gospel Library <span aria-hidden="true">↗</span><span class="fc-scripture-sr"> (opens in a new tab)</span></a><button type="button" class="fc-scripture-close" data-fc-pill-role="close">Close</button></footer></div>';
     document.body.appendChild(dialog);
     const title = dialog.querySelector('#cfm-scripture-title');
     const context = dialog.querySelector('.fc-scripture-context');
@@ -427,7 +427,7 @@ window.cfmLoadScriptureLibrary=load;load();
         return cache.get(ref.key);
     }
     async function open(ref, trigger) {
-        activeRef = ref; retry.hidden = true;
+        activeRef = ref; retry.hidden = true; source.hidden = true;
         const current = ++generation;
         returnFocus = trigger;
         title.textContent = (trigger.textContent || '').trim().slice(0, 120) || 'Scripture';
@@ -473,6 +473,7 @@ window.cfmLoadScriptureLibrary=load;load();
         } catch (error) {
             if (generation !== current || !dialog.open) return;
             context.textContent = 'Read at the original source';
+            source.hidden = false;
             const invalid = /invalid|selection|numbered verses|mismatch/i.test(error.message);
             status.textContent = invalid ? 'This reference could not be verified. Please check the chapter and verse at the original source.' : 'The scripture could not load right now. Try again, or use “Open in Gospel Library” to read it on the Church website.';
             retry.hidden = invalid;

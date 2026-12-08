@@ -992,3 +992,63 @@ body.fc-site.cfm-page main #weekly-reader button.fc-button.cfm-roll-close{
 body.fc-site.cfm-page main #weekly-reader .fc-button:hover {filter:brightness(1.09)}
 body.fc-site.cfm-page main #weekly-reader .fc-button:focus-visible {outline:2px solid #edc984;outline-offset:3px}
 body.fc-site.cfm-page main #weekly-reader button.cfm-roll-close:focus-visible {outline-color:#4c2f1c}
+
+/* Dec 7 owner-marked lesson details; unrelated site components are unchanged. */
+@scope (#weekly-reader) {
+  .wk-fit-cover .ill-cover-copy > h2 {margin-block-end:clamp(.8rem,1.15vw,1.2rem)}
+  @media(min-width:900px) {.wk-fit-cover .ill-cover-copy{padding-inline-start:clamp(.6rem,1.15vw,1.35rem)}}
+  .vx-lens-items{gap:clamp(.7rem,1.3vw,1.15rem)}
+  .vx-lens .vx-lens-item,.vx-lens .vx-lens-item:nth-child(2){
+    border:1px solid #bf9d695e;border-top:2px solid #cfa96b;border-radius:14px;
+    padding:clamp(.85rem,1.6vw,1.35rem);
+    background:radial-gradient(ellipse at 100% 0,#72563038,transparent 62%),linear-gradient(150deg,#203945,#142c36 80%);
+    box-shadow:inset 0 1px #f7db9822,0 .3rem .9rem #07172133;
+  }
+  .vx-lens-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:clamp(.5rem,1vw,.8rem)}
+  .vx-lens-etching{width:clamp(2.4rem,4vw,3.55rem);height:clamp(2.4rem,4vw,3.55rem);color:#e1bc7e;flex:none;padding:.34rem;border:1px solid #c39e5968;border-radius:50%;background:#ab824b14}
+  .vx-lens .vx-lens-item .vx-source{align-self:flex-start;margin-top:auto;padding:.52rem .7rem;border-radius:999px;border:1px solid #c39e5962;background:#0e2633;color:#f0cb87;min-height:44px;display:inline-flex;align-items:center}
+  .vx-lens .vx-lens-item h4{margin-bottom:.52rem}
+  .vx-lens .vx-lens-item q{display:block;margin-bottom:.75rem}
+  .vx-mercy-actions .cfm-temple-cta{max-width:100%;white-space:normal;line-height:1.25}
+  #temple-story-scroll{scroll-margin-top:clamp(76px,10vh,112px)}
+}
+html body.fc-site.cfm-page main #weekly-reader #temple-story-scroll .cfm-book-tools button.cfm-roll-close,
+html body.fc-site.cfm-page main #weekly-reader #wr-children .fc-child-book-tools button.cfm-roll-close {
+  appearance:none!important;display:inline-flex!important;align-items:center;justify-content:center;
+  min-height:44px!important;border-radius:999px!important;padding:.47rem 1rem!important;
+  background:linear-gradient(158deg,#e7cba0,#d3a873 55%,#be8f5c)!important;
+  color:#291b10!important;border:1px solid #79502f!important;
+  box-shadow:inset 0 1px 0 #fae5bd,0 2px 4px #4b30192d!important;
+  font-size:.88rem;font-weight:750;text-shadow:none!important;
+}
+html body.fc-site.cfm-page main #weekly-reader #wr-children .fc-child-book-tools button.cfm-roll-close {
+  background:linear-gradient(158deg,#ead0a8,#d2a174 55%,#b58457)!important;
+}
+html body.fc-site.cfm-page main #weekly-reader :is(#temple-story-scroll .cfm-book-tools,#wr-children .fc-child-book-tools) button.cfm-roll-close:hover{
+  background:linear-gradient(155deg,#f0d8b3,#d6ae80 60%,#c49662)!important;
+  border-color:#643b21!important;
+}
+html body.fc-site.cfm-page main #weekly-reader :is(#temple-story-scroll .cfm-book-tools,#wr-children .fc-child-book-tools) button.cfm-roll-close:focus-visible{
+  outline:2px solid #4c2f1c!important;outline-offset:3px;
+}
+dialog#cfm-scripture-reader .fc-scripture-source[hidden]{display:none!important}
+dialog#cfm-scripture-reader .fc-scripture-footer > .fc-scripture-close:not([data-fc-pill-role="ask"]){margin-inline-start:auto}
+html body.fc-site.cfm-page main #weekly-reader #wr-opening #weekly-reader-title{
+ margin-block-end:clamp(.8rem,1.15vw,1.2rem)!important;
+}
+/* The standalone approval preview is the weekly reader's visual authority. */
+html body.fc-site.cfm-page main #weekly-reader{
+ --ivory:#fff1dc;--gold:#f0ce92;
+ font-family:system-ui,sans-serif;line-height:1.5;color:#f8ecd7;
+}
+html body.fc-site.cfm-page main #weekly-reader #wr-opening #weekly-reader-title{
+ font-size:clamp(35px,min(5.7vw,9svh),78px);
+ line-height:1.02;letter-spacing:-.042em;color:#fff1dc;
+ margin-block-end:clamp(14px,2svh,19px)!important;
+}
+@media(max-width:599px){
+ html body.fc-site.cfm-page main #weekly-reader #wr-opening #weekly-reader-title{
+  font-size:clamp(32px,min(10.2vw,7.8svh),51px);
+  margin-block-end:13px!important;
+ }
+}
