@@ -18,6 +18,7 @@
     const pagerButtons = [...document.querySelectorAll('[data-gallery-direction]')];
     const positions = [...document.querySelectorAll('[data-gallery-position]')];
     const searchIndex = new Map();
+    const bookIndex = new Map();
     const entry = new URLSearchParams(location.search);
     const initialPage = Number(entry.get('gallery-page'));
     const storiesLabel = 'Sacred Stories';
@@ -101,7 +102,7 @@
     function matches() {
         const terms = clean(search.value).split(/\s+/).filter(Boolean);
         return artworks.filter(art => (!category.value || art.categories.includes(category.value))
-            && (!book.value || art.collectionLabel === book.value)
+            && (!book.value || bookIndex.get(art.id).includes(book.value))
             && (!theme.value || art.theme === theme.value)
             && terms.every(term => searchIndex.get(art.id).includes(term)));
     }
@@ -240,14 +241,20 @@
         });
     }
     const stories = loadCatalog('sacred-stories-gallery.json?v=20261206-140').catch(() => null);
-    Promise.all([loadCatalog('art-gallery.json?v=20261202-doctrine-art'), stories]).then(([catalog, storyCatalog]) => {
+    const bookCatalog = loadCatalog('art-gallery-books.json?v=20261208-sitewide-books');
+    Promise.all([loadCatalog('art-gallery.json?v=20261202-doctrine-art'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
         if (!storyCatalog && entry.get('collection') === 'sacred-stories') throw new Error('Sacred Stories unavailable');
         artworks = [...catalog.artworks, ...(storyCatalog?.artworks || [])];
+        if (bookData.version !== 1 || !bookData.byArt) throw new Error('Gallery book index unavailable');
+        const siteBooks = new Map(Object.entries(bookData.byArt));
+        artworks.forEach(art => bookIndex.set(art.id, [
+            ...new Set([...(siteBooks.get(art.id) || []), art.collectionLabel].filter(Boolean))
+        ]));
         [...new Set(artworks.flatMap(art => art.categories))].sort().forEach(label => {
             const option = document.createElement('option'); option.value = label; option.textContent = label; category.appendChild(option);
         });
-        for (const [select, key, field] of [[book,'book','collectionLabel'],[theme,'theme','theme']]) {
-            for (const value of [...new Set(artworks.map(art=>art[field]).filter(Boolean))].sort()) {
+        for (const [select, key, values] of [[book, 'book', [...bookIndex.values()].flat()], [theme, 'theme', artworks.map(art => art.theme)]]) {
+            for (const value of [...new Set(values.filter(Boolean))].sort()) {
                 select.add(new Option(value,value));
             }
             if ([...select.options].some(o=>o.value===entry.get(key))) select.value=entry.get(key);
@@ -255,7 +262,7 @@
         if (storyCatalog && entry.get('collection') === 'sacred-stories') category.value = storiesLabel;
         else if ([...category.options].some(o=>o.value===entry.get('section'))) category.value=entry.get('section');
         search.value=entry.get('q')||'';
-        artworks.forEach(art => searchIndex.set(art.id, clean([art.title, art.alt, art.searchTerms || '', ...art.categories, ...art.occurrences.map(source => source.pageTitle)].join(' '))));
+        artworks.forEach(art => searchIndex.set(art.id, clean([art.title, art.alt, art.searchTerms || '', ...bookIndex.get(art.id), ...art.categories, ...art.occurrences.map(source => source.pageTitle)].join(' '))));
         render();
         const requested = new URLSearchParams(location.search).get('picture');
         if (requested) {
