@@ -170,7 +170,7 @@
             .hamburger-menu a { color: #c9a961; font-size: 0.9em; }
         }
     </style>
-    <script src="site-common.js?v=20261211-d2-cancel-19a3ec62" defer></script>
+    <script src="site-common.js?v=20261211-typed-context-v1" defer></script>
     <script src="reviewed-ask-knowledge.js?v=20260910-holy-ghost-subject-2" defer></script>
     <script src="answer-bank-data.js?v=1.0.62-65aca1cdd439" defer></script>
     <script src="answer-bank-matcher.js?v=20261023-answer-bank-1" defer></script>
@@ -1178,6 +1178,26 @@ body.fc-site #continue-heading {
     chatBox.appendChild(message);
     bringEntryIntoView(message);
 }
+    function reviewedAskContextAnswer(question, history) {
+        const registry = window.focusChristReviewedKnowledge;
+        const safety = window.focusChristQuestionSafety;
+        if (!registry || !safety || safety.evaluate(question).kind !== 'allowed') return null;
+        const allowed = ['church-book-of-mormon-publication-1830', 'joseph-smith-death-1844'];
+        const ctx = registry.resolveFollowup(question, { profile: 'ask', history: history });
+        const typedVariant = ctx.resolved && !ctx.genericContext && !!ctx.contextVariant;
+        if (!allowed.includes(ctx.entryId) || (ctx.resolved && !typedVariant)) return null;
+        const hit = registry.match(typedVariant ? ctx.query : question, {
+            profile: 'ask', contextVariant: typedVariant ? ctx.contextVariant : null
+        });
+        if (!hit || hit.id !== ctx.entryId || hit.mode !== 'reviewed-local' ||
+            hit.sourceIntegrityPassed !== true || (typedVariant && hit.contextVariant !== ctx.contextVariant)) return null;
+        return Object.assign({}, hit, {
+            contextResolved: typedVariant, contextEntryId: hit.id,
+            reviewedContextQuery: typedVariant ? ctx.query : question,
+            contextQuestion: typedVariant ? ctx.contextQuestion : question, localMatch: hit.id, reviewedLocal: true
+        });
+    }
+
     async function sendMessage(){
         const i=document.getElementById('userInput'),b=document.getElementById('sendBtn'),q=i.value.trim();
         if(!q)return;
@@ -1198,6 +1218,20 @@ body.fc-site #continue-heading {
         // below, unchanged; a lane that has not arrived yet is
         // waited for first (see lane readiness below), and if it
         // never arrives the lookup does not run at all.
+        const reviewed = reviewedAskContextAnswer(q, conversationHistory);
+        if (reviewed) {
+            l.remove(); b.disabled = false;
+            conversationHistory.push({role:'user',content:q,contextEntryId:reviewed.contextEntryId,contextQuestion:reviewed.contextQuestion},
+                {role:'assistant', content:reviewed.answer});
+            if (conversationHistory.length > 20) conversationHistory.splice(0, conversationHistory.length - 20);
+            try { sessionStorage.setItem('focuschrist_history', JSON.stringify(conversationHistory)); } catch (_) {}
+            addMessage(reviewed.answer, false, reviewed.sources, { reviewedContext: reviewed });
+            return;
+        }
+        // A non-context local or fallback turn must supersede any previous topic.
+        conversationHistory.push({role:'user',content:q});
+        if (conversationHistory.length > 20) conversationHistory.splice(0, conversationHistory.length - 20);
+        try { sessionStorage.setItem('focuschrist_history', JSON.stringify(conversationHistory)); } catch (_) {}
         let bankLane = window.FocusChristAnswerBankLane;
         if (!(bankLane && typeof bankLane.answer === 'function')) {
             // Lane readiness (defect 2): the deferred bank scripts

@@ -566,6 +566,9 @@
             return { answer: 'Which passage or interpretations would you like to compare? Please share the reference or the two views.',
                 sources: [], clarification: true, profile: currentMode() };
         }
+        const contextual = currentMode() === 'ask' && typeof window.reviewedAskContextAnswer === 'function'
+            ? window.reviewedAskContextAnswer(query, recentHistory()) : null;
+        if (contextual) return contextual;
         const contextResolution = resolveQuestionContext(query);
         const effectiveQuery = contextResolution.query || query;
         const profile = classifyQuestion(effectiveQuery);
@@ -918,7 +921,7 @@
                 if (requestId !== askRequestSerial) return;
                 if (loading.isConnected) loading.remove();
                 remember(question, result.answer, result);
-                const answerNode = window.addMessage(result.answer, false, result.sources, reviewedBankServeMarker(result));
+                const answerNode = window.addMessage(result.answer, false, result.sources, reviewedBankServeMarker(result) || (result.reviewedContextQuery ? { reviewedContext: result } : undefined));
                 appendClarificationOptions(result, box, input);
                 appendFollowUpChips(result, box, input, answerNode);
             } catch (error) {

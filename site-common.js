@@ -1035,12 +1035,24 @@
 
     window.focusChristVerifyScriptureAnswer = async function (text, sources, extra) {
         if (isPinnedReviewedBankServe(extra, text, sources)) return {ok:true,answer:String(text || '')};
+        if (isExactReviewedContextServe(extra, text, sources)) return {ok:true,answer:String(text || '')};
         const needsLibrary = extractScriptureCitations(text).length || /\d+:\d+|[“”"‘’']|\[\[SCRIPTURE:/i.test(text)
             || (sources || []).some(source => /\/study\/scriptures\/.+\/\d/.test(source.url || ''));
         if (!needsLibrary) return {ok:true,answer:String(text || '')};
         try { return await (await window.focusChristScriptureReady).checkAnswer(text, sources); }
         catch (_) { return {ok:false,answer:'Scripture verification is temporarily unavailable. Please try again or open the official Gospel Library.'}; }
     };
+    function isExactReviewedContextServe(extra, text, sources) {
+        const ctx = extra && extra.reviewedContext;
+        const registry = window.focusChristReviewedKnowledge;
+        if (!ctx || !registry || !['church-book-of-mormon-publication-1830','joseph-smith-death-1844'].includes(ctx.id)
+            || typeof ctx.reviewedContextQuery !== 'string') return false;
+        const actual = registry.match(ctx.reviewedContextQuery, { profile: 'ask', contextVariant: ctx.contextVariant });
+        return !!actual && actual.id === ctx.id && actual.mode === 'reviewed-local'
+            && actual.sourceIntegrityPassed === true && actual.contextVariant === (ctx.contextVariant || null)
+            && actual.answer === String(text || '')
+            && JSON.stringify(actual.sources) === JSON.stringify(Array.isArray(sources) ? sources : []);
+    }
     function isPinnedReviewedBankServe(extra, text, sources) {
         // The scripture check above exists for generated text. A pinned
         // reviewed-bank serve is reviewed text whose whole-entry pin the
@@ -1110,7 +1122,7 @@
         const path = window.location.pathname.toLowerCase();
         const eligible = path.endsWith('/ask.html') || path.endsWith('/pioneers.html');
         if (!eligible || document.querySelector('script[data-focuschrist-study-intelligence-v3]')) return;
-        appendScript('study-intelligence-v3.js?v=20261211-d2-cancel-19a3ec62', 'data-focuschrist-study-intelligence-v3');
+        appendScript('study-intelligence-v3.js?v=20261211-typed-context-v1', 'data-focuschrist-study-intelligence-v3');
     }
 
     function initOpeningInvitation(intro, mobile) {
