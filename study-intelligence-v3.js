@@ -13,6 +13,7 @@
     const CLIENT_MIN_RETRY_BUDGET_MS = 3000;
     const POLICY_VERSION = '2026-09-03.16';
     let askRequestSerial = 0;
+    let activeAskLoading = null;
 
     const FAITH_TERMS = new Set([
         'jesus','christ','savior','redeemer','god','heavenly','scripture','scriptures','bible','biblical',
@@ -872,6 +873,16 @@
         return node;
     }
 
+    function clearAskPendingPresentation(input, button) {
+        if (activeAskLoading && activeAskLoading.isConnected) activeAskLoading.remove();
+        activeAskLoading = null;
+        if (input) input.disabled = false;
+        if (button) {
+            button.disabled = false;
+            button.textContent = 'Ask';
+        }
+    }
+
     function installAskSendMessage() {
         window.sendMessage = async function () {
             const input = document.getElementById('userInput');
@@ -898,6 +909,7 @@
             button.disabled = true;
             button.textContent = 'Thinking...';
             const loading = loadingNode();
+            activeAskLoading = loading;
             box.appendChild(loading);
             box.scrollTop = box.scrollHeight;
 
@@ -916,9 +928,7 @@
                 window.addMessage('I could not complete that answer just now. Please try again.', false, []);
             } finally {
                 if (requestId !== askRequestSerial) return;
-                input.disabled = false;
-                button.disabled = false;
-                button.textContent = 'Ask';
+                clearAskPendingPresentation(input, button);
                 try { input.focus({ preventScroll: true }); } catch (_error) { input.focus(); }
             }
         };
@@ -929,6 +939,8 @@
         window.askAI = function (query, contextEntries) { return askV3(query, contextEntries || ''); };
         window.focusChristCancelAskRequests = function () {
             askRequestSerial += 1;
+            if (currentMode() === 'ask') clearAskPendingPresentation(
+                document.getElementById('userInput'), document.getElementById('sendBtn'));
             if (typeof conversationHistory !== 'undefined' && Array.isArray(conversationHistory)) conversationHistory.length = 0;
             try { sessionStorage.removeItem('focuschrist_history'); } catch (_error) {}
         };

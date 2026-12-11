@@ -1110,7 +1110,7 @@
         const path = window.location.pathname.toLowerCase();
         const eligible = path.endsWith('/ask.html') || path.endsWith('/pioneers.html');
         if (!eligible || document.querySelector('script[data-focuschrist-study-intelligence-v3]')) return;
-        appendScript('study-intelligence-v3.js?v=20260923-sensitive-welcome-1', 'data-focuschrist-study-intelligence-v3');
+        appendScript('study-intelligence-v3.js?v=20261211-d2-cancel-19a3ec62', 'data-focuschrist-study-intelligence-v3');
     }
 
     function initOpeningInvitation(intro, mobile) {
