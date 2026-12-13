@@ -226,14 +226,19 @@ html body.fc-site.cfm-page #weekly-reader a.cfm-inline-scripture:focus-visible{o
 <script>
 document.addEventListener('DOMContentLoaded',function () {
   const start = document.querySelector('#fc-opening-retained .cfm-btn--gold');
-  if (!start || start.getAttribute('href') !== '#study-start') return;
+  if (!start) return;
   // Malachi's active study window is bounded by the 05:00 Mountain Sunday rollovers.
   const now = Date.now();
   const malachiActive = now >= Date.parse('2026-12-13T12:00:00Z') && now < Date.parse('2026-12-20T12:00:00Z');
   const fallback = document.getElementById('cfm-official-fallback');
   const malachiManual = 'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/51?lang=eng';
-  if (malachiActive) fallback.href = malachiManual;
-  start.href = fallback.href;
+  if (malachiActive) {
+    fallback.href = malachiManual;
+    start.href = "/come-follow-me-2026-12-14.html#wr-opening";
+    start.removeAttribute("target");
+  } else if (start.getAttribute('href') === '#study-start') {
+    start.href = fallback.href;
+  }
 });
 </script>
 
