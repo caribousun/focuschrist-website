@@ -24,7 +24,7 @@
 (() => {
   const ids=['wr-reading','wr-priorities','wr-holiness','wr-messiah','wr-children','finish-week'];
   const links=[...document.querySelectorAll('.wr-contents a[href^="#"]')];
-  const tick=()=>{let sel=ids[0];for(const id of ids){if(document.getElementById(id).getBoundingClientRect().top<=Math.min(innerHeight*.38,210))sel=id;}
+  const tick=()=>{let sel=ids[0];for(const id of ids){const sec=document.getElementById(id);if(!sec)continue;if(sec.getBoundingClientRect().top<=Math.min(innerHeight*.38,210))sel=id;}
     const menuTop=document.getElementById('lesson-menu-start').getBoundingClientRect().top;
     if(location.hash==='#lesson-menu-start' && Math.abs(menuTop)<85)sel='';
     for(const a of links)if(a.hash==='#'+sel)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
@@ -35,9 +35,9 @@
   if(!location.hash) tick();
   const button=document.querySelector('.vx-play');
   const player=document.getElementById('deseret-player');
-  button.addEventListener('click',async()=>{if(!player.paused){player.pause();return;}try{await player.play();}catch{}});
-  player.addEventListener('play',()=>{button.textContent='Pause film';});
-  for(const event of ['pause','ended'])player.addEventListener(event,()=>{button.textContent='Play with music · 11 sec';});
+  if(button&&player)button.addEventListener('click',async()=>{if(!player.paused){player.pause();return;}try{await player.play();}catch{}});
+  if(button&&player){player.addEventListener('play',()=>{button.textContent='Pause film';});
+  for(const event of ['pause','ended'])player.addEventListener(event,()=>{button.textContent='Play with music · 11 sec';});}
 })();
 
 (() => {
@@ -616,20 +616,20 @@ window.cfmLoadScriptureLibrary=load;load();
  resize.observe(summary);resize.observe(paper);
  story.classList.add('fc-scroll-ready');updateSize();paint();
  if(story.open){wantsOpen=true;target=1;finish();}else setInert(true);
- if(story.id==='temple-story-scroll'){
+ if(story.id==='temple-story-scroll'||story.id==='tithing-story-scroll'){
   function arrive(){
-   if(location.hash!=='#temple-story-scroll')return;
+   if(location.hash!=='#'+story.id)return;
    if(!wantsOpen)animate(1);
    summary.focus({preventScroll:true});
   }
   addEventListener('hashchange',arrive);
   document.addEventListener('click',event=>{
    if(!event.defaultPrevented&&event.button===0&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&
-      event.target.closest('a[href="#temple-story-scroll"]')&&location.hash==='#temple-story-scroll'){
+      event.target.closest('a[href="#'+story.id+'"]')&&location.hash==='#'+story.id){
     requestAnimationFrame(arrive);
    }
   });
-  if(location.hash==='#temple-story-scroll')requestAnimationFrame(arrive);
+  if(location.hash==='#'+story.id)requestAnimationFrame(arrive);
  }
  }
 })();
