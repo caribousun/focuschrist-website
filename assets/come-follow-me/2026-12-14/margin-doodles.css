@@ -1,0 +1,11 @@
+/* Malachi Dec 14–20: artwork in the existing open columns, with no change to verse or story controls. */
+#weekly-reader .cfm-malachi-doodle{display:block;margin:0 auto;color:#efc985;width:100%;height:auto;overflow:visible;max-width:440px;pointer-events:none;align-self:center;justify-self:center;}
+#weekly-reader .cfm-malachi-doodle--journal{grid-column:2;}
+#weekly-reader .fx-verse-stack>.cfm-malachi-doodle--windows{grid-column:2;grid-row:1 / span 2;max-width:470px;}
+#weekly-reader .fx-verse-stack>.cfm-malachi-doodle--remembrance{grid-column:2;grid-row:2;align-self:center;}
+@media(max-width:760px){
+ #weekly-reader .wk-practice-art>.cfm-malachi-doodle--journal{grid-column:1;max-width:230px;}
+}
+@media(max-width:700px){
+ #weekly-reader .fx-verse-stack>.cfm-malachi-doodle--windows,#weekly-reader .fx-verse-stack>.cfm-malachi-doodle--remembrance{grid-column:1;grid-row:auto;max-width:215px;}
+}
