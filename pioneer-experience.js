@@ -601,6 +601,24 @@
         box.setAttribute('data-focuschrist-latest-first', 'true');
     }
 
+    let pioneerInteractionEpoch = 0;
+    document.addEventListener('pointerdown', function () { pioneerInteractionEpoch += 1; }, true);
+    document.addEventListener('keydown', function () { pioneerInteractionEpoch += 1; }, true);
+
+    function afterPioneerAnswerMotion(answer, delay, action) {
+        const box = chatBox();
+        if (!box || !answer || !box.contains(answer)) return;
+        const interaction = pioneerInteractionEpoch;
+        const viewportY = window.scrollY;
+        const transcriptY = box.scrollTop;
+        window.setTimeout(function () {
+            if (interaction !== pioneerInteractionEpoch || !box.contains(answer)
+                || Math.abs(window.scrollY - viewportY) > 2
+                || Math.abs(box.scrollTop - transcriptY) > 2) return;
+            action();
+        }, delay);
+    }
+
     function positionAnswer(answerElement) {
         const box = chatBox();
         if (!box || !answerElement) return;
@@ -624,11 +642,11 @@
         }
         // Every completed answer leaves the next-question field clicked,
         // focused, and entirely visible with only the needed page adjustment.
-        if (typeof focusPioneerInput === 'function') window.setTimeout(focusPioneerInput, 80);
+        if (typeof focusPioneerInput === 'function') afterPioneerAnswerMotion(answerElement, 80, focusPioneerInput);
     }
 
     document.addEventListener('focuschrist:answer-ready', function (event) {
-        window.setTimeout(function () {
+        afterPioneerAnswerMotion(event.target, 60, function () {
             const box = chatBox();
             if (box && event.target && event.target.classList && event.target.classList.contains('bot-message')) {
                 const newerQuestion = Array.from(box.querySelectorAll('.user-message')).some(function (question) {
@@ -637,7 +655,7 @@
                 if (newerQuestion) return;
                 positionAnswer(event.target);
             }
-        }, 60);
+        });
     });
 
     function pioneerRecordContext(choice) {
