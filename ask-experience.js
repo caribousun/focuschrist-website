@@ -430,8 +430,15 @@
         // extend the newest answer after the first layout pass. Re-run the
         // same exchange anchor once the browser has settled those additions so
         // later questions do not drift above the viewport.
+        const anchoredTranscriptTop = chatBox.scrollTop;
+        const anchoredPageTop = window.scrollY;
         window.setTimeout(function () {
-            if (answer.isConnected) focusLatestAnswerSettled(answer);
+            // Do not pull the transcript away from a link or follow-up
+            // after someone has started scrolling to it.
+            if (!answer.isConnected
+                || Math.abs(chatBox.scrollTop - anchoredTranscriptTop) > 1
+                || Math.abs(window.scrollY - anchoredPageTop) > 1) return;
+            focusLatestAnswerSettled(answer);
         }, 180);
     }
 
