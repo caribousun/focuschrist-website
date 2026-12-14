@@ -315,16 +315,24 @@
         document.head.appendChild(style);
     }
 
-    function latestQuestion(chatBox) {
-        const messages = chatBox ? chatBox.querySelectorAll('.user-message') : [];
-        return messages.length ? (messages[messages.length - 1].textContent || '').trim() : '';
+    function userQuestionText(message) {
+        if (!message) return '';
+        const paragraph = message.firstElementChild;
+        const label = paragraph && paragraph.tagName === 'P' ? paragraph.firstChild : null;
+        // Ask adds this label as a separate node. Do not strip the same words
+        // if a visitor actually typed them, or on renderers without the label.
+        if (label && label.nodeName === 'STRONG' && (label.textContent || '').trim() === 'You asked:') {
+            return Array.from(paragraph.childNodes).slice(1)
+                .map(function (node) { return node.textContent || ''; }).join('').trim();
+        }
+        return (message.textContent || '').trim();
     }
 
     function questionForAnswer(answer) {
         // Both chronological and newest-first layouts keep each question before its answer.
         let previous = answer.previousElementSibling;
         while (previous) {
-            if (previous.classList.contains('user-message')) return previous.textContent || '';
+            if (previous.classList.contains('user-message')) return userQuestionText(previous);
             if (previous.classList.contains('bot-message')) break;
             previous = previous.previousElementSibling;
         }
