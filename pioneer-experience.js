@@ -961,7 +961,7 @@
         runDisclosure(element, mapped, 'Trail');
     };
 
-    function approvedPioneerBankAnswer(question) {
+    function approvedPioneerBankAnswer(question, exactRecordId) {
         const lane = window.FocusChristAnswerBankLane;
         if (!lane || typeof lane.answer !== 'function' || typeof lane.verifyPinnedServe !== 'function') return null;
         try {
@@ -970,6 +970,7 @@
                 hit.provenance !== 'reviewed-bank' || !hit.record_id ||
                 !Array.isArray(hit.sources) || !hit.sources.length ||
                 !lane.verifyPinnedServe(hit)) return null;
+            if (exactRecordId && (hit.layer !== 'exact' || hit.record_id !== exactRecordId)) return null;
             if (hit.sources.some(function (item) {
                 return !item || new URL(item.url, window.location.href).protocol !== 'https:' || safeSourceHref(item.url) === '#';
             })) return null;
@@ -1015,7 +1016,10 @@
 
         try {
             const contextResolution = resolvePioneerContext(question);
-            let reviewed = directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) ||
+            // Give this reviewed exact question precedence over the broad Handcart topic.
+            const handcartGearExact = /^how did the handcart pioneers protect their hands and feet[?!.]*$/i.test(question.replace(/\s+/g, ' '))
+                ? approvedPioneerBankAnswer(question, 'ask-how-did-the-handcart-pioneers-protect-their-hands-and-feet') : null;
+            let reviewed = handcartGearExact || directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) ||
                 approvedPioneerBankAnswer(question);
             // A context-resolved follow-up must not replay the record the visitor just read
             // unless it actually addresses the follow-up's own words.
