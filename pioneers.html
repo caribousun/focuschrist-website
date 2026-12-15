@@ -915,7 +915,7 @@
     }
 </style>
 
-    <script src="site-common.js?v=20261201-first-frame-1" defer></script>
+    <script src="site-common.js?v=20261214-story-verify-1" defer></script>
     <script src="reviewed-ask-knowledge.js?v=20260927-history-choices-1" defer></script>
     <script src="answer-bank-data.js?v=20261113-answer-bank-3fe8ee8b" defer></script>
     <script src="answer-bank-matcher.js?v=20261023-answer-bank-1" defer></script>
@@ -1671,6 +1671,9 @@
     // ENHANCED ASKAI - CHECKS TELL MY STORY FIRST
     // ========================================
     async function askAI(query) {
+        if (!window.FocusAskRouter || !window.FocusAskRouter.aiEnabled()) {
+            return window.FocusAskRouter ? window.FocusAskRouter.missResponse(String(query || ''), { page: 'pioneers' }) : { answer: 'Thank you for asking. I don\u2019t have a reviewed answer for that yet.', sources: [] };
+        }
         // Legacy fallback path. Source-dependent pioneer answers remain blocked
         // unless a separately reviewed answer is served without generation.
         const safeFallback = window.focusChristSourceIntegrity
@@ -1710,6 +1713,13 @@
             }
         }
 
+        // The inline controller can run before the deferred controller arrives.
+        // Preserve local results above, and fail closed on an unmatched question.
+        if (!window.FocusAskRouter || !window.FocusAskRouter.aiEnabled()) {
+            return window.FocusAskRouter
+                ? await window.FocusAskRouter.missResponse(query, { page: 'pioneers', profile: 'pioneer-study' })
+                : { answer: 'Thank you for asking. I don’t have a reviewed answer for that yet.', sources: [], localMiss: true };
+        }
         // Only continue to API call if we didn't already return
         const systemPrompt = { role: 'system', content: systemContent };
 
@@ -2686,7 +2696,9 @@
 
          <p><a href="https://www.youtube.com/@theRisen636" target="_blank" rel="noopener noreferrer">@theRisen636</a></p><p data-focuschrist-independence="footer" style="max-width: 900px; margin: 14px auto 0; line-height: 1.6; font-size: 0.92em;">focusChrist is an independent faith-based website and is not an official website of, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints. For official Church information, visit <a href="https://www.churchofjesuschrist.org/" style="color: #c9a961;" target="_blank" rel="noopener noreferrer">ChurchofJesusChrist.org</a>.</p><p data-focuschrist-artwork-disclosure="footer">Artwork on focusChrist includes AI-generated artistic interpretations. Illustrative and reconstructed details are not photographs or eyewitness records of the people or events shown.</p>
     </footer>
-    <script src="pioneer-experience.js?v=sha256-3d28611f03824ad75887" defer></script>
+    <script src="focus-ask-router.js?v=sha256-693c00e6d2319cbfaf94"></script>
+    <script src="tell-my-story-lib.js?v=20261214-r7"></script>
+    <script src="pioneer-experience.js?v=sha256-b57d3829b3246c945022" defer></script>
 </body>
 
 </html>

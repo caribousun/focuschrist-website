@@ -299,7 +299,6 @@
         conversationHistory.push(userTurn);
         conversationHistory.push({ role: 'assistant', content: answer });
         if (conversationHistory.length > 20) conversationHistory.splice(0, conversationHistory.length - 20);
-        try { sessionStorage.setItem('focuschrist_history', JSON.stringify(conversationHistory)); } catch (_error) {}
     }
 
     function modeInstructions(profile) {
@@ -533,6 +532,27 @@
         return text;
     }
 
+    // Local typo and casual-phrasing retry (zero AI): serve only a genuine pinned bank
+    // serve or reviewed registry match for the normalized wording.
+    function normalizedLocalServe(query, profile) {
+        const router = window.FocusAskRouter;
+        if (!router || typeof router.normalizeQuery !== 'function') return null;
+        const fixed = router.normalizeQuery(query);
+        const plain = function (text) { return String(text || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+        if (!fixed || plain(fixed) === plain(query)) return null;
+        const bank = bankKnowledgeReference(fixed);
+        if (bank && !bank.suggestion) {
+            return Object.assign({}, bank, { profile: profile, normalizedQuery: fixed,
+                contextEntryId: bank.bankRecordId, contextQuestion: bank.canonicalQuestion || null });
+        }
+        const reviewed = reviewedKnowledgeReference(fixed, null);
+        if (reviewed) {
+            return Object.assign({}, reviewed, { profile: profile, normalizedQuery: fixed, localMatch: reviewed.id, reviewedLocal: true,
+                contextEntryId: reviewed.id, contextQuestion: fixed });
+        }
+        return null;
+    }
+
     async function askV3(query, additionalReference) {
         const topicSafety = window.focusChristQuestionSafety && window.focusChristQuestionSafety.evaluate(query);
         if (topicSafety && topicSafety.kind === 'brief-sensitive-topic') {
@@ -607,6 +627,38 @@
                 });
             }
         }
+        // Local-first follow-up router (zero AI). Use the last verified topic only
+        // when the reference is clear; otherwise ask a short clarifying question.
+        const localRouter = window.FocusAskRouter;
+        if ((!localRouter || !localRouter.aiEnabled()) && contextResolution.genericContext === true
+            && !deathAsBackground && !supportRequest) {
+            const topic = localRouter ? localRouter.lastVerifiedTopic(recentHistory()) : null;
+            if (topic && localRouter) {
+                const rewritten = localRouter.rewriteWithTopic(query, topic.question);
+                const followBank = rewritten ? bankKnowledgeReference(rewritten) : null;
+                if (followBank && !followBank.suggestion && localRouter.servesFollowup(query, followBank, followBank.bankRecordId === topic.entryId)) {
+                    return Object.assign({}, followBank, { profile: profile, contextResolved: true, localFollowup: true,
+                        contextEntryId: followBank.bankRecordId, contextQuestion: followBank.canonicalQuestion || null });
+                }
+                const followReviewed = rewritten ? reviewedKnowledgeReference(rewritten, null) : null;
+                if (followReviewed && localRouter.servesFollowup(query, followReviewed, followReviewed.id === topic.entryId)) {
+                    return Object.assign({}, followReviewed, { profile: profile, localMatch: followReviewed.id, reviewedLocal: true,
+                        contextResolved: true, localFollowup: true, contextEntryId: followReviewed.id, contextQuestion: topic.question });
+                }
+            }
+            if (topic && localRouter) {
+                const rewrittenForSuggest = localRouter.rewriteWithTopic(query, topic.question);
+                const suggestBank = rewrittenForSuggest ? bankKnowledgeReference(rewrittenForSuggest) : null;
+                if (suggestBank && suggestBank.suggestion && Array.isArray(suggestBank.options) && suggestBank.options.length
+                    && !localRouter.isElliptical(rewrittenForSuggest)) {
+                    if (typeof localRouter.noteGap === 'function') localRouter.noteGap(rewrittenForSuggest, { page: currentMode(), profile: profile });
+                    return { answer: suggestBank.answer, sources: [], clarification: true, clarificationOptions: suggestBank.options,
+                        profile: profile, bankSuggestion: true, localFollowup: true };
+                }
+            }
+            return localRouter ? Object.assign(localRouter.clarifyFollowup(topic), { profile: profile })
+                : { answer: 'Who or what do you mean? Please ask the full question.', sources: [], clarification: true, profile: profile };
+        }
         const reviewedReference = allowContextualLocalMatch
             ? reviewedKnowledgeReference(effectiveQuery, contextResolution)
             : null;
@@ -652,6 +704,11 @@
             } catch (_) { /* The normal guarded answer lane retains a useful fallback. */ }
         }
         if (bankReference && bankReference.suggestion) {
+            const normalizedServe = normalizedLocalServe(query, profile);
+            if (normalizedServe) return normalizedServe;
+            if (window.FocusAskRouter && typeof window.FocusAskRouter.noteGap === 'function') {
+                window.FocusAskRouter.noteGap(query, { page: currentMode(), profile: profile });
+            }
             return {
                 answer: bankReference.answer,
                 sources: [],
@@ -696,6 +753,35 @@
             };
         }
 
+        // Zero-token policy (Wyatt, Dec 13 2026): gospel and general misses never call
+        // the AI Worker. Fail closed when the router is missing: no AI, kind local reply.
+        if (!window.FocusAskRouter || !window.FocusAskRouter.aiEnabled()) {
+            const normalizedMissServe = normalizedLocalServe(query, profile);
+            if (normalizedMissServe) return normalizedMissServe;
+            const routerForMiss = window.FocusAskRouter;
+            if (routerForMiss && typeof routerForMiss.subjectCandidates === 'function') {
+                const subjectHits = routerForMiss.subjectCandidates(routerForMiss.normalizeQuery(query) || query);
+                if (subjectHits && subjectHits.exact) {
+                    const subjectServe = bankKnowledgeReference(subjectHits.exact);
+                    if (subjectServe && !subjectServe.suggestion) {
+                        return Object.assign({}, subjectServe, { profile: profile, subjectMatch: subjectHits.exact,
+                            contextEntryId: subjectServe.bankRecordId, contextQuestion: subjectServe.canonicalQuestion || null });
+                    }
+                }
+                if (subjectHits && subjectHits.options && subjectHits.options.length) {
+                    if (typeof routerForMiss.noteGap === 'function') routerForMiss.noteGap(query, { page: currentMode(), profile: profile });
+                    return { answer: 'I do not have a reviewed answer for that exact question yet. One of these reviewed questions may be close:',
+                        sources: [], clarification: true, profile: profile, bankSuggestion: true, subjectSuggestion: true,
+                        clarificationOptions: subjectHits.options.map(function (question) { return { label: question, question: question }; }) };
+                }
+            }
+            if (routerForMiss && routerForMiss.isElliptical(query)) {
+                return Object.assign(routerForMiss.clarifyFollowup(null), { profile: profile });
+            }
+            return routerForMiss
+                ? await routerForMiss.missResponse(query, { profile: profile, page: currentMode() === 'pioneers' ? 'pioneers' : 'ask' })
+                : { answer: 'Thank you for asking. I don’t have a reviewed answer for that question yet, and I won’t guess.', sources: [], profile: profile, localMiss: true };
+        }
         const explicitScriptureDependency = window.focusChristSourceIntegrity
             && typeof window.focusChristSourceIntegrity.isScriptureDependent === 'function'
             ? window.focusChristSourceIntegrity.isScriptureDependent(effectiveQuery)
