@@ -1017,7 +1017,7 @@
         try {
             const contextResolution = resolvePioneerContext(question);
             // Give this reviewed exact question precedence over the broad Handcart topic.
-            const handcartGearExact = /^how did the handcart pioneers protect their hands and feet[?!.]*$/i.test(question.replace(/\s+/g, ' '))
+            const handcartGearExact = /^how did (?:the handcart pioneers protect their hands and feet|handcart pioneers keep their hands from blistering)[?!.]*$/i.test(question.replace(/\s+/g, ' '))
                 ? approvedPioneerBankAnswer(question, 'ask-how-did-the-handcart-pioneers-protect-their-hands-and-feet') : null;
             let reviewed = handcartGearExact || directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) ||
                 approvedPioneerBankAnswer(question);
