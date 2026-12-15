@@ -1,4 +1,4 @@
-/* Tell My Story, Too: parsing, ownership and verified-text helpers (r7).
+/* Tell My Story, Too: parsing, ownership and verified-text helpers (r7; r8 citation line change).
    Pure functions plus one hash helper. Loaded before pioneer-experience.js.
    Works in the browser (window.FocusTellMyStory) and in Node (module.exports) so the
    offline audit uses exactly the code the page runs. */
@@ -121,7 +121,9 @@
         if (!Array.isArray(sources) || !sources.some(function (s) { return s && s.url === 'tell-my-story-too.txt'; })) return false;
         if (/\[\[SCRIPTURE:/i.test(value)) return false;
         var integrity = root.focusChristSourceIntegrity;
-        if (integrity && typeof integrity.extractScriptureCitations === 'function' && integrity.extractScriptureCitations(value).length) return false;
+        // r8: a citation-looking phrase no longer blocks a listed text by itself. The exemption is still bound to the
+        // exact audited bytes (SHA-256 below), so any edit, added citation or added quotation changes the hash and is gated as before.
+        // Reviewed cases: 'John 9' (a child's age, Ann Jewell Rowley) and the exact James 1:5 quotation (Peter Winward).
         var set = await loadVerified();
         var hash = await sha256Hex(value);
         return Boolean(set[hash]);

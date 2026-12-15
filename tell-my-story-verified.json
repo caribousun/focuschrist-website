@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "purpose": "Tell My Story, Too stories whose exact displayed text was audited as verbatim book text containing no scripture citation and no verbatim scripture wording (7-word overlap test against the project scripture library). Exemption from the scripture display gate applies only to a text whose SHA-256 is listed here.",
- "build": "r7",
+ "purpose": "Tell My Story, Too stories whose exact displayed text was audited as verbatim book text that contain no scripture wording other than wording reviewed one by one (r8: 12 of the 14 stories held in r7 were checked against the project scripture library; Lars Gudmundsson Vendin and Peter Madsen stay gated). Exemption from the scripture display gate applies only to a text whose SHA-256 is listed here.",
+ "build": "r8",
  "scripture_chapters_compared": 1584,
  "overlap_window_words": 7,
  "source_file": "tell-my-story-too.txt",
@@ -146,6 +146,78 @@
    "name": "SAMUEL WASHINGTON ORME",
    "sha256": "c31f475b99bb5097db2fc41f1d3ac9491c8c93321f3dcebc04ad71466074e460",
    "gated_before": "unattributed-scripture-quotation"
+  },
+  {
+   "name": "FRANCIS ROBERT CANTWELL",
+   "sha256": "6659cce099fb224d9bd59cb0f59f0836a27b4a4170b0b4866d4bf09766414c7a",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "Overlap 'laying on of hands for the gift of the Holy Ghost' is the ordinary phrase of Articles of Faith 1:4 / Joseph Smith-History 1:70 inside a diary account of a sermon; no citation, no quotation marks around it."
+  },
+  {
+   "name": "EMILY HILL",
+   "sha256": "13ff8b61aa3d2a557e9352b892da9b8ba47a2acc9d6653b621b796187245ffcc",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "Quoted line 'the kingdom whose dominion, power and greatness shall be given to the Saints of the most High! Who shall posses it forever and ever.' is Emily's own paraphrase of Daniel 7:27 (and 7:18), not canon wording; no citation."
+  },
+  {
+   "name": "ANN JEWELL ROWLEY",
+   "sha256": "d9b74d6c995a90ca6e56aa58e0966d0a1bdf84427ab1f16f222fb7962e05be15",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "'John 9' is the age of her son John ('Samuel was only 7 and John 9'), not John chapter 9; false citation read. The overlap 'for the gospel of Jesus Christ and' is ordinary prose."
+  },
+  {
+   "name": "ANDREW LAFAYETTE SILER",
+   "sha256": "f7471574033ffc7311d881b4d72185b38197e3f5fc96176d6ec3a7ef8d507d14",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "No scripture citation or quotation; the library read 'The Mormon' (a Church newspaper) followed by footnote 3 as a reference. No overlap with scripture text."
+  },
+  {
+   "name": "SUSANNAH STONE",
+   "sha256": "8cce96b18971fc4e55e670a1122843e17b4933e16d30ac35014825680ca19942",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "'was filled with the Spirit of the Lord' is common devotional wording shared with 1 Nephi 1:12, inside her own quoted experience; no citation."
+  },
+  {
+   "name": "SARAH FOSTER",
+   "sha256": "518cf5a55d10fc6390e05394f359abe41ca3c7e5b5b37f29c1df2fd98bfee8bd",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "Overlap 'the Endowment House in Salt Lake City' is a historical place name, not scripture; no citation."
+  },
+  {
+   "name": "JOHN JAQUES",
+   "sha256": "3c5e95a28f9f14bfaf0b92b6e68abd8ffd4cfb80013841348eef699cb23ba35b",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "Missionary sermon in his own words echoes Moses 8:24 / Acts 2:38 phrasing ('repent ... be baptized ... ye shall receive the Holy Ghost'); no citation."
+  },
+  {
+   "name": "MARY LAWSON KIRKMAN",
+   "sha256": "f850cd8a6dd189df3ffc10eee29c4176450887625379d2eb7decd9dfb106b065",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "George Cunningham's diary: 'I think that it is written somewhere that the devil is prince and power of the air' is an explicit loose allusion to Ephesians 2:2 ('prince of the power of the air'), worded differently; no citation."
+  },
+  {
+   "name": "NATHAN TANNER PORTER",
+   "sha256": "26ee7974ad246ea8ab1856991cb07fdb42c6d83e69642bc3678ddfded3d6d068",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "Overlaps 'diligence in keeping the commandments of God' (Alma 39:1) and 'Jesus Christ, the Son of God' are ordinary phrases in his own narrative; no citation."
+  },
+  {
+   "name": "ANSON CALL",
+   "sha256": "95a6e8eb8d5d681a1ddabe1701eab95192535669bebda370f95fc9cbaf88f92f",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "'5:85' is 'History of the Church, 5:85', a history volume:page; overlap 'the nations of the earth shall be' (Genesis 18:18) is inside Joseph Smith's quoted blessing; no scripture citation."
+  },
+  {
+   "name": "JOHN PULSIPHER",
+   "sha256": "517cd975889fac9e9b628bfbd4593a7f7a45e5171c749810948b7d45649ad994",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "Overlaps 'The word of the Lord came to' and 'in the name of the Lord' are ordinary narrative phrases in his journal; no citation."
+  },
+  {
+   "name": "PETER WINWARD",
+   "sha256": "6e8c9127efc77d3831209f28a8de8ea5267ff1ba2ee8616533f8d5facf0a4101",
+   "gated_before": "held for scripture check in r7",
+   "r8_review": "Cites James 1:5 and quotes it exactly: the quoted words match James 1:5 (and Joseph Smith-History 1:11) word for word in the project scripture library. The library check failed only because other, non-scripture diary quotations in the same story were compared with James 1:5."
   }
  ]
 }
