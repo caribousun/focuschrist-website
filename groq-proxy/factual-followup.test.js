@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import assert from 'node:assert/strict';
 import { isNarrowFactualFollowup } from './src/factual-followup.js';
 const scope = question => ({question,classificationMode:'conversation-context',faith:true});
@@ -51,7 +52,7 @@ try {
    assert(!String(url).endsWith('/responses'),'verified chronology sources must not require a research fallback');
    return new Response(`<p>${sourceText}</p>`,{headers:{'Content-Type':'text/html'}});
   };
-  const response=await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'pioneers',focuschrist_profile:'faith-study',messages:[{role:'user',content:'When did the pioneer exodus begin?'},{role:'assistant',content:'Unverified claim: the departure happened in 9999.'},{role:'user',content:'When did it end?'}]})}),{OPENAI_API_KEY:'offline-fixture'});
+  const response=await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'pioneers',focuschrist_profile:'faith-study',messages:[{role:'user',content:'When did the pioneer exodus begin?'},{role:'assistant',content:'Unverified claim: the departure happened in 9999.'},{role:'user',content:'When did it end?'}]})}),{OPENAI_API_KEY:'offline-fixture'});
   const payload=await response.json();
   assert.equal(compositions,mode==='concise'?1:2,JSON.stringify(payload));
   assert.equal(audits,mode==='concise'?1:2,JSON.stringify(payload));

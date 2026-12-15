@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import {withVerifierFixture} from './openai-fixture.js';
 const worker=withVerifierFixture(actualWorker);
 import assert from 'node:assert/strict';
@@ -55,7 +56,7 @@ try {
       }
       throw new Error('Unexpected offline fixture request: ' + address);
     };
-    const response = await worker.fetch(new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:profile,messages:[...prior.map(content=>({role:'user',content})),{role:'user',content:question}]})}), {
+    const response = await fetchWithMockGeneration(worker, new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:profile,messages:[...prior.map(content=>({role:'user',content})),{role:'user',content:question}]})}), {
       OPENAI_API_KEY:'offline-fixture',
       verifierFixture:async (_model, body) => {
         verifierCalls++;
@@ -98,7 +99,7 @@ try {
       failedArticles++;
       return new Response('', {status:503});
     };
-    const response = await worker.fetch(new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[{role:'user',content:question}]})}), {OPENAI_API_KEY:'offline-fixture'});
+    const response = await fetchWithMockGeneration(worker, new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[{role:'user',content:question}]})}), {OPENAI_API_KEY:'offline-fixture'});
     const payload = await response.json();
     assert.ok(failedArticles > 0);
     assert.equal(payload.focuschrist_source_transport_failures, failedArticles, 'initial indexed and paired article failures must all propagate without resetting the count');

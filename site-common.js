@@ -1036,6 +1036,12 @@
     window.focusChristVerifyScriptureAnswer = async function (text, sources, extra) {
         if (isPinnedReviewedBankServe(extra, text, sources)) return {ok:true,answer:String(text || '')};
         if (isExactReviewedContextServe(extra, text, sources)) return {ok:true,answer:String(text || '')};
+        // r7: Tell My Story text is exempt only when its exact bytes were audited offline as verbatim
+        // book text with no scripture reference or quotation (hash list tell-my-story-verified.json).
+        // Any citation, verse number or edited text fails this check and is gated exactly as before.
+        if (typeof window.focusChristVerifiedStoryServe === 'function') {
+            try { if (await window.focusChristVerifiedStoryServe(text, sources) === true) return {ok:true,answer:String(text || '')}; } catch (_) { /* gate below decides */ }
+        }
         const needsLibrary = extractScriptureCitations(text).length || /\d+:\d+|[“”"‘’']|\[\[SCRIPTURE:/i.test(text)
             || (sources || []).some(source => /\/study\/scriptures\/.+\/\d/.test(source.url || ''));
         if (!needsLibrary) return {ok:true,answer:String(text || '')};
@@ -1106,7 +1112,8 @@
                 }
                 pending.removeAttribute('role');
                 pending.removeAttribute('data-scripture-pending');
-                if (result.ok && window.focusChristScriptureLibrary) window.focusChristScriptureLibrary.linkify(pending);
+                // r7: a linkify failure (for example a clock time such as 4:30 that the reference parser cannot read) must not stop the answer-ready event.
+                if (result.ok && window.focusChristScriptureLibrary) { try { window.focusChristScriptureLibrary.linkify(pending); } catch (_) { /* answer stays as plain text */ } }
                 pending.dispatchEvent(new CustomEvent('focuschrist:answer-ready', { bubbles: true }));
             });
             return pending;

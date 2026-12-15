@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import fs from 'node:fs';
 import { PIONEER_TOPIC_SOURCES, pioneerTopic } from './src/pioneer-topic-sources.js';
 import worker, {
@@ -364,7 +365,7 @@ for (const pack of [completeHistoryParagraphs, compactParagraphPack(completeHist
 }
 
 const originalFetch = globalThis.fetch;
-const clarificationResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+const clarificationResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
   method: 'POST',
   headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
   body: JSON.stringify({
@@ -381,14 +382,14 @@ assert(clarificationPayload.focuschrist_gateway_mode === 'general-identity-clari
   && clarificationPayload.focuschrist_retrieval_route === 'none',
   'identity clarification must return the same required routing receipts as every general response');
 
-const excessiveTurnsResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+const excessiveTurnsResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
   method: 'POST',
   headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
   body: JSON.stringify({ messages: Array.from({ length: 17 }, (_value, index) => ({ role: 'user', content: `turn ${index}` })) }),
 }), {});
 assert(excessiveTurnsResponse.status === 400,
   'more than 16 raw conversation messages must fail before sanitization or provider use');
-const oversizedBodyResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+const oversizedBodyResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
   method: 'POST',
   headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
   body: JSON.stringify({ messages: [{ role: 'user', content: 'x'.repeat(66000) }] }),
@@ -533,14 +534,14 @@ const copiedVerdict = () => ({ approved: true, answer: (copiedEvidence + '. ').r
 async function runIndexedCase(handler) {
   verifierCalls = 0; researchCalls = 0; officialFetchCalls = 0; verifierBodies = [];
   verdictHandler = handler;
-  const response = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+  const response = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
     method: 'POST', headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
     body: JSON.stringify({ focuschrist_page: 'ask', focuschrist_profile: 'general-knowledge', messages: [{ role: 'user', content: 'Who is Hyrum Smith?' }] }),
   }), testEnv);
   return { response, payload: await response.json() };
 }
 try {
-  const oversizedResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+  const oversizedResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
     method: 'POST', headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
     body: JSON.stringify({ messages: [{ role: 'user', content: 'x'.repeat(1201) }] }),
   }), {});
@@ -734,7 +735,7 @@ async function runPioneerReconsiderationCase({ page, profile, question, omitPinn
     officialFetchCalls += 1;
     return new Response('', { status: 503, headers: { 'Content-Type': 'text/html' } });
   };
-  const response = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+  const response = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
     method: 'POST',
     headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
     body: JSON.stringify({

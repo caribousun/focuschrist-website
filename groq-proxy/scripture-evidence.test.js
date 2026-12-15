@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import {withVerifierFixture} from './openai-fixture.js';
 const worker=withVerifierFixture(actualWorker);
 import assert from 'node:assert/strict';
@@ -45,7 +46,7 @@ try {
       assert.ok(String(url).startsWith('https://focuschrist.com/scripture-data/'),'verified local scripture must not require official HTML or research');
       return localFetch(url);
     };
-    const response = await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[...prior.map(content=>({role:'user',content})),{role:'user',content:question}]})}),{verifierFixture:async(_model,body)=>{
+    const response = await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[...prior.map(content=>({role:'user',content})),{role:'user',content:question}]})}),{verifierFixture:async(_model,body)=>{
       verifierCalls++;
       const prompt=body.messages[0].content;
       assert.ok(prompt.includes(`QUESTION:\n${question}`),'current explanatory request must remain primary');

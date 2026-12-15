@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import assert from 'node:assert/strict';
 import worker, {callApprovedResearch,callVerifier,collectSourceEvidence,hydrateResearchEvidence} from './src/index.js';
 const original=globalThis.fetch;
@@ -62,7 +63,7 @@ try{
    if(address===approved || indexed){articles++;return new Response('<p>Forgiveness and trust require careful listening, acknowledging harm, and patient effort. Mutual trust can develop through consistent actions that show responsibility and respect for another person. An honest apology does not automatically restore every relationship or remove the need for appropriate boundaries.</p>',{headers:{'Content-Type':'text/html'}});}
    return new Response('',{status:404});
   };
-  const result=await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[{role:'user',content:'How can forgiveness rebuild trust?'}]})}),env);
+  const result=await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[{role:'user',content:'How can forgiveness rebuild trust?'}]})}),env);
   const payload=await result.json();assert.equal(searches,1,'initial or rejected-index route must use one approved search');assert(articles>0 && verifications>0);assert.equal(payload.focuschrist_source_integrity_verified,false,'rejected source interpretation must never publish');
   if(indexed)assert.equal(payload.focuschrist_research_escalated,true);
  }

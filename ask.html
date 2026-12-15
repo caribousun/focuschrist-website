@@ -259,7 +259,7 @@ body.fc-site #continue-heading {
     <main class="ask-main">
         <section class="ask-study-card" id="ask-question" aria-labelledby="ask-study-heading">
             <h2 class="ask-study-heading" id="ask-study-heading">What would you like to understand?</h2>
-            <p class="ask-study-intro">Ask in your own words. Answers draw from scripture, established focusChrist study material, and AI-assisted research where needed.</p>
+            <p class="ask-study-intro">Ask in your own words. Answers draw from scripture and reviewed focusChrist study material.</p>
 
             <div class="ask-input-area">
                 <textarea id="userInput" rows="1" placeholder="Ask a sincere question..." aria-label="Ask a question about Jesus Christ, scripture, or Latter-day Saint belief" aria-describedby="ask-composer-help" onkeydown="handleKeyPress(event)"></textarea>
@@ -269,7 +269,7 @@ body.fc-site #continue-heading {
             <p id="ask-composer-help" class="ask-composer-help">Enter to send · Shift+Enter for a new line</p>
 
             <div class="ask-ai-notice" data-focuschrist-ai-notice="true">
-                AI-assisted answers are study aids and may contain errors. Unreviewed questions and limited recent context may be sent to external AI providers for research and verification. For authoritative Church teaching, verify information through linked official Church sources. Please do not submit sensitive personal information.
+                Ask does not send your questions to AI providers. If no reviewed answer fits, it points you to other study resources. For authoritative Church teaching, check the linked official Church sources.
             </div>
 
             <div class="ask-starters" data-focuschrist-starter-questions="true">
@@ -1013,7 +1013,8 @@ body.fc-site #continue-heading {
     }
     
     // Conversation history for contextual AI responses (persists across page refresh)
-    let conversationHistory = JSON.parse(sessionStorage.getItem('focuschrist_history') || '[]');
+    // Keep reviewed follow-up context only in this page instance.
+    let conversationHistory = [];
     const MAX_CONVERSATION_LENGTH = 8;
 
     const inappropriate = ['fuck','shit','damn','ass','bitch','bastard','bullshit','whore','slut','crap','piss','dick','cock','pussy','nigger','faggot','retard'];
@@ -1224,14 +1225,12 @@ body.fc-site #continue-heading {
             conversationHistory.push({role:'user',content:q,contextEntryId:reviewed.contextEntryId,contextQuestion:reviewed.contextQuestion},
                 {role:'assistant', content:reviewed.answer});
             if (conversationHistory.length > 20) conversationHistory.splice(0, conversationHistory.length - 20);
-            try { sessionStorage.setItem('focuschrist_history', JSON.stringify(conversationHistory)); } catch (_) {}
             addMessage(reviewed.answer, false, reviewed.sources, { reviewedContext: reviewed });
             return;
         }
         // A non-context local or fallback turn must supersede any previous topic.
         conversationHistory.push({role:'user',content:q});
         if (conversationHistory.length > 20) conversationHistory.splice(0, conversationHistory.length - 20);
-        try { sessionStorage.setItem('focuschrist_history', JSON.stringify(conversationHistory)); } catch (_) {}
         let bankLane = window.FocusChristAnswerBankLane;
         if (!(bankLane && typeof bankLane.answer === 'function')) {
             // Lane readiness (defect 2): the deferred bank scripts
@@ -1375,6 +1374,7 @@ body.fc-site #continue-heading {
     }
 </script>
     <script src="art-ask-context.js?v=20261203-exact-study-return-1" defer></script>
-    <script src="study-intelligence-v3.js?v=20261211-typed-context-v1" data-focuschrist-study-intelligence-v3="true" defer></script>
+    <script src="focus-ask-router.js?v=sha256-693c00e6d2319cbfaf94"></script>
+    <script src="study-intelligence-v3.js?v=sha256-4becd519acf1f6548531" data-focuschrist-study-intelligence-v3="true" defer></script>
 </body>
 </html>

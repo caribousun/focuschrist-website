@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import assert from 'node:assert/strict';
 import { unsupportedJoinedTransactionOutcomes as check } from './src/transaction-outcome.js';
 const evidence = content => [{content}];
@@ -42,7 +43,7 @@ try {
       assert(!String(url).endsWith('/responses'));
       return new Response('<p>Between February and September 1846, thousands of Latter-day Saints departed Nauvoo, Illinois. The previous fall, Church leaders had developed plans for a large exodus. Church members covenanted to assist the poor among them to make the trek. '+source+' Most evacuees made their way to Council Bluffs in western Iowa, while many remained scattered in the surrounding area for months or years. The pioneer exodus began in February 1846.</p>',{headers:{'Content-Type':'text/html'}});
     };
-    const response=await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'pioneers',focuschrist_profile:'faith-study',messages:[{role:'user',content:'When did the pioneer exodus begin?'},{role:'assistant',content:'We were discussing the departure from Nauvoo.'},{role:'user',content:'When did it end?'}]})}),{OPENAI_API_KEY:'offline-fixture'});
+    const response=await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'pioneers',focuschrist_profile:'faith-study',messages:[{role:'user',content:'When did the pioneer exodus begin?'},{role:'assistant',content:'We were discussing the departure from Nauvoo.'},{role:'user',content:'When did it end?'}]})}),{OPENAI_API_KEY:'offline-fixture'});
     const payload=await response.json();
     assert.equal(calls,repaired?4:3,JSON.stringify(payload));
     assert.equal(payload.focuschrist_source_integrity_verified,repaired,JSON.stringify(payload));

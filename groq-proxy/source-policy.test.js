@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import worker, {
   GENERAL_ANSWER_FALLBACK,
   PROVIDER_CALL_LIMIT_MS,
@@ -227,7 +228,7 @@ for (const page of ['ask', 'pioneers']) {
       return new Response(readAlmaFixture(new URL('../scripture-data/ot/gen/1.json', import.meta.url)));
     };
     try {
-      const response = await worker.fetch(new Request('https://worker.test', { method:'POST', headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'}, body:JSON.stringify({messages:conversation,focuschrist_page:page,focuschrist_profile:'faith-study'}) }), {});
+      const response = await fetchWithMockGeneration(worker, new Request('https://worker.test', { method:'POST', headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'}, body:JSON.stringify({messages:conversation,focuschrist_page:page,focuschrist_profile:'faith-study'}) }), {});
       const result = await response.json();
       assert(result.focuschrist_gateway_mode === 'local-scripture-library' && result.focuschrist_source_integrity_verified
         && result.focuschrist_scripture_validated && result.focuschrist_openai_verifier_calls === 0,
@@ -410,7 +411,7 @@ globalThis.fetch=verifierFetchBeforeTests;
 
 let rateLimitProviderCalls = 0;
 globalThis.fetch = async () => { rateLimitProviderCalls += 1; throw new Error('rate-limited request reached a provider'); };
-const rateLimitedResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+const rateLimitedResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
   method: 'POST',
   headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1' },
   body: JSON.stringify({ messages: [{ role: 'user', content: 'Why do seasons change?' }] }),
@@ -755,7 +756,7 @@ for (const page of ['ask', 'pioneers']) {
     let networkCalls = 0;
     globalThis.fetch = async () => { networkCalls++; throw new Error('Invalid catalog reference must not request network evidence or AI'); };
     try {
-      const response = await worker.fetch(new Request('https://worker.test', {
+      const response = await fetchWithMockGeneration(worker, new Request('https://worker.test', {
         method:'POST', headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},
         body:JSON.stringify({messages:[{role:'user',content:question}],focuschrist_page:page,focuschrist_profile:'faith-study'}),
       }), {OPENAI_API_KEY:'offline'});
@@ -773,7 +774,7 @@ globalThis.fetch = async () => {
   throw new Error('blocked content reached provider');
 };
 try {
-  const boundaryResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+  const boundaryResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
     method: 'POST',
     headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -814,7 +815,7 @@ globalThis.fetch = async (_url, options) => {
   }), { status: 200, headers: { 'Content-Type': 'application/json' } });
 };
 try {
-  const identityUpgradeResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+  const identityUpgradeResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
     method: 'POST',
     headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -849,7 +850,7 @@ globalThis.fetch = async (_url, options) => {
   return new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({approved:true,answer:gatewayVerifierBodies.length===1?'Ada Lovelace died on November 27, 1852.':expandedGeneralAnswer,source_indexes:[1]})}}]}));
 };
 try {
-  const gatewayResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+  const gatewayResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
     method: 'POST',
     headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -896,7 +897,7 @@ globalThis.fetch = async (url,options={}) => {
   throw new Error('Unexpected network route in scripture depth-repair fixture: ' + url);
 };
 try {
-  const response = await worker.fetch(new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[{role:'user',content:'How does John 3:16 describe God and love?'}]})}), {
+  const response = await fetchWithMockGeneration(worker, new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[{role:'user',content:'How does John 3:16 describe God and love?'}]})}), {
     OPENAI_API_KEY:'offline'
   });
   const result = await response.json();
@@ -921,7 +922,7 @@ globalThis.fetch = async (url) => {
   return new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({approved:true,answer:mosiahAnswer,source_indexes:[1]})}}]}));
 };
 try {
-  const response = await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',messages:[{role:'user',content:'What does Mosiah 18:8-10 teach about baptismal commitments?'}]})}),{OPENAI_API_KEY:'offline'});
+  const response = await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',messages:[{role:'user',content:'What does Mosiah 18:8-10 teach about baptismal commitments?'}]})}),{OPENAI_API_KEY:'offline'});
   const result = await response.json();
   assert(result.focuschrist_source_integrity_verified && result.focuschrist_scripture_validated && mosiahCalls === 1,
     'hash-checked canonical quotation with substantive explanation must not trigger article-copy rejection or repair');
@@ -944,7 +945,7 @@ globalThis.fetch = async (_url, options) => {
   }), { status: 200, headers: { 'Content-Type': 'application/json' } });
 };
 try {
-  const limitedResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+  const limitedResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
     method: 'POST',
     headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -970,7 +971,7 @@ globalThis.fetch = async () => {
   return searchResponse([]);
 };
 try {
-  const noEvidenceResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
+  const noEvidenceResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev', {
     method: 'POST',
     headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -998,7 +999,7 @@ for (const sourceUrl of ['https://example.com/ada-lovelace', 'https://rsc.byu.ed
     return new Response('', {status:503});
   };
   try {
-    const response = await worker.fetch(new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'general-knowledge',messages:[{role:'user',content:'When did Ada Lovelace die?'}]})}), {
+    const response = await fetchWithMockGeneration(worker, new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'general-knowledge',messages:[{role:'user',content:'When did Ada Lovelace die?'}]})}), {
       OPENAI_API_KEY:'offline-fixture'
     });
     const payload = await response.json();
@@ -1014,7 +1015,7 @@ for (const [question, expected] of [
   ['What causes ocean tides?', /moon.{0,80}gravit|gravit.{0,80}moon/i],
   ['How did the ocean contain so much salt?', /(?:mineral|ion|rock).{0,100}(?:river|water|ocean)/i],
 ]) {
-  const stableResponse = await worker.fetch(new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'general-knowledge',messages:[{role:'user',content:question}]})}), {});
+  const stableResponse = await fetchWithMockGeneration(worker, new Request('https://worker.test', {method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'general-knowledge',messages:[{role:'user',content:question}]})}), {});
   const stablePayload = await stableResponse.json();
   assert(stablePayload.focuschrist_gateway_mode === 'reviewed-stable-general'
     && stablePayload.focuschrist_verifier_route === 'reviewed-deterministic'
@@ -1050,7 +1051,7 @@ for (const [key, expectedUrl, answer] of [
     throw new Error(`unexpected selected-topic fetch: ${url}`);
   };
   try {
-    const response = await worker.fetch(new Request('https://worker.test', {
+    const response = await fetchWithMockGeneration(worker, new Request('https://worker.test', {
       method: 'POST', headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
       body: JSON.stringify({ focuschrist_page: 'pioneers', focuschrist_profile: 'pioneer-study',
         focuschrist_pioneer_topic: key, messages: [{ role: 'user', content: `Explain ${PIONEER_TOPIC_SOURCES[key].subject}` }] }),
@@ -1076,7 +1077,7 @@ globalThis.fetch = async (url) => {
   throw new Error('the pinned Hyrum follow-up reached a provider');
 };
 try {
-  const hyrumResponse = await worker.fetch(new Request('https://worker.test', {
+  const hyrumResponse = await fetchWithMockGeneration(worker, new Request('https://worker.test', {
     method: 'POST',
     headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -1120,7 +1121,7 @@ try {
   ];
   for (const question of positiveSeasons) for (const withHistory of [false,true]) {
     const messages = withHistory ? [{role:'user',content:'Who was Hyrum Smith?'},{role:'assistant',content:'Earlier Church-history discussion.'},{role:'user',content:question}] : [{role:'user',content:question}];
-    const response = await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'general-knowledge',messages})}),{OPENAI_API_KEY:'offline-fixture'});
+    const response = await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'general-knowledge',messages})}),{OPENAI_API_KEY:'offline-fixture'});
     const result = await response.json();
     seasonsAssert.equal(result.focuschrist_gateway_mode,'reviewed-stable-general',question);
     seasonsAssert.equal(result.focuschrist_resolved_profile,'general-knowledge');
@@ -1135,9 +1136,30 @@ try {
     ['Why do seasons change on Earth? Explain the symbolism in scripture.','general-knowledge'],
     ['Why do seasons change on Earth?','faith-study'],
   ]) {
-    const response = await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:profile,messages:[{role:'user',content:question}]})}),{OPENAI_API_KEY:'offline-fixture'});
+    const response = await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:profile,messages:[{role:'user',content:question}]})}),{OPENAI_API_KEY:'offline-fixture'});
     const result = await response.json();
     seasonsAssert.notEqual(result.focuschrist_gateway_mode,'reviewed-stable-general',question+' / '+profile);
   }
 } finally { globalThis.fetch=seasonsOriginalFetch; }
 console.log('PASS: fresh-reset seasons paraphrases use zero external requests; compound, other-planet and faith scopes retain ordinary routing.');
+
+// The new production default remains off. No provider or source network call
+// is permitted for an unmatched ordinary question while the switch is off.
+{
+  const beforeLocalOnly = globalThis.fetch;
+  let outbound = 0;
+  globalThis.fetch = async () => { outbound += 1; throw new Error('local-only fixture unexpectedly attempted a network request'); };
+  try {
+    for (const env of [{}, { FOCUSCHRIST_GENERATIVE_AI: 'disabled' }]) {
+      const response = await worker.fetch(new Request('https://worker.test', {
+        method: 'POST',
+        headers: { Origin: 'https://focuschrist.com', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: [{ role: 'user', content: 'Who first grew imaginary moon gardens on Saturn?' }] })
+      }), env);
+      const payload = await response.json();
+      assert(response.ok && payload.focuschrist_local_only === true, 'an unmatched question must fail closed without the test-only opt-in');
+      assert(payload.focuschrist_openai_research_calls === 0 && payload.focuschrist_openai_verifier_calls === 0 && outbound === 0,
+        'the production-default test must count zero provider and outbound calls');
+    }
+  } finally { globalThis.fetch = beforeLocalOnly; }
+}

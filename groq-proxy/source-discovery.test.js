@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import {withVerifierFixture} from './openai-fixture.js';
 const worker=withVerifierFixture(actualWorker);
 import assert from 'node:assert/strict';
@@ -71,7 +72,7 @@ try {
     globalThis.fetch=async()=>new Response(needle==='Nauvoo'
       ? '<p>In 1846 the Saints prepared to leave Nauvoo during winter. The official source describes the departure and preparations for the journey across Iowa.</p>'
       : `<p>${needle} EARLIER1846 must not appear in the selected evidence for the later company.</p><h2>Journey of the Pioneer Company</h2><p>${needle} was a landmark on the pioneer route in 1847. The company traveled through this area while making its journey toward the Salt Lake Valley.</p><h2>Establishing a Settlement in the Valley</h2>`,{headers:{'Content-Type':'text/html'}});
-    const response=await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'pioneers',focuschrist_profile:'pioneer-study',messages:[{role:'user',content:q}]})}),{verifierFixture:async(_model,body)=>{
+    const response=await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'pioneers',focuschrist_profile:'pioneer-study',messages:[{role:'user',content:q}]})}),{verifierFixture:async(_model,body)=>{
       verifierCalls++; const prompt=body.messages[0].content;
       assert.ok(prompt.includes(`QUESTION:\n${q}`) && prompt.includes(needle));
       assert.ok(prompt.includes('Answer coverage is required') && prompt.includes('different time period') && prompt.includes('set approved false so additional sources can be researched'));

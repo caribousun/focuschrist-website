@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import worker, { isAllowedResearchFetchUrl } from './src/index.js';
@@ -67,7 +68,7 @@ try {
     assert(isAllowedResearchFetchUrl(target));
     return new Response('<html><body><p>Grace is the help and strength received through the Atonement of Jesus Christ. God helps people change their lives and seek forgiveness through repentance. Grace provides divine assistance as people learn to follow Jesus Christ. Ephesians 2:8 describes salvation by grace through faith.</p></body></html>',{headers:{'Content-Type':'text/html'}});
   };
-  const response = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',messages:[{role:'user',content:question}]})}),{OPENAI_API_KEY:'test-key'});
+  const response = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',messages:[{role:'user',content:question}]})}),{OPENAI_API_KEY:'test-key'});
   const result = await response.json();
   assert.equal(searches,1,JSON.stringify(result));
   assert.equal(verifierCalls,3,JSON.stringify(result));
@@ -75,14 +76,14 @@ try {
   assert.equal(result.focuschrist_corpus_coverage_failure,'missing-requested-corpus-evidence');
   assert.equal(result.focuschrist_gateway_mode,'verification-rejected');
   searchUnavailable = true; verifierCalls = 0; searches = 0;
-  const outageResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',messages:[{role:'user',content:question}]})}),{OPENAI_API_KEY:'test-key'});
+  const outageResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',messages:[{role:'user',content:question}]})}),{OPENAI_API_KEY:'test-key'});
   const outage = await outageResponse.json();
   assert.equal(searches,1); assert.equal(verifierCalls,2);
   assert.equal(outage.focuschrist_source_integrity_verified,false);
   assert.equal(outage.focuschrist_gateway_mode,'research-unavailable');
   assert.match(outage.choices[0].message.content,/unable to check/);
   searchUnavailable = false; supportedRepair = true; verifierCalls = 0; searches = 0;
-  const repairedResponse = await worker.fetch(new Request('https://focuschrist-groq-proxy.caribousun.workers.dev',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',messages:[{role:'user',content:question}]})}),{OPENAI_API_KEY:'test-key'});
+  const repairedResponse = await fetchWithMockGeneration(worker, new Request('https://focuschrist-groq-proxy.caribousun.workers.dev',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',messages:[{role:'user',content:question}]})}),{OPENAI_API_KEY:'test-key'});
   const repaired = await repairedResponse.json();
   assert.equal(searches,1); assert.equal(verifierCalls,4);
   assert.equal(repaired.focuschrist_source_integrity_verified,true,JSON.stringify(repaired));

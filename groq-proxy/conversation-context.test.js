@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import assert from 'node:assert/strict';
 import worker, { classifyResearchScope, sanitizePayload, relatedConversationSources, reviewedPioneerExodusKey } from './src/index.js';
 
@@ -139,7 +140,7 @@ try {
       calls.push({url:String(url),body:options?.body ? JSON.parse(options.body) : null});
       return new Response(JSON.stringify({error:{message:'Offline route fixture unavailable'}}),{status:400,headers:{'Content-Type':'application/json'}});
     };
-    await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:page,focuschrist_profile:'faith-study',messages:[{role:'user',content:antecedent},{role:'assistant',content:assistantClaim},{role:'user',content:current}]})}),{OPENAI_API_KEY:'offline-fixture'});
+    await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:page,focuschrist_profile:'faith-study',messages:[{role:'user',content:antecedent},{role:'assistant',content:assistantClaim},{role:'user',content:current}]})}),{OPENAI_API_KEY:'offline-fixture'});
     const expectedPaths = pairPaths[examples.findIndex(example=>example[0]===antecedent)];
     for (const path of expectedPaths) assert.ok(calls.some(call=>call.url.includes(path)), 'both complementary official sources must be attempted');
     assert.ok(calls[0].url.includes('churchofjesuschrist.org'), 'paired official evidence must be attempted before model research');

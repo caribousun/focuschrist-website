@@ -1,3 +1,4 @@
+import { fetchWithMockGeneration } from './generative-worker-test-fixture.js';
 import assert from 'node:assert/strict';
 import worker from './src/index.js';
 const originalFetch=globalThis.fetch;
@@ -21,7 +22,7 @@ try {
    if(address.endsWith('/responses')) { searches++; return json({status:'completed',output:[{type:'web_search_call',status:'completed',action:{sources:[]}}]}); }
    return new Response('<p>Prayer guides important decisions and is a way of communicating with Heavenly Father. People may ask Him for guidance and seek spiritual direction. Studying a problem carefully and considering available options accompanies prayer. We may need patience when answers do not arrive as expected.</p>',{headers:{'Content-Type':'text/html'}});
   };
-  const result=await worker.fetch(new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[{role:'user',content:'How can prayer guide important decisions?'}]})}),{OPENAI_API_KEY:'offline-test'});
+  const result=await fetchWithMockGeneration(worker, new Request('https://worker.test',{method:'POST',headers:{Origin:'https://focuschrist.com','Content-Type':'application/json'},body:JSON.stringify({focuschrist_page:'ask',focuschrist_profile:'faith-study',messages:[{role:'user',content:'How can prayer guide important decisions?'}]})}),{OPENAI_API_KEY:'offline-test'});
   const payload=await result.json();assert.equal(audits,auditMode==='research-success'||auditMode==='reject'?2:1,JSON.stringify(payload));
   assert.equal(payload.focuschrist_openai_verifier_calls,auditMode==='research-success'||auditMode==='reject'?4:2,'composition and audit calls must both be accounted for, including audit outage');
   assert.equal(payload.focuschrist_source_integrity_verified,auditMode==='correct'||auditMode==='research-success',JSON.stringify(payload));

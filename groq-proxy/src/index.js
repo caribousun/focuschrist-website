@@ -1920,6 +1920,29 @@ async function callVerifier(env, body, deadline, options = {}) {
   };
 }
 
+export function generativeAiEnabled(env) {
+  return String(env && env.FOCUSCHRIST_GENERATIVE_AI || '').trim().toLowerCase() === 'enabled';
+}
+
+export const LOCAL_ONLY_GENERAL_MESSAGE = "Thank you for asking. focusChrist is built to help people study Jesus Christ and His gospel, so that question is outside what I can answer here.";
+export const LOCAL_ONLY_FAITH_MESSAGE = "Thank you for asking. I don’t have a reviewed answer for that question yet, and I won’t guess about sacred things. The Gospel Library is a good place to keep studying.";
+
+function localOnlyMissPayload(scope) {
+  const faith = !!(scope && (scope.faith || scope.selectedPioneer || scope.pioneerTopicKey));
+  return {
+    id: 'focuschrist-local-only',
+    choices: [{ index: 0, message: { role: 'assistant', content: faith ? LOCAL_ONLY_FAITH_MESSAGE : LOCAL_ONLY_GENERAL_MESSAGE }, finish_reason: 'stop' }],
+    focuschrist_sources: faith ? [{ text: 'Official Gospel Library', url: 'https://www.churchofjesuschrist.org/study?lang=eng&platform=web' }] : [],
+    focuschrist_source_integrity_verified: false,
+    focuschrist_source_policy: SOURCE_POLICY_VERSION,
+    focuschrist_gateway_mode: 'local-only-miss',
+    focuschrist_local_only: true,
+    focuschrist_openai_research_calls: 0,
+    focuschrist_openai_verifier_calls: 0,
+    focuschrist_resolved_profile: faith ? 'faith-study' : (scope && scope.profile || 'general-knowledge'),
+  };
+}
+
 function fallbackPayload(mode, extra, scope) {
   const general = scope && !scope.faith && !scope.selectedPioneer;
   const unavailable = /(?:unavailable|provider-error|rate-limited|exception)/.test(mode);
@@ -2222,6 +2245,12 @@ export default {
           sanitized.scope,
         ), 200, origin, deadline, localScriptures);
       }
+    }
+    // Server-owned kill switch (zero-token policy, Wyatt Dec 13 2026). Generative
+    // research, verification and low-risk general AI run only when the deployment
+    // explicitly sets FOCUSCHRIST_GENERATIVE_AI = "enabled". A browser cannot turn it on.
+    if (!generativeAiEnabled(env)) {
+      return jsonResponse(localOnlyMissPayload(sanitized.scope), 200, origin, deadline, localScriptures);
     }
     const requestDiagnostic = {
       focuschrist_retrieval_route: 'none',
