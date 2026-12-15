@@ -5,8 +5,6 @@ compatibility_date = "2024-01-01"
 [vars]
 VERIFIER_PROVIDER = "openai"
 RESEARCH_PROVIDER = "openai"
-# Zero-token policy: generative AI stays off unless Wyatt approves turning it on.
-FOCUSCHRIST_GENERATIVE_AI = "disabled"
 
 [[ratelimits]]
 name = "ASK_RATE_LIMITER"

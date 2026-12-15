@@ -312,6 +312,7 @@
         conversationHistory.push(userTurn);
         conversationHistory.push({ role: 'assistant', content: String(answer || '') });
         while (conversationHistory.length > 20) conversationHistory.shift();
+        try { sessionStorage.setItem('focuschrist_history', JSON.stringify(conversationHistory)); } catch (_error) {}
     }
 
     function normalizeDisplayText(text) {
@@ -365,13 +366,6 @@
                 const direct = await (await window.focusChristScriptureReady).lookupRequest(question);
                 if (direct) return direct;
             } catch (_) { /* Continue through the guarded service. */ }
-        }
-        // Zero-token policy: no Worker call for any Pioneer miss (fail closed if router missing).
-        if (!window.FocusAskRouter || !window.FocusAskRouter.aiEnabled()) {
-            const miss = window.FocusAskRouter
-                ? await window.FocusAskRouter.missResponse(String(question || ''), { page: 'pioneers', profile: 'pioneer-study', queue: !disclosureKey })
-                : { answer: 'Thank you for asking. I don’t have a reviewed answer for that yet.', sources: [], localMiss: true };
-            return Object.assign({}, miss, { pioneerContext: true, sourceIntegrityPassed: false });
         }
         const messages = [{ role: 'system', content: buildSystemPrompt(question, pageReference || '') }];
         if (!disclosureKey) recentHistory().forEach(function (item) { messages.push({ role: item.role, content: String(item.content) }); });
@@ -676,7 +670,6 @@
     }
 
     function cleanLocalPioneerStory(choice) {
-        if (window.FocusTellMyStory) return window.FocusTellMyStory.clean(choice);
         const name = String(choice && choice.name || '').trim();
         let story = String(choice && (choice.fullStory || choice.story) || '').trim();
         if (!name || !story) return '';
@@ -693,9 +686,6 @@
     }
 
     function showLocalPioneerStory(choice, originalQuestion) {
-        // r7: refuse a story that does not open with the selected person's own heading or that
-        // has another person's entry joined into it (checked before anything is shown).
-        if (window.FocusTellMyStory && !window.FocusTellMyStory.belongsTo(choice)) return null;
         const localStory = cleanLocalPioneerStory(choice);
         if (!localStory) return null;
         const selectedName = String(choice.name || '').trim();
@@ -856,12 +846,6 @@
             const subject = heading ? heading.textContent.trim() : mappedTopic;
             const query = 'Explain this Latter-day Saint pioneer history topic: ' + subject;
             const result = await requestPioneerAI(query, pageReference, control.getAttribute('data-topic'));
-            if (result && result.localMiss) {
-                await renderDisclosureAnswer(aiResponse, 'We don’t have a reviewed answer for this card yet. The historical sources linked on this page are the best next step.');
-                aiResponse.dataset.focuschristResearchState = 'complete';
-                control.setAttribute('data-focuschrist-disclosure-mode', 'local-miss');
-                return;
-            }
             if (!result || !result.sourceIntegrityPassed || !result.answer) {
                 throw new Error('The detailed topic answer could not be verified');
             }
@@ -1015,59 +999,14 @@
 
         try {
             const contextResolution = resolvePioneerContext(question);
-            let reviewed = directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) ||
+            const reviewed = directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) ||
                 approvedPioneerBankAnswer(question);
-            // A context-resolved follow-up must not replay the record the visitor just read
-            // unless it actually addresses the follow-up's own words.
-            if (reviewed && contextResolution && contextResolution.resolved === true && window.FocusAskRouter
-                && typeof window.FocusAskRouter.servesFollowup === 'function') {
-                const priorTopic = window.FocusAskRouter.lastVerifiedTopic(recentHistory());
-                const reviewedId = reviewed.bankRecordId || reviewed.id || reviewed.contextEntryId;
-                const lastAssistant = recentHistory().filter(function (item) { return item.role === 'assistant'; }).pop();
-                const replaysPrevious = !!(lastAssistant && String(lastAssistant.content || '').slice(0, 200) === String(reviewed.answer || '').slice(0, 200));
-                if (((priorTopic && reviewedId && reviewedId === priorTopic.entryId) || replaysPrevious)
-                    && !window.FocusAskRouter.servesFollowup(question, reviewed, true)) reviewed = null;
-            }
             if (reviewed) {
                 const answer = window.addMessage(reviewed.answer, false, reviewed.sources || []);
                 if (answer && reviewed.bankRecordId) answer.dataset.focuschristReviewedBankRecord = reviewed.bankRecordId;
                 rememberExchange(question, reviewed.answer, reviewed);
                 setConversationMode(true);
                 positionAnswer(answer);
-                return;
-            }
-
-            const pioneerRouter = window.FocusAskRouter;
-            if (!pioneerRouter || !pioneerRouter.aiEnabled()) {
-                let local = null;
-                if (pioneerRouter && (pioneerRouter.isElliptical(question) || contextResolution.genericContext === true)) {
-                    const topic = pioneerRouter.lastVerifiedTopic(recentHistory());
-                    if (topic) {
-                        const rewritten = pioneerRouter.rewriteWithTopic(question, topic.question);
-                        const hit = rewritten ? (approvedPioneerBankAnswer(rewritten) || reviewedPioneerKnowledge(rewritten, { query: rewritten, resolved: false, entryId: null })) : null;
-                        if (hit && pioneerRouter.servesFollowup(question, hit, (hit.bankRecordId || hit.id) === topic.entryId)) local = hit;
-                    }
-                    if (!local) local = pioneerRouter.clarifyFollowup(topic);
-                }
-                if (!local && pioneerRouter && typeof pioneerRouter.normalizeQuery === 'function') {
-                    const fixedPioneer = pioneerRouter.normalizeQuery(question);
-                    if (fixedPioneer && fixedPioneer.toLowerCase() !== question.toLowerCase()) {
-                        local = approvedPioneerBankAnswer(fixedPioneer) || reviewedPioneerKnowledge(fixedPioneer, { query: fixedPioneer, resolved: false, entryId: null });
-                    }
-                }
-                if (!local && pioneerRouter && typeof pioneerRouter.subjectCandidates === 'function') {
-                    const pioneerSubject = pioneerRouter.subjectCandidates(pioneerRouter.normalizeQuery(question) || question);
-                    if (pioneerSubject && pioneerSubject.exact) local = approvedPioneerBankAnswer(pioneerSubject.exact);
-                }
-                if (!local) {
-                    local = pioneerRouter ? await pioneerRouter.missResponse(question, { page: 'pioneers' })
-                        : { answer: 'Thank you for asking. I don’t have a reviewed answer for that yet.', sources: [] };
-                }
-                const localAnswer = window.addMessage(local.answer, false, local.sources || []);
-                if (localAnswer && local.bankRecordId) localAnswer.dataset.focuschristReviewedBankRecord = local.bankRecordId;
-                rememberExchange(question, local.answer, (local.bankRecordId || local.id) ? { contextEntryId: local.bankRecordId || local.id, contextQuestion: local.contextQuestion || question } : null);
-                setConversationMode(true);
-                positionAnswer(localAnswer);
                 return;
             }
 
@@ -1106,9 +1045,20 @@
             window.addMessage('I could not load the pioneer index just now. Please try again.', false);
             return;
         }
-        // r7: parser lives in tell-my-story-lib.js (joins split names such as
-        // "ELIZABETH SIMPSON HAIGH" + "BRADSHAW", skips section headers like "WILLIE COMPANY").
-        const candidates = window.FocusTellMyStory ? window.FocusTellMyStory.parse(text) : [];
+        const lines = String(text).split('\n');
+        const starts = [];
+        for (let index = 0; index < lines.length; index += 1) {
+            const name = lines[index].trim();
+            if (!/^[A-Z][A-Z\s]{3,}$/.test(name) || name.includes('PAGE') || name.includes('TELL MY')) continue;
+            const nearby = lines.slice(index, index + 5).join(' ').toLowerCase();
+            if (!(nearby.includes('company') || nearby.includes('handcart') || nearby.includes('born'))) continue;
+            starts.push({ name: name, index: index });
+        }
+        const candidates = starts.map(function (entry, index) {
+            const nextEntry = starts[index + 1];
+            const end = nextEntry ? nextEntry.index : lines.length;
+            return { name: entry.name, fullStory: lines.slice(entry.index, end).join('\n').trim() };
+        });
         if (!candidates.length) {
             window.addMessage('I could not identify a pioneer record in the index just now.', false);
             return;
