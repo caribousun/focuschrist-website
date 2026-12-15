@@ -986,6 +986,66 @@
         }
     }
 
+    // Keep only suggestions whose reviewed answer passes the same scripture display check that
+    // window.addMessage runs, so a tap never ends on the "could not confirm" notice.
+    async function displayablePioneerOptions(options, wanted) {
+        const verify = window.focusChristVerifyScriptureAnswer;
+        const kept = [];
+        for (const option of (options || [])) {
+            if (kept.length >= wanted) break;
+            if (!option || !option.served) continue;
+            if (typeof verify === 'function') {
+                let result = null;
+                try { result = await verify(option.served.answer, option.served.sources || []); } catch (_e) { result = null; }
+                if (!result || result.ok !== true) continue;
+            }
+            kept.push(option);
+        }
+        return kept;
+    }
+
+    function appendPioneerFriendlyOptions(message, options) {
+        // Friendly fallback, build p2 (Dec 15 2026): label plus tappable reviewed pioneer questions.
+        // Each button is bound to one reviewed record ID. Tapping it opens exactly that record
+        // through the page's own reviewed-bank check; it never re-matches the label text.
+        const heading = document.createElement('div');
+        heading.className = 'sources-title pioneer-friendly-options-title';
+        heading.textContent = 'Questions you might like';
+        const list = document.createElement('div');
+        list.className = 'pioneer-choice-list pioneer-friendly-options';
+        list.setAttribute('role', 'group');
+        list.setAttribute('aria-label', 'Questions you might like');
+        options.slice(0, 3).forEach(function (option) {
+            if (!option || !option.question || !option.recordId || !option.served || option.served.bankRecordId !== option.recordId) return;
+            const choice = document.createElement('button');
+            choice.type = 'button';
+            choice.className = 'pioneer-choice';
+            choice.textContent = option.label || option.question;
+            choice.setAttribute('data-record-id', option.recordId);
+            choice.addEventListener('click', function () {
+                const input = userInput();
+                const button = sendButton();
+                if (!input || (button && button.disabled) || input.disabled) return;
+                const fresh = approvedPioneerBankAnswer(option.question, option.recordId);
+                const served = fresh && fresh.bankRecordId === option.recordId ? fresh : option.served;
+                ++pioneerRequestSerial;
+                const box = chatBox();
+                if (box && typeof box.removeAttribute === 'function') box.removeAttribute('data-focuschrist-latest-first');
+                window.addMessage(option.question, true);
+                const answer = window.addMessage(served.answer, false, served.sources || []);
+                if (answer) answer.dataset.focuschristReviewedBankRecord = option.recordId;
+                rememberExchange(option.question, served.answer, served);
+                setConversationMode(true);
+                positionAnswer(answer);
+            });
+            list.appendChild(choice);
+        });
+        if (list.children.length) {
+            message.appendChild(heading);
+            message.appendChild(list);
+        }
+    }
+
     window.sendMessage = async function () {
         const input = userInput();
         const button = sendButton();
@@ -1067,8 +1127,27 @@
                     local = pioneerRouter ? await pioneerRouter.missResponse(question, { page: 'pioneers' })
                         : { answer: 'Thank you for asking. I don’t have a reviewed answer for that yet.', sources: [] };
                 }
+                // Friendlier fallback (copy candidate): only for a plain typed-question miss
+                // from the local router, never for follow-up clarifications or served records.
+                const pioneerFriendlyApi = window.FocusChristPioneerFriendlyFallback;
+                if (pioneerFriendlyApi && local && local.localMiss === true && !local.bankRecordId && !local.clarification
+                    && !local.safety && !local.greeting && !local.followupClarification
+                    && /^Thank you for asking\./.test(String(local.answer || '')) && pioneerFriendlyApi.eligible(question)) {
+                    let friendlyOptions = null;
+                    try {
+                        friendlyOptions = pioneerFriendlyApi.optionsFor(question, function (q, id) { return approvedPioneerBankAnswer(q, id); }, 8);
+                        if (friendlyOptions) friendlyOptions = Object.assign({}, friendlyOptions, { options: await displayablePioneerOptions(friendlyOptions.options, 3) });
+                    } catch (_e) { friendlyOptions = null; }
+                    if (friendlyOptions && friendlyOptions.options && friendlyOptions.options.length >= 2) {
+                        local = Object.assign({}, local, { answer: pioneerFriendlyApi.text, sources: [], clarification: true,
+                            clarificationOptions: friendlyOptions.options, friendlyFallback: true, friendlyKind: friendlyOptions.kind });
+                    }
+                }
                 const localAnswer = window.addMessage(local.answer, false, local.sources || []);
                 if (localAnswer && local.bankRecordId) localAnswer.dataset.focuschristReviewedBankRecord = local.bankRecordId;
+                if (localAnswer && local.friendlyFallback && local.clarification && Array.isArray(local.clarificationOptions) && local.clarificationOptions.length) {
+                    appendPioneerFriendlyOptions(localAnswer, local.clarificationOptions);
+                }
                 rememberExchange(question, local.answer, (local.bankRecordId || local.id) ? { contextEntryId: local.bankRecordId || local.id, contextQuestion: local.contextQuestion || question } : null);
                 setConversationMode(true);
                 positionAnswer(localAnswer);
