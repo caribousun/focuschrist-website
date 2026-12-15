@@ -517,6 +517,58 @@
                 var entries = [{ rec: winner }];
                 layer3Candidates(bank, text, tokenSet, profile, new Set([winner.id]))
                     .forEach(function (e) { entries.push(e); });
+                /* r2: the Did you mean tidy-up runs on the Ask page only. Other pages keep the live matcher. */
+                var onAskPage = typeof window !== 'undefined' && window.location && /\/ask\.html$/.test(String(window.location.pathname || '').toLowerCase());
+                if (onAskPage) {
+                    /* CANDIDATE (copy only): a demoted rule hit is offered as a suggestion only
+                       when every content word of the question is a word the bank itself uses.
+                       A word the bank never uses (costco, rental, vegas, quran) means the
+                       question is about something else, so fall through to the fallback. */
+                    var bankVocab = bank.__vocab;
+                    if (!bankVocab) {
+                        bankVocab = new Set();
+                        bank.byId.forEach(function (rc) {
+                            var raw = rc.raw || {};
+                            var parts = [raw.question || '', raw.title || '', raw.answer || ''].concat(raw.phrasings || []);
+                            (raw.match_all || []).forEach(function (g) { parts = parts.concat(g); });
+                            parts.forEach(function (pp) { normalize(pp).split(' ').forEach(function (w) { if (w) bankVocab.add(w); }); });
+                        });
+                        bank.__vocab = bankVocab;
+                    }
+                    var foreignWord = false;
+                    tokenSet.forEach(function (w) {
+                        if (!w || STOPWORDS.has(w) || /^[0-9]+$/.test(w)) return;
+                        if (!bankVocab.has(w)) foreignWord = true;
+                    });
+                    if (foreignWord) return { status: 'no-match', mode: MODE };
+                    /* CANDIDATE 2 (copy only): if the held-back match rests on a single shared
+                       content word, and a two-word subject of the question (library book,
+                       national park, hiking trail) is missing from that record, do not suggest it. */
+                    var qWords = normalize(text).split(' ').filter(function (w) { return w && !STOPWORDS.has(w) && !/^[0-9]+$/.test(w); });
+                    var shared = {};
+                    winner.groups.forEach(function (group) {
+                        group.forEach(function (term) {
+                            if (hasTerm(text, tokenSet, term)) normalize(term).split(' ').forEach(function (tok) { if (qWords.indexOf(tok) >= 0) shared[tok] = true; });
+                        });
+                    });
+                    if (Object.keys(shared).length <= 1 && qWords.length >= 2) {
+                        var recText = ' ' + normalize([winner.raw.question || '', winner.raw.title || ''].concat(winner.raw.phrasings || []).join(' ')) + ' ';
+                        (winner.raw.match_all || []).forEach(function (g) { recText += normalize(g.join(' ')) + ' '; });
+                        var missingSubject = false;
+                        for (var qi = 0; qi < qWords.length - 1; qi++) {
+                            if (recText.indexOf(' ' + qWords[qi] + ' ' + qWords[qi + 1] + ' ') < 0) missingSubject = true;
+                        }
+                        if (missingSubject && entries.length) {
+                            var weakAll = entries.every(function (e) {
+                                var rr = e.rec || e;
+                                var t2 = ' ' + normalize(((rr.raw && rr.raw.question) || rr.question || '') + ' ' + (((rr.raw && rr.raw.phrasings) || rr.phrasings || []).join(' '))) + ' ';
+                                for (var qj = 0; qj < qWords.length - 1; qj++) { if (t2.indexOf(' ' + qWords[qj] + ' ' + qWords[qj + 1] + ' ') >= 0) return false; }
+                                return true;
+                            });
+                            if (weakAll) return { status: 'no-match', mode: MODE };
+                        }
+                    }
+                }
                 return suggestionResult('coverage-demotion', entries.slice(0, 3));
             }
             return serveResult(winner, 'rule', { coverage: cov });

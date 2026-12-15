@@ -876,6 +876,12 @@
             choice.className = 'ask-followup-button';
             choice.textContent = option.label;
             choice.addEventListener('click', function () {
+                if (result.friendlyFallback) {
+                    if (input.disabled) return;
+                    input.value = option.question;
+                    if (typeof window.sendMessage === 'function') window.sendMessage();
+                    return;
+                }
                 input.value = option.question;
                 const followup = document.getElementById('followupInput');
                 const dock = document.getElementById('askFollowupDock');
@@ -892,7 +898,7 @@
         if (choices.children.length) {
             const heading = document.createElement('div');
             heading.className = 'sources-title ask-clarification-options-title';
-            heading.textContent = 'Choose a starting question';
+            heading.textContent = result.friendlyFallback ? 'Questions you might like' : 'Choose a starting question';
             box.appendChild(heading);
         }
         box.appendChild(choices);
