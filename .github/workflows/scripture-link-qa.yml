@@ -1,0 +1,28 @@
+name: Scripture link QA
+
+on:
+  pull_request:
+    paths: ['**/*.html', 'tools/check_scripture_links.*', 'scripture-*.js', 'scripture-data/**', '.github/workflows/scripture-link-qa.yml']
+  push:
+    branches: [main]
+    paths: ['**/*.html', 'tools/check_scripture_links.*', 'scripture-*.js', 'scripture-data/**', '.github/workflows/scripture-link-qa.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  changed-links:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Check changed scripture links
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            echo "Comparison base is missing."
+            exit 1
+          fi
+          python3 tools/check_scripture_links.py --base "$BASE" --head HEAD
