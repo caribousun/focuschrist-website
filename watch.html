@@ -107,84 +107,82 @@ body.fc-site .watch-back-top {
 }
 </style>
 <style id="fc-watch-panel-art-css">
-/* Watch page only: two non-media reading panels. Existing geometry and actions stay intact. */
-#fc-watch-start-panel {
-  background-image:
-    linear-gradient(90deg, rgba(12,43,46,.85) 0%, rgba(16,47,58,.78) 47%, rgba(21,42,64,.74) 100%),
-    linear-gradient(180deg, rgba(12,40,50,.12), rgba(11,34,53,.40)),
-    url("/assets/page-art/topics/christ-disciples-gaze-v2-800.webp") !important;
-  background-size: cover !important;
-  background-position: center, center, center 37% !important;
-  background-repeat: no-repeat !important;
-}
-#connected-study.fc-deep-study.fc-study-hub {
-  background-image:
-    linear-gradient(90deg, rgba(12,42,48,.94) 0%, rgba(12,43,57,.87) 49%, rgba(22,44,66,.72) 100%),
-    linear-gradient(180deg, rgba(13,44,50,.16), rgba(12,36,57,.38)),
-    url("/assets/page-art/topics/quiet-study-800.webp") !important;
-  background-size: cover !important;
-  background-position: center, center, center 44% !important;
-  background-repeat: no-repeat !important;
-}
-@media (max-width:600px){
-  #fc-watch-start-panel {
-        background-image:
-      linear-gradient(180deg, rgba(12,43,46,.70) 0%, rgba(16,47,58,.78) 54%, rgba(18,40,64,.83) 100%),
-      url("/assets/page-art/topics/christ-disciples-gaze-v2-800.webp") !important;
-    background-position: center, 53% 40% !important;
-  }
-  #connected-study.fc-deep-study.fc-study-hub {
-    background-position: center, center, 54% 46% !important;
-  }
-}
-@media (forced-colors:active){
-  #fc-watch-start-panel,#connected-study.fc-deep-study.fc-study-hub {background-image:none !important;}
-}
+/* Watch page only (Eliza 2026-12-16 visual fixes). Faces stay inside frames; text never sits over a face. */
+/* 1. Explore by Topic: quiet scene with no faces, so nothing can be cut off at any width. */
 #watch-topics.watch-topic-index {
   background-image:
-    linear-gradient(105deg, rgba(13,43,49,.88) 0%, rgba(16,48,60,.75) 55%, rgba(20,42,63,.63) 100%),
-    linear-gradient(180deg, rgba(13,38,47,.10), rgba(11,36,54,.42)),
-    url("/assets/page-art/topics/christ-bountiful-800.webp") !important;
+    linear-gradient(105deg, rgba(13,43,49,.90) 0%, rgba(16,48,60,.80) 55%, rgba(20,42,63,.70) 100%),
+    url("/assets/page-art/topics/garden-tomb-1536.webp") !important;
   background-size:cover !important;
   background-repeat:no-repeat !important;
-  background-position:center,center,58% 38% !important;
+  background-position:center,center 45% !important;
 }
 #watch-topics.watch-topic-index > div > a {
-  background-image:linear-gradient(118deg,rgba(36,78,66,.85),rgba(23,60,67,.82) 58%,rgba(32,54,76,.86)) !important;
+  background-image:linear-gradient(118deg,rgba(36,78,66,.88),rgba(23,60,67,.86) 58%,rgba(32,54,76,.88)) !important;
 }
 #watch-topics.watch-topic-index > div > a:is(:hover,:focus-visible) {
-  background-image:linear-gradient(118deg,rgba(38,83,70,.93),rgba(25,65,74,.90) 58%,rgba(33,57,81,.94)) !important;
+  background-image:linear-gradient(118deg,rgba(38,83,70,.95),rgba(25,65,74,.93) 58%,rgba(33,57,81,.95)) !important;
+}
+/* 2. Official Church Video and Study: one quiet section scene, link cards in front without their own photos. */
+section.fc-section:has(> .fc-container--standard > #fc-watch-media-paths) {
+  background-image:
+    linear-gradient(180deg, rgb(23,50,63) 0%, rgba(23,50,63,.84) 16%, rgba(20,48,58,.80) 50%, rgba(23,50,63,.86) 84%, rgb(23,50,63) 100%),
+    url("/assets/page-art/topics/paired-scripture-study-1536.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center,center 55%;
 }
 #fc-watch-media-paths > .watch-official-card {
-  background-image:linear-gradient(104deg,rgba(12,41,45,.91),rgba(15,43,55,.84) 72%,rgba(22,44,64,.77)),var(--fc-watch-media-art) !important;
-  background-size:cover !important;
-  background-repeat:no-repeat !important;
-  background-position:center, var(--fc-watch-media-focus, center center) !important;
+  background-image:linear-gradient(118deg,rgba(36,78,66,.90),rgba(23,60,67,.88) 58%,rgba(32,54,76,.90)) !important;
+  background-size:auto !important;
 }
-#fc-watch-media-paths > a[href$="/believe/jesus/videos"] {--fc-watch-media-art:url("/assets/page-art/topics/christ-children-800.webp");--fc-watch-media-focus:center 36%;}
-#fc-watch-media-paths > a[href$="/believe/bible/videos"] {--fc-watch-media-art:url("/assets/page-art/topics/christ-storm-800.webp");--fc-watch-media-focus:center 40%;}
-#fc-watch-media-paths > a[href*="/study/videos-and-images"] {--fc-watch-media-art:url("/assets/page-art/topics/paired-scripture-study-800.webp");--fc-watch-media-focus:center 60%;}
-#fc-watch-media-paths > a[href*="/study/general-conference"] {--fc-watch-media-art:url("/assets/page-art/exclusive/conference-message-notes-800.webp");--fc-watch-media-focus:center 45%;}
-@media (max-width:600px){
-  #watch-topics.watch-topic-index {background-position:center,center,57% 29% !important;}
+#fc-watch-media-paths > .watch-official-card:is(:hover,:focus-visible) {
+  background-image:linear-gradient(118deg,rgba(38,83,70,.96),rgba(25,65,74,.94) 58%,rgba(33,57,81,.96)) !important;
 }
-@media (forced-colors:active){
-  #watch-topics.watch-topic-index,#fc-watch-media-paths > .watch-official-card {background-image:none !important;}
+/* 3. Start with the question: a quiet night sky with no figures, so the headline never runs over faces. */
+#fc-watch-start-panel {
+  background-image:
+    linear-gradient(180deg, rgba(12,43,46,.80) 0%, rgba(16,47,58,.74) 50%, rgba(18,40,64,.80) 100%),
+    url("/assets/page-art/atonement/creation-stars.webp") !important;
+  background-size: cover !important;
+  background-position: center, center 55% !important;
+  background-repeat: no-repeat !important;
+}
+/* 4. Turn a short message into a thoughtful study: the portrait gets its own framed space beside the text. */
+#connected-study.fc-deep-study.fc-study-hub {
+  background-image:linear-gradient(103deg,rgba(18,58,56,.96) 0%,rgba(16,48,60,.94) 55%,rgba(22,44,66,.94) 100%) !important;
+  background-size:auto !important;
+}
+#connected-study.fc-deep-study.fc-study-hub::before {
+  content:"";
+  float:right;
+  width:min(34%,340px);
+  aspect-ratio:6/5;
+  margin:2px 0 18px 32px;
+  border-radius:12px;
+  border:1px solid rgba(210,185,121,.36);
+  background:url("/assets/page-art/settle-heart/14-daily-study-full.webp") 0% 40% / cover no-repeat;
+}
+@media (max-width:700px){
+  #connected-study.fc-deep-study.fc-study-hub::before {float:none;display:block;width:100%;aspect-ratio:16/10;margin:0 0 20px;background-image:url("/assets/page-art/settle-heart/14-daily-study-800.webp");background-position:50% 40%;}
 }
 @media (max-width:600px){
   #watch-topics.watch-topic-index {
-    background-image:linear-gradient(180deg,rgba(15,44,54,.76) 0%,rgba(14,41,56,.70) 20%,#132d3e 58%,#16363e 100%),url("/assets/page-art/topics/christ-bountiful-800.webp") !important;
+    background-image:linear-gradient(180deg,rgba(15,44,54,.78) 0px,rgba(14,41,56,.80) 110px,#132d3e 58vw,#16363e 100%),url("/assets/page-art/topics/garden-tomb-800.webp") !important;
     background-size:cover,100% auto !important;
     background-position:center,center top !important;
   }
-  #connected-study.fc-deep-study.fc-study-hub {
-    background-image:linear-gradient(180deg,rgba(14,42,54,.76) 0%,rgba(15,43,53,.82) 23%,#132e3d 53%,#16363e 100%),url("/assets/page-art/topics/quiet-study-800.webp") !important;
-    background-size:cover,100% auto !important;
-    background-position:center,center top !important;
+  section.fc-section:has(> .fc-container--standard > #fc-watch-media-paths) {
+    background-image:linear-gradient(180deg, rgb(23,50,63) 0%, rgba(20,48,58,.82) 12%, rgba(20,48,58,.86) 70%, rgb(23,50,63) 100%),url("/assets/page-art/topics/paired-scripture-study-800.webp");
+  }
+  #fc-watch-start-panel {
+    background-image:linear-gradient(180deg,rgba(12,43,46,.74) 0%,rgba(16,47,58,.80) 54%,rgba(18,40,64,.86) 100%),url("/assets/page-art/atonement/creation-stars-960.webp") !important;
+    background-position:center,50% 40% !important;
   }
 }
 @media (forced-colors:active){
- #watch-topics.watch-topic-index,#connected-study.fc-deep-study.fc-study-hub {background-image:none!important;}
+  #watch-topics.watch-topic-index,#fc-watch-media-paths > .watch-official-card,#fc-watch-start-panel,#connected-study.fc-deep-study.fc-study-hub,section.fc-section:has(> .fc-container--standard > #fc-watch-media-paths){background-image:none !important;}
+  #connected-study.fc-deep-study.fc-study-hub::before{display:none;}
 }
 </style>
 </head>
