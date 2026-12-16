@@ -2675,7 +2675,7 @@ html body.fc-site.fc-atonement-page section.atonement-invitation {
 /* 7 missionary.html: meeting the missionaries panel */
 html body.fc-site.fc-missionary-page .fc-missionary-visit-panel {
     background: linear-gradient(180deg, rgba(134,175,200,.72), rgba(232,181,77,.72)) left / 3px 100% no-repeat,
-        linear-gradient(180deg, rgba(18,42,54,.76) 0%, rgba(18,42,54,.80) 45%, rgba(18,42,54,.84) 100%),
+        linear-gradient(180deg, rgba(18,42,54,.73) 0%, rgba(18,42,54,.77) 45%, rgba(18,42,54,.81) 100%),
         url("/assets/missionary/samuel-smith-first-mission-800.webp") center 35% / cover no-repeat,
         #122a36 !important;
 }
@@ -2745,3 +2745,17 @@ html body.fc-site article.fc-card.fc-study-promotion:has(#bom-evidence-entry-tit
         #122a36 !important;
 }
 /* END PANEL DEPTH REFRESH */
+
+
+/* FocusChrist panel-depth follow-up: maintain existing picture-card artwork and apply the existing blend only to its container. */
+body.fc-main-opening #connected-study,
+body.fc-main-opening #saved-studies,
+body.fc-main-opening #study-companions,
+body[data-focus-six="jesus"] #foundational-question,
+body[data-focus-six="joseph"] #foundational-question,
+body[data-focus-six="settle"] #personal-reflection,
+body[data-focus-six="emma"] #emma-study-companion {
+  background: radial-gradient(ellipse at 6% 0%, rgba(49,105,85,.62), transparent 56%),
+              radial-gradient(ellipse at 99% 98%, rgba(22,85,94,.48), transparent 62%),
+              linear-gradient(162deg,#1a4345 0%,#153541 52%,#133446 100%) !important;
+}
