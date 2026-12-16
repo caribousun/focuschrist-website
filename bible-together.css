@@ -24,3 +24,93 @@
 .fc-bible-reference a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:800px){.fc-bible-scene-grid{grid-template-columns:minmax(0,1fr);gap:0}.fc-bible-scene-reading{padding:0 20px 20px}.fc-bible-together .fc-bible-picture img{border-radius:14px 14px 0 0}}
 @media(max-width:600px){.fc-bible-reference-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* BEGIN EXPLORE AND STUDY DEPTH (batch 1 rollout, ELIZA-0186, Dec 16 2026)
+   All 13 Explore and study panels on this page. Each panel sets one custom
+   property, --fc-explore-art, to its own existing repo painting. The overlay is
+   Albert's settled ELIZA-0185 quiet-review gradient (.88 / .91 / .93), darker
+   than Eliza's original candidate, so the art stays quiet behind the text. */
+body.fc-bible-together section.fc-bible-scene#study-isaiah-call {
+    --fc-explore-art: url("/assets/page-art/bible-together/isaiah-call-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-moses-brass-serpent {
+    --fc-explore-art: url("/assets/page-art/bible-together/moses-brass-serpent-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-nephi-reads-isaiah {
+    --fc-explore-art: url("/assets/page-art/bible-together/nephi-reads-isaiah-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-alma-preserves-abinadi {
+    --fc-explore-art: url("/assets/page-art/bible-together/alma-preserves-abinadi-960.webp");
+    --fc-explore-art-pos: center 35%;
+}
+body.fc-bible-together section.fc-bible-scene#study-moroni-quotes-malachi {
+    --fc-explore-art: url("/assets/page-art/bible-together/moroni-quotes-malachi-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-ezekiel-two-sticks {
+    --fc-explore-art: url("/assets/page-art/bible-together/ezekiel-two-sticks-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-lehi-joseph-counsel {
+    --fc-explore-art: url("/assets/page-art/bible-together/lehi-joseph-counsel-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-mosiah-engraved-stone {
+    --fc-explore-art: url("/assets/page-art/bible-together/mosiah-engraved-stone-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-christ-isaiah-nazareth {
+    --fc-explore-art: url("/assets/page-art/bible-together/christ-isaiah-nazareth-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-christ-wilderness-temptation {
+    --fc-explore-art: url("/assets/page-art/bible-together/christ-wilderness-temptation-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-christ-roof-paralytic {
+    --fc-explore-art: url("/assets/page-art/bible-together/christ-roof-paralytic-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-christ-sabbath-grainfield {
+    --fc-explore-art: url("/assets/page-art/bible-together/christ-sabbath-grainfield-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene#study-christ-heals-servant-ear {
+    --fc-explore-art: url("/assets/page-art/bible-together/christ-heals-servant-ear-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-bible-together section.fc-bible-scene:is(#study-isaiah-call, #study-moses-brass-serpent, #study-nephi-reads-isaiah, #study-alma-preserves-abinadi, #study-moroni-quotes-malachi, #study-ezekiel-two-sticks, #study-lehi-joseph-counsel, #study-mosiah-engraved-stone, #study-christ-isaiah-nazareth, #study-christ-wilderness-temptation, #study-christ-roof-paralytic, #study-christ-sabbath-grainfield, #study-christ-heals-servant-ear) {
+    background:
+        linear-gradient(180deg, rgba(18,42,54,.88) 0%, rgba(18,42,54,.91) 45%, rgba(18,42,54,.93) 100%),
+        var(--fc-explore-art) var(--fc-explore-art-pos, center 40%) / cover no-repeat,
+        #122a36 !important;
+}
+/* Scripture reference buttons in every treated panel join the lighter chip family. */
+body.fc-bible-together section.fc-bible-scene:is(#study-isaiah-call, #study-moses-brass-serpent, #study-nephi-reads-isaiah, #study-alma-preserves-abinadi, #study-moroni-quotes-malachi, #study-ezekiel-two-sticks, #study-lehi-joseph-counsel, #study-mosiah-engraved-stone, #study-christ-isaiah-nazareth, #study-christ-wilderness-temptation, #study-christ-roof-paralytic, #study-christ-sabbath-grainfield, #study-christ-heals-servant-ear) figcaption .fc-study-visual-sources {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+}
+body.fc-bible-together section.fc-bible-scene:is(#study-isaiah-call, #study-moses-brass-serpent, #study-nephi-reads-isaiah, #study-alma-preserves-abinadi, #study-moroni-quotes-malachi, #study-ezekiel-two-sticks, #study-lehi-joseph-counsel, #study-mosiah-engraved-stone, #study-christ-isaiah-nazareth, #study-christ-wilderness-temptation, #study-christ-roof-paralytic, #study-christ-sabbath-grainfield, #study-christ-heals-servant-ear) figcaption .fc-study-visual-sources > a:not(.fc-button--primary) {
+    width: 100%;
+    min-height: 44px !important;
+    padding: 7px 10px !important;
+    border: 1px solid rgba(240, 195, 106, 0.34) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(160deg, rgba(46, 125, 98, 0.30), rgba(31, 107, 104, 0.22) 55%, rgba(36, 84, 120, 0.26)) !important;
+    color: #fff2dc !important;
+    box-shadow: inset 0 1px 0 rgba(255, 242, 220, 0.06) !important;
+}
+body.fc-bible-together section.fc-bible-scene:is(#study-isaiah-call, #study-moses-brass-serpent, #study-nephi-reads-isaiah, #study-alma-preserves-abinadi, #study-moroni-quotes-malachi, #study-ezekiel-two-sticks, #study-lehi-joseph-counsel, #study-mosiah-engraved-stone, #study-christ-isaiah-nazareth, #study-christ-wilderness-temptation, #study-christ-roof-paralytic, #study-christ-sabbath-grainfield, #study-christ-heals-servant-ear) figcaption .fc-study-visual-sources > a:not(.fc-button--primary):is(:hover, :focus-visible) {
+    border-color: rgba(240, 195, 106, 0.75) !important;
+    background: linear-gradient(160deg, rgba(46, 125, 98, 0.46), rgba(31, 107, 104, 0.36) 55%, rgba(36, 84, 120, 0.40)) !important;
+}
+body.fc-bible-together section.fc-bible-scene:is(#study-isaiah-call, #study-moses-brass-serpent, #study-nephi-reads-isaiah, #study-alma-preserves-abinadi, #study-moroni-quotes-malachi, #study-ezekiel-two-sticks, #study-lehi-joseph-counsel, #study-mosiah-engraved-stone, #study-christ-isaiah-nazareth, #study-christ-wilderness-temptation, #study-christ-roof-paralytic, #study-christ-sabbath-grainfield, #study-christ-heals-servant-ear) figcaption .fc-study-visual-sources > a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 4px);
+}
+/* END EXPLORE AND STUDY DEPTH */

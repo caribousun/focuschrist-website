@@ -104,3 +104,1463 @@ body.fc-jesus-journey.jj-enhanced .jj-opening .fc-button{display:none}
 .jj-chapter-controls .jj-chapter-picker[open]{grid-column:1/-1}
 .jj-chapter-controls .jj-chapter-picker[open]>summary{height:auto}
 @media(max-width:360px){.jj-chapter-controls{grid-template-columns:minmax(0,1fr)}}
+
+/* BEGIN EXPLORE AND STUDY DEPTH, BATCH 3 (ELIZA-0186 rollout, Dec 16 2026)
+   354 figure.jj-art.fc-study-visual figures on 81 pages (live count
+   matches the inventory exactly). Each figure sets one custom
+   property, --fc-explore-art, to its own displayed painting, keyed by
+   the figure's site-wide unique data attribute (data-journey-art on
+   306 figures, data-exclusive-artwork on 48; every value occurs once
+   across the corpus). The overlay is Albert's settled ELIZA-0185 /
+   ELIZA-0190 gradient (.88 / .91 / .93), so the art stays quiet
+   behind the caption. Scoping (Albert's batch 2 review correction):
+   the shared and chip rules below are scoped by attribute presence,
+   [data-journey-art] / [data-exclusive-artwork], never by class
+   alone, so they reach exactly the figures that carry an assignment
+   attribute. The one jj-art fc-covenant-hero figure
+   (answers/abrahamic-covenant.html) is a batch 4 variant: excluded
+   by :not() and keeps its current styling. */
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="come-and-see"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/come-and-see-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="nathanael"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/nathanael-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="syrophoenician-woman"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/syrophoenician-woman-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="deaf-man"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/deaf-man-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="ten-lepers-thanksgiving"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/ten-lepers-thanksgiving-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tribute-coin"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tribute-coin-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="widows-offering"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/widows-offering-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rich-man-invitation"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rich-man-invitation-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="martha-and-mary"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/martha-and-mary-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="modern-grief"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/modern-grief-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="modern-scripture"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/modern-scripture-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="modern-reconciliation"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/modern-reconciliation-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="modern-neighbor"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/modern-neighbor-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="modern-welcome"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/modern-welcome-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="modern-prayer"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/modern-prayer-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hf-adam-eve-teach"] {
+    --fc-explore-art: url("/assets/page-art/heavenly-father/adam-eve-teach-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hf-kept-record"] {
+    --fc-explore-art: url("/assets/page-art/heavenly-father/kept-record-v2-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hf-abraham-records"] {
+    --fc-explore-art: url("/assets/page-art/heavenly-father/abraham-records-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hf-teach-on-the-way"] {
+    --fc-explore-art: url("/assets/page-art/heavenly-father/teach-on-the-way-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hf-kirtland-readers"] {
+    --fc-explore-art: url("/assets/page-art/heavenly-father/kirtland-readers-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-birds-over-waters"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-birds-over-waters-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-abram-stars"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-abram-stars-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-created-earth"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-created-earth-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-burning-bush"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-burning-bush-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-sea-crossing"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-sea-crossing-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-manna-gathering"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-manna-gathering-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-tent-cloud"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-tent-cloud-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-stones-prepared"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-stones-prepared-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-jared-finger"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-jared-finger-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-philip-isaiah"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-philip-isaiah-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-leper-touch"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-leper-touch-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-withered-hand"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-withered-hand--ab04a8ad757b-thumb.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-peters-mother-in-law"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-peters-mother-in-law-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-centurion-friends"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-centurion-friends--753ff85a36c0-thumb.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-jairus-daughter"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-jairus-daughter-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-garment-touch"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-garment-touch-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-daughter-go-in-peace"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-daughter-go-in-peace-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-bethsaida-led"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-bethsaida-led-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-siloam-washing"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-siloam-washing-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mc-official-servants"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mc-official-servants-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mm-john-questions"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mm-john-questions-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mm-cana-jars"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mm-cana-jars-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mm-temple-tables"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mm-temple-tables-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mm-temple-compassion"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mm-temple-compassion--97f00c0332b1-thumb.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mm-levi-tax-booth"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mm-levi-tax-booth-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mm-women-support"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mm-women-support-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mm-twelve-depart"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mm-twelve-depart-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mm-transfiguration"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mm-transfiguration-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mm-jerusalem-tears"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mm-jerusalem-tears-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="barren-fig-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/barren-fig-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="barren-fig-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/barren-fig-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="barren-fig-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/barren-fig-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="birds-lilies-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/birds-lilies-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="birds-lilies-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/birds-lilies-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="birds-lilies-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/birds-lilies-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="blind-guides-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/blind-guides-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bridegroom-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bridegroom-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="budding-fig-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/budding-fig-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="budding-fig-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/budding-fig-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="children-marketplace-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/children-marketplace-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="children-marketplace-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/children-marketplace-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="closed-door-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/closed-door-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="closed-door-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/closed-door-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="divided-house-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/divided-house-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="doorkeeper-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/doorkeeper-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="doorkeeper-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/doorkeeper-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="doorkeeper-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/doorkeeper-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="faithful-servant-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/faithful-servant-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="faithful-servant-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/faithful-servant-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="faithful-servant-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/faithful-servant-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="friend-midnight-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/friend-midnight-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="friend-midnight-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/friend-midnight-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="friend-midnight-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/friend-midnight-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-samaritan-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-samaritan-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-samaritan-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-samaritan-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-samaritan-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-samaritan-03-levite-v2-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-samaritan-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-samaritan-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-samaritan-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-samaritan-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-samaritan-06"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-samaritan-06-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-samaritan-07"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-samaritan-07-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-samaritan-08"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-samaritan-08-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-shepherd-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-shepherd-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-shepherd-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-shepherd-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-shepherd-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-shepherd-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="good-shepherd-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/good-shepherd-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="grain-wheat-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/grain-wheat-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="grain-wheat-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/grain-wheat-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="grain-wheat-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/grain-wheat-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="great-supper-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/great-supper-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="great-supper-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/great-supper-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="great-supper-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/great-supper-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="great-supper-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/great-supper-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="growing-seed-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/growing-seed-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="growing-seed-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/growing-seed-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="growing-seed-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/growing-seed-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-hearing-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-hearing-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-hearing-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-hearing-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-hearing-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-hearing-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-hearing-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-hearing-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-hearing-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-hearing-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-hearing-06"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-hearing-06-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-hearing-07"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-hearing-07-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-hearing-08"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-hearing-08-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="hen-chicks-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/hen-chicks-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="hidden-treasure-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/hidden-treasure-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="hidden-treasure-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/hidden-treasure-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="hidden-treasure-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/hidden-treasure-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="householder-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/householder-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="king-war-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/king-war-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="king-war-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/king-war-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-kingdom-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-kingdom-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-kingdom-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-kingdom-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-kingdom-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-kingdom-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-kingdom-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-kingdom-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-kingdom-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-kingdom-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-kingdom-06"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-kingdom-06-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-kingdom-07"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-kingdom-07-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-kingdom-08"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-kingdom-08-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="laborers-vineyard-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/laborers-vineyard-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="laborers-vineyard-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/laborers-vineyard-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="laborers-vineyard-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/laborers-vineyard-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="laborers-vineyard-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/laborers-vineyard-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="lamp-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/lamp-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="lamp-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/lamp-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="leaven-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/leaven-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="leaven-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/leaven-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="lost-coin-search"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/lost-coin-search-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="lost-coin-found"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/lost-coin-found-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="lost-sheep-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/lost-sheep-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="lost-sheep-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/lost-sheep-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="lost-sheep-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/lost-sheep-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-mercy-07"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-mercy-07-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-mercy-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-mercy-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-mercy-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-mercy-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-mercy-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-mercy-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-mercy-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-mercy-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-mercy-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-mercy-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-mercy-06"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-mercy-06-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-mercy-08"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-mercy-08-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="minas-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/minas-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="minas-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/minas-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="minas-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/minas-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="minas-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/minas-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mote-beam-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mote-beam-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mustard-seed-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mustard-seed-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="mustard-seed-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/mustard-seed-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-neighbor-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-neighbor-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-neighbor-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-neighbor-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-neighbor-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-neighbor-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-neighbor-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-neighbor-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-neighbor-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-neighbor-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-neighbor-06"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-neighbor-06-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-neighbor-07"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-neighbor-07-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-neighbor-08"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-neighbor-08-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="net-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/net-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="net-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/net-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="net-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/net-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="new-patch-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/new-patch-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="new-patch-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/new-patch-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="new-wineskins-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/new-wineskins-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="new-wineskins-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/new-wineskins-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="parent-gifts-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/parent-gifts-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="parent-gifts-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/parent-gifts-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="pearl-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/pearl-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="pearl-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/pearl-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="pearl-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/pearl-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="persistent-widow-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/persistent-widow-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="persistent-widow-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/persistent-widow-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="persistent-widow-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/persistent-widow-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="pharisee-publican-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/pharisee-publican-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="pharisee-publican-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/pharisee-publican-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="pharisee-publican-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/pharisee-publican-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="prodigal-son-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/prodigal-son-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="prodigal-son-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/prodigal-son-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="prodigal-son-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/prodigal-son-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="prodigal-son-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/prodigal-son-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="prodigal-son-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/prodigal-son-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="prodigal-son-06"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/prodigal-son-06-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="prodigal-son-07"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/prodigal-son-07-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="prodigal-son-08"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/prodigal-son-08-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="returning-spirit-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/returning-spirit-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="returning-spirit-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/returning-spirit-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rich-fool-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rich-fool-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rich-fool-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rich-fool-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rich-fool-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rich-fool-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rich-man-lazarus-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rich-man-lazarus-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rich-man-lazarus-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rich-man-lazarus-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rich-man-lazarus-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rich-man-lazarus-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="royal-wedding-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/royal-wedding-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="royal-wedding-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/royal-wedding-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="royal-wedding-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/royal-wedding-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="royal-wedding-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/royal-wedding-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="salt-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/salt-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="salt-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/salt-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="servant-duty-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/servant-duty-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="servant-duty-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/servant-duty-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="settle-adversary-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/settle-adversary-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="settle-adversary-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/settle-adversary-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sheep-goats-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sheep-goats-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sheep-goats-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sheep-goats-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sheep-goats-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sheep-goats-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sheep-goats-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sheep-goats-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sheep-sabbath-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sheep-sabbath-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sheep-sabbath-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sheep-sabbath-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sower-path"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sower-path-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sower-rock"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sower-rock-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sower-thorns"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sower-thorns-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="sower-good-ground"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/sower-good-ground-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-stewardship-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-stewardship-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-stewardship-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-stewardship-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-stewardship-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-stewardship-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-stewardship-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-stewardship-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-stewardship-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-stewardship-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-stewardship-06"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-stewardship-06-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-stewardship-07"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-stewardship-07-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-stewardship-08"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-stewardship-08-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="strong-man-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/strong-man-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="strong-man-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/strong-man-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="strong-man-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/strong-man-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="talents-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/talents-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="talents-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/talents-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="talents-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/talents-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="talents-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/talents-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="ten-virgins-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/ten-virgins-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="ten-virgins-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/ten-virgins-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="ten-virgins-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/ten-virgins-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="ten-virgins-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/ten-virgins-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="ten-virgins-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/ten-virgins-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="thief-night-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/thief-night-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="thief-night-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/thief-night-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tower-builder-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tower-builder-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tower-builder-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tower-builder-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tower-builder-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tower-builder-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tree-fruit-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tree-fruit-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tree-fruit-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tree-fruit-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="two-debtors-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/two-debtors-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="two-debtors-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/two-debtors-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="two-sons-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/two-sons-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="two-sons-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/two-sons-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="two-sons-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/two-sons-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="unjust-steward-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/unjust-steward-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="unjust-steward-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/unjust-steward-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="unjust-steward-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/unjust-steward-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="unmerciful-servant-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/unmerciful-servant-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="unmerciful-servant-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/unmerciful-servant-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="unmerciful-servant-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/unmerciful-servant-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="unmerciful-servant-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/unmerciful-servant-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="unmerciful-servant-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/unmerciful-servant-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="vine-branches-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/vine-branches-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="vine-branches-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/vine-branches-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="vine-branches-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/vine-branches-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="watchful-servants-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/watchful-servants-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="watchful-servants-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/watchful-servants-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="watchful-servants-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/watchful-servants-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-watchfulness-06"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-watchfulness-06-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-watchfulness-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-watchfulness-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-watchfulness-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-watchfulness-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-watchfulness-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-watchfulness-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-watchfulness-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-watchfulness-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-watchfulness-05"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-watchfulness-05-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-watchfulness-07"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-watchfulness-07-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="collection-watchfulness-08"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/collection-watchfulness-08-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wedding-places-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wedding-places-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wedding-places-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wedding-places-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wedding-places-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wedding-places-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wheat-tares-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wheat-tares-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wheat-tares-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wheat-tares-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wheat-tares-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wheat-tares-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wheat-tares-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wheat-tares-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wicked-tenants-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wicked-tenants-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wicked-tenants-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wicked-tenants-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wicked-tenants-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wicked-tenants-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wicked-tenants-04"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wicked-tenants-04-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wise-foolish-builders-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wise-foolish-builders-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wise-foolish-builders-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wise-foolish-builders-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="wise-foolish-builders-03"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/wise-foolish-builders-03-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="woman-childbirth-01"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/woman-childbirth-01-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="woman-childbirth-02"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/woman-childbirth-02-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rr-bethany-anointing"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rr-bethany-anointing-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rr-judas-morsel"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rr-judas-morsel-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rr-sleeping-disciples"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rr-sleeping-disciples-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rr-before-pilate"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rr-before-pilate-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rr-simon-cross"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rr-simon-cross-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rr-linen-burial"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rr-linen-burial-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rr-broiled-fish"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rr-broiled-fish--199ddf7a530d-thumb.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rr-cloud-receives"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rr-cloud-receives-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rt-vision-1832"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rt-vision-1832-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rt-persuasion"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rt-persuasion-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rt-spirit-messengers"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rt-spirit-messengers-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rt-sung-testimony"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rt-sung-testimony-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rt-accessible-home"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rt-accessible-home-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rt-sacrament-preparation"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rt-sacrament-preparation-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="rt-patmos-vision"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/rt-patmos-vision-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-hear-the-voice"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-hear-the-voice-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-households-return"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-households-return-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-twelve-groups"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-twelve-groups-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-cloud-departure"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-cloud-departure-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-night-messengers"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-night-messengers-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-nephi-baptizes"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-nephi-baptizes-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-fire-disciples"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-fire-disciples-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-scriptures-explained"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-scriptures-explained-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-man-raised"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-man-raised-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bn-shared-community"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/bn-shared-community-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tp-lamp-salt"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tp-lamp-salt-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tp-lilies-birds"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tp-lilies-birds-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tp-scribe-dialogue"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tp-scribe-dialogue--244bb2b13293-thumb.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tp-withered-fig-tree"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tp-withered-fig-tree-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tp-zacchaeus-response"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tp-zacchaeus-response-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tp-writing-ground"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tp-writing-ground-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tp-passover-water-carrier"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tp-passover-water-carrier-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art="tp-vine-pruning"] {
+    --fc-explore-art: url("/assets/page-art/jesus-journey/tp-vine-pruning-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-baptism-belonging"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-baptism-belonging-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-abraham-sarah-journey"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-abraham-sarah-journey-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-sarah-isaac"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-sarah-isaac-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-jehovah-haran"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-jehovah-haran-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-abraham-eyes"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-abraham-eyes-v3-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-isaac-covenant"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-isaac-covenant-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-jacob-wrestle"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-jacob-wrestle-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-abraham-rejoiced"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-abraham-rejoiced-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-hear-his-voice"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-hear-his-voice-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-hearts-generations"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-hearts-generations-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="ac-temple-public-welcome"] {
+    --fc-explore-art: url("/assets/page-art/abrahamic-covenant/ac-temple-public-welcome-960.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-baptism"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/baptism-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-elijah"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/elijah-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-bezalel"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/bezalel-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-nicodemus"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/nicodemus-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-nazareth"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/nazareth-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-sent-twelve"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/sent-twelve-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-comforter"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/comforter-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-risen-commission"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/risen-commission-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-pentecost"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/pentecost-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-philip"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/philip-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-nephi"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/nephi-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-nephite-prayer"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/nephite-prayer-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-nephite-disciples"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/nephite-disciples-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-mind-heart"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/mind-heart-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-adam"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/adam-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hg-confirmation"] {
+    --fc-explore-art: url("/assets/page-art/holy-ghost/confirmation-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-belong"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/newborn-v2-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-purpose"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/moses-purpose-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-earth"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/earth-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-tend"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/stewardship-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-labor"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/labor-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-choose"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/choose-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-care"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/bedside-care-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-return"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/return-v2-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-bore"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/bore-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-burdens"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/burdens-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-small-voices"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/small-voices-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-between"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/between-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-redemption-dead"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/redemption-dead-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-life-with-god"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/life-with-god-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-long-view"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/long-view-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="pos-begin"] {
+    --fc-explore-art: url("/assets/page-art/plan-of-salvation/begin-v2-800.webp");
+    --fc-explore-art-pos: center 40%;
+}
+/* Shared treatment: Albert's settled overlay over the figure's own
+   painting, on the batch 1/2 base #122a36. The displayed <img> is
+   opaque and untouched; the art reads behind the figcaption only. */
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art]:not(.fc-covenant-hero), body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork]:not(.fc-covenant-hero) {
+    background:
+        linear-gradient(180deg, rgba(18,42,54,.88) 0%, rgba(18,42,54,.91) 45%, rgba(18,42,54,.93) 100%),
+        var(--fc-explore-art) var(--fc-explore-art-pos, center 40%) / cover no-repeat,
+        #122a36 !important;
+}
+/* Scripture buttons inside these figures' sources line join the
+   batch 1 / batch 2 chip family (same border, fill, radius and label
+   color). Scoped by the same attribute presence to the jj-art
+   sources container only: prose fc-inline-scripture links and
+   sources lines outside these figures keep the existing study
+   control styling. No layout property changes: the sources line
+   keeps its existing layout. */
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art]:not(.fc-covenant-hero) .fc-study-visual-sources > a:not(.fc-button--primary), body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork]:not(.fc-covenant-hero) .fc-study-visual-sources > a:not(.fc-button--primary) {
+    border: 1px solid rgba(240, 195, 106, 0.34) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(160deg, rgba(46, 125, 98, 0.30), rgba(31, 107, 104, 0.22) 55%, rgba(36, 84, 120, 0.26)) !important;
+    color: #fff2dc !important;
+    box-shadow: inset 0 1px 0 rgba(255, 242, 220, 0.06) !important;
+}
+body.fc-site figure.jj-art.fc-study-visual[data-journey-art]:not(.fc-covenant-hero) .fc-study-visual-sources > a:not(.fc-button--primary):is(:hover, :focus-visible), body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork]:not(.fc-covenant-hero) .fc-study-visual-sources > a:not(.fc-button--primary):is(:hover, :focus-visible) {
+    border-color: rgba(240, 195, 106, 0.75) !important;
+    background: linear-gradient(160deg, rgba(46, 125, 98, 0.46), rgba(31, 107, 104, 0.36) 55%, rgba(36, 84, 120, 0.40)) !important;
+}
+/* END EXPLORE AND STUDY DEPTH, BATCH 3 */
