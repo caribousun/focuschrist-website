@@ -2547,3 +2547,201 @@ body.fc-site :where(p,dd,blockquote) a[href]:not(:is(.fc-button,.fc-scroll-cue,.
   outline: 2px solid #c4b68e;
   outline-offset: 3px;
 }
+
+/* BEGIN PANEL DEPTH REFRESH (private candidate, Dec 15 2026)
+   Smaller supporting panels: color blend in the existing green, teal, blue and gold palette.
+   Big feature panels: faint artwork, a different existing site painting for each panel. */
+html body.fc-site .fc-study-hub,
+    html body.fc-site .fc-study-panel,
+    html body.fc-site .fc-deep-study details,
+    html body.fc-site .fc-resource-section,
+    html body.fc-site .fc-resource-card,
+    html body.fc-site .fc-source-panel,
+    html body.fc-site .fc-reflection-prompts details,
+    html body.fc-site .fc-study-opening article,
+    html body.fc-site .fc-continuation-grid article,
+    html body.fc-site .fc-answers-reflection-copy details,
+    html body.fc-site .fc-foundation-route,
+    html body.fc-site .fc-foundation-connections,
+    html body.fc-site .fc-foundation-card,
+    html body.fc-site .fc-stand-callout,
+    html body.fc-site .fc-missionary-work-card,
+    html body.fc-site .fc-missionary-visit-panel,
+    html body.fc-site .fc-mission-reflection,
+    html body.fc-site .fc-marriage-worth,
+    html body.fc-site .fc-bible-reference,
+    html body.fc-site .fc-bible-history-note,
+    html body.fc-site .fc-priesthood-evidence,
+    html body.fc-site .fc-notice,
+    html body.fc-site .notice,
+    html body.fc-site .cfm-week__card,
+    html body.fc-site .cfm-focus,
+    html body.fc-site .cfm-reading--assignment,
+    html body.fc-site .cfm-day,
+    html body.fc-site .cfm-library-card,
+    html body.fc-site .cfm-tool,
+    html body.fc-site .cfm-path,
+    html body.fc-site .cfm-month,
+    html body.fc-site .gc-topic,
+    html body.fc-site .gc-talk,
+    html body.fc-site .gc-pathway,
+    html body.fc-site .fc-voice-grid article,
+    html body.fc-site .fc-conference-sessions details,
+    html body.fc-site .fc-conference-note,
+    html body.fc-site .watch-video-card,
+    html body.fc-site .watch-official-card,
+    html body.fc-site .watch-path-card,
+    html body.fc-site .watch-feature-study,
+    html body.fc-site .watch-source-note,
+    html body.fc-site .journal-card,
+    html body.fc-site .pioneer-music-card,
+    html body.fc-site .pioneer-source-notes,
+    html body.fc-site .pioneer-timeline-group,
+    html body.fc-site .likeness-evidence,
+    html body.fc-site .likeness-reflection,
+    html body.fc-site .atonement-reading .reflection,
+    html body.fc-site .atonement-help,
+    html body.fc-site .bom-art-context,
+    html body.fc-site .fc-history-source-lock,
+    html body.fc-site .fc-next-conference,
+    html body.fc-site .cfm-next-year,
+    html body.fc-site .fc-history-era,
+    html body.fc-site .fc-art-meditation,
+    html body.fc-site .fc-stand-study,
+    html body.fc-site .fc-stand-series,
+    html body.fc-site .fc-inquiry-practice,
+    html body.fc-site .fc-primary-grid article,
+    html body.fc-site .fc-learning-grid article,
+    html body.fc-site .fc-dc-grid article,
+    html body.fc-site .jj-reflection,
+    html body.fc-site .fc-life-reflection,
+    html body.fc-site .fc-guided-path {
+    background: linear-gradient(180deg, rgba(134,175,200,.72), rgba(232,181,77,.72)) left / 3px 100% no-repeat,
+        radial-gradient(ellipse 62% 34% at 50% 36%, rgba(240,195,106,.16), rgba(240,195,106,0) 70%),
+        radial-gradient(ellipse 70% 55% at 0% 0%, rgba(46,125,98,.55), rgba(46,125,98,0) 70%),
+        radial-gradient(ellipse 65% 60% at 100% 8%, rgba(82,123,150,.50), rgba(82,123,150,0) 72%),
+        radial-gradient(ellipse 75% 50% at 100% 100%, rgba(31,107,104,.50), rgba(31,107,104,0) 70%),
+        radial-gradient(ellipse 70% 55% at 0% 100%, rgba(36,84,120,.45), rgba(36,84,120,0) 72%),
+        linear-gradient(160deg, #163a3a 0%, #122a36 45%, #14303f 100%) !important;
+}
+html body.fc-site :is(a.gc-pathway, a.watch-official-card, a.watch-path-card, a.cfm-tool, a.fc-life-reflection):is(:hover, :focus-visible) {
+    background: linear-gradient(180deg, rgba(134,175,200,.72), rgba(232,181,77,.72)) left / 3px 100% no-repeat,
+        radial-gradient(ellipse 62% 34% at 50% 36%, rgba(240,195,106,.22), rgba(240,195,106,0) 70%),
+        radial-gradient(ellipse 70% 55% at 0% 0%, rgba(46,125,98,.62), rgba(46,125,98,0) 70%),
+        radial-gradient(ellipse 65% 60% at 100% 8%, rgba(82,123,150,.56), rgba(82,123,150,0) 72%),
+        linear-gradient(160deg, #1b4442 0%, #16323e 45%, #183646 100%) !important;
+}
+
+/* Big feature panels, faint artwork */
+/* 1 answers.html: Search focusChrist and Find support by topic */
+html body.fc-site nav.fc-answers-jumps > .fc-answers-jump-panel {
+    background: linear-gradient(180deg, rgba(18,42,54,0.8) 0%, rgba(18,42,54,0.86) 45%, rgba(18,42,54,0.9) 100%),
+        url("/assets/page-art/jesus-journey/bb-birds-over-waters-960.webp") center 38% / cover no-repeat,
+        #122a36 !important;
+}
+/* 2 answers.html: guided studies paths */
+html body.fc-site #guided-studies .fc-guided-grid {
+    background: linear-gradient(180deg, rgba(18,42,54,0.82) 0%, rgba(18,42,54,0.87) 45%, rgba(18,42,54,0.91) 100%),
+        url("/assets/page-art/answers-study/answers-two-witnesses-640.webp") center 45% / cover no-repeat,
+        #122a36 !important;
+}
+html body.fc-site #guided-studies .fc-guided-path {
+    background: rgba(10,28,36,.42) !important;
+}
+/* 3 ask.html: Ask question panel */
+html body.fc-site section.ask-study-card#ask-question {
+    background: linear-gradient(180deg, rgba(18,42,54,0.84) 0%, rgba(18,42,54,0.88) 45%, rgba(18,42,54,0.92) 100%),
+        url("/assets/page-art/ask-road-to-emmaus-eye-corrected-900.webp") center 40% / cover no-repeat,
+        #122a36 !important;
+}
+/* 4 pioneers.html: Pioneer questions panel */
+html body.fc-site .qa-container {
+    background: linear-gradient(180deg, rgba(18,42,54,0.84) 0%, rgba(18,42,54,0.88) 45%, rgba(18,42,54,0.92) 100%),
+        url("/assets/pioneers/platte-river-800.webp") center 45% / cover no-repeat,
+        #122a36 !important;
+}
+/* 5 church-history.html: Church history conversation panel */
+html body.fc-site.fc-history-page .fc-history-chat-shell#historyConversation {
+    background: linear-gradient(180deg, rgba(18,42,54,.72) 0%, rgba(18,42,54,.78) 45%, rgba(18,42,54,.82) 100%),
+        url("/assets/heroes/church-history.webp") center 40% / cover no-repeat,
+        #122a36 !important;
+}
+/* 6 atonement.html: invitation panel */
+html body.fc-site.fc-atonement-page section.atonement-invitation {
+    background: linear-gradient(180deg, rgba(18,42,54,.74) 0%, rgba(18,42,54,.79) 45%, rgba(18,42,54,.83) 100%),
+        url("/assets/page-art/atonement/creation-stars-960.webp") center 50% / cover no-repeat,
+        #122a36 !important;
+}
+/* 7 missionary.html: meeting the missionaries panel */
+html body.fc-site.fc-missionary-page .fc-missionary-visit-panel {
+    background: linear-gradient(180deg, rgba(134,175,200,.72), rgba(232,181,77,.72)) left / 3px 100% no-repeat,
+        linear-gradient(180deg, rgba(18,42,54,.76) 0%, rgba(18,42,54,.80) 45%, rgba(18,42,54,.84) 100%),
+        url("/assets/missionary/samuel-smith-first-mission-800.webp") center 35% / cover no-repeat,
+        #122a36 !important;
+}
+/* 8 book-of-mormon-evidences.html: a careful way to continue */
+html body.fc-site.fc-bom-evidences section.bom-designed-surface[aria-labelledby="study-method"] {
+    background: linear-gradient(180deg, rgba(18,42,54,.76) 0%, rgba(18,42,54,.80) 45%, rgba(18,42,54,.84) 100%),
+        url("/assets/page-art/bom-evidences/manuscripts-960.webp") center 50% / cover no-repeat,
+        #122a36 !important;
+}
+/* 9 answers/restored-church-of-jesus-christ.html: begin study */
+html body.fc-site section.fc-deep-study#begin-study[aria-labelledby="restored-heading-begin-study"] {
+    background: linear-gradient(180deg, rgba(18,42,54,.74) 0%, rgba(18,42,54,.79) 45%, rgba(18,42,54,.83) 100%),
+        url("/assets/page-art/first-topic-completion/restored-church-01-960.webp") center 40% / cover no-repeat,
+        #122a36 !important;
+}
+/* 10 answers/stand-forever.html: inquiry practice */
+html body.fc-site[data-focus-six="stand"] .fc-inquiry-practice {
+    background: linear-gradient(180deg, rgba(18,42,54,.76) 0%, rgba(18,42,54,.80) 45%, rgba(18,42,54,.84) 100%),
+        url("/assets/page-art/uniqueness-repairs/stand-creation-inquiry-960.webp") center 40% / cover no-repeat,
+        #122a36 !important;
+}
+/* 11 settle, 12 stand, 13 conference: attributed story panels */
+html body.fc-site aside.fc-attributed-story#settle-next-step {
+    background: linear-gradient(180deg, rgba(18,42,54,.76) 0%, rgba(18,42,54,.80) 45%, rgba(18,42,54,.84) 100%),
+        url("/assets/page-art/jesus-journey/come-and-see-960.webp") center 35% / cover no-repeat,
+        #122a36 !important;
+}
+html body.fc-site aside.fc-attributed-story#stand-honest-beginning {
+    background: linear-gradient(180deg, rgba(18,42,54,.76) 0%, rgba(18,42,54,.80) 45%, rgba(18,42,54,.84) 100%),
+        url("/assets/page-art/topics/quiet-study-800.webp") center 40% / cover no-repeat,
+        #122a36 !important;
+}
+html body.fc-site aside.fc-attributed-story#conference-steady-invitation {
+    background: linear-gradient(180deg, rgba(18,42,54,.76) 0%, rgba(18,42,54,.80) 45%, rgba(18,42,54,.84) 100%),
+        url("/assets/heroes/topics/conference-listening-960.webp") center 40% / cover no-repeat,
+        #122a36 !important;
+}
+
+/* Flat study promotion cards (no picture of their own): color blend */
+html body.fc-site article.fc-card.fc-study-promotion:not(:has(img)) {
+    background: radial-gradient(ellipse 62% 34% at 50% 36%, rgba(240,195,106,.16), rgba(240,195,106,0) 70%),
+        radial-gradient(ellipse 70% 55% at 0% 0%, rgba(46,125,98,.55), rgba(46,125,98,0) 70%),
+        radial-gradient(ellipse 65% 60% at 100% 8%, rgba(82,123,150,.50), rgba(82,123,150,0) 72%),
+        radial-gradient(ellipse 75% 50% at 100% 100%, rgba(31,107,104,.50), rgba(31,107,104,0) 70%),
+        radial-gradient(ellipse 70% 55% at 0% 100%, rgba(36,84,120,.45), rgba(36,84,120,0) 72%),
+        linear-gradient(160deg, #163a3a 0%, #122a36 45%, #14303f 100%) !important;
+}
+/* 14 church-history.html: The Face Behind the History */
+html body.fc-site.fc-history-page article.fc-card.fc-study-promotion:has(#joseph-likeness-entry) {
+    background:
+        linear-gradient(90deg, rgba(18,42,54,.80) 0%, rgba(18,42,54,.80) 55%, rgba(18,42,54,.87) 80%, rgba(18,42,54,.92) 100%),
+        url("/assets/page-art/joseph-smith-likeness/writing-960.webp") right 30% / cover no-repeat,
+        #122a36 !important;
+}
+/* 15 church-history.html and answers/what-is-the-book-of-mormon.html: Explore Book of Mormon Evidences (flat cards only) */
+html body.fc-site article.fc-card.fc-study-promotion:has(#history-bom-evidence-title) {
+    background:
+        linear-gradient(180deg, rgba(18,42,54,.78) 0%, rgba(18,42,54,.80) 50%, rgba(18,42,54,.82) 100%),
+        url("/assets/page-art/bom-evidences/ancientmetalrecords-960.webp") center 60% / cover no-repeat,
+        #122a36 !important;
+}
+/* 16 answers/what-is-the-book-of-mormon.html: Explore Book of Mormon Evidences */
+html body.fc-site article.fc-card.fc-study-promotion:has(#bom-evidence-entry-title):not(:has(img)) {
+    background:
+        linear-gradient(180deg, rgba(18,42,54,.72) 0%, rgba(18,42,54,.76) 50%, rgba(18,42,54,.80) 100%),
+        url("/assets/page-art/bom-evidences/preservation-960.webp") center 55% / cover no-repeat,
+        #122a36 !important;
+}
+/* END PANEL DEPTH REFRESH */
