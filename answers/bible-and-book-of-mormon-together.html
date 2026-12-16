@@ -17,6 +17,120 @@
 <link rel="stylesheet" href="../answer-opening.css?v=20260930-2">
 <link rel="stylesheet" href="../study-reading-balance.css?v=20260930-boundaries-2"><link rel="stylesheet" href="/unified-opening.css?v=20261006-balanced-opening-1">
 <link rel="stylesheet" href="/opening-first-frame.css?v=20261201-1">
+<style id="fc-bible-study-shelf-style">
+/* Page-local design for the Bible and Book of Mormon study navigation. */
+#fc-bible-study-shelves{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+ margin:1.35rem 0 1.2rem;padding:0;background:none;border:0;box-shadow:none;
+}
+#fc-bible-study-shelves .fc-bible-shelf{
+ display:block;position:relative;min-width:0;padding:13px 14px 14px;
+ border:1px solid rgba(244,200,113,.32);border-radius:14px;overflow:hidden;
+ background-image:linear-gradient(115deg,rgba(24,63,51,.94) 12%,rgba(14,67,66,.83) 57%,rgba(23,49,75,.69)),var(--fc-shelf-art);
+ background-size:cover,cover;background-position:center,var(--fc-shelf-position,center);
+ box-shadow:inset 0 1px 0 rgba(255,235,184,.11),0 4px 12px rgba(3,19,23,.17);
+}
+#fc-bible-study-shelves .fc-bible-shelf--histories{
+ --fc-shelf-art:url('/assets/page-art/bible-together/nephi-reads-isaiah-960.webp');
+ --fc-shelf-position:center 44%;
+}
+#fc-bible-study-shelves .fc-bible-shelf--study{
+ --fc-shelf-art:url('/assets/page-art/topics/paired-scripture-study-800.webp');
+ --fc-shelf-position:center 52%;
+ background-image:linear-gradient(115deg,rgba(17,66,61,.94) 12%,rgba(19,64,75,.83) 54%,rgba(32,54,78,.70)),var(--fc-shelf-art);
+}
+#fc-bible-study-shelves .fc-bible-shelf-title{
+ color:#f4cc83;font-family:inherit;font-weight:700;letter-spacing:.075em;
+ font-size:.83rem;line-height:1.26;margin:0 0 9px;text-align:left;
+ text-shadow:0 1px 3px #102b29;
+}
+#fc-bible-study-shelves .fc-bible-shelf-links{
+ display:grid;gap:7px;grid-template-columns:repeat(var(--fc-shelf-columns,4),minmax(0,1fr));min-width:0;
+}
+#fc-bible-study-shelves .fc-bible-shelf--study{--fc-shelf-columns:5}
+#fc-bible-study-shelves .fc-bible-shelf-links > a,
+#fc-bible-study-shelves .fc-bible-shelf-finish > a {
+ box-sizing:border-box;display:flex;justify-content:center;align-items:center;
+ min-width:0;min-height:52px;height:52px;padding:4px 8px;margin:0;
+ border:1px solid rgba(244,200,113,.39);border-radius:10px;
+ background:linear-gradient(118deg,rgba(28,71,57,.82),rgba(18,66,70,.77) 55%,rgba(30,58,85,.81));
+ color:#fff4d9;font-family:inherit;font-size:.9rem;font-weight:700;line-height:1.19;
+ text-decoration:none;text-align:center;text-wrap:balance;
+ box-shadow:inset 0 1px 0 rgba(252,241,203,.10);text-shadow:0 1px 2px #193a38;
+ transition:border-color .16s ease,background-color .16s ease,color .16s ease;
+}
+#fc-bible-study-shelves .fc-bible-shelf-finish {
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:7px;max-width:480px;width:100%;margin:1px auto 0;
+}
+#fc-bible-study-shelves .fc-bible-shelf-finish > .fc-bible-next {
+ color:#302413;background:linear-gradient(110deg,#edbf6b,#f7d693);
+ text-shadow:none;border-color:#f5d499;box-shadow:inset 0 1px 0 rgba(255,255,255,.33);
+}
+#fc-bible-study-shelves .fc-bible-shelf-finish > .fc-bible-pause {
+ background:linear-gradient(120deg,#1c493b,#17555a,#234458);
+ border-color:rgba(244,200,113,.44);
+}
+@media (hover:hover){
+ #fc-bible-study-shelves a:hover{border-color:#f6d69a}
+ #fc-bible-study-shelves .fc-bible-next:hover{background:#f9dca0}
+}
+#fc-bible-study-shelves a:focus-visible {
+ outline:2px solid #ffdf9e;outline-offset:3px;
+}
+#fc-bible-study-shelves a:active{border-color:#f6d69a}
+@media(max-width:700px){
+ #fc-bible-study-shelves{gap:8px;margin-block:1rem}
+ #fc-bible-study-shelves .fc-bible-shelf{padding:10px 10px 11px;border-radius:12px}
+ #fc-bible-study-shelves .fc-bible-shelf-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fc-bible-study-shelves .fc-bible-shelf--study .fc-bible-shelf-links>a:last-child{grid-column:1/-1}
+ #fc-bible-study-shelves .fc-bible-shelf-title{margin-bottom:7px}
+ #fc-bible-study-shelves .fc-bible-shelf-finish{grid-template-columns:1fr;max-width:none}
+ #fc-bible-study-shelves .fc-bible-shelf-links>a,
+ #fc-bible-study-shelves .fc-bible-shelf-finish>a{font-size:.84rem}
+}
+@media(prefers-reduced-motion:reduce){#fc-bible-study-shelves a{transition:none}}
+/* Keep the navigation compact without reducing the 46 px tap target. */
+#fc-bible-study-shelves .fc-bible-shelf-links>a,
+#fc-bible-study-shelves .fc-bible-shelf-finish>a{min-height:46px;height:46px}
+#fc-bible-study-shelves .fc-bible-shelf-links>a{
+ background:linear-gradient(118deg,rgba(28,71,57,.70),rgba(18,66,70,.61) 55%,rgba(30,58,85,.66)) !important;
+}
+#fc-bible-study-shelves .fc-bible-shelf-finish>.fc-bible-next{
+ background:linear-gradient(110deg,#edbf6b,#f7d693) !important;color:#302413 !important;
+ border-color:#f5d499 !important;text-shadow:none !important;
+}
+#fc-bible-study-shelves .fc-bible-shelf-finish>.fc-bible-next:hover{background:#f9dca0 !important}
+@media (min-width:370px) and (max-width:700px){
+ #fc-bible-study-shelves .fc-bible-shelf--study .fc-bible-shelf-links{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ #fc-bible-study-shelves .fc-bible-shelf--study .fc-bible-shelf-links>a:last-child{grid-column:span 2}
+}
+@media (min-width:1000px){
+ #fc-bible-study-shelves{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+ #fc-bible-study-shelves .fc-bible-shelf--histories .fc-bible-shelf-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fc-bible-study-shelves .fc-bible-shelf--study .fc-bible-shelf-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #fc-bible-study-shelves .fc-bible-shelf--study .fc-bible-shelf-links>a:last-child{grid-column:span 2}
+ #fc-bible-study-shelves .fc-bible-shelf-finish{grid-column:1/-1}
+}
+/* The original Nephi image uses the full vertical frame so the faces aren't cut off. */
+#fc-bible-study-shelves .fc-bible-shelf--histories{
+ background-color:#224a41;
+ background-image:linear-gradient(106deg,#224a41 0%,rgba(26,68,63,.96) 34%,rgba(18,61,65,.74) 70%,rgba(25,51,72,.60)),var(--fc-shelf-art);
+ background-size:cover,auto 100%;
+ background-position:center,right center;
+ background-repeat:no-repeat,no-repeat;
+}
+@media(max-width:369px){
+ #fc-bible-study-shelves .fc-bible-shelf-links>a{
+  text-wrap:wrap;white-space:normal;padding-inline:5px;
+ }
+ #fc-bible-study-shelves .fc-bible-shelf-links>a[href="#book-of-mormon-history"]{
+  font-size:.81rem;letter-spacing:-.005em;
+ }
+}
+</style>
 </head><body class="fc-site fc-answer-depth fc-topic-page fc-bible-together">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
         <a href="../index.html" class="nav-logo">focusChrist</a>
@@ -44,7 +158,17 @@
             </div>
         </div>
     </nav><header class="fc-topic-opening" aria-labelledby="nested-page-title"><a class="fc-visual-hero fc-visual-hero--christ fc-visual-hero--portrait fc-answer-detail-hero fc-topic-unique-hero" data-hero-viewer data-hero-record="topic-bible-bom" aria-haspopup="dialog" href="../assets/heroes/topics/bible-bom-full.webp" aria-label="Explore artwork: Two witnesses in one study" data-full-image-alt="A woman reads two open scripture volumes side by side at a library desk." data-hero-ask="/ask.html?art=Two+witnesses+in+one+study&amp;topic=Studying+the+Bible+and+Book+of+Mormon+together&amp;return=%2Fanswers%2Fbible-and-book-of-mormon-together.html%3Fhero%3D1#ask-question" style="--topic-hero-desktop:url('../assets/heroes/topics/bible-bom-desktop.webp');--topic-hero-mobile:url('../assets/heroes/topics/bible-bom-mobile.webp')">
-    </a><section class="fc-page-intro" aria-labelledby="nested-page-title" data-unified-opening="" data-fc-opening-prepared="" data-fc-prepared-topic=""><div class="fc-container--standard"><p class="fc-eyebrow" data-fc-existing-compact-eyebrow=""><span class="fc-opening-wide-copy">Study Jesus Christ · Bible &amp; Book of Mormon</span><span class="fc-opening-compact-copy">Study Jesus Christ</span></p><h1 class="fc-display" id="nested-page-title">Bible &amp; Book of Mormon</h1><p class="fc-topic-subtitle fc-opening-wide-copy">How Do the Bible and Book of Mormon Work Together?</p><p class="fc-prepared-opening-lead">Read passages from both books side by side. Explore their witnesses of Jesus Christ and follow each passage into its setting.</p></div><a class="fc-unified-continue" href="#fc-opening-next">Continue</a></section></header><section class="fc-mobile-opening-notes fc-opening-compact-region fc-prepared-bible-note" id="fc-opening-next" aria-label="Continue the introduction"><p class="fc-topic-subtitle">How Do the Bible and Book of Mormon Work Together?</p></section><main class="content-wrap article" id="main-content"><p class="lede">Latter-day Saints read the Bible and Book of Mormon as distinct records that testify together of Jesus Christ. Reading them together can help us know the Savior more fully, with time to listen to the people and teachings in each record.</p><nav class="fc-study-nav" aria-label="On this study page"><a href="#bible-history">Bible history</a><a href="#book-of-mormon-history">Book of Mormon history</a><a href="#prophets-and-records">Prophets and records</a><a href="#christ-in-both-records">Christ in both books</a><a href="#cross-reference-guide">Cross-references</a><a href="#watch-and-study">Watch and study</a><a href="#scripture-study">Scripture journey</a><a href="#guided-practice">Guided study</a><a href="#study-resources">Sources</a><a href="#continue-study">Continue</a><a href="#personal-reflections">Pause and reflect</a></nav><div class="notice">Explore the histories through the prophets’ experiences, then choose a paired reading. Tap a picture to study its passages or see the full scene.</div>
+    </a><section class="fc-page-intro" aria-labelledby="nested-page-title" data-unified-opening="" data-fc-opening-prepared="" data-fc-prepared-topic=""><div class="fc-container--standard"><p class="fc-eyebrow" data-fc-existing-compact-eyebrow=""><span class="fc-opening-wide-copy">Study Jesus Christ · Bible &amp; Book of Mormon</span><span class="fc-opening-compact-copy">Study Jesus Christ</span></p><h1 class="fc-display" id="nested-page-title">Bible &amp; Book of Mormon</h1><p class="fc-topic-subtitle fc-opening-wide-copy">How Do the Bible and Book of Mormon Work Together?</p><p class="fc-prepared-opening-lead">Read passages from both books side by side. Explore their witnesses of Jesus Christ and follow each passage into its setting.</p></div><a class="fc-unified-continue" href="#fc-opening-next">Continue</a></section></header><section class="fc-mobile-opening-notes fc-opening-compact-region fc-prepared-bible-note" id="fc-opening-next" aria-label="Continue the introduction"><p class="fc-topic-subtitle">How Do the Bible and Book of Mormon Work Together?</p></section><main class="content-wrap article" id="main-content"><p class="lede">Latter-day Saints read the Bible and Book of Mormon as distinct records that testify together of Jesus Christ. Reading them together can help us know the Savior more fully, with time to listen to the people and teachings in each record.</p><nav id="fc-bible-study-shelves" class="fc-study-nav" aria-label="On this study page">
+ <div class="fc-bible-shelf fc-bible-shelf--histories" role="group" aria-labelledby="fc-bible-histories-label">
+  <h2 class="fc-bible-shelf-title" id="fc-bible-histories-label">The two records</h2>
+  <div class="fc-bible-shelf-links"><a href="#bible-history">Bible history</a><a href="#book-of-mormon-history">Book of Mormon history</a><a href="#prophets-and-records">Prophets and records</a><a href="#christ-in-both-records">Christ in both books</a></div>
+ </div>
+ <div class="fc-bible-shelf fc-bible-shelf--study" role="group" aria-labelledby="fc-bible-study-tools-label">
+  <h2 class="fc-bible-shelf-title" id="fc-bible-study-tools-label">Study tools</h2>
+  <div class="fc-bible-shelf-links"><a href="#cross-reference-guide">Cross-references</a><a href="#watch-and-study">Watch and study</a><a href="#scripture-study">Scripture journey</a><a href="#guided-practice">Guided study</a><a href="#study-resources">Sources</a></div>
+ </div>
+ <div class="fc-bible-shelf-finish"><a class="fc-bible-next" href="#continue-study">Continue</a><a class="fc-bible-pause" href="#personal-reflections">Pause and reflect</a></div>
+</nav><div class="notice">Explore the histories through the prophets’ experiences, then choose a paired reading. Tap a picture to study its passages or see the full scene.</div>
 <section class="fc-deep-study" id="watch-and-study" data-connected-study data-visual-resources><div class="fc-study-panel"><div class="fc-study-feature"><div class="fc-study-lead"><p class="fc-eyebrow">Watch and study</p><h2>Why Read Two Witnesses of Jesus Christ?</h2><p>In the short message <em>Bible and Book of Mormon</em>, Elder Russell M. Nelson discusses both books as witnesses of Jesus Christ. Listen for what a second witness contributes, then choose a pair of passages you can actually read and compare.</p></div><article class="fc-resource-card" data-resource-key="unique-two-scripture-witnesses"><a class="fc-resource-card__image" href="https://www.churchofjesuschrist.org/media/video/2012-08-3100-bible-and-book-of-mormon?lang=eng" aria-label="Watch Bible and Book of Mormon on the Church website" target="_blank" rel="noopener noreferrer"><img src="../assets/resources/unique-two-scripture-witnesses.jpg" width="640" height="480" alt="Bible and Book of Mormon official resource preview" loading="lazy" decoding="async"><span class="fc-resource-card__play" aria-hidden="true">▶</span></a><div class="fc-resource-card__body"><p class="fc-resource-card__kind">Church video</p><h3><a href="https://www.churchofjesuschrist.org/media/video/2012-08-3100-bible-and-book-of-mormon?lang=eng" target="_blank" rel="noopener noreferrer">Bible and Book of Mormon</a></h3><p class="fc-resource-card__source">The Church of Jesus Christ of Latter-day Saints</p></div></article></div><div class="fc-study-reading"><p>Begin with <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/john/20?lang=eng&amp;id=p1-p18#p1" target="_blank" rel="noopener noreferrer">John 20:1–18</a>. The account moves from an empty tomb to Mary Magdalene recognizing Jesus when He addresses her. Her encounter leads to her report to the disciples. Record one detail from this particular witness before turning to the Book of Mormon account. A comparison becomes clearer when you first understand each text on its own.</p></div></div></section><section class="fc-deep-study fc-bible-history" id="bible-history"><p class="fc-eyebrow">The Bible’s history and witness</p><h2>Words preserved across generations</h2><p>Begin with two scenes the Book of Mormon invites us to revisit: Isaiah’s call and Moses’ raised serpent. They show how later prophets return to earlier scripture.</p><section class="fc-bible-scene" id="study-isaiah-call" aria-labelledby="reading-isaiah-call"><div class="fc-bible-scene-grid"><figure class="fc-study-visual fc-bible-picture" data-bible-original="isaiah-call"><a href="../assets/page-art/bible-together/isaiah-call-full.webp" aria-haspopup="dialog" aria-label="Explore artwork: Isaiah answers the call"><img src="../assets/page-art/bible-together/isaiah-call-960.webp" srcset="../assets/page-art/bible-together/isaiah-call-960.webp 960w, ../assets/page-art/bible-together/isaiah-call-full.webp 1536w" sizes="(max-width:700px) calc(100vw - 36px), 500px" width="1536" height="1024" loading="lazy" decoding="async" alt="Isaiah responds with awe as a seraph’s hand brings a live coal toward his lips in the temple vision."></a><figcaption><p class="fc-study-visual-label">Explore and study</p><h4>Isaiah answers the call</h4><p>In Isaiah’s vision, a seraph brings a live coal to his lips. After the assurance that his sin is purged, Isaiah offers himself for the Lord’s work.</p><p class="fc-study-visual-sources"><a href="https://www.churchofjesuschrist.org/study/scriptures/ot/isa/6?lang=eng&amp;id=p5-p8#p5" target="_blank" rel="noopener noreferrer">Isaiah 6:5–8</a> <a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/16?lang=eng&amp;id=p5-p8#p5" target="_blank" rel="noopener noreferrer">2 Nephi 16:5–8</a></p></figcaption></figure><div class="fc-bible-scene-reading"><p class="fc-eyebrow">A directly preserved prophetic vision</p><h3 id="reading-isaiah-call">The same commissioning vision in both records</h3><p>Second Nephi preserves Isaiah’s account of his call. Read the movement from awareness of unclean lips to cleansing and willingness to serve. This is a direct textual connection, rather than two prophets having the same vision. The picture focuses on the coal and Isaiah’s response; the fuller chapter describes the seraphim and the Lord’s glory.</p><h4>A library of sacred writings</h4><p>The Bible took shape across centuries. The Old Testament preserves Israel’s law, history, poetry, wisdom and prophecy, chiefly in Hebrew with some Aramaic. The New Testament’s Gospels, Acts, letters and Revelation come from the early Christian world and survive in Greek. They witness of Jesus Christ and the life of His Church. <a href="https://www.churchofjesuschrist.org/study/scriptures/bd/bible?lang=eng" target="_blank" rel="noopener noreferrer">Explore the Bible’s history</a>.</p><p>Isaiah is one prophetic voice within that larger library. His words also became part of the record Nephi preserved.</p></div></div></section><section class="fc-bible-scene" id="study-moses-brass-serpent" aria-labelledby="reading-moses-brass-serpent"><div class="fc-bible-scene-grid"><figure class="fc-study-visual fc-bible-picture" data-bible-original="moses-brass-serpent"><a href="../assets/page-art/bible-together/moses-brass-serpent-full.webp" aria-haspopup="dialog" aria-label="Explore artwork: Moses raises the brass serpent"><img src="../assets/page-art/bible-together/moses-brass-serpent-960.webp" srcset="../assets/page-art/bible-together/moses-brass-serpent-960.webp 960w, ../assets/page-art/bible-together/moses-brass-serpent-full.webp 1536w" sizes="(max-width:700px) calc(100vw - 36px), 500px" width="1536" height="1024" loading="lazy" decoding="async" alt="Moses stands beside a raised bronze serpent as afflicted Israelites turn toward it in a desert encampment."></a><figcaption><p class="fc-study-visual-label">Explore and study</p><h4>Moses raises the brass serpent</h4><p>In the wilderness, the people are invited to look toward the serpent Moses has raised. Alma later recalls this act as a witness pointing to the Son of God.</p><p class="fc-study-visual-sources"><a href="https://www.churchofjesuschrist.org/study/scriptures/ot/num/21?lang=eng&amp;id=p6-p9#p6" target="_blank" rel="noopener noreferrer">Numbers 21:6–9</a> <a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/33?lang=eng&amp;id=p19-p22#p19" target="_blank" rel="noopener noreferrer">Alma 33:19–22</a> <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/john/3?lang=eng&amp;id=p14-p15#p14" target="_blank" rel="noopener noreferrer">John 3:14–15</a></p></figcaption></figure><div class="fc-bible-scene-reading"><p class="fc-eyebrow">An event recalled and interpreted</p><h3 id="reading-moses-brass-serpent">An earlier event becomes a witness of Christ</h3><p>Numbers records the danger among Israel and the command to look and live. Alma explicitly recalls Moses and interprets the raised sign in relation to belief in the Son of God. John also preserves Jesus’ comparison with Moses’ act. Follow the connection from the wilderness event to its later explanations; the bronze serpent itself is not the Savior.</p><details class="fc-bible-history-note"><summary>How biblical writings reached later readers</summary><p>Texts were copied by hand before printing. The fourth-century Codex Sinaiticus contains the earliest complete surviving Christian New Testament; it is a later witness to the text, not an Apostle’s original manuscript. <a href="https://codexsinaiticus.org/en/codex/" target="_blank" rel="noopener noreferrer">Explore Codex Sinaiticus</a>.</p><p>Wycliffe-associated English translations drew on Latin. Tyndale’s printed New Testament appeared in 1526; the King James Version followed in 1611. Translation brought the writings into readers’ own language. <a href="https://www.churchofjesuschrist.org/study/scriptures/bd/bible-english?lang=eng" target="_blank" rel="noopener noreferrer">Read the history of the English Bible</a>.</p>
 <article class="fc-study-visual" data-linked-picture-reference="bb-philip-isaiah" aria-label="Related illustrated study: A traveler asks about Isaiah"><a href="/jesus-christ/before-bethlehem.html#picture-bb-philip-isaiah" aria-label="Open study: A traveler asks about Isaiah"><img src="/assets/page-art/jesus-journey/bb-philip-isaiah-960.webp" width="960" height="640" loading="lazy" decoding="async" alt="An Ethiopian official holds an open scroll in a chariot and looks toward Philip standing beside him."></a><div style="flex:1 1 280px;min-width:0"><h3>A traveler asks about Isaiah</h3><p>A traveler asks Philip about Isaiah. Their conversation offers a scriptural example of reading with a question and seeking understanding.</p><p><a class="fc-inline-scripture" href="https://www.churchofjesuschrist.org/study/scriptures/nt/acts/8?lang=eng&amp;id=p27-p35#p27" target="_blank" rel="noopener noreferrer">Acts 8:27–35</a></p><a class="fc-button" href="/jesus-christ/before-bethlehem.html#picture-bb-philip-isaiah">Read “A traveler asks about Isaiah” in Jesus Christ Before Bethlehem →</a></div></article>
 </details></div></div></section></section>
