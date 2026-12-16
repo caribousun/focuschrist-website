@@ -1,0 +1,107 @@
+
+/* Picture behind the words: General Conference study cards. Private review build. */
+#general-conference .gc-pathways > a.gc-pathway {
+  position:relative;
+  isolation:isolate;
+  display:block !important;
+  overflow:hidden;
+  background:linear-gradient(145deg,#163d38 0%,#163743 54%,#152d42 100%) !important;
+}
+#general-conference .gc-pathways > a.gc-pathway:nth-child(3n+2) { background:linear-gradient(150deg,#15393b,#19374a 59%,#173248) !important; }
+#general-conference .gc-pathways > a.gc-pathway:nth-child(3n+3) { background:linear-gradient(150deg,#1a3d35,#173741 59%,#132f40) !important; }
+#general-conference .gc-pathways .gc-pathway img {
+  position:absolute;inset:0;z-index:-2;
+  inline-size:100%;block-size:100%;max-inline-size:none;
+  aspect-ratio:auto;object-fit:cover;object-position:100% 40%;
+  margin:0;border:0;border-radius:0;box-shadow:none;
+}
+/* Pictures whose main subject sits in the middle are enlarged and anchored left,
+   so the subject lands on the clear right side instead of under the words. */
+#general-conference .gc-pathways > a.gc-pathway:is(:nth-child(2),:nth-child(3),:nth-child(5),:nth-child(7)) img {
+  inline-size:125%;block-size:125%;max-inline-size:none;
+  inset:auto;left:0;top:50%;transform:translateY(-50%);
+  object-position:0% 40%;
+}
+#general-conference .gc-pathways > a.gc-pathway::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#122f36 0%,rgba(18,47,54,.95) 50%,rgba(18,47,54,.86) 62%,rgba(18,47,54,.50) 78%,rgba(18,47,54,.20) 92%,rgba(18,47,54,.12) 100%);
+}
+#general-conference .gc-pathways > a.gc-pathway:nth-child(3n+2)::before {
+  background:linear-gradient(90deg,#112f38 0%,rgba(17,47,56,.95) 50%,rgba(17,47,56,.86) 62%,rgba(17,47,56,.50) 78%,rgba(17,47,56,.20) 92%,rgba(17,47,56,.12) 100%);
+}
+#general-conference .gc-pathways > a.gc-pathway:nth-child(3n+3)::before {
+  background:linear-gradient(90deg,#12332f 0%,rgba(18,51,47,.95) 50%,rgba(18,51,47,.86) 62%,rgba(18,51,47,.50) 78%,rgba(18,51,47,.20) 92%,rgba(18,51,47,.12) 100%);
+}
+#general-conference .gc-pathways .gc-pathway-body { position:relative;z-index:1;display:block; }
+#general-conference .gc-pathways .gc-pathway-body p { color:#fff2dc; }
+#general-conference .gc-pathways .gc-pathway-body p + p { color:#eddbb8; }
+#general-conference .gc-pathways .gc-pathway-body span { background:rgba(12,34,40,.55); color:#f7d481; }
+@media (max-width:700px) {
+  #general-conference .gc-pathways .gc-pathway img { margin:0; }
+  #general-conference .gc-pathways .gc-pathway-body { padding:.62rem .8rem .7rem; }
+  #general-conference .gc-pathways .gc-pathway-body > * { max-inline-size:72%; }
+  #general-conference .gc-pathways .gc-pathway-body p + p { max-inline-size:none; white-space:nowrap; }
+  #general-conference .gc-pathways .gc-pathway-body h3 { line-height:1.2; }
+  #general-conference .gc-pathways .gc-pathway-body p { line-height:1.38; }
+}
+@media (max-width:359px) {
+  #general-conference .gc-pathways .gc-pathway-body > * { max-inline-size:70%; }
+}
+@media (min-width:360px) and (max-width:700px) {
+  #general-conference .gc-pathways > a.gc-pathway:is(:nth-child(2),:nth-child(3),:nth-child(5),:nth-child(7)) img {
+    inline-size:142%;block-size:142%;
+  }
+}
+@media (min-width:701px) {
+  #general-conference .gc-pathways .gc-pathway-body > p:first-of-type { max-inline-size:66%; }
+  #general-conference .gc-pathways .gc-pathway-body h3 { max-inline-size:70%; }
+}
+/* Tablet / narrow 3-column cards: size centred-subject pictures by card height so the
+   whole picture width is kept, and place its middle at 82% of the card. */
+@media (min-width:701px) and (max-width:1000px) {
+  #general-conference .gc-pathways > a.gc-pathway:is(:nth-child(2),:nth-child(3),:nth-child(5),:nth-child(7)) img {
+    inline-size:auto !important; block-size:100% !important; width:auto !important; height:100% !important;
+    max-inline-size:none !important;
+    inset:auto; left:76%; top:0; transform:translateX(-50%);
+    object-fit:fill; object-position:50% 50%;
+  }
+}
+
+/* Narrow 3-column cards, 701 to 859 px: let the credit line wrap inside the dark
+   text column instead of running out over the brighter picture. */
+@media (min-width:701px) and (max-width:859px) {
+  #general-conference .gc-pathways .gc-pathway-body p + p { max-inline-size:66%; }
+}
+
+/* Tablet and desktop, 701 px and up: pin each card's button to the bottom so the
+   buttons line up across a row. */
+@media (min-width:701px) {
+  #general-conference .gc-pathways > a.gc-pathway { display:flex !important; flex-direction:column; }
+  #general-conference .gc-pathways .gc-pathway-body { display:flex; flex-direction:column; align-items:flex-start; flex:1 0 auto; gap:0; }
+  #general-conference .gc-pathways .gc-pathway-body > span { margin-top:auto; }
+}
+
+/* Gospel answers (card 4): lighten the fade on the picture side only, so the two
+   people read clearly instead of as silhouettes. The text side stays as dark as before. */
+#general-conference .gc-pathways > a.gc-pathway:nth-child(4)::before {
+  background:linear-gradient(90deg,#122f36 0%,rgba(18,47,54,.95) 52%,rgba(18,47,54,.66) 66%,rgba(18,47,54,.14) 82%,rgba(18,47,54,0) 100%);
+}
+
+/* Wide screens, 1001 px and up (below that the tablet framing applies and reads well):
+   Look Unto Me, Ask a question and Watch and listen. Anchor these pictures to the top
+   so the top of Christ's head is not cropped, and shift them 4% left so the face sits
+   slightly inward from the right edge. Picture size is unchanged. */
+@media (min-width:1001px) {
+  #general-conference .gc-pathways > a.gc-pathway:is(:nth-child(2),:nth-child(3),:nth-child(5)) img {
+    top:0; transform:none; left:-4%;
+  }
+}
+
+/* Widest screens, 1350 px and up: Look Unto Me only. Move the portrait 8% of the
+   card width to the left so there is a little space between the hair and the
+   right border. Picture size is unchanged. */
+@media (min-width:1350px) {
+  #general-conference .gc-pathways > a.gc-pathway:nth-child(2) img {
+    left:-8%;
+  }
+}
