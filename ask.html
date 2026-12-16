@@ -359,6 +359,12 @@ body.fc-site #continue-heading {
  border-radius:3px; background:rgba(13,39,45,.78);
 }
 </style>
+<style id="fc-ask-study-rail-spacing">
+/* The injected Continue studying rail supplies the gap below the final Ask panel. */
+body:has(> #related-studies.fc-study-continuation) > main.ask-main { padding-bottom: 0; }
+body:has(> #related-studies.fc-study-continuation) > main.ask-main > #connected-study:last-child { margin-bottom: 0; }
+body > #related-studies.fc-study-continuation { margin-top: clamp(24px, 3vw, 38px); }
+</style>
 </head>
 <body class="fc-main-opening fc-site">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
