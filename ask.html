@@ -215,6 +215,150 @@ body.fc-site #continue-heading {
   scroll-margin-block-start: max(76px, calc(var(--fc-anchor-offset, 62px) + 8px));
 }
 </style>
+<style id="fc-ask-0205-style">
+
+#ask-0205:has(> #topic-heading) {
+  padding:clamp(11px,2.3vw,26px);
+  background:linear-gradient(116deg,#1b4038,#163843 52%,#172e41);
+  border:1px solid #779a9169; border-top:2px solid #c6a56a;
+  border-radius:16px; color:#f6edda;
+}
+#ask-0205:has(> #topic-heading)>h2 { margin:0 0 7px; color:#f3ce84; }
+#ask-0205:has(> #topic-heading)>p { margin:0 0 14px; color:#e0eae5; }
+#ask-0205:has(> #topic-heading) .ask-topic-grid {
+ display:grid; grid-template-columns:minmax(0,1fr); gap:3px;
+ padding:0; margin:0; min-width:0;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-card {
+ min-width:0; background:transparent!important; border:0!important; border-bottom:1px solid #c9a66a55!important;
+ box-shadow:none!important; border-radius:0!important; overflow:visible!important; transform:none!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-card .ask-topic-toggle {
+ min-height:44px!important; box-sizing:border-box; padding:8px 9px!important;
+ border:none!important; border-radius:5px!important; outline:none!important; transform:none!important;
+ box-shadow:none!important; background:none!important; color:#fae8bc!important;
+ font:630 1rem/1.32 'Segoe UI',system-ui,sans-serif!important; white-space:normal!important;
+ text-align:left!important; gap:10px!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-card.open > .ask-topic-toggle[aria-expanded=true] {
+ background:none!important; color:#ffd589!important; border-radius:5px!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-toggle::after { font-size:1rem; flex:none; color:#edc77c; }
+#ask-0205:has(> #topic-heading) .ask-topic-card:not(.open) .ask-topic-options { display:none!important; }
+#ask-0205:has(> #topic-heading) .ask-topic-card.open .ask-topic-options {
+ min-width:0; max-width:100%; box-sizing:border-box; padding:4px 0 8px!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-options .ask-topic-option {
+ min-height:44px!important; height:auto!important; width:100%!important; min-width:0!important;
+ box-sizing:border-box; margin:0!important; white-space:normal!important; overflow-wrap:anywhere;
+ border-radius:0!important; transform:none!important; box-shadow:none!important;
+ text-align:left!important; color:#f6efdc!important;
+ font:600 .92rem/1.3 'Segoe UI',system-ui,sans-serif!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-option:focus-visible,
+#ask-0205:has(> #topic-heading) .ask-topic-toggle:focus-visible { outline:2px solid #ffe2a0!important;outline-offset:-3px!important; }
+@media(min-width:701px) {
+ #ask-0205:has(> #topic-heading)>h2, #ask-0205:has(> #topic-heading)>p {text-align:left;}
+}
+@media(max-width:700px) {
+ #ask-0205:has(> #topic-heading)>h2, #ask-0205:has(> #topic-heading)>p {text-align:left;}
+}
+
+#ask-0205:has(> #topic-heading) .ask-topic-card.open .ask-topic-options {
+ display:grid!important; grid-template-columns:minmax(0,1fr); gap:9px!important;
+}
+#ask-0205:has(> #topic-heading) .fc-canon-shelf {
+ min-width:0; padding:8px 0 3px; background:transparent;
+}
+#ask-0205:has(> #topic-heading) .fc-canon-shelf+.fc-canon-shelf { border-top:1px solid #caa56757; }
+#ask-0205:has(> #topic-heading) .fc-canon-shelf h3 {
+ margin:0 0 6px 0; padding:0; color:#f0c97f;
+ font:700 .76rem/1.4 'Segoe UI',system-ui,sans-serif; letter-spacing:.07em; text-transform:uppercase;
+}
+#ask-0205:has(> #topic-heading) .fc-canon-grid {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-options .ask-topic-option {
+ display:flex!important; align-items:center; padding:6px 9px!important;
+ background:linear-gradient(115deg,#1b4140,#193a46)!important;
+ border:1px solid #9fbcad63!important; border-radius:6px!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-options .ask-topic-option:is(:active,:focus-visible){
+ background:#2a5550!important;
+}
+@media(min-width:1000px){
+ #ask-0205:has(> #topic-heading) .ask-topic-card:first-child.open .ask-topic-options {grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px!important;}
+ #ask-0205:has(> #topic-heading) .fc-canon-shelf {border:1px solid #c9a66a55!important; border-radius:9px; padding:10px;}
+}
+
+#ask-0205:has(> #topic-heading) .fc-canon-shelf,
+#ask-0205:has(> #topic-heading) .ask-topic-card:nth-child(n+2).open .ask-topic-options {
+ box-sizing:border-box;
+ padding:10px!important; min-width:0; border:1px solid #bda77155!important;
+ border-radius:10px;
+ background:
+  linear-gradient(100deg,rgba(17,48,47,.83) 0%,rgba(17,48,53,.62) 51%,rgba(19,48,65,.38) 100%),
+  var(--shelf-picture) 78% 42% / cover no-repeat,
+  linear-gradient(145deg,#163d38 0%,#163743 54%,#152d42 100%)!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-card.open .ask-topic-options {
+ gap:8px!important; align-items:start;
+}
+#ask-0205:has(> #topic-heading) .fc-canon-shelf h3 {
+ font-size:.84rem; letter-spacing:.11em; margin-bottom:7px;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-options .ask-topic-option {
+ font-size:1rem!important; min-height:46px!important;
+ color:#fff0d6!important;
+ border:1px solid #a9b9a668!important; border-radius:7px!important;
+ background:linear-gradient(90deg,rgba(9,27,35,.25),rgba(9,27,35,.12) 55%,rgba(9,27,35,.04)),linear-gradient(119deg,rgba(35,77,61,.61),rgba(27,68,67,.62) 53%,rgba(26,60,79,.58))!important;
+ box-shadow:inset 0 1px rgba(237,218,171,.19),0 1px 2px #081b2866!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-options .ask-topic-option:is(:active,:focus-visible) {
+ border-color:#e9c477!important;
+ background:linear-gradient(119deg,#305c48,#28585a 58%,#254964)!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-card.open > .ask-topic-toggle[aria-expanded=true] {
+ background:linear-gradient(112deg,#265048,#1b4851 56%,#203b56)!important;
+ box-shadow:inset 0 1px #e4bb6b50,0 1px 2px #14282d80!important;
+ padding-inline:11px!important;
+}
+#ask-0205:has(> #topic-heading) .ask-topic-card:nth-child(n+2).open .ask-topic-options {
+ margin-block:5px 7px;
+}
+@media(max-width:700px) {
+ #ask-0205:has(> #topic-heading) .fc-canon-shelf,
+ #ask-0205:has(> #topic-heading) .ask-topic-card:nth-child(n+2).open .ask-topic-options {padding:7px!important;}
+}
+
+#ask-0205:has(> #topic-heading) .fc-canon-shelf:nth-child(1) {--shelf-picture:url('/assets/page-art/jesus-journey/bn-hear-the-voice-960.webp');}
+#ask-0205:has(> #topic-heading) .fc-canon-shelf:nth-child(2) {--shelf-picture:url('/assets/page-art/jesus-journey/bb-abram-stars-960.webp');}
+#ask-0205:has(> #topic-heading) .fc-canon-shelf:nth-child(3) {--shelf-picture:url('/assets/page-art/jesus-journey/tp-scribe-dialogue-960.webp');}
+#ask-0205:has(> #topic-heading) .fc-canon-shelf:nth-child(4) {
+ --shelf-picture:url('/assets/page-art/jesus-journey/rt-vision-1832-960.webp');
+ position:relative; isolation:isolate; min-height:132px;
+ background:linear-gradient(145deg,#163d38 0%,#163743 54%,#152d42 100%)!important;
+}
+#ask-0205:has(> #topic-heading) .fc-canon-shelf:nth-child(4)::before {
+ content:""; position:absolute; inset:0 0 0 auto;
+ width:min(100%,330px); z-index:-1; pointer-events:none; border-radius:inherit;
+ background:linear-gradient(100deg,rgba(17,48,47,.48),rgba(17,48,53,.40) 51%,rgba(19,48,65,.39)), var(--shelf-picture) right 7% / cover no-repeat;
+}
+@media(min-width:500px){
+ #ask-0205:has(> #topic-heading) .fc-canon-shelf:nth-child(4)::before {
+   mask-image:linear-gradient(90deg,transparent,#000 16%);
+ }
+}
+#ask-0205:has(> #topic-heading) .ask-topic-card:nth-child(2) {--shelf-picture:url('/assets/page-art/jesus-journey/mc-leper-touch-960.webp');}
+#ask-0205:has(> #topic-heading) .ask-topic-card:nth-child(3) {--shelf-picture:url('/assets/page-art/jesus-journey/mm-john-questions-960.webp');}
+#ask-0205:has(> #topic-heading) .ask-topic-card:nth-child(4) {--shelf-picture:url('/assets/heroes/topics/marriage-desktop.webp');}
+#ask-0205:has(> #topic-heading) .ask-topic-card:nth-child(5) {--shelf-picture:url('/assets/page-art/eternal-marriage/timeline/05-marriage-belonging-desktop-v2.webp');}
+#ask-0205:has(> #topic-heading) .ask-topic-card:nth-child(6) {--shelf-picture:url('/assets/history/first-vision-800.webp');}
+#ask-0205:has(> #topic-heading) .fc-canon-shelf h3 {
+ width:fit-content; max-width:100%; padding:2px 5px;
+ border-radius:3px; background:rgba(13,39,45,.78);
+}
+</style>
 </head>
 <body class="fc-main-opening fc-site">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
@@ -311,45 +455,43 @@ body.fc-site #continue-heading {
             </div>
         </section>
 
-        <section class="ask-topic-section" aria-labelledby="topic-heading" data-focuschrist-topic-explorer="true">
+        <section id="ask-0205" class="ask-topic-section" aria-labelledby="topic-heading" data-focuschrist-topic-explorer="true">
             <h2 class="ask-section-heading" id="topic-heading">Explore by Topic</h2>
             <p class="ask-section-copy">Choose a subject to see questions you might want to explore. You can also ask in your own words.</p>
             <div class="ask-topic-grid">
                 <article class="ask-topic-card">
                     <button type="button" class="ask-topic-toggle" aria-expanded="false">Scripture</button>
-                    <div class="ask-topic-options">
-                        <button class="ask-topic-option" data-ask-topic="1 Nephi">1 Nephi</button><button class="ask-topic-option" data-ask-topic="2 Nephi">2 Nephi</button><button class="ask-topic-option" data-ask-topic="Alma">Alma</button><button class="ask-topic-option" data-ask-topic="Bible Prophecy">Bible Prophecy</button><button class="ask-topic-option" data-ask-topic="Book of Mormon">Book of Mormon</button><button class="ask-topic-option" data-ask-topic="Doctrine and Covenants">Doctrine &amp; Covenants</button><button class="ask-topic-option" data-ask-topic="Exodus">Exodus</button><button class="ask-topic-option" data-ask-topic="Genesis">Genesis</button><button class="ask-topic-option" data-ask-topic="Helaman">Helaman</button><button class="ask-topic-option" data-ask-topic="Isaiah">Isaiah</button><button class="ask-topic-option" data-ask-topic="John">John</button><button class="ask-topic-option" data-ask-topic="Luke">Luke</button><button class="ask-topic-option" data-ask-topic="Mark">Mark</button><button class="ask-topic-option" data-ask-topic="Matthew">Matthew</button><button class="ask-topic-option" data-ask-topic="Moroni">Moroni</button><button class="ask-topic-option" data-ask-topic="New Testament">New Testament</button><button class="ask-topic-option" data-ask-topic="Old Testament">Old Testament</button><button class="ask-topic-option" data-ask-topic="Pearl of Great Price">Pearl of Great Price</button><button class="ask-topic-option" data-ask-topic="Proverbs">Proverbs</button><button class="ask-topic-option" data-ask-topic="Psalms">Psalms</button><button class="ask-topic-option" data-ask-topic="Romans">Romans</button>
-                    </div>
+                    <div class="ask-topic-options"><section class="fc-canon-shelf" aria-labelledby="fc-canon-1"><h3 id="fc-canon-1">Book of Mormon</h3><div class="fc-canon-grid"><button class="ask-topic-option" data-ask-topic="Book of Mormon">Book of Mormon</button><button class="ask-topic-option" data-ask-topic="1 Nephi">1 Nephi</button><button class="ask-topic-option" data-ask-topic="2 Nephi">2 Nephi</button><button class="ask-topic-option" data-ask-topic="Alma">Alma</button><button class="ask-topic-option" data-ask-topic="Helaman">Helaman</button><button class="ask-topic-option" data-ask-topic="Moroni">Moroni</button></div></section><section class="fc-canon-shelf" aria-labelledby="fc-canon-2"><h3 id="fc-canon-2">Old Testament</h3><div class="fc-canon-grid"><button class="ask-topic-option" data-ask-topic="Old Testament">Old Testament</button><button class="ask-topic-option" data-ask-topic="Genesis">Genesis</button><button class="ask-topic-option" data-ask-topic="Exodus">Exodus</button><button class="ask-topic-option" data-ask-topic="Psalms">Psalms</button><button class="ask-topic-option" data-ask-topic="Proverbs">Proverbs</button><button class="ask-topic-option" data-ask-topic="Isaiah">Isaiah</button><button class="ask-topic-option" data-ask-topic="Bible Prophecy">Bible Prophecy</button></div></section><section class="fc-canon-shelf" aria-labelledby="fc-canon-3"><h3 id="fc-canon-3">New Testament</h3><div class="fc-canon-grid"><button class="ask-topic-option" data-ask-topic="New Testament">New Testament</button><button class="ask-topic-option" data-ask-topic="Matthew">Matthew</button><button class="ask-topic-option" data-ask-topic="Mark">Mark</button><button class="ask-topic-option" data-ask-topic="Luke">Luke</button><button class="ask-topic-option" data-ask-topic="John">John</button><button class="ask-topic-option" data-ask-topic="Romans">Romans</button></div></section><section class="fc-canon-shelf" aria-labelledby="fc-canon-4"><h3 id="fc-canon-4">Modern Revelation</h3><div class="fc-canon-grid"><button class="ask-topic-option" data-ask-topic="Doctrine and Covenants">Doctrine &amp; Covenants</button><button class="ask-topic-option" data-ask-topic="Pearl of Great Price">Pearl of Great Price</button></div></section></div>
                 </article>
                 <article class="ask-topic-card">
                     <button type="button" class="ask-topic-toggle" aria-expanded="false">Jesus Christ &amp; His Gospel</button>
-                    <div class="ask-topic-options">
+                    <div class="ask-topic-options"><div class="fc-canon-grid">
                         <button class="ask-topic-option" data-ask-topic="Angels">Angels</button><button class="ask-topic-option" data-ask-topic="Atonement">Atonement</button><button class="ask-topic-option" data-ask-topic="Baptism">Baptism</button><button class="ask-topic-option" data-ask-topic="Divine Nature">Divine Nature</button><button class="ask-topic-option" data-ask-topic="Holy Ghost">Holy Ghost</button><button class="ask-topic-option" data-ask-topic="Jesus Christ">Jesus Christ</button><button class="ask-topic-option" data-ask-topic="Light of Christ">Light of Christ</button><button class="ask-topic-option" data-ask-topic="Resurrection">Resurrection</button><button class="ask-topic-option" data-ask-topic="Son of Man">Son of Man</button><button class="ask-topic-option" data-ask-topic="Spiritual Gifts">Spiritual Gifts</button>
-                    </div>
+                    </div></div>
                 </article>
                 <article class="ask-topic-card">
                     <button type="button" class="ask-topic-toggle" aria-expanded="false">Prayer &amp; Revelation</button>
-                    <div class="ask-topic-options">
+                    <div class="ask-topic-options"><div class="fc-canon-grid">
                         <button class="ask-topic-option" data-ask-topic="holy ghost gift that stays">Gift of the Holy Ghost</button><button class="ask-topic-option" data-ask-topic="holy ghost guide to truth">Guide to Truth</button><button class="ask-topic-option" data-ask-topic="Let Your Light Shine">Let Your Light Shine</button><button class="ask-topic-option" data-ask-topic="obedience unlocks revelation">Obedience &amp; Revelation</button><button class="ask-topic-option" data-ask-topic="personal revelation vs secondhand testimony">Personal Revelation</button><button class="ask-topic-option" data-ask-topic="Prayer">Prayer</button><button class="ask-topic-option" data-ask-topic="Prophetic Revelation">Prophetic Revelation</button><button class="ask-topic-option" data-ask-topic="Prophets">Prophets</button><button class="ask-topic-option" data-ask-topic="recognizing spirits whisperings">Recognizing the Spirit</button>
-                    </div>
+                    </div></div>
                 </article>
                 <article class="ask-topic-card">
                     <button type="button" class="ask-topic-toggle" aria-expanded="false">Temples &amp; Covenants</button>
-                    <div class="ask-topic-options">
+                    <div class="ask-topic-options"><div class="fc-canon-grid">
                         <button class="ask-topic-option" data-ask-topic="Law of Chastity">Law of Chastity</button><button class="ask-topic-option" data-ask-topic="Priesthood">Priesthood</button><button class="ask-topic-option" data-ask-topic="Priesthood Authority">Priesthood Authority</button><button class="ask-topic-option" data-ask-topic="Spirit of Elijah">Spirit of Elijah</button><button class="ask-topic-option" data-ask-topic="Temple Ordinances">Temple Ordinances</button><button class="ask-topic-option" data-ask-topic="Temples">Temples</button>
-                    </div>
+                    </div></div>
                 </article>
                 <article class="ask-topic-card">
                     <button type="button" class="ask-topic-toggle" aria-expanded="false">Family &amp; Eternal Life</button>
-                    <div class="ask-topic-options">
+                    <div class="ask-topic-options"><div class="fc-canon-grid">
                         <button class="ask-topic-option" data-ask-topic="Divine Nature">Divine Nature</button><button class="ask-topic-option" data-ask-topic="Eternal Family">Eternal Family</button><button class="ask-topic-option" data-ask-topic="Plan of Salvation">Plan of Salvation</button><button class="ask-topic-option" data-ask-topic="Resurrection">Resurrection</button><button class="ask-topic-option" data-ask-topic="Translation">Translation</button>
-                    </div>
+                    </div></div>
                 </article>
                 <article class="ask-topic-card">
                     <button type="button" class="ask-topic-toggle" aria-expanded="false">Church History &amp; Restoration</button>
-                    <div class="ask-topic-options">
+                    <div class="ask-topic-options"><div class="fc-canon-grid">
                         <button class="ask-topic-option" data-ask-topic="First Vision">First Vision</button><button class="ask-topic-option" data-ask-topic="Joseph Smith">Joseph Smith</button><button class="ask-topic-option" data-ask-topic="Priesthood Authority">Priesthood Authority</button><button class="ask-topic-option" data-ask-topic="Prophets">Prophets</button><button class="ask-topic-option" data-ask-topic="Restoration">Restoration</button>
-                    </div>
+                    </div></div>
                 </article>
             </div>
         </section>
