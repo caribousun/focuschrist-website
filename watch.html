@@ -106,6 +106,87 @@ body.fc-site .watch-back-top {
   text-align: center;
 }
 </style>
+<style id="fc-watch-panel-art-css">
+/* Watch page only: two non-media reading panels. Existing geometry and actions stay intact. */
+#fc-watch-start-panel {
+  background-image:
+    linear-gradient(90deg, rgba(12,43,46,.85) 0%, rgba(16,47,58,.78) 47%, rgba(21,42,64,.74) 100%),
+    linear-gradient(180deg, rgba(12,40,50,.12), rgba(11,34,53,.40)),
+    url("/assets/page-art/topics/christ-disciples-gaze-v2-800.webp") !important;
+  background-size: cover !important;
+  background-position: center, center, center 37% !important;
+  background-repeat: no-repeat !important;
+}
+#connected-study.fc-deep-study.fc-study-hub {
+  background-image:
+    linear-gradient(90deg, rgba(12,42,48,.94) 0%, rgba(12,43,57,.87) 49%, rgba(22,44,66,.72) 100%),
+    linear-gradient(180deg, rgba(13,44,50,.16), rgba(12,36,57,.38)),
+    url("/assets/page-art/topics/quiet-study-800.webp") !important;
+  background-size: cover !important;
+  background-position: center, center, center 44% !important;
+  background-repeat: no-repeat !important;
+}
+@media (max-width:600px){
+  #fc-watch-start-panel {
+        background-image:
+      linear-gradient(180deg, rgba(12,43,46,.70) 0%, rgba(16,47,58,.78) 54%, rgba(18,40,64,.83) 100%),
+      url("/assets/page-art/topics/christ-disciples-gaze-v2-800.webp") !important;
+    background-position: center, 53% 40% !important;
+  }
+  #connected-study.fc-deep-study.fc-study-hub {
+    background-position: center, center, 54% 46% !important;
+  }
+}
+@media (forced-colors:active){
+  #fc-watch-start-panel,#connected-study.fc-deep-study.fc-study-hub {background-image:none !important;}
+}
+#watch-topics.watch-topic-index {
+  background-image:
+    linear-gradient(105deg, rgba(13,43,49,.88) 0%, rgba(16,48,60,.75) 55%, rgba(20,42,63,.63) 100%),
+    linear-gradient(180deg, rgba(13,38,47,.10), rgba(11,36,54,.42)),
+    url("/assets/page-art/topics/christ-bountiful-800.webp") !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-position:center,center,58% 38% !important;
+}
+#watch-topics.watch-topic-index > div > a {
+  background-image:linear-gradient(118deg,rgba(36,78,66,.85),rgba(23,60,67,.82) 58%,rgba(32,54,76,.86)) !important;
+}
+#watch-topics.watch-topic-index > div > a:is(:hover,:focus-visible) {
+  background-image:linear-gradient(118deg,rgba(38,83,70,.93),rgba(25,65,74,.90) 58%,rgba(33,57,81,.94)) !important;
+}
+#fc-watch-media-paths > .watch-official-card {
+  background-image:linear-gradient(104deg,rgba(12,41,45,.91),rgba(15,43,55,.84) 72%,rgba(22,44,64,.77)),var(--fc-watch-media-art) !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-position:center, var(--fc-watch-media-focus, center center) !important;
+}
+#fc-watch-media-paths > a[href$="/believe/jesus/videos"] {--fc-watch-media-art:url("/assets/page-art/topics/christ-children-800.webp");--fc-watch-media-focus:center 36%;}
+#fc-watch-media-paths > a[href$="/believe/bible/videos"] {--fc-watch-media-art:url("/assets/page-art/topics/christ-storm-800.webp");--fc-watch-media-focus:center 40%;}
+#fc-watch-media-paths > a[href*="/study/videos-and-images"] {--fc-watch-media-art:url("/assets/page-art/topics/paired-scripture-study-800.webp");--fc-watch-media-focus:center 60%;}
+#fc-watch-media-paths > a[href*="/study/general-conference"] {--fc-watch-media-art:url("/assets/page-art/exclusive/conference-message-notes-800.webp");--fc-watch-media-focus:center 45%;}
+@media (max-width:600px){
+  #watch-topics.watch-topic-index {background-position:center,center,57% 29% !important;}
+}
+@media (forced-colors:active){
+  #watch-topics.watch-topic-index,#fc-watch-media-paths > .watch-official-card {background-image:none !important;}
+}
+@media (max-width:600px){
+  #watch-topics.watch-topic-index {
+    background-image:linear-gradient(180deg,rgba(15,44,54,.76) 0%,rgba(14,41,56,.70) 20%,#132d3e 58%,#16363e 100%),url("/assets/page-art/topics/christ-bountiful-800.webp") !important;
+    background-size:cover,100% auto !important;
+    background-position:center,center top !important;
+  }
+  #connected-study.fc-deep-study.fc-study-hub {
+    background-image:linear-gradient(180deg,rgba(14,42,54,.76) 0%,rgba(15,43,53,.82) 23%,#132e3d 53%,#16363e 100%),url("/assets/page-art/topics/quiet-study-800.webp") !important;
+    background-size:cover,100% auto !important;
+    background-position:center,center top !important;
+  }
+}
+@media (forced-colors:active){
+ #watch-topics.watch-topic-index,#connected-study.fc-deep-study.fc-study-hub {background-image:none!important;}
+}
+</style>
 </head>
 <body class="fc-main-opening fc-site fc-watch-shorts">
 <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation"><a href="index.html" class="nav-logo">focusChrist</a><div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="index.html">Home</a><a href="ask.html">Ask (Chat)</a><a href="answers.html">Answers Library</a><a href="art.html">Art</a><a href="missionary.html" data-focuschrist-primary-missionary="true">Mission</a></span><a class="fc-nav-atonement" href="atonement.html" aria-label="Christ’s Atonement">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a href="church-history.html" data-focuschrist-primary-history="true">History</a><a href="pioneers.html">Pioneers</a><a href="watch.html" data-focuschrist-primary-watch="true" class="active" aria-current="page">Watch</a><a href="timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="about.html">About</a></span></div><div class="hamburger-wrap"><a class="fc-search-trigger" data-site-search-trigger href="search.html" aria-label="Search focusChrist"><span class="fc-search-icon" aria-hidden="true"></span><span class="fc-search-trigger-label">Search</span></a><span class="hamburger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="hamburgerMenu"></span><div class="hamburger-menu" id="hamburgerMenu"><a href="index.html">Home</a><a href="ask.html">Ask (Chat)</a><a href="answers.html">Answers Library</a><a href="art.html">Art</a><a href="church-history.html" data-focuschrist-primary-history="true">History</a><a href="pioneers.html">Pioneers</a><a href="watch.html" data-focuschrist-primary-watch="true" class="active" aria-current="page">Watch</a><a href="timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="about.html">About</a><hr><a href="https://www.churchofjesuschrist.org/?lang=eng" target="_blank" rel="noopener noreferrer">Church Website</a><a href="https://www.churchofjesuschrist.org/study?lang=eng&amp;platform=web" target="_blank" rel="noopener noreferrer">Gospel Library</a><a href="https://www.churchofjesuschrist.org/learn/come-follow-me?lang=eng" target="_blank" rel="noopener noreferrer">Come Follow Me</a><a href="https://www.churchofjesuschrist.org/temples?lang=eng" target="_blank" rel="noopener noreferrer">Temples</a><a href="https://www.churchofjesuschrist.org/welcome/our-history?lang=eng" target="_blank" rel="noopener noreferrer">Church History</a><a href="https://scriptures.byu.edu/" target="_blank" rel="noopener noreferrer">Citation Index</a><a href="https://www.churchofjesuschrist.org/tools?lang=eng&amp;activeTab=all" target="_blank" rel="noopener noreferrer">All Resources</a><hr><div class="menu-label">YouTube</div><a href="https://www.youtube.com/@theRisen636" target="_blank" rel="noopener noreferrer">@theRisen636</a></div></div></nav>
@@ -247,14 +328,14 @@ body.fc-site .watch-back-top {
 </div></div>
 </div></section>
 
-<section class="fc-section"><div class="fc-container--standard"><p class="fc-eyebrow" style="text-align:center;">Authoritative media paths</p><h2 class="fc-section-heading fc-section-heading--center">Official Church Video &amp; Study</h2><p class="fc-section-intro fc-section-intro--center">The videos remain on ChurchofJesusChrist.org; focusChrist does not rehost or alter them. These destinations provide broader video and study collections when you want to explore beyond a single message.</p><div class="watch-official-grid">
+<section class="fc-section"><div class="fc-container--standard"><p class="fc-eyebrow" style="text-align:center;">Authoritative media paths</p><h2 class="fc-section-heading fc-section-heading--center">Official Church Video &amp; Study</h2><p class="fc-section-intro fc-section-intro--center">The videos remain on ChurchofJesusChrist.org; focusChrist does not rehost or alter them. These destinations provide broader video and study collections when you want to explore beyond a single message.</p><div id="fc-watch-media-paths" class="watch-official-grid">
 <a class="watch-official-card" href="https://www.churchofjesuschrist.org/comeuntochrist/believe/jesus/videos" target="_blank" rel="noopener noreferrer"><strong>Jesus Christ Videos</strong><span>Life, mission, teachings, Resurrection, and relevance of Jesus Christ.</span></a>
 <a class="watch-official-card" href="https://www.churchofjesuschrist.org/comeuntochrist/believe/bible/videos" target="_blank" rel="noopener noreferrer"><strong>Bible Videos</strong><span>Scripture stories centered on the Savior, His Apostles, miracles, and teachings.</span></a>
 <a class="watch-official-card" href="https://www.churchofjesuschrist.org/study/videos-and-images?lang=eng" target="_blank" rel="noopener noreferrer"><strong>Gospel Video &amp; Images</strong><span>Church-created media for scripture, Book of Mormon, Jesus Christ, and gospel study.</span></a>
 <a class="watch-official-card" href="https://www.churchofjesuschrist.org/study/general-conference?lang=eng" target="_blank" rel="noopener noreferrer"><strong>General Conference</strong><span>Current and past messages organized by conference, speaker, and topic.</span></a>
 </div></div></section>
 
-<section class="fc-section fc-section--warm"><div class="fc-container--standard"><article class="fc-card fc-study-promotion" style="text-align:center;"><p class="fc-eyebrow">Not sure where to continue?</p><h2 class="fc-card-title">Start with the question you have now</h2><p>Use Ask for a sincere question about Jesus Christ, scripture, Latter-day Saint belief, or Church history. You can also browse the Answers Library or begin with a picture in Art &amp; Study.</p><div class="fc-actions fc-actions--center" style="margin-top:22px;"><a class="fc-button fc-button--primary" href="ask.html">Ask a Question</a><a class="fc-button" href="answers.html">Browse Answers</a><a class="fc-button" href="art.html">View Art</a><a class="fc-button" href="pioneers.html">Explore Pioneers</a></div></article></div></section>
+<section class="fc-section fc-section--warm"><div class="fc-container--standard"><article id="fc-watch-start-panel" class="fc-card fc-study-promotion" style="text-align:center;"><p class="fc-eyebrow">Not sure where to continue?</p><h2 class="fc-card-title">Start with the question you have now</h2><p>Use Ask for a sincere question about Jesus Christ, scripture, Latter-day Saint belief, or Church history. You can also browse the Answers Library or begin with a picture in Art &amp; Study.</p><div class="fc-actions fc-actions--center" style="margin-top:22px;"><a class="fc-button fc-button--primary" href="ask.html">Ask a Question</a><a class="fc-button" href="answers.html">Browse Answers</a><a class="fc-button" href="art.html">View Art</a><a class="fc-button" href="pioneers.html">Explore Pioneers</a></div></article></div></section>
 
 <section class="fc-resource-section" data-visual-resources aria-labelledby="visual-resources-title"><p class="fc-eyebrow">Watch, read, and reflect</p><h2 id="visual-resources-title">Look Unto Christ</h2><p class="fc-resource-intro">Two worldwide youth messages open a path from watching to studying Doctrine and Covenants 6:36.</p><div class="fc-resource-grid"><article class="fc-resource-card" data-resource-key="look-event"><a class="fc-resource-card__image" href="https://www.churchofjesuschrist.org/media/video/january-2025-worldwide-discussion-for-youth-look-unto-christ?lang=eng" aria-label="Watch Look Unto Christ: January 2025 Discussion on the Church website" target="_blank" rel="noopener noreferrer"><img src="assets/resources/look-event.jpg" width="1200" height="630" alt="Look Unto Christ: January 2025 Discussion resource preview" loading="lazy" decoding="async"><span class="fc-resource-card__play" aria-hidden="true">▶</span></a><div class="fc-resource-card__body"><p class="fc-resource-card__kind">Church video</p><h3><a href="https://www.churchofjesuschrist.org/media/video/january-2025-worldwide-discussion-for-youth-look-unto-christ?lang=eng" target="_blank" rel="noopener noreferrer">Look Unto Christ: January 2025 Discussion</a></h3><p>Listen for ways to turn attention toward the Savior. Choose one invitation to consider alongside D&amp;C 6:36.</p><p class="fc-resource-card__source">The Church of Jesus Christ of Latter-day Saints</p></div></article><article class="fc-resource-card" data-resource-key="look-worldwide"><a class="fc-resource-card__image" href="https://www.churchofjesuschrist.org/media/video/2025-10-look-unto-christ-worldwide-event-for-youth?lang=eng" aria-label="Watch Look Unto Christ: Worldwide Event for Youth on the Church website" target="_blank" rel="noopener noreferrer"><img src="assets/resources/look-worldwide.jpg" width="1200" height="630" alt="Look Unto Christ: Worldwide Event for Youth resource preview" loading="lazy" decoding="async"><span class="fc-resource-card__play" aria-hidden="true">▶</span></a><div class="fc-resource-card__body"><p class="fc-resource-card__kind">Church video</p><h3><a href="https://www.churchofjesuschrist.org/media/video/2025-10-look-unto-christ-worldwide-event-for-youth?lang=eng" target="_blank" rel="noopener noreferrer">Look Unto Christ: Worldwide Event for Youth</a></h3><p>A message with President Jeffrey R. Holland and youth leaders. Consider how trust in Christ can shape your next faithful step.</p><p class="fc-resource-card__source">The Church of Jesus Christ of Latter-day Saints</p></div></article></div><p class="fc-resource-next"><a href="answers/look-unto-me-doctrine-and-covenants-6-36.html">Read the signature scripture study <span aria-hidden="true">→</span></a></p></section><section class="fc-deep-study fc-study-hub" id="connected-study" data-connected-study><h2>Turn a short message into a thoughtful study</h2><p>A short video can introduce a subject without giving it all the context it deserves. After watching, write down its main claim or question. Open the named scripture and read the surrounding verses: who is speaking, what is happening, and what problem is being addressed? Notice which parts of the message come directly from the text and which are the speaker’s interpretation or application.</p><p>For a resurrection message, for example, <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/john/20?lang=eng&amp;id=p1-p31#p1" target="_blank" rel="noopener noreferrer">John 20:1-31</a> supplies a sequence of witnesses and the author’s purpose, not simply a hopeful phrase. The <a href="art-study/the-living-christ.html">Living Christ study</a> walks through that sequence. From there, the <a href="answers/what-happens-after-death.html">life-after-death study</a> explores the next question about resurrection and human hope.</p><p>If a message raises a concern rather than offering comfort, keep that question. You can reread the source, explore another study, or pause. A meaningful response does not have to be immediate or positive. Return to a theme above whenever you want to continue.</p></section>
 </main>
