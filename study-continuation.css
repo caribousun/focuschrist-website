@@ -71,3 +71,13 @@
     .fc-study-featured .fc-study-card-copy{padding:14px;}
     .fc-study-art{flex-basis:29%;}
 }
+
+/* Topic articles and illustrated chapter readers already get their outer
+   spacing from this rail. Keep the rail's gutter, not a second article gutter.
+   Some topics have hidden image detail sources between the article and rail. */
+body.fc-site:is(.fc-topic-page,.fc-jesus-journey) > main:is(.content-wrap.article,.jj-main.jj-chapter-reader):has(> :is(.fc-deep-study,.jj-chapter-steps,.jj-actions):nth-last-child(1 of :not(script,style,template,[hidden],dialog))):has(~ #related-studies.fc-study-continuation[data-fc-verified-spacing="compact"]) {
+    padding-block-end: 0;
+}
+body.fc-site:is(.fc-topic-page,.fc-jesus-journey) > main:is(.content-wrap.article,.jj-main.jj-chapter-reader):has(~ #related-studies.fc-study-continuation[data-fc-verified-spacing="compact"]) > :is(.fc-deep-study,.jj-chapter-steps,.jj-actions):nth-last-child(1 of :not(script,style,template,[hidden],dialog)) {
+    margin-block-end: 0;
+}
