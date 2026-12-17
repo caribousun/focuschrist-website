@@ -67,6 +67,94 @@ main #practice ol.fc-marriage-practice.fc-audit-steps>li a:hover {color:#fff2ca!
 
 main #questions .fc-marriage-questions > details {align-self:start;}
 </style>
+<style id="fc-marriage-page-palette">
+/* Eternal Marriage page only. Albert palette fixes kept; Questions panel elevated. */
+body.fc-topic-page #main-content .fc-marriage-era {
+  background:linear-gradient(115deg,#1b443b,#143341 77%)!important;
+  color:#f0ead9;
+}
+body.fc-topic-page #main-content .fc-marriage-era--belonging .fc-marriage-era__copy {
+  background:linear-gradient(120deg,#274939,#153949)!important;
+}
+body.fc-topic-page #main-content .fc-marriage-era .fc-marriage-era__number,
+body.fc-topic-page #main-content .fc-marriage-era h3,
+body.fc-topic-page #main-content .fc-marriage-era__copy > a {
+  color:#ffdda0!important;
+}
+body.fc-topic-page #main-content .fc-marriage-era__copy p:not(.fc-marriage-era__number) {
+  color:#f0ead9!important;
+}
+body.fc-topic-page #main-content .fc-marriage-era__copy > a:hover,
+body.fc-topic-page #main-content .fc-marriage-era__copy > a:focus-visible {
+  color:#fff4cb!important;
+}
+
+/* Questions panel: faint temple-marriage artwork behind the whole panel, under a deep green-teal-blue overlay. */
+body.fc-topic-page #main-content #questions {
+  position:relative; isolation:isolate;
+  padding:clamp(14px,3vw,32px);
+  border:1px solid #adc0b14c;
+  border-top:2px solid #d9b26b;
+  border-radius:18px;
+  background:
+    linear-gradient(108deg,rgba(27,68,59,.86),rgba(21,58,67,.88) 56%,rgba(23,51,71,.90)),
+    url("../assets/page-art/eternal-marriage/timeline/06-temple-marriage-desktop-v3.webp") center 38% / cover no-repeat,
+    #153a43;
+}
+body.fc-topic-page #main-content #questions > h2 { margin-top:.4em; }
+body.fc-topic-page #main-content #questions .fc-marriage-questions {
+  margin:18px 0 0; gap:10px; align-items:start;
+}
+body.fc-topic-page #main-content #questions .fc-marriage-questions > details {
+  padding:0; min-width:0; align-self:start; box-sizing:border-box;
+  border:1px solid rgba(173,192,177,.42);
+  border-top:2px solid rgba(217,178,107,.70);
+  border-radius:11px;
+  background:linear-gradient(120deg,rgba(24,62,55,.80),rgba(19,50,60,.82) 60%,rgba(19,47,66,.84))!important;
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  box-shadow:0 6px 16px rgba(4,18,22,.22), inset 0 1px 0 rgba(255,236,190,.06);
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+@media (min-width:768px){
+  body.fc-topic-page #main-content #questions .fc-marriage-questions {
+    display:block; column-count:2; column-gap:10px;
+  }
+  body.fc-topic-page #main-content #questions .fc-marriage-questions > details {
+    display:inline-block; width:100%; break-inside:avoid; margin:0 0 10px; vertical-align:top;
+  }
+}
+body.fc-topic-page #main-content #questions .fc-marriage-questions > details[open] {
+  border-color:rgba(217,178,107,.62);
+  border-top-color:#d9b26b;
+  background:linear-gradient(120deg,rgba(22,64,56,.86),rgba(20,58,66,.88) 66%,rgba(19,51,69,.90))!important;
+}
+body.fc-topic-page #main-content #questions .fc-marriage-questions > details:hover {
+  border-color:rgba(217,178,107,.78);
+}
+body.fc-topic-page #main-content #questions summary {
+  display:list-item; box-sizing:border-box; min-height:44px;
+  padding:8px 14px; line-height:1.38; font-weight:650;
+  overflow-wrap:anywhere; color:#ffdda0!important; cursor:pointer;
+  border-radius:10px;
+}
+@media (max-width:640px){
+  body.fc-topic-page #main-content #questions summary {
+    min-height:40px; padding:7px 12px; line-height:1.32;
+  }
+}
+body.fc-topic-page #main-content #questions summary:hover { color:#fff1c9!important; }
+body.fc-topic-page #main-content #questions summary:focus-visible {
+  outline:2px solid #ffdb94; outline-offset:-3px; border-radius:10px;
+}
+body.fc-topic-page #main-content #questions summary::marker { color:#ffdda0; }
+body.fc-topic-page #main-content #questions details p {
+  margin:0!important; padding:0 14px 12px;
+  max-width:75ch; color:#f0ead9!important;
+}
+@media (prefers-reduced-motion:reduce){
+  body.fc-topic-page #main-content #questions .fc-marriage-questions > details { transition:none; }
+}
+</style>
 </head>
 <body class="fc-site fc-answer-depth fc-topic-page"><nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation"><a href="../index.html" class="nav-logo">focusChrist</a><div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html" class="active" aria-current="page">Answers Library</a><a href="../art.html">Art</a><a href="../missionary.html" data-focuschrist-primary-missionary="true">Mission</a></span><a class="fc-nav-atonement" href="../atonement.html" aria-label="Christ’s Atonement">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a href="../church-history.html" data-focuschrist-primary-history="true">History</a><a href="../pioneers.html">Pioneers</a><a href="../watch.html" data-focuschrist-primary-watch="true">Watch</a><a href="../timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="../about.html">About</a></span></div><div class="hamburger-wrap"><a class="fc-search-trigger" data-site-search-trigger href="../search.html" aria-label="Search focusChrist"><span class="fc-search-icon" aria-hidden="true"></span><span class="fc-search-trigger-label">Search</span></a><span class="hamburger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="hamburgerMenu"></span><div class="hamburger-menu" id="hamburgerMenu"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html" class="active" aria-current="page">Answers Library</a><a href="../art.html">Art</a><a href="../pioneers.html">Pioneers</a><a href="../timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="../about.html">About</a><hr><a href="https://www.churchofjesuschrist.org/?lang=eng" target="_blank" rel="noopener noreferrer">Church Website</a><a href="https://www.churchofjesuschrist.org/study?lang=eng&amp;platform=web" target="_blank" rel="noopener noreferrer">Gospel Library</a><a href="https://www.churchofjesuschrist.org/learn/come-follow-me?lang=eng" target="_blank" rel="noopener noreferrer">Come Follow Me</a><a href="https://www.churchofjesuschrist.org/temples?lang=eng" target="_blank" rel="noopener noreferrer">Temples</a><a href="https://www.churchofjesuschrist.org/welcome/our-history?lang=eng" target="_blank" rel="noopener noreferrer">Church History</a><a href="https://scriptures.byu.edu/" target="_blank" rel="noopener noreferrer">Citation Index</a><a href="https://www.churchofjesuschrist.org/tools?lang=eng&amp;activeTab=all" target="_blank" rel="noopener noreferrer">All Resources</a><hr><div class="menu-label">YouTube</div><a href="https://www.youtube.com/@theRisen636" target="_blank" rel="noopener noreferrer">@theRisen636</a></div></div></nav>
 <header class="fc-topic-opening" aria-labelledby="nested-page-title"><a class="fc-visual-hero fc-visual-hero--christ fc-visual-hero--portrait fc-answer-detail-hero fc-topic-unique-hero" data-hero-viewer data-hero-record="topic-marriage" aria-haspopup="dialog" href="../assets/heroes/topics/marriage-full.webp" aria-label="Explore artwork: Care through the years" data-full-image-alt="An older married couple meet each other’s eyes while tending a cardigan in a sunlit garden." data-hero-ask="/ask.html?art=Care+through+the+years&amp;topic=Eternal+marriage+and+daily+care&amp;return=%2Fanswers%2Fwhat-is-eternal-marriage.html%3Fhero%3D1#ask-question" style="--topic-hero-desktop:url('../assets/heroes/topics/marriage-desktop.webp');--topic-hero-mobile:url('../assets/heroes/topics/marriage-mobile.webp')"></a>
