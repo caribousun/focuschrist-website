@@ -1437,7 +1437,7 @@
         ensureMainLandmark();
         normalizeFooterIdentity();
         if (!/[?&]gallery-embed=1(?:&|$)/.test(location.search)) {
-            appendScript(relativeAssetHref('study-continuation.js?v=20261202-featured'), 'data-focuschrist-study-continuation');
+            appendScript(relativeAssetHref('study-continuation.js?v=20261216-answers-rail-gap-1'), 'data-focuschrist-study-continuation');
             appendScript(relativeAssetHref('study-choices.js?v=20261203-painted-study-blend-2'), 'data-focuschrist-study-choices');
         }
         initFooterTop();
