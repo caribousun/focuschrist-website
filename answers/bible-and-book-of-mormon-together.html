@@ -130,21 +130,33 @@
   font-size:.81rem;letter-spacing:-.005em;
  }
 }
-/* Gold trim for the study navigation pills (Eliza, Dec 17, 2026). Page-local; borders stay 1 px so no pill changes size. */
+/* Refined antique-gold trim for the study navigation pills (Eliza r2, Dec 17, 2026). Page-local; borders stay 1 px so no pill changes size. */
 #fc-bible-study-shelves .fc-bible-shelf-links>a,
 #fc-bible-study-shelves .fc-bible-shelf-finish>.fc-bible-pause{
- border-color:rgba(226,184,108,.88) !important;
- box-shadow:inset 0 1px 0 rgba(255,232,184,.30),inset 0 0 0 1px rgba(226,184,108,.16),0 1px 3px rgba(3,19,23,.28) !important;
+ border-color:rgba(217,178,107,.45) !important;
+ border-top-color:rgba(255,221,160,.68) !important;
+ background:linear-gradient(180deg,rgba(40,88,72,.66),rgba(20,68,70,.60) 52%,rgba(22,50,74,.70)) !important;
+ box-shadow:inset 0 1px 0 rgba(255,228,176,.42),0 2px 6px rgba(0,0,0,.24) !important;
+ color:#f5efe2 !important;
+}
+#fc-bible-study-shelves .fc-bible-shelf-finish>.fc-bible-pause{
+ background:linear-gradient(180deg,#245a49,#1a565a 52%,#1f3f55) !important;
 }
 @media (hover:hover){
  #fc-bible-study-shelves .fc-bible-shelf-links>a:hover,
  #fc-bible-study-shelves .fc-bible-shelf-finish>.fc-bible-pause:hover{
-  border-color:#f6d69a !important;
-  box-shadow:inset 0 1px 0 rgba(255,236,196,.42),inset 0 0 0 1px rgba(246,214,154,.26),0 0 10px rgba(226,184,108,.30) !important;
+  border-color:rgba(242,206,138,.82) !important;
+  box-shadow:inset 0 1px 0 rgba(255,232,184,.50),0 0 9px rgba(226,184,108,.26),0 2px 6px rgba(0,0,0,.24) !important;
+  color:#f9f3e6 !important;
  }
 }
+#fc-bible-study-shelves .fc-bible-shelf-links>a:focus-visible,
+#fc-bible-study-shelves .fc-bible-shelf-finish>.fc-bible-pause:focus-visible{
+ border-color:rgba(242,206,138,.82) !important;
+ box-shadow:inset 0 1px 0 rgba(255,232,184,.50),0 0 9px rgba(226,184,108,.26),0 2px 6px rgba(0,0,0,.24) !important;
+}
 #fc-bible-study-shelves .fc-bible-shelf-links>a:active,
-#fc-bible-study-shelves .fc-bible-shelf-finish>.fc-bible-pause:active{border-color:#f6d69a !important}
+#fc-bible-study-shelves .fc-bible-shelf-finish>.fc-bible-pause:active{border-color:rgba(242,206,138,.82) !important}
 </style>
 </head><body class="fc-site fc-answer-depth fc-topic-page fc-bible-together">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
