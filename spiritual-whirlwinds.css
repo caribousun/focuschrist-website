@@ -47,12 +47,9 @@ html body.fc-site.fc-spiritual-whirlwinds #main-content #promise .fc-study-panel
   }
 }
 
-/* Keep the desktop Continue pill clear of the viewport edge when the introduction wraps. */
-@media (min-width: 701px) and (max-height: calc(33.3984375vw + 330px)) {
-  html body.fc-site.fc-be-still-rebuild.fc-spiritual-whirlwinds:has([data-fc-opening-prepared]) {
-    --fc-prepared-hero-height: min(33.3984375vw, max(140px, calc(100svh - var(--fc-prepared-head-height) - 270px)));
-  }
-  html body.fc-site.fc-spiritual-whirlwinds .fc-topic-opening [data-unified-opening][data-unified-opening][data-unified-opening] {
-    padding-bottom: 28px !important;
+/* Reserve the same two-line title row as Be Still on short, narrow phones. */
+@media (max-width: 360px) and (max-height: 740px) {
+  html body.fc-site.fc-spiritual-whirlwinds .fc-topic-opening [data-unified-opening] h1 {
+    min-block-size: 2.24em;
   }
 }
