@@ -1,0 +1,393 @@
+
+/* Be Still rebuild: compact FocusChrist study cards in the live fc-study-visual pattern.
+   Art sits beside its caption on desktop and above it on phone; no text over paintings. */
+body.fc-be-still-rebuild #main-content .bsk2-grid{display:grid;gap:clamp(.75rem,1.8vw,1.25rem);align-items:stretch}
+body.fc-be-still-rebuild #main-content .bsk2-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.fc-be-still-rebuild #main-content .bsk2-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.fc-be-still-rebuild #main-content figure.bsk2-card.fc-study-visual{
+ display:flex;flex-direction:column;flex-wrap:nowrap;margin:0;padding:0;overflow:hidden;gap:0;
+ border:1px solid #adc0b168;border-top:2px solid rgba(217,178,107,.72);border-radius:18px;
+ background:linear-gradient(115deg,#1b443b,#143341 62%,#173347);color:#f0ead9;
+ box-shadow:0 12px 27px rgba(4,18,22,.22);
+}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > a{
+ display:block;position:relative;width:100%;margin:0;aspect-ratio:16/9;max-height:236px;overflow:hidden;background:#0b2427;
+}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > a > img{
+ display:block;width:100%!important;height:100%!important;max-width:none;max-height:none;object-fit:cover;object-position:50% 26%;
+ border:0;border-radius:0;aspect-ratio:auto!important;
+}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > figcaption{
+ display:flex;flex-direction:column;gap:.3rem;flex:1 1 auto;padding:14px 18px 16px;background:none;color:#f0ead9;
+}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > figcaption .fc-study-visual-label{
+ margin:0;color:#d9b26b;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > figcaption h3{margin:.05em 0 .2em;color:#f3cf83;font-size:1.14rem;line-height:1.28}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > figcaption p{margin:0 0 .35em;font-size:.95rem;line-height:1.55;color:#f0e8d9}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > figcaption .fc-study-visual-sources{margin:.15em 0 0}
+body.fc-be-still-rebuild #main-content figure.bsk2-card--feature.fc-study-visual{
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:stretch;
+}
+body.fc-be-still-rebuild #main-content figure.bsk2-card--feature > a{height:100%;aspect-ratio:auto;max-height:300px;min-height:220px}
+body.fc-be-still-rebuild #main-content figure.bsk2-card--feature > figcaption{justify-content:center;padding:20px 26px}
+@media(max-width:980px){body.fc-be-still-rebuild #main-content .bsk2-grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ body.fc-be-still-rebuild #main-content .bsk2-grid--2,body.fc-be-still-rebuild #main-content .bsk2-grid--3{grid-template-columns:minmax(0,1fr)}
+ body.fc-be-still-rebuild #main-content figure.bsk2-card--feature.fc-study-visual{display:flex;flex-direction:column}
+ body.fc-be-still-rebuild #main-content figure.bsk2-card > a,
+ body.fc-be-still-rebuild #main-content figure.bsk2-card--feature > a{aspect-ratio:16/9;max-height:212px;min-height:0;height:auto}
+ body.fc-be-still-rebuild #main-content figure.bsk2-card--feature > figcaption{padding:14px 16px 16px}
+}
+
+/* Keep the live full-size viewer inside the viewport: whole picture visible, Close fully visible. */
+dialog.fc-full-image-viewer{overflow:hidden!important}
+dialog.fc-full-image-viewer .fc-full-image-stage{min-height:0!important}
+dialog.fc-full-image-viewer .fc-full-image-stage img{max-height:100%!important;max-width:100%!important;width:auto!important;height:auto!important;object-fit:contain!important}
+dialog.fc-full-image-viewer .fc-full-image-close{flex-shrink:0}
+
+
+/* === v6 Journey, Split Illustrated Panels, Scripture Spot Art, and Card Balance === */
+html { scroll-behavior: smooth; }
+body.fc-be-still-rebuild #bednar-message {
+  scroll-margin-top: 84px;
+}
+body.fc-be-still-rebuild #main-content .fc-bsk-flow {
+  scroll-margin-top: 84px;
+}
+
+/* Remove cramped 60ch cap inside illustrated panels so two-column layouts fill the full card width */
+body.fc-be-still-rebuild #main-content .fc-bsk-illustrated-panel .bsk-feature-panel-inner,
+body.fc-be-still-rebuild #main-content .bsk-split-panel {
+  max-width: none !important;
+  width: 100%;
+}
+
+/* Two-column illustrated panel layout (text on left, framed art or scripture callout on right) */
+body.fc-be-still-rebuild #main-content .bsk-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(260px, .92fr);
+  gap: clamp(1.1rem, 2.5vw, 2rem);
+  align-items: center;
+}
+body.fc-be-still-rebuild #main-content .bsk-split-grid--intro {
+  grid-template-columns: minmax(0, 1.25fr) minmax(290px, .95fr);
+  align-items: start;
+}
+body.fc-be-still-rebuild #main-content .bsk-split-copy > :first-child { margin-top: 0; }
+body.fc-be-still-rebuild #main-content .bsk-split-copy > :last-child { margin-bottom: 0; }
+body.fc-be-still-rebuild #main-content .bsk-split-copy p {
+  max-width: none !important;
+  color: #f1eadb;
+  line-height: 1.62;
+}
+body.fc-be-still-rebuild #main-content .bsk-split-copy h2 {
+  color: #f3cf83;
+  margin-top: .15rem;
+}
+body.fc-be-still-rebuild #main-content .bsk-split-copy h3 {
+  color: #f3cf83;
+  margin-top: 0;
+  margin-bottom: .55rem;
+  font-size: 1.32rem;
+  line-height: 1.28;
+}
+
+/* Rich framed scripture spot illustration (no text over artwork, warm gold rim) */
+body.fc-be-still-rebuild #main-content .bsk-spot-figure {
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 178, 107, .48);
+  background: rgba(9, 27, 34, .62);
+  box-shadow: 0 12px 28px rgba(4, 15, 20, .36);
+}
+body.fc-be-still-rebuild #main-content .bsk-spot-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+body.fc-be-still-rebuild #main-content .bsk-spot-caption {
+  padding: 8px 13px 10px;
+  font-size: .82rem;
+  line-height: 1.4;
+  color: #e6dcc7;
+  background: linear-gradient(180deg, rgba(13, 35, 43, .92), rgba(10, 27, 34, .96));
+  border-top: 1px solid rgba(217, 178, 107, .24);
+}
+body.fc-be-still-rebuild #main-content .bsk-spot-caption strong {
+  color: #f3cf83;
+  font-weight: 700;
+}
+
+/* Right-side scripture/roadmap callout box inside major section openers */
+body.fc-be-still-rebuild #main-content .bsk-side-card {
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: linear-gradient(145deg, rgba(12, 39, 44, .88), rgba(15, 36, 52, .90));
+  border: 1px solid rgba(217, 178, 107, .42);
+  box-shadow: 0 10px 24px rgba(4, 15, 20, .28);
+}
+body.fc-be-still-rebuild #main-content .bsk-side-card-eyebrow {
+  margin: 0 0 .35rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #d9b26b;
+}
+body.fc-be-still-rebuild #main-content .bsk-side-card blockquote {
+  margin: 0 0 .5rem;
+  padding: 0 0 0 12px;
+  border-left: 2px solid #d9b26b;
+  font-size: .95rem;
+  line-height: 1.55;
+  color: #f5efe2;
+  background: none;
+}
+body.fc-be-still-rebuild #main-content .bsk-side-card .bsk-side-ref {
+  margin: 0;
+  font-size: .84rem;
+  font-weight: 600;
+  color: #f3cf83;
+}
+body.fc-be-still-rebuild #main-content .bsk-roadmap-list {
+  margin: .45rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: .38rem;
+  font-size: .86rem;
+  line-height: 1.42;
+  color: #ede5d4;
+}
+body.fc-be-still-rebuild #main-content .bsk-roadmap-list li {
+  display: flex;
+  gap: .5rem;
+  align-items: baseline;
+}
+body.fc-be-still-rebuild #main-content .bsk-roadmap-num {
+  color: #f3cf83;
+  font-weight: 700;
+  font-size: .78rem;
+  min-width: 1.2rem;
+}
+
+/* Rich textured teaching panels (replacing flat boring bsk2-blend boxes) */
+body.fc-be-still-rebuild #main-content .bsk2-blend.bsk-illustrated-subpanel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(173, 192, 177, .42);
+  border-top: 2px solid rgba(217, 178, 107, .68);
+  border-radius: 18px;
+  padding: clamp(1.15rem, 2.4vw, 1.75rem);
+  background:
+    radial-gradient(circle at 86% 18%, rgba(217, 178, 107, .14), transparent 44%),
+    radial-gradient(circle at 12% 88%, rgba(45, 118, 102, .22), transparent 48%),
+    linear-gradient(118deg, #163d37 0%, #123140 56%, #16344a 100%);
+  box-shadow: 0 12px 28px rgba(4, 18, 22, .24);
+}
+body.fc-be-still-rebuild #main-content .bsk-full-quote {
+  margin: 1.1rem 0 0;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border-left: 3px solid #d9b26b;
+  background: rgba(8, 25, 32, .56);
+  color: #f5efe2;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  max-width: none !important;
+}
+body.fc-be-still-rebuild #main-content .bsk-full-quote cite {
+  display: block;
+  margin-top: .45rem;
+  font-style: normal;
+  font-weight: 700;
+  color: #f3cf83;
+  font-size: .88rem;
+}
+
+/* Pill action rows inside panels */
+body.fc-be-still-rebuild #main-content .bsk-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: .9rem;
+  align-items: center;
+}
+body.fc-be-still-rebuild #main-content .bsk-pill-row a.fc-button,
+body.fc-be-still-rebuild #main-content .bsk-pill-row a.fc-inline-scripture {
+  font-size: .86rem;
+  padding: .46rem .92rem;
+  min-height: 36px;
+}
+
+/* Sleek centered narrative bridge ribbon between sections (replaces boring empty text box) */
+body.fc-be-still-rebuild #main-content .bsk-journey-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  margin: .35rem auto;
+  padding: .72rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 178, 107, .36);
+  background: linear-gradient(90deg, rgba(20, 56, 53, .78), rgba(18, 46, 63, .88), rgba(20, 56, 53, .78));
+  color: #f3e8d2;
+  font-size: .95rem;
+  line-height: 1.45;
+  text-align: center;
+  max-width: 920px;
+}
+body.fc-be-still-rebuild #main-content .bsk-journey-ribbon::before,
+body.fc-be-still-rebuild #main-content .bsk-journey-ribbon::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: rgba(217, 178, 107, .65);
+  flex-shrink: 0;
+}
+
+/* Standardize ALL 33 cards' eyebrows and bottom-align card pill bars cleanly */
+body.fc-be-still-rebuild #main-content figure.bsk2-card > figcaption .fc-study-visual-label {
+  display: block !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  margin: 0 0 .1rem !important;
+  color: #d9b26b !important;
+  font-size: .74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > figcaption .fc-study-visual-sources {
+  margin: auto 0 0 !important;
+  padding-top: .6rem !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: center;
+}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > figcaption .fc-study-visual-sources a {
+  margin: 0 !important;
+}
+
+/* Sources + Continue Studying two-column closing footer panel */
+body.fc-be-still-rebuild #main-content .bsk-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+body.fc-be-still-rebuild #main-content .bsk-sources-list {
+  margin: .5rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: .45rem;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: #ede5d4;
+}
+body.fc-be-still-rebuild #main-content .bsk-sources-list a {
+  color: #f3cf83;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  body.fc-be-still-rebuild #main-content .bsk-split-grid,
+  body.fc-be-still-rebuild #main-content .bsk-split-grid--intro,
+  body.fc-be-still-rebuild #main-content .bsk-sources-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.fc-be-still-rebuild #bednar-message,
+  body.fc-be-still-rebuild #main-content .fc-bsk-flow {
+    scroll-margin-top: 72px;
+  }
+  body.fc-be-still-rebuild #main-content .bsk-journey-ribbon {
+    border-radius: 16px;
+    padding: .75rem 1rem;
+  }
+  body.fc-be-still-rebuild #main-content .bsk-journey-ribbon::before,
+  body.fc-be-still-rebuild #main-content .bsk-journey-ribbon::after {
+    display: none;
+  }
+}
+
+/* === Polish pass: full-height feature images, compact inline card pills, zero-scroll viewer === */
+body.fc-be-still-rebuild #main-content figure.bsk2-card--feature > a {
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 240px !important;
+}
+body.fc-be-still-rebuild #main-content figure.bsk2-card > figcaption .fc-study-visual-sources a {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+dialog.fc-full-image-viewer[open] {
+  max-height: 100dvh !important;
+  height: 100dvh !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 12px 18px !important;
+  gap: 10px !important;
+}
+dialog.fc-full-image-viewer .fc-full-image-stage {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+dialog.fc-full-image-viewer .fc-full-image-stage img {
+  max-height: 100% !important;
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+dialog.fc-full-image-viewer .fc-full-image-actions,
+dialog.fc-full-image-viewer .fc-full-image-footer,
+dialog.fc-full-image-viewer .fc-full-image-close {
+  flex-shrink: 0 !important;
+}
+
+/* === v3: Albert viewer fix (Be Still only) + restored final invitation === */
+.fc-be-still-rebuild .fc-full-image-viewer > .fc-full-image-stage {
+  padding-block-start: max(76px, calc(env(safe-area-inset-top) + 60px));
+}
+body.fc-be-still-rebuild #main-content .bsk-final-invitation-section {
+  width: min(1040px, calc(100% - 32px));
+  margin: clamp(1rem, 2.4vw, 1.6rem) auto 0;
+}
+body.fc-be-still-rebuild #main-content .bsk-final-invitation {
+  position: relative;
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 28px) clamp(18px, 4vw, 44px);
+  text-align: center;
+  background: linear-gradient(115deg, #1b443b, #143341 62%, #173347);
+  border: 1px solid rgba(217, 178, 107, .48);
+  box-shadow: 0 14px 34px rgba(4, 15, 20, .32), inset 0 1px 0 rgba(243, 207, 131, .14);
+}
+body.fc-be-still-rebuild #main-content .bsk-final-invitation .fc-eyebrow {
+  margin: 0 0 .55rem;
+}
+body.fc-be-still-rebuild #main-content .bsk-final-invitation-text {
+  margin: 0 auto;
+  max-width: 46rem;
+  color: #f6efe0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.08rem, 1.9vw, 1.32rem);
+  line-height: 1.62;
+}
