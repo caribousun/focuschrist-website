@@ -1,0 +1,48 @@
+/* Spiritual Whirlwinds page-only styles. */
+
+/* v2: distinct painted backgrounds behind the nine major reading panels.
+   The shared Be Still rule draws each illustrated panel as
+     linear-gradient(scrim), var(--bsk-panel-art) ... / cover
+   so assigning the page-only variable here keeps the Be Still dark teal scrim
+   and its mobile variant exactly as on the approved template. */
+html body.fc-site.fc-spiritual-whirlwinds #main-content #andersen-message .fc-study-panel.fc-bsk-reading.fc-bsk-illustrated-panel {
+  --bsk-panel-art: url('assets/page-art/spiritual-whirlwinds/bg/panel-bg-01.webp');
+}
+html body.fc-site.fc-spiritual-whirlwinds #main-content #whirlwinds .fc-study-panel.fc-bsk-reading.fc-bsk-illustrated-panel {
+  --bsk-panel-art: url('assets/page-art/spiritual-whirlwinds/bg/panel-bg-02.webp');
+}
+html body.fc-site.fc-spiritual-whirlwinds #main-content #stronger .fc-study-panel.fc-bsk-reading.fc-bsk-illustrated-panel {
+  --bsk-panel-art: url('assets/page-art/spiritual-whirlwinds/bg/panel-bg-03.webp');
+}
+html body.fc-site.fc-spiritual-whirlwinds #main-content #rock .fc-study-panel.fc-bsk-reading.fc-bsk-illustrated-panel {
+  --bsk-panel-art: url('assets/page-art/spiritual-whirlwinds/bg/panel-bg-04.webp');
+}
+html body.fc-site.fc-spiritual-whirlwinds #main-content #stand-true .fc-study-panel.fc-bsk-reading.fc-bsk-illustrated-panel {
+  --bsk-panel-art: url('assets/page-art/spiritual-whirlwinds/bg/panel-bg-05.webp');
+}
+html body.fc-site.fc-spiritual-whirlwinds #main-content #prophets-and-book-of-mormon .fc-study-panel.fc-bsk-reading.fc-bsk-illustrated-panel {
+  --bsk-panel-art: url('assets/page-art/spiritual-whirlwinds/bg/panel-bg-06.webp');
+}
+html body.fc-site.fc-spiritual-whirlwinds #main-content #holy-places .fc-study-panel.fc-bsk-reading.fc-bsk-illustrated-panel {
+  --bsk-panel-art: url('assets/page-art/spiritual-whirlwinds/bg/panel-bg-07.webp');
+}
+html body.fc-site.fc-spiritual-whirlwinds #main-content #these-are-your-days .fc-study-panel.fc-bsk-reading.fc-bsk-illustrated-panel {
+  --bsk-panel-art: url('assets/page-art/spiritual-whirlwinds/bg/panel-bg-08.webp');
+}
+html body.fc-site.fc-spiritual-whirlwinds #main-content #promise .fc-study-panel.fc-bsk-reading.fc-bsk-illustrated-panel {
+  --bsk-panel-art: url('assets/page-art/spiritual-whirlwinds/bg/panel-bg-09.webp');
+}
+
+/* v3: mobile hero focal point. On phones the shared Be Still hero rule draws the
+   phone hero art (1577x887) as cover, centered at 50% 50%, which crops
+   both sides of the painting and clips the windswept tree's canopy at the right
+   edge. Shifting the focal point right keeps the whole tree (canopy, trunk and
+   roots on the rock) and the golden horizon glow inside the frame with breathing
+   room on the right. The phone art is only used at 700px and below; from 701px up
+   the wide panorama is shown in full across its width, so tablet and desktop stay
+   exactly as before. */
+@media (max-width: 700px) {
+  html body.fc-site.fc-be-still-rebuild.fc-spiritual-whirlwinds:has([data-fc-opening-prepared]) .fc-topic-opening a#spiritual-whirlwinds-opening-art.fc-visual-hero.fc-visual-hero.fc-topic-unique-hero::before {
+    background-position: 84% 48% !important;
+  }
+}
