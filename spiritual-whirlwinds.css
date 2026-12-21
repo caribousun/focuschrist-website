@@ -53,3 +53,19 @@ html body.fc-site.fc-spiritual-whirlwinds #main-content #promise .fc-study-panel
     min-block-size: 2.24em;
   }
 }
+
+/* Artwork for the adversity reading panel only. */
+html body.fc-site.fc-spiritual-whirlwinds #whirlwinds-adversity.bsk-illustrated-subpanel {
+  background:
+    linear-gradient(100deg, rgba(11, 41, 37, .78) 0%, rgba(18, 48, 55, .65) 48%, rgba(13, 40, 55, .18) 76%, rgba(12, 33, 47, .12)),
+    url('assets/page-art/spiritual-whirlwinds/bg/whirlwinds-adversity-lantern.webp') 68% 60% / cover no-repeat,
+    #173746 !important;
+}
+@media (max-width: 900px) {
+  html body.fc-site.fc-spiritual-whirlwinds #whirlwinds-adversity.bsk-illustrated-subpanel {
+    background:
+      linear-gradient(130deg, rgba(11, 41, 37, .90) 0%, rgba(18, 48, 55, .78) 54%, rgba(13, 40, 55, .64) 100%),
+      url('assets/page-art/spiritual-whirlwinds/bg/whirlwinds-adversity-lantern.webp') 72% 57% / cover no-repeat,
+      #173746 !important;
+  }
+}
