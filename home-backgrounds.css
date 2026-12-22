@@ -1,0 +1,138 @@
+/* focusChrist home page refresh, Dec 21, 2026.
+   Picture behind text for plain home page panels. Loaded only by index.html.
+   Background pictures are decorative img.fc-home-bg elements, lazy loaded, placed behind the text.
+   Every existing card keeps its live size. Only the two text areas that became panels gain inner padding. */
+
+/* Decorative background picture layer */
+html body.fc-home-presentation img.fc-home-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+
+/* 1 and 2. The Atonement of Jesus Christ and Explore Book of Mormon Evidences feature cards */
+html body.fc-home-presentation .fc-home-feature-pair .fc-study-promotion { position: relative; isolation: isolate; }
+html body.fc-home-presentation .fc-home-feature-pair .fc-study-promotion::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    top: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 28, 38, 0.70) 0%, rgba(10, 28, 38, 0.70) 55%, rgba(10, 28, 38, 0.70) 100%);
+}
+html body.fc-home-presentation [data-focuschrist-evidences-entry] .fc-study-promotion img.fc-home-bg { object-position: center 58%; }
+
+/* 3. Six illustrated cards: Two witnesses, General Conference, Missionary Work, Emma, Pioneer Faith, Watch */
+html body.fc-home-presentation .fc-home-illustrated-card > .fc-home-card-copy { position: relative; isolation: isolate; }
+html body.fc-home-presentation .fc-home-illustrated-card > .fc-home-card-copy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 28, 38, 0.70) 0%, rgba(10, 28, 38, 0.70) 100%);
+}
+
+/* 4. Peace in Christ and Rejoice in Christ resource cards */
+html body.fc-home-presentation .fc-resource-card > .fc-resource-card__body { position: relative; isolation: isolate; }
+html body.fc-home-presentation .fc-resource-card > .fc-resource-card__body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 28, 38, 0.70) 0%, rgba(10, 28, 38, 0.70) 100%);
+}
+
+/* 5. Look Unto Me in Every Thought: painted panel behind the invitation */
+html body.fc-home-presentation section[aria-labelledby="look-unto-me-home"] > .fc-container--standard {
+    position: relative;
+    isolation: isolate;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px rgba(210, 185, 121, 0.36), 0 12px 30px rgba(6, 29, 36, 0.20);
+    overflow: hidden;
+}
+html body.fc-home-presentation section[aria-labelledby="look-unto-me-home"] > .fc-container--standard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 28, 38, 0.70) 0%, rgba(10, 28, 38, 0.70) 100%);
+}
+
+/* 6. Come, Follow Me 2026: painted panel behind the text beside the family picture */
+html body.fc-home-presentation .fc-home-weekly > .fc-home-weekly-copy {
+    position: relative;
+    isolation: isolate;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px rgba(210, 185, 121, 0.36);
+    overflow: hidden;
+}
+html body.fc-home-presentation .fc-home-weekly > .fc-home-weekly-copy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 28, 38, 0.70) 0%, rgba(10, 28, 38, 0.70) 100%);
+}
+html body.fc-home-presentation .fc-home-weekly > .fc-home-weekly-copy img.fc-home-bg { object-position: center 60%; }
+
+/* Soft shadow so cream and gold text stays clear over brighter parts of the paintings */
+html body.fc-home-presentation .fc-home-feature-pair .fc-study-promotion > :is(p, h2),
+html body.fc-home-presentation .fc-home-illustrated-card .fc-home-card-copy > *,
+html body.fc-home-presentation .fc-resource-card__body > *,
+html body.fc-home-presentation section[aria-labelledby="look-unto-me-home"] .fc-container--standard > :is(p, h2),
+html body.fc-home-presentation .fc-home-weekly-copy > :is(p, h2, div.fc-cfm-home__highlights) {
+    text-shadow: 0 1px 3px rgba(5, 16, 22, 0.85), 0 0 10px rgba(5, 16, 22, 0.55);
+}
+
+/* 7. "Follow the Rejoice in Christ study" link: square study-control look replaced with the standard green Fired Enamel pill.
+   Same padding, font and minimum height, so the button keeps its live size. */
+html body.fc-home-presentation.fc-site .fc-resource-section .fc-resource-next a:not(.fc-button--primary) {
+    border-radius: 999px !important;
+    border: 1px solid transparent !important;
+    background:
+      radial-gradient(ellipse at 3% -38%, #fff1c812, transparent 38%) padding-box,
+      linear-gradient(115deg, color-mix(in oklab, #3f9272 84%, #143f34), #246a51 29%, #143f34 83%, #1b5745) padding-box,
+      linear-gradient(128deg, #e4c88c, #887049) border-box !important;
+    color: #fff5df !important;
+    box-shadow: inset 0 1px 0 #fff2dc1f, 0 2px 8px #061d2440;
+}
+html body.fc-home-presentation.fc-site .fc-resource-section .fc-resource-next a:not(.fc-button--primary):is(:hover, :focus-visible) {
+    background:
+      radial-gradient(ellipse at 3% -38%, #fff1c826, transparent 42%) padding-box,
+      linear-gradient(115deg, color-mix(in oklab, #4aa882 84%, #17493c), #2b7a5d 29%, #17493c 83%, #20634e) padding-box,
+      linear-gradient(128deg, #f1dca6, #a08858) border-box !important;
+    color: #fff5df !important;
+}
+
+/* 8. Breathing room inside the two new painted panels, so no words or buttons sit on an edge */
+html body.fc-home-presentation section[aria-labelledby="look-unto-me-home"] > .fc-container--standard {
+    box-sizing: border-box;
+    padding: clamp(22px, 2.4vw, 30px) clamp(16px, 2.4vw, 30px);
+}
+html body.fc-home-presentation .fc-home-weekly > .fc-home-weekly-copy {
+    box-sizing: border-box;
+    padding: clamp(22px, 2.2vw, 28px) clamp(16px, 2vw, 24px);
+}
+
+/* 9. Peace in Christ and Rejoice in Christ: the painting fills the card down to its lower edge */
+html body.fc-home-presentation .fc-resource-section .fc-resource-card:has(> .fc-resource-card__body > img.fc-home-bg) { display: flex; flex-direction: column; }
+html body.fc-home-presentation .fc-resource-section .fc-resource-card > .fc-resource-card__body:has(> img.fc-home-bg) { flex: 1 1 auto; }
+
+html body.fc-home-presentation img.fc-home-bg[src*="rejoice-salt-lake-temple"] { object-position: center top; }
