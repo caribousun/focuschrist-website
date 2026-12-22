@@ -1,0 +1,215 @@
+/* Book of Mormon Evidences background pictures, preview build, Dec 22, 2026.
+   Loaded only by book-of-mormon-evidences.html. Adds one painting behind the
+   opening band of each plain section or panel from #fc-opening-retained to the footer.
+   The live panel fills, left gold edge, wording, links, anchors, approved artwork and
+   geometry are unchanged. */
+
+/* 1. Large study panels: one painting across the top band behind the section heading
+      and its opening text, fading into the live panel fill below. Drawn in a pseudo
+      element so the live background stays exactly as it is. */
+html body.fc-site.fc-bom-evidences .bom-reading > :is(nav, section).fc-study-hub:not([aria-labelledby="study-method"]),
+html body.fc-site.fc-bom-evidences main > section.bom-designed-video[aria-labelledby="bom-watch-title"] {
+    position: relative;
+    isolation: isolate;
+}
+html body.fc-site.fc-bom-evidences .bom-reading > :is(nav, section).fc-study-hub:not([aria-labelledby="study-method"])::before,
+html body.fc-site.fc-bom-evidences main > section.bom-designed-video[aria-labelledby="bom-watch-title"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: 0;
+    left: 3px;
+    right: 0;
+    height: var(--bom-band, 560px);
+    border-radius: inherit;
+    background:
+        linear-gradient(180deg, rgba(18,42,54,.66) 0%, rgba(18,42,54,.70) 50%, rgba(18,42,54,.76) 80%, rgba(18,42,54,0) 100%),
+        var(--bom-bg, none) center top / 100% auto no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 62%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 62%, transparent 100%);
+}
+html body.fc-site.fc-bom-evidences .bom-reading > nav.fc-study-hub[aria-label="Choose a reading path"],
+html body.fc-site.fc-bom-evidences main > nav.fc-study-hub[aria-label="Choose a reading path"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-three-ways.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="translation"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="translation"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-translation-room.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="manuscripts"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="manuscripts"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-manuscripts.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="english-language"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="english-language"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-english-language.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="whitmer-household"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="whitmer-household"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-whitmer-household.webp"); --bom-pos: 55%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="witnesses"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="witnesses"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-witnesses.webp"); --bom-pos: 55%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="literary-patterns"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="literary-patterns"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-literary-patterns.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="voices"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="voices"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-voices-records.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="ancient-context"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="ancient-context"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-ancient-context.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="open-questions"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="open-questions"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-open-questions.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="come-to-christ"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="come-to-christ"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-come-to-christ.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="source-library"],
+html body.fc-site.fc-bom-evidences main > section.fc-study-hub[aria-labelledby="source-library"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-source-library.webp"); --bom-pos: 45%; }
+html body.fc-site.fc-bom-evidences .bom-reading > section.bom-designed-video[aria-labelledby="bom-watch-title"],
+html body.fc-site.fc-bom-evidences main > section.bom-designed-video[aria-labelledby="bom-watch-title"] { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-watch-videos.webp"); --bom-pos: 50%; }
+
+@media (max-width: 700px) {
+    html body.fc-site.fc-bom-evidences .bom-reading > :is(nav, section).fc-study-hub:not([aria-labelledby="study-method"])::before,
+    html body.fc-site.fc-bom-evidences main > section.bom-designed-video[aria-labelledby="bom-watch-title"]::before {
+        height: var(--bom-band, 440px);
+        background:
+            linear-gradient(180deg, rgba(18,42,54,.68) 0%, rgba(18,42,54,.72) 50%, rgba(18,42,54,.78) 80%, rgba(18,42,54,0) 100%),
+            var(--bom-bg, none) center top / auto 330px no-repeat;
+    }
+}
+
+/* 2. Plain bands on the page background: the retained opening line (desktop only, as on
+      live), the study topic chooser, the two opening paragraphs, and the closing
+      invitation. Each gets a soft edged painting behind its own words, drawn in a
+      pseudo element so the text itself is never masked. No spacing or size changes. */
+html body.fc-site.fc-bom-evidences #fc-opening-retained,
+html body.fc-site.fc-bom-evidences #explore-evidences > .fc-container--standard,
+html body.fc-site.fc-bom-evidences section[aria-labelledby="bom-continue-title"] > .fc-container--standard {
+    position: relative;
+    isolation: isolate;
+}
+html body.fc-site.fc-bom-evidences #fc-opening-retained::before,
+html body.fc-site.fc-bom-evidences #explore-evidences > .fc-container--standard::before,
+html body.fc-site.fc-bom-evidences section[aria-labelledby="bom-continue-title"] > .fc-container--standard::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -26px 0;
+    background:
+        radial-gradient(ellipse 70% 120% at 50% 50%, rgba(14,34,44,.66) 0%, rgba(14,34,44,.60) 55%, rgba(14,34,44,.24) 82%, rgba(14,34,44,0) 100%),
+        var(--bom-bg) center var(--bom-pos, 50%) / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%);
+    mask-composite: intersect;
+}
+html body.fc-site.fc-bom-evidences #fc-opening-retained { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-opening-retained.webp"); --bom-pos: 50%; }
+html body.fc-site.fc-bom-evidences #explore-evidences > .fc-container--standard { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-explore-paths.webp"); --bom-pos: 52%; }
+html body.fc-site.fc-bom-evidences section[aria-labelledby="bom-continue-title"] > .fc-container--standard { --bom-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-keep-studying.webp"); --bom-pos: 58%; }
+@media (max-width: 700px) {
+    html body.fc-site.fc-bom-evidences #explore-evidences > .fc-container--standard::before,
+    html body.fc-site.fc-bom-evidences section[aria-labelledby="bom-continue-title"] > .fc-container--standard::before { inset: -18px 0; }
+}
+
+/* The two opening paragraphs share one painting. */
+html body.fc-site.fc-bom-evidences .bom-reading { position: relative; isolation: isolate; }
+html body.fc-site.fc-bom-evidences .bom-reading::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: -22px;
+    left: 0;
+    width: 100%;
+    height: var(--bom-intro-h, 290px);
+    background:
+        radial-gradient(ellipse 62% 110% at 50% 50%, rgba(14,34,44,.68) 0%, rgba(14,34,44,.62) 55%, rgba(14,34,44,.24) 84%, rgba(14,34,44,0) 100%),
+        url("/assets/page-art/bom-evidences/bg/bom-bg-intro-reading.webp") center 50% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 82%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 82%, transparent 100%);
+    mask-composite: intersect;
+}
+@media (max-width: 700px) {
+    html body.fc-site.fc-bom-evidences .bom-reading::before { height: 440px; left: 0; width: 100%; }
+}
+
+/* 3. Smaller plain cards: each gets its own painting behind its words, with a dark scrim
+      for readable cream text. Painted as the card background, so no card changes size. */
+html body.fc-site.fc-bom-evidences .bom-path-grid > li,
+html body.fc-site.fc-bom-evidences .bom-prompt-grid > li,
+html body.fc-site.fc-bom-evidences .bom-compare-pair tbody tr {
+    background:
+        linear-gradient(90deg, rgba(10,29,39,.70) 0%, rgba(10,29,39,.62) 62%, rgba(10,29,39,.45) 100%),
+        var(--bom-card-bg, none) center var(--bom-card-pos, 50%) / cover no-repeat,
+        #193541;
+}
+html body.fc-site.fc-bom-evidences .bom-source-grid a,
+html body.fc-site.fc-bom-evidences .bom-source-grid > li:first-child a {
+    background:
+        linear-gradient(90deg, rgba(10,29,39,.70) 0%, rgba(10,29,39,.62) 62%, rgba(10,29,39,.45) 100%),
+        var(--bom-card-bg, none) center var(--bom-card-pos, 50%) / cover no-repeat,
+        #203f48;
+}
+html body.fc-site.fc-bom-evidences .bom-source-grid a:hover {
+    background:
+        linear-gradient(90deg, rgba(10,29,39,.68) 0%, rgba(10,29,39,.60) 62%, rgba(10,29,39,.44) 100%),
+        var(--bom-card-bg, none) center var(--bom-card-pos, 50%) / cover no-repeat,
+        #244954;
+}
+html body.fc-site.fc-bom-evidences .bom-path-grid > li:nth-child(1) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-path-record.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-path-grid > li:nth-child(2) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-path-researcher.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-path-grid > li:nth-child(3) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-path-christ.webp"); --bom-card-pos: 45%; }
+html body.fc-site.fc-bom-evidences .bom-compare-pair tbody tr:nth-child(1) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-compare-1.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-compare-pair tbody tr:nth-child(2) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-compare-2.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-compare-pair tbody tr:nth-child(3) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-compare-3.webp"); --bom-card-pos: 55%; }
+html body.fc-site.fc-bom-evidences .bom-compare-pair tbody tr:nth-child(4) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-compare-4.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-prompt-grid > li:nth-child(1) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-prompt-detail.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-prompt-grid > li:nth-child(2) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-prompt-assumptions.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-prompt-grid > li:nth-child(3) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-prompt-alternative.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-prompt-grid > li:nth-child(4) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-prompt-revise.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-prompt-grid > li:nth-child(5) { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-prompt-follow.webp"); --bom-card-pos: 50%; }
+html body.fc-site.fc-bom-evidences .bom-source-grid > li:nth-child(1) > a { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-source-scripture.webp"); }
+html body.fc-site.fc-bom-evidences .bom-source-grid > li:nth-child(2) > a { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-source-original.webp"); }
+html body.fc-site.fc-bom-evidences .bom-source-grid > li:nth-child(3) > a { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-source-printer.webp"); }
+html body.fc-site.fc-bom-evidences .bom-source-grid > li:nth-child(4) > a { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-source-critical.webp"); }
+html body.fc-site.fc-bom-evidences .bom-source-grid > li:nth-child(5) > a { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-source-hardy.webp"); }
+html body.fc-site.fc-bom-evidences .bom-source-grid > li:nth-child(6) > a { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-source-geography.webp"); }
+html body.fc-site.fc-bom-evidences .bom-source-grid > li:nth-child(7) > a { --bom-card-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-card-source-dna.webp"); }
+
+/* Page-local readability: preserve the same typography, geometry, and gold/cream palette. */
+html body.fc-site.fc-bom-evidences .bom-source-grid a,
+html body.fc-site.fc-bom-evidences .bom-source-grid > li:first-child a,
+html body.fc-site.fc-bom-evidences .bom-source-grid a:is(:hover,:focus-visible),
+html body.fc-site.fc-bom-evidences .bom-prompt-grid > li {
+    color: #fff2dc !important;
+    text-shadow: 0 1px 3px #081b25, 0 0 8px rgba(8,27,37,.8);
+}
+html body.fc-site.fc-bom-evidences section.fc-study-hub h3 {
+    color: #ffedc9 !important;
+    text-shadow: 0 1px 3px rgba(8,27,37,.95);
+}
+html body.fc-site.fc-bom-evidences .bom-reading > nav.fc-study-hub p {
+    color: #fff2dc !important;
+    text-shadow: 0 1px 3px rgba(8,27,37,.95);
+}
+/* At narrow widths, keep the text sitting over the slightly stronger central scrim. */
+@media(max-width:700px) {
+  html body.fc-site.fc-bom-evidences .bom-path-grid > li,
+  html body.fc-site.fc-bom-evidences .bom-prompt-grid > li,
+  html body.fc-site.fc-bom-evidences .bom-compare-pair tbody tr,
+  html body.fc-site.fc-bom-evidences .bom-source-grid a,
+  html body.fc-site.fc-bom-evidences .bom-source-grid > li:first-child a {
+    background-image: linear-gradient(90deg,rgba(10,29,39,.65),rgba(10,29,39,.60) 65%,rgba(10,29,39,.52)),var(--bom-card-bg,none);
+  }
+}
+
+/* A brighter sky sits behind the third reading path and the last prompt.
+   Keep its narrative links readable without hiding the painting. */
+html body.fc-site.fc-bom-evidences .bom-path-grid > li:nth-child(3) {
+    background-image: linear-gradient(90deg,rgba(10,29,39,.75),rgba(10,29,39,.68) 75%,rgba(10,29,39,.60)),var(--bom-card-bg,none);
+}
+html body.fc-site.fc-bom-evidences .bom-path-grid > li a {
+    color: #ffe1a0 !important;
+    text-shadow: 0 1px 3px #081b25;
+}
+
+/* Keep verse links and the highlighted comparison readable against the dawn landscape. */
+html body.fc-site.fc-bom-evidences .bom-compare-pair tbody tr:nth-child(3) {
+    background-image: linear-gradient(90deg,rgba(10,29,39,.76),rgba(10,29,39,.70) 68%,rgba(10,29,39,.61)),var(--bom-card-bg,none);
+}
+html body.fc-site.fc-bom-evidences .bom-compare-pair tbody td,
+html body.fc-site.fc-bom-evidences .bom-compare-pair tbody td a {
+    color: #ffefd1 !important;
+    text-shadow: 0 1px 3px #081b25;
+}
+html body.fc-site.fc-bom-evidences .bom-compare-pair tbody td a { color: #ffe1a0 !important; }
