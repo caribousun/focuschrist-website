@@ -1,0 +1,121 @@
+/* art.html only: picture backgrounds for the plain text sections (Dec 21, 2026 refresh).
+   Loaded only by art.html. No other page links this file. */
+
+/* 1. "Where would you like to go next?" cards: a painting behind each card under a dark teal scrim. */
+html body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card {
+    background-color: #122a36 !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+html.fc-art-bg-ready body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card[href="ask.html#ask-question"] {
+    background-image:
+        linear-gradient(90deg, rgba(8, 24, 33, 0.82) 0%, rgba(8, 24, 33, 0.76) 62%, rgba(8, 24, 33, 0.34) 100%),
+        url("assets/page-art/art-page/bg/art-bg-ask-candle-desk.webp") !important;
+    background-position: center, 30% 100% !important;
+}
+html.fc-art-bg-ready body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card[href="answers.html"] {
+    background-image:
+        linear-gradient(90deg, rgba(8, 24, 33, 0.78) 0%, rgba(8, 24, 33, 0.64) 55%, rgba(8, 24, 33, 0.32) 100%),
+        url("assets/page-art/art-page/bg/art-bg-library-shelves.webp") !important;
+    background-position: center, center !important;
+}
+html.fc-art-bg-ready body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card[href="watch.html"] {
+    background-image:
+        linear-gradient(90deg, rgba(8, 24, 33, 0.86) 0%, rgba(8, 24, 33, 0.78) 62%, rgba(8, 24, 33, 0.46) 100%),
+        url("assets/page-art/art-page/bg/art-bg-watch-theater.webp") !important;
+    background-position: center, center 40% !important;
+}
+html body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card .fc-card-title {
+    color: #fff2dc !important;
+    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.9), 0 0 10px rgba(3, 10, 14, 0.7);
+}
+html body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card p {
+    color: #f1e9da !important;
+    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.92), 0 0 10px rgba(3, 10, 14, 0.75);
+}
+html body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card:is(:hover, :focus-visible) {
+    border-color: rgba(240, 205, 133, 0.75) !important;
+}
+
+/* 2. Related studies strip: one painted panel holding the sentence and its three pills. */
+html body.fc-site section.fc-gallery-entry {
+    box-sizing: border-box;
+    width: min(1240px, 100%);
+    max-width: none !important;
+    margin: 8px auto 28px !important;
+    padding: 24px 29px 26px !important;
+    border: 1px solid var(--fc-panel-border, rgba(134, 175, 200, 0.24));
+    border-radius: var(--fc-radius, 18px);
+    background:
+        linear-gradient(180deg, rgba(10, 28, 38, 0.72) 0%, rgba(10, 28, 38, 0.74) 100%),
+        var(--fc-art-bg-related, none) center 55% / cover no-repeat,
+        #122a36;
+    box-shadow: var(--fc-panel-shadow, 0 14px 32px rgba(5, 17, 23, 0.25));
+}
+html body.fc-site section.fc-gallery-entry > p {
+    margin: 0 auto 18px !important;
+    color: #f3ebdd !important;
+    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.92), 0 0 10px rgba(3, 10, 14, 0.75);
+}
+
+/* 3. Featured Art and Study: a quiet painted panel behind the heading, intro and cards. */
+html body.fc-site section[data-focuschrist-featured-art-study="true"] {
+    box-sizing: border-box;
+    padding: 27px 23px 23px !important;
+    margin-bottom: clamp(28px, 4vw, 44px) !important;
+    border: 1px solid var(--fc-panel-border, rgba(134, 175, 200, 0.24));
+    border-radius: var(--fc-radius, 18px);
+    background:
+        linear-gradient(180deg, rgba(10, 28, 38, 0.70) 0%, rgba(10, 28, 38, 0.78) 100%),
+        var(--fc-art-bg-featured, none) center 45% / cover no-repeat,
+        #122a36;
+    box-shadow: var(--fc-panel-shadow, 0 14px 32px rgba(5, 17, 23, 0.25));
+}
+html body.fc-site section[data-focuschrist-featured-art-study="true"] > p {
+    color: #f1e9da !important;
+    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.9), 0 0 10px rgba(3, 10, 14, 0.7);
+}
+html body.fc-site section[data-focuschrist-featured-art-study="true"] > h2 {
+    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.85);
+}
+
+/* Narrow screens: keep the original full width and side padding so the study cards and pills keep their width. */
+@media (max-width: 768px) {
+    html body.fc-site section.fc-gallery-entry {
+        width: 100%;
+        padding-inline: 29px !important;
+    }
+    html body.fc-site section[data-focuschrist-featured-art-study="true"] {
+        padding-inline: calc(var(--fc-body-gutter, 16px) - 1px) !important;
+    }
+}
+
+/* The two panel pictures are attached once art-page-refresh.js sees the section near the screen. */
+html.fc-art-bg-ready body.fc-site section.fc-gallery-entry {
+    --fc-art-bg-related: url("assets/page-art/art-page/bg/art-bg-related-scrolls.webp");
+}
+html.fc-art-bg-ready body.fc-site section[data-focuschrist-featured-art-study="true"] {
+    --fc-art-bg-featured: url("assets/page-art/art-page/bg/art-bg-featured-palettes.webp");
+}
+
+/* 4. "Let the image open a fuller study": the same pictures sit in the upper part of each card,
+   so the face stays clear above the title. Card size, wording and picture files are unchanged. */
+html body.fc-site #connected-study article[data-fc-choice-card="option"] .fc-choice-media {
+    background: #102730;
+}
+html body.fc-site #connected-study article[data-fc-choice-card="option"] .fc-choice-media img {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 3 / 2;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+html body.fc-site #connected-study article[data-fc-choice-card="option"] .fc-choice-media img[src*="living-christ-full"] {
+    aspect-ratio: 2.1 / 1;
+}
+html body.fc-site #connected-study article[data-fc-choice-card="option"] h3 {
+    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.95), 0 0 12px rgba(3, 10, 14, 0.85);
+}
