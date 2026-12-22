@@ -117,10 +117,10 @@
     // Be Still, and Know That I Am God: opening painting record for the shared hero detail dialog.
     Object.assign(records, {
         "be-still-risen-room": {
-            title: "The risen Savior in a quiet room",
+            title: "Before dawn",
             paragraphs: [
-                "The risen Jesus Christ stands in a quiet stone room at dawn, His right palm open toward the viewer and His left hand resting on His mantle.",
-                "The invitation to be still and know that God is God (Psalm 46:10) rests on who He is. His peace does not depend on a silent room; it comes from Him."
+                "Jesus Christ bows His head in a quiet landscape before sunrise.",
+                "The invitation to be still and know that God is God (Psalm 46:10) rests on who He is. His peace does not depend on the quiet around us; it comes from Him."
             ],
             source: "https://www.churchofjesuschrist.org/study/scriptures/ot/ps/46?lang=eng&id=p10#p10",
             sourceLabel: "Read Psalm 46:10",
