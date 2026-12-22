@@ -1121,6 +1121,23 @@
 @media(max-width:730px){#timeline-handcart-study .fc-handcart-route-grid {grid-template-columns:minmax(0,1fr);gap:.52rem;} #timeline-handcart-study .fc-handcart-route-grid > article {padding-block:.64rem;}}
 
 </style>
+<style id="fc-scoped-gold-trim">
+/* Match the approved Answers gold rim; retain the original pill fill and geometry. */
+@media (forced-colors: none) {
+  body.fc-site nav[aria-label="Pioneer study sections"] > .fc-actions > a.fc-button, body.fc-site [data-focuschrist-top-pioneer-ask-cta] > a.fc-button {
+    --fcp-keyline: linear-gradient(#dcb868, #dcb868) !important;
+    --fcp-shadow: inset 0 0 0 .5px #dcb868 !important;
+    border-color: #dcb868;
+    box-shadow: inset 0 0 0 .5px #dcb868;
+  }
+  body.fc-site nav[aria-label="Pioneer study sections"] > .fc-actions > a.fc-button:is(:hover, :focus-visible), body.fc-site [data-focuschrist-top-pioneer-ask-cta] > a.fc-button:is(:hover, :focus-visible) {
+    --fcp-keyline: linear-gradient(#f3d58c, #f3d58c) !important;
+    --fcp-shadow: inset 0 0 0 .5px #f3d58c !important;
+    border-color: #f3d58c;
+    box-shadow: inset 0 0 0 .5px #f3d58c;
+  }
+}
+</style>
 </head>
 
 <body class="fc-main-opening fc-site">
