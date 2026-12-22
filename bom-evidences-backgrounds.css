@@ -218,3 +218,93 @@ html body.fc-site.fc-bom-evidences .bom-compare-pair tbody td a { color: #ffe1a0
 html body.fc-site.fc-bom-evidences #fc-opening-retained::before {
     inset-block-start: 0;
 }
+
+/* Completion pass: prevent artwork extending past its own panel. Preserve every
+   content box and original foreground image. */
+html body.fc-site.fc-bom-evidences #fc-opening-retained::before,
+html body.fc-site.fc-bom-evidences #explore-evidences > .fc-container--standard::before,
+html body.fc-site.fc-bom-evidences section[aria-labelledby="bom-continue-title"] > .fc-container--standard::before {
+    inset-block: 0;
+}
+html body.fc-site.fc-bom-evidences .bom-reading::before {
+    top: 0;
+    max-height: 100%;
+}
+html body.fc-site.fc-bom-evidences .bom-reading > :is(nav, section).fc-study-hub::before,
+html body.fc-site.fc-bom-evidences main > section.bom-designed-video::before {
+    max-height: 100%;
+}
+
+/* Replace the inherited duplicated manuscript illustration in the study-method
+   panel with a distinct painting and a readable fade into its existing surface. */
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="study-method"] {
+    position: relative;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 0% 0%,#203f4a 0%,transparent 56%),#122a36 !important;
+}
+html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="study-method"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0 0 auto 3px;
+    height: 560px;
+    max-height: 100%;
+    border-radius: inherit;
+    background:
+        linear-gradient(180deg,rgba(12,32,42,.49),rgba(12,32,42,.60) 65%,rgba(12,32,42,0)),
+        url("/assets/page-art/bom-evidences/bg/bom-bg-study-method.webp") center 46% / cover no-repeat;
+    mask-image: linear-gradient(180deg,#000 0,#000 58%,transparent 100%);
+}
+
+html body.fc-site.fc-bom-evidences .bom-compare-method tbody tr {
+    background:
+        linear-gradient(95deg,rgba(9,27,37,.84),rgba(9,27,37,.74) 60%,rgba(9,27,37,.65)),
+        var(--bom-method-card) center / cover no-repeat,
+        #193541 !important;
+}
+html body.fc-site.fc-bom-evidences .bom-compare-method tbody tr:nth-child(1) { --bom-method-card: url("/assets/page-art/bom-evidences/bg/bom-bg-method-document.webp"); }
+html body.fc-site.fc-bom-evidences .bom-compare-method tbody tr:nth-child(2) { --bom-method-card: url("/assets/page-art/bom-evidences/bg/bom-bg-method-pattern.webp"); }
+html body.fc-site.fc-bom-evidences .bom-compare-method tbody tr:nth-child(3) { --bom-method-card: url("/assets/page-art/bom-evidences/bg/bom-bg-method-witness.webp"); }
+html body.fc-site.fc-bom-evidences .bom-compare-method tbody tr:nth-child(4) { --bom-method-card: url("/assets/page-art/bom-evidences/bg/bom-bg-method-spiritual.webp"); }
+html body.fc-site.fc-bom-evidences .bom-compare-method tbody td {
+    color: #fff2dc !important;
+    text-shadow: 0 1px 3px #081b25;
+}
+html body.fc-site.fc-bom-evidences .bom-compare-method tbody td:first-child { color: #ffe0a0 !important; }
+
+html body.fc-site.fc-bom-evidences .bom-designed-video .fc-resource-card > .fc-resource-card__body {
+    background:
+        linear-gradient(90deg,rgba(10,29,39,.86),rgba(10,29,39,.74) 66%,rgba(10,29,39,.65)),
+        var(--bom-video-bg) center / cover no-repeat,
+        #173541 !important;
+    color: #fff2dc !important;
+}
+html body.fc-site.fc-bom-evidences .bom-designed-video [data-resource-key="bom-evidences-translation-documentary"] { --bom-video-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-video-translation.webp"); }
+html body.fc-site.fc-bom-evidences .bom-designed-video [data-resource-key="bom-evidences-restoration-conversation"] { --bom-video-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-video-restoration.webp"); }
+html body.fc-site.fc-bom-evidences .bom-designed-video [data-resource-key="bom-evidences-title-page"] { --bom-video-bg: url("/assets/page-art/bom-evidences/bg/bom-bg-video-title-page.webp"); }
+html body.fc-site.fc-bom-evidences .bom-designed-video .fc-resource-card__body :is(p,small) { color: #fff2dc !important; }
+html body.fc-site.fc-bom-evidences .bom-designed-video .fc-resource-card__body h3 { color: #ffe0a0 !important; }
+@media (max-width:700px) {
+    html body.fc-site.fc-bom-evidences .bom-reading > section.fc-study-hub[aria-labelledby="study-method"]::before { height: 440px; background-position: 62% center; }
+}
+
+/* The source-integrity callout is part of the same illustrated design. */
+html body.fc-site.fc-bom-evidences .bom-designed-surface[aria-labelledby="study-method"] > p:last-child {
+    background:
+        linear-gradient(90deg,rgba(9,27,37,.88),rgba(9,27,37,.72)),
+        url("/assets/page-art/bom-evidences/bg/bom-bg-source-note.webp") center 55% / cover no-repeat,
+        #0e2530 !important;
+    color: #fff2dc !important;
+    text-shadow: 0 1px 3px #081b25;
+}
+
+/* Maintain a stronger scrim under the title at narrow portrait widths, where
+   the translation card's doorway falls behind the first line of lettering. */
+@media (max-width:700px) {
+    html body.fc-site.fc-bom-evidences .bom-designed-video [data-resource-key="bom-evidences-translation-documentary"] > .fc-resource-card__body {
+        background-image:
+            linear-gradient(90deg,rgba(10,29,39,.90),rgba(10,29,39,.83) 66%,rgba(10,29,39,.76)),
+            var(--bom-video-bg) !important;
+    }
+}
