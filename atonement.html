@@ -93,6 +93,23 @@
   #fc-atonement-forgiveness-resource::before{display:none;}
 }
 </style>
+<style id="fc-scoped-gold-trim">
+/* Match the approved Answers gold rim; retain the original pill fill and geometry. */
+@media (forced-colors: none) {
+  body.fc-site.fc-atonement-page #atonement-chapters .atonement-path__links > a.fc-button {
+    --fcp-keyline: linear-gradient(#dcb868, #dcb868) !important;
+    --fcp-shadow: inset 0 0 0 .5px #dcb868 !important;
+    border-color: #dcb868;
+    box-shadow: inset 0 0 0 .5px #dcb868;
+  }
+  body.fc-site.fc-atonement-page #atonement-chapters .atonement-path__links > a.fc-button:is(:hover, :focus-visible) {
+    --fcp-keyline: linear-gradient(#f3d58c, #f3d58c) !important;
+    --fcp-shadow: inset 0 0 0 .5px #f3d58c !important;
+    border-color: #f3d58c;
+    box-shadow: inset 0 0 0 .5px #f3d58c;
+  }
+}
+</style>
 </head><body class="fc-main-opening fc-site fc-atonement-page"><nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
         <a href="index.html" class="nav-logo">focusChrist</a>
         <div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="index.html">Home</a><a href="ask.html">Ask (Chat)</a><a href="answers.html">Answers Library</a><a href="art.html">Art</a><a href="missionary.html" data-focuschrist-primary-missionary="true">Mission</a></span><a class="fc-nav-atonement active" aria-current="page" href="atonement.html" aria-label="Christ’s Atonement">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a href="church-history.html" data-focuschrist-primary-history="true">History</a><a href="pioneers.html">Pioneers</a><a href="watch.html" data-focuschrist-primary-watch="true">Watch</a><a href="timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="about.html">About</a></span></div>
