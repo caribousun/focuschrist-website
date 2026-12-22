@@ -292,7 +292,7 @@
             }
 
             // A picture placed partway through a section can name the passage it illustrates.
-            const namedPassage = location.pathname === '/history/joseph-millett.html' && figure.dataset.continuePassage
+            const namedPassage = ['/history/joseph-millett.html', '/history/john-tanner.html', '/history/eleazer-miller.html', '/history/john-rowe-moyle.html'].includes(location.pathname) && figure.dataset.continuePassage
                 && document.getElementById(figure.dataset.continuePassage);
             if (namedPassage) {
                 namedPassage.setAttribute('data-topic-reading-target', '');

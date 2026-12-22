@@ -1,0 +1,534 @@
+/* Life story pages in the Be Still and Spiritual Whirlwinds template.
+   Scoped strictly to body.fc-life-story-template. */
+
+html:has(> body.fc-life-story-template) {
+  scroll-behavior: auto !important;
+}
+
+body.fc-life-story-template :is(#main-content, main :where(section[id], figure[id], h2[id], h3[id], p[id])) {
+  scroll-margin-block-start: var(--fc-anchor-offset, 92px);
+  scroll-margin-top: 92px;
+}
+
+/* Hero eyebrow link matching Be Still gold eyebrow */
+body.fc-life-story-template .fc-topic-opening .fc-eyebrow a {
+  color: inherit;
+  text-decoration: none;
+}
+body.fc-life-story-template .fc-topic-opening .fc-eyebrow a:hover,
+body.fc-life-story-template .fc-topic-opening .fc-eyebrow a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Keep hero faces framed on desktop and phone */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template .fc-topic-opening a.fc-visual-hero.fc-topic-unique-hero::before {
+  background-position: var(--fc-life-hero-pos-desktop, 50% 28%) !important;
+}
+@media (max-width: 700px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template .fc-topic-opening a.fc-visual-hero.fc-topic-unique-hero::before {
+    background-position: var(--fc-life-hero-pos-mobile, 50% 25%) !important;
+  }
+}
+
+/* Main section rhythm: clear separation between each story section */
+body.fc-be-still-rebuild.fc-life-story-template #main-content {
+  padding-top: clamp(1rem, 2.2vw, 1.8rem);
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-flow {
+  margin-block: clamp(1.9rem, 4.2vw, 3.2rem);
+  gap: 0;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-flow:first-child {
+  margin-top: 0;
+}
+
+/* Illustrated panels: wrap heading, words, and picture(s) as one painted unit */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading.fc-bsk-illustrated-panel {
+  padding: clamp(20px, 2.8vw, 34px) clamp(20px, 3.2vw, 38px);
+  background:
+    linear-gradient(104deg, rgba(10, 36, 35, .93) 0%, rgba(14, 42, 49, .86) 52%, rgba(12, 36, 50, .68) 80%, rgba(11, 30, 44, .54)),
+    var(--bsk-panel-art) 65% center / cover no-repeat, #153442 !important;
+}
+@media (max-width: 700px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading.fc-bsk-illustrated-panel {
+    background:
+      linear-gradient(155deg, rgba(10, 36, 35, .92) 0%, rgba(14, 42, 49, .84) 55%, rgba(11, 33, 47, .76)),
+      var(--bsk-panel-art) 58% center / cover no-repeat, #153442 !important;
+  }
+}
+
+/* Stronger visible painting on the opening section of Tanner and Moyle (which have no inline picture) */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading.fc-bsk-illustrated-panel.fc-life-panel--opener {
+  background:
+    linear-gradient(100deg, rgba(10, 36, 35, .92) 0%, rgba(14, 42, 49, .82) 52%, rgba(12, 36, 50, .52) 78%, rgba(11, 30, 44, .34)),
+    var(--bsk-panel-art) 72% center / cover no-repeat, #153442 !important;
+}
+@media (max-width: 700px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading.fc-bsk-illustrated-panel.fc-life-panel--opener {
+    background:
+      linear-gradient(155deg, rgba(10, 36, 35, .90) 0%, rgba(14, 42, 49, .80) 56%, rgba(11, 33, 47, .68)),
+      var(--bsk-panel-art) 60% center / cover no-repeat, #153442 !important;
+  }
+}
+
+/* Re-enable pointer events inside illustrated panels (Be Still disables them for full-panel zoom links) */
+body.fc-be-still-rebuild.fc-life-story-template .fc-bsk-illustrated-panel > * {
+  pointer-events: auto;
+}
+
+/* Top row of opening section: heading + compact Explore this story disclosure */
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .65rem 1.25rem;
+  margin-bottom: .35rem;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-panel-top h2 {
+  margin: 0;
+  flex: 1 1 280px;
+}
+
+/* Compact Explore this story directory */
+body.fc-be-still-rebuild.fc-life-story-template details.fc-life-directory {
+  margin: 0;
+  border: 1px solid rgba(217, 178, 107, .42);
+  border-radius: 14px;
+  background: rgba(8, 25, 32, .94);
+  padding: 0;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+body.fc-be-still-rebuild.fc-life-story-template details.fc-life-directory > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .42rem .9rem;
+  min-height: 38px;
+  color: #f3cf83;
+  font-size: .88rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+body.fc-be-still-rebuild.fc-life-story-template details.fc-life-directory > summary::-webkit-details-marker {
+  display: none;
+}
+body.fc-be-still-rebuild.fc-life-story-template details.fc-life-directory > summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 178, 107, .55);
+  font-size: .82em;
+  line-height: 1;
+  color: #f3cf83;
+}
+body.fc-be-still-rebuild.fc-life-story-template details.fc-life-directory[open] > summary::before {
+  content: "-";
+}
+body.fc-be-still-rebuild.fc-life-story-template details.fc-life-directory[open] {
+  width: 100%;
+  margin-bottom: .5rem;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-directory-list {
+  list-style: none;
+  margin: 0;
+  padding: .35rem .95rem .85rem;
+  border-top: 1px solid rgba(217, 178, 107, .24);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: .28rem 1.2rem;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-directory-list a {
+  display: inline-block;
+  padding: .22rem 0;
+  color: #f1eadb;
+  text-decoration: none;
+  font-size: .9rem;
+  line-height: 1.38;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-directory-list a:hover,
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-directory-list a:focus-visible {
+  color: #f3cf83;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Section typography */
+/* Section headings keep the Be Still template size, weight and color (no override) */
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading h2 {
+  margin: 0 0 .45rem;
+}
+/* Body text keeps the Be Still template size and line height (no override) */
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading p {
+  max-width: 74ch;
+  margin: .45rem 0 .75rem;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading a.fc-inline-scripture,
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading p a:not(.fc-button) {
+  color: #f6d58b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading a.fc-inline-scripture:hover,
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading p a:not(.fc-button):hover {
+  color: #ffebc0;
+}
+
+/* Story picture directly beneath its own words, framed cleanly without cropping or distorting */
+body.fc-be-still-rebuild.fc-life-story-template #main-content figure.fc-study-visual.fc-life-figure {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: .85rem 0 0;
+  padding: 0;
+  border: 1px solid rgba(217, 178, 107, .44);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a2028;
+  box-shadow: 0 12px 28px rgba(4, 14, 19, .38);
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content figure.fc-study-visual.fc-life-figure + p {
+  margin-top: 1.25rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid rgba(217, 178, 107, .22);
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content figure.fc-study-visual.fc-life-figure > a {
+  display: block;
+  line-height: 0;
+  cursor: zoom-in;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content figure.fc-study-visual.fc-life-figure > a > img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(270px, 46vh, 430px);
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+}
+@media (max-width: 700px) {
+  body.fc-be-still-rebuild.fc-life-story-template #main-content figure.fc-study-visual.fc-life-figure {
+    width: 100%;
+  }
+  body.fc-be-still-rebuild.fc-life-story-template #main-content figure.fc-study-visual.fc-life-figure > a > img {
+    width: 100%;
+    max-height: none;
+  }
+}
+/* Figcaption supplies viewer title, caption and sources to topic-artwork-details.js */
+body.fc-be-still-rebuild.fc-life-story-template #main-content figure.fc-study-visual.fc-life-figure > figcaption {
+  display: none;
+}
+
+/* Official film card inside illustrated panel */
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+  gap: 0;
+  max-width: 780px;
+  margin-top: .75rem;
+  border: 1px solid rgba(217, 178, 107, .42);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(9, 28, 35, .86);
+  box-shadow: 0 10px 24px rgba(4, 14, 19, .32);
+}
+@media (max-width: 700px) {
+  body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-card {
+    grid-template-columns: 1fr;
+  }
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-thumb {
+  position: relative;
+  display: block;
+  line-height: 0;
+  background: #081b22;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 175px;
+  object-fit: cover;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-play {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #f5e6c4;
+  color: #102a32;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .42);
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-meta {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .45rem;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-kicker {
+  margin: 0 !important;
+  font-size: .76rem !important;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #d9b877 !important;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-title {
+  color: #f6d58b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.18rem;
+  line-height: 1.3;
+  text-decoration: none;
+  font-weight: 600;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-title:hover,
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-title:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-film-credit {
+  margin: 0 !important;
+  font-size: .86rem !important;
+  color: #d8d3c6 !important;
+}
+
+/* Reflection questions, scripture pills, and source lists */
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-questions {
+  margin: .6rem 0 1rem;
+  padding-left: 1.25rem;
+  color: #f4eee1;
+  display: grid;
+  gap: .45rem;
+  max-width: 72ch;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-questions li {
+  line-height: 1.58;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-sources-list {
+  margin: .6rem 0 1rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: .4rem;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-sources-list a {
+  color: #f6d58b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-sources-list a:hover {
+  color: #ffebc0;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: .95rem;
+}
+body.fc-be-still-rebuild.fc-life-story-template .fc-life-pill-row a.fc-button {
+  text-decoration: none !important;
+}
+
+/* Viewer: make sure title, pills and compact Close fit cleanly without outer scroll */
+body.fc-be-still-rebuild.fc-life-story-template dialog.fc-artwork-detail-dialog .fc-artwork-detail-actions {
+  gap: .5rem;
+}
+
+/* Tanner, Miller, Moyle desktop heroes: wide extended paintings, full-bleed edge to edge like Be Still.
+   Phones keep the original 3:2 painting. */
+@media (max-width: 700px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template:has([data-fc-opening-prepared]) .fc-topic-opening a.fc-visual-hero.fc-life-hero--3x2::before {
+    background-size: cover !important;
+    background-position: 50% 14% !important;
+  }
+}
+
+/* Ensure hero CONTINUE button stays fully visible with breathing room on short desktop (1366x650) and phones (390x844, 320x640) */
+@media (max-height: 700px) and (min-width: 701px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template:has([data-fc-opening-prepared]) .fc-topic-opening a.fc-visual-hero {
+    height: clamp(230px, 50svh, 355px) !important;
+    min-height: 0 !important;
+    max-height: 355px !important;
+  }
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template:has([data-fc-opening-prepared]) .fc-topic-opening .fc-topic-opening-copy {
+    padding-block: 10px 14px !important;
+  }
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template:has([data-fc-opening-prepared]) .fc-topic-opening .fc-hero-intro p,
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template:has([data-fc-opening-prepared]) .fc-topic-opening .fc-topic-opening-copy p {
+    margin-block: 3px !important;
+    line-height: 1.38 !important;
+  }
+}
+@media (max-width: 700px) and (min-height: 700px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template:has([data-fc-opening-prepared]) .fc-topic-opening .fc-page-intro {
+    padding-block: 10px 14px !important;
+  }
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template:has([data-fc-opening-prepared]) .fc-topic-opening .fc-page-intro h1 {
+    font-size: clamp(1.72rem, 7.2vw, 2.25rem) !important;
+    line-height: 1.12 !important;
+  }
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template:has([data-fc-opening-prepared]) .fc-topic-opening .fc-page-intro p {
+    margin-block: 4px !important;
+    line-height: 1.38 !important;
+  }
+}
+
+
+/* ===== v2 composition: opening panel and words-left / picture-right story rows ===== */
+/* Match the template panel padding exactly (Be Still .fc-bsk-reading) */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading.fc-bsk-illustrated-panel {
+  padding: clamp(19px, 3.2vw, 37px);
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-bsk-reading h2 {
+  max-width: 42ch;
+  text-wrap: balance;
+}
+/* Story rows: picture column gets a fair share, both sides balanced */
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-split {
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 1fr);
+  align-items: center;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-split--text {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: start;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-row-next {
+  margin-top: clamp(1.3rem, 2.6vw, 2.1rem);
+  padding-top: clamp(1.2rem, 2.4vw, 1.9rem);
+  border-top: 1px solid rgba(217, 178, 107, .24);
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-split figure.fc-study-visual.fc-life-figure {
+  width: 100%;
+  margin: 0;
+  justify-self: stretch;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-split figure.fc-study-visual.fc-life-figure > a > img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-figure-caption {
+  display: block;
+  margin: 0 !important;
+  padding: 9px 14px 11px;
+  max-width: none !important;
+  font-size: .86rem !important;
+  line-height: 1.42 !important;
+  color: #e6dcc7 !important;
+  background: linear-gradient(180deg, rgba(13, 35, 43, .92), rgba(10, 27, 34, .96));
+  border-top: 1px solid rgba(217, 178, 107, .24);
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content figure.fc-study-visual.fc-life-figure + p {
+  margin-top: .45rem;
+  padding-top: 0;
+  border-top: 0;
+}
+/* Explore this story: normal pill under the words */
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-explore-row {
+  margin-top: .9rem;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-explore-row details.fc-life-directory {
+  display: inline-block;
+  border-radius: 999px;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-explore-row details.fc-life-directory[open] {
+  display: block;
+  border-radius: 14px;
+}
+/* Opening panel */
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-opening-panel .fc-eyebrow a {
+  color: inherit;
+  text-decoration: none;
+}
+body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-opening-panel .bsk-split-copy h2 {
+  max-width: none;
+}
+@media (max-width: 900px) {
+  body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-split,
+  body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-split--text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-split figure.fc-study-visual.fc-life-figure > a > img {
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+}
+
+/* ===== v3: restored Pause and reflect questions, one roadmap line per section heading ===== */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content #reflect ul.fc-life-questions {
+  margin: .4rem 0 1.2rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: .6rem;
+  max-width: 64ch;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content #reflect ul.fc-life-questions li {
+  position: relative;
+  margin: 0;
+  padding: .62rem 1.05rem .66rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 178, 107, .38);
+  border-left: 3px solid #d9b26b;
+  background: linear-gradient(145deg, rgba(9, 31, 37, .90), rgba(11, 29, 43, .92));
+  color: #f7f1e4 !important;
+  font-size: clamp(1rem, .95rem + .2vw, 1.1rem) !important;
+  line-height: 1.55 !important;
+}
+
+@media (min-width: 901px) {
+  body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-opening-panel ol.bsk-roadmap-list--two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-template-rows: repeat(5, auto);
+    column-gap: 1.1rem;
+    row-gap: .42rem;
+  }
+  body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-opening-panel .bsk-split-grid--intro:has(.bsk-roadmap-list--two-col) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  }
+}
+
+/* ===== v5: on phones the opening introduction is one complete panel, and "How the story flows"
+   is its own panel below it, so Continue never lands on a panel cut off by the screen ===== */
+@media (max-width: 700px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-opening-panel .fc-bsk-reading.fc-bsk-illustrated-panel {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-opening-panel .bsk-split-grid--intro {
+    gap: clamp(1.9rem, 4.2vw, 3.2rem) !important;
+  }
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-opening-panel :is(.bsk-split-copy, .bsk-side-card) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 17px 19px 19px !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: linear-gradient(155deg, rgba(10, 36, 35, .92) 0%, rgba(14, 42, 49, .84) 55%, rgba(11, 33, 47, .76)),
+      var(--bsk-panel-art) 58% center / cover no-repeat, #153442 !important;
+    box-shadow: inset 0 0 0 1px rgba(210, 185, 121, .36), inset 0 1px 0 rgba(244, 219, 163, .1), 0 14px 32px rgba(5, 17, 23, .25) !important;
+  }
+}
