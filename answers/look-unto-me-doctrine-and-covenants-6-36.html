@@ -317,6 +317,36 @@ body.fc-site #main-content figure.fc-study-visual:is(
 ) .fc-study-visual-sources > a:is(:hover,:focus-visible) {
   background:#285062 !important; border-color:#ffe2a1 !important;
 }
+
+/* Match the remaining Peter study panel to the other eight artwork cards
+   without changing its approved scene or the companion video. */
+body.fc-site #every-thought figure.fc-study-visual[data-exclusive-artwork="look-peter-rescue"] > figcaption {
+  background: linear-gradient(150deg,rgba(27,65,62,.86),rgba(18,49,56,.91) 52%,rgba(25,47,65,.94)),
+    url("../assets/page-art/sitewide-narratives/look-peter-rescue-approved-20260919-960.webp") center 45% / cover no-repeat,#172f3b !important;
+  color:#fff2dc;
+}
+body.fc-site #every-thought figure.fc-study-visual[data-exclusive-artwork="look-peter-rescue"] .fc-study-visual-sources {justify-content:flex-start}
+body.fc-site #every-thought figure.fc-study-visual[data-exclusive-artwork="look-peter-rescue"] .fc-study-visual-sources>a {
+  width:auto !important; max-width:100%; min-height:44px;
+  padding:.55rem .85rem !important; border:1px solid #dcb868 !important;
+  border-radius:8px !important; background:#1b3846 !important;
+  color:#fff2dc !important; text-decoration:none !important;
+}
+body.fc-site #every-thought figure.fc-study-visual[data-exclusive-artwork="look-peter-rescue"] .fc-study-visual-sources>a:is(:hover,:focus-visible) {
+  background:#285062 !important; border-color:#ffe2a1 !important;
+}
+@media(max-width:700px) {
+  body.fc-site #every-thought figure.fc-study-visual[data-exclusive-artwork="look-peter-rescue"] {
+    display:flex !important; flex-direction:column !important; align-items:stretch;
+    gap:0 !important; overflow:hidden; min-width:0;
+  }
+  body.fc-site #every-thought figure.fc-study-visual[data-exclusive-artwork="look-peter-rescue"] > figcaption {
+    order:-1 !important; flex:0 0 auto !important; border-radius:0;
+  }
+  body.fc-site #every-thought figure.fc-study-visual[data-exclusive-artwork="look-peter-rescue"] > a {
+    order:0 !important; flex:0 0 auto !important; border-radius:0;
+  }
+}
 </style>
 </head>
 <body class="fc-site fc-signature-study fc-topic-page">
