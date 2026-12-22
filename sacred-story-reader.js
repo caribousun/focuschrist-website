@@ -66,7 +66,7 @@
     }
     const actions=reader.querySelector('[data-reader-actions]');
     actions.replaceChildren();
-    for (const citation of article.querySelectorAll('[data-fc-pill-role="reading"]')) {
+    for (const citation of article.querySelectorAll('[data-fc-pill-role="reading"], [data-sacred-story-full-link]')) {
       const link = citation.cloneNode(true);
       link.removeAttribute('id');
       if (actions.childNodes.length) actions.append(document.createTextNode(' '));
