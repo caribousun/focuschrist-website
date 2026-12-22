@@ -1,0 +1,13 @@
+/* Be Still, and Know: painted background for the "Before dawn" reading panel only (figure#scene-27). */
+html body.fc-site.fc-be-still-rebuild #main-content figure#scene-27.bsk2-card.fc-study-visual{
+  background:
+    linear-gradient(100deg,rgba(11,41,37,.92) 0%,rgba(18,48,55,.80) 45%,rgba(13,40,55,.58) 74%,rgba(12,33,47,.42) 100%),
+    url('assets/page-art/be-still-and-know/before-dawn-panel-hills-predawn.webp') 50% 58% / cover no-repeat,#173746;
+}
+@media(max-width:700px){
+  html body.fc-site.fc-be-still-rebuild #main-content figure#scene-27.bsk2-card.fc-study-visual{
+    background:
+      linear-gradient(180deg,rgba(11,38,36,.84) 0%,rgba(14,45,48,.70) 42%,rgba(12,37,52,.56) 100%),
+      url('assets/page-art/be-still-and-know/before-dawn-panel-hills-predawn-800.webp') 30% 62% / cover no-repeat,#173746;
+  }
+}
