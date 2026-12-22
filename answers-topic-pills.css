@@ -1,0 +1,56 @@
+/* Answers topic pills: Fired Enamel finish for the "Find support by topic"
+   columns only. Paint only; size, spacing, wording and destinations stay
+   with the existing layout. Scoped to the answers.html topic groups. */
+body.fc-site nav.fc-answers-jumps .fc-answers-jump-links[data-fc-topic-groups] .fc-c-topic-group a {
+  color: #fff5df;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 3% -38%, #fff1c812, transparent 38%) padding-box,
+    linear-gradient(115deg, color-mix(in oklab, #3f9272 84%, #143f34), #246a51 29%, #143f34 83%, #1b5745) padding-box,
+    linear-gradient(128deg, #e4c88c, #887049) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 247, 221, .20), 0 3px 8px rgba(2, 10, 14, .45);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+body.fc-site nav.fc-answers-jumps .fc-answers-jump-links[data-fc-topic-groups] .fc-c-topic-group a:hover {
+  background:
+    radial-gradient(ellipse at 3% -38%, #fff1c81f, transparent 40%) padding-box,
+    linear-gradient(115deg, color-mix(in oklab, #3f9272 84%, #143f34), #246a51 29%, #143f34 83%, #1b5745) padding-box,
+    linear-gradient(128deg, #f1dba9, #aa8e5d) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 247, 221, .30), 0 6px 14px rgba(2, 10, 14, .55);
+}
+body.fc-site nav.fc-answers-jumps .fc-answers-jump-links[data-fc-topic-groups] .fc-c-topic-group a:active {
+  box-shadow: inset 0 1px 4px rgba(7, 22, 33, .45), 0 1px 3px rgba(2, 10, 14, .4);
+}
+body.fc-site nav.fc-answers-jumps .fc-answers-jump-links[data-fc-topic-groups] .fc-c-topic-group a:focus-visible {
+  outline: 2px solid #fff0ba;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.fc-site nav.fc-answers-jumps .fc-answers-jump-links[data-fc-topic-groups] .fc-c-topic-group a {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  body.fc-site nav.fc-answers-jumps .fc-answers-jump-links[data-fc-topic-groups] .fc-c-topic-group a {
+    background: ButtonFace;
+    border-color: ButtonText;
+    color: ButtonText;
+    box-shadow: none;
+  }
+}
+
+/* Desktop alignment: the "Restoration and Church History" heading wraps to
+   two lines, so every column heading keeps the height of two lines and the
+   first row of pills lines up across the four columns. The same applies
+   to the two column layout from 601px to 674px. Phones stay as they are. */
+@media (min-width: 901px) {
+  body.fc-site nav.fc-answers-jumps .fc-answers-jump-links[data-fc-topic-groups] .fc-c-topic-group h3 {
+    min-height: calc(2.6em + 9px);
+  }
+}
+@media (min-width: 601px) and (max-width: 674.98px) {
+  body.fc-site nav.fc-answers-jumps .fc-answers-jump-links[data-fc-topic-groups] .fc-c-topic-group h3 {
+    min-height: calc(2.6em + 9px);
+  }
+}
