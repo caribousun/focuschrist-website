@@ -213,3 +213,8 @@ html body.fc-site.fc-bom-evidences .bom-compare-pair tbody td a {
     text-shadow: 0 1px 3px #081b25;
 }
 html body.fc-site.fc-bom-evidences .bom-compare-pair tbody td a { color: #ffe1a0 !important; }
+
+/* The retained introduction belongs entirely below the first-screen opening. */
+html body.fc-site.fc-bom-evidences #fc-opening-retained::before {
+    inset-block-start: 0;
+}
