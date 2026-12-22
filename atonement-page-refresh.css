@@ -1,0 +1,96 @@
+/* Atonement page refresh, Dec 21, 2026. Loaded only by atonement.html.
+   One painting behind each chapter opening. Wording, artwork, cards and pills are unchanged. */
+
+/* 1. Chapter opening panel: movement label, chapter heading and opening text
+      share one panel with a quiet painting behind them. */
+body.fc-site.fc-atonement-page .atonement-movement-band .atonement-chapter > .atonement-chapter-heading,
+body.fc-site.fc-atonement-page .atonement-movement-band .atonement-chapter > .atonement-reading.atonement-story-intro {
+  --atn-bg: none;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  max-inline-size: none;
+  margin-inline: 0;
+  padding-inline: clamp(18px, 4vw, 56px);
+  border-inline: 1px solid var(--fc-panel-border, rgba(210, 185, 121, .28));
+  background-color: #122a36;
+  background-image:
+    linear-gradient(180deg, var(--atn-top) 0%, var(--atn-end) 100%),
+    var(--atn-bg);
+  /* One painting runs unbroken through both boxes: the heading shows the part
+     above the seam and the opening text shows the part below it. */
+  --atn-w: 1360px; --atn-h: 765px; --atn-seam: 330px;
+  background-size: 100% 100%, var(--atn-w) var(--atn-h);
+  background-repeat: no-repeat, no-repeat;
+}
+body.fc-site.fc-atonement-page .atonement-movement-band .atonement-chapter > .atonement-chapter-heading {
+  --atn-top: rgba(13, 34, 44, .46);
+  --atn-end: rgba(13, 34, 44, .60);
+  background-position: center, center bottom calc(var(--atn-seam) - var(--atn-h));
+  margin-bottom: 0;
+  padding-top: clamp(26px, 3.6vw, 46px);
+  padding-bottom: clamp(14px, 1.8vw, 22px);
+  border-top: 1px solid var(--fc-panel-border, rgba(210, 185, 121, .28));
+  border-radius: var(--fc-radius-lg, 14px) var(--fc-radius-lg, 14px) 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 220, .08);
+}
+body.fc-site.fc-atonement-page .atonement-movement-band .atonement-chapter > .atonement-reading.atonement-story-intro {
+  --atn-top: rgba(13, 34, 44, .60);
+  --atn-end: rgba(13, 34, 44, .66);
+  background-position: center, center top calc(-1 * var(--atn-seam));
+  margin-block: 0 var(--atonement-space);
+  padding-bottom: clamp(22px, 3vw, 36px);
+  border-bottom: 1px solid var(--fc-panel-border, rgba(210, 185, 121, .28));
+  border-radius: 0 0 var(--fc-radius-lg, 14px) var(--fc-radius-lg, 14px);
+  box-shadow: 0 14px 36px rgba(6, 28, 39, .28);
+}
+body.fc-site.fc-atonement-page .atonement-movement-band .atonement-chapter > .atonement-reading.atonement-story-intro > p {
+  width: min(100%, 70ch);
+  margin-inline: auto;
+  text-align: center;
+}
+body.fc-site.fc-atonement-page .atonement-chapter-heading > .atonement-movement {
+  border-top-color: rgba(210, 185, 121, .34);
+}
+
+@media (max-width: 700px) {
+  body.fc-site.fc-atonement-page .atonement-movement-band .atonement-chapter > :is(.atonement-chapter-heading, .atonement-reading.atonement-story-intro) {
+    --atn-w: 1120px; --atn-h: 630px; --atn-seam: 200px;
+  }
+}
+
+/* One quiet painting per chapter opening. */
+body.fc-site.fc-atonement-page #before-the-world > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-before-the-world.webp"); }
+body.fc-site.fc-atonement-page #need-a-savior > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-need-a-savior.webp"); }
+body.fc-site.fc-atonement-page #promise > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-promise.webp"); }
+body.fc-site.fc-atonement-page #sacrifice > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-sacrifice.webp"); }
+body.fc-site.fc-atonement-page #resurrection > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-resurrection.webp"); }
+body.fc-site.fc-atonement-page #book-of-mormon > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-book-of-mormon.webp"); }
+body.fc-site.fc-atonement-page #living-voice > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-living-voice.webp"); }
+body.fc-site.fc-atonement-page #repentance > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-repentance.webp"); }
+body.fc-site.fc-atonement-page #grace > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-grace.webp"); }
+body.fc-site.fc-atonement-page #healing > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-healing.webp"); }
+body.fc-site.fc-atonement-page #remember > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-bg: url("/assets/page-art/atonement/bg/atonement-bg-remember.webp"); }
+
+/* Scene placement and a little more depth behind the small gold label. */
+@media (min-width: 701px) {
+  body.fc-site.fc-atonement-page #promise > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-seam: 420px; }
+}
+@media (max-width: 700px) {
+  body.fc-site.fc-atonement-page #promise > :is(.atonement-chapter-heading, .atonement-story-intro) { --atn-seam: 262px; }
+}
+body.fc-site.fc-atonement-page :is(#resurrection, #living-voice, #grace, #sacrifice, #book-of-mormon) > .atonement-chapter-heading { --atn-top: rgba(13, 34, 44, .60); }
+
+/* 2. Text beside a study card lines up with the rest of the reading column. */
+@media (min-width: 701px) {
+  body.fc-site.fc-atonement-page .atonement-movement-band .atonement-chapter > .atonement-reading:has(> article) > p {
+    max-inline-size: 623px;
+    margin-inline: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  body.fc-site.fc-atonement-page .atonement-movement-band .atonement-chapter > :is(.atonement-chapter-heading, .atonement-story-intro) {
+    background: Canvas; color: CanvasText;
+  }
+}
