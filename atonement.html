@@ -94,20 +94,25 @@
 }
 </style>
 <style id="fc-scoped-gold-trim">
-/* Match the approved Answers gold rim; retain the original pill fill and geometry. */
+/* Match the approved Answers topic tile navy fill, antique-gold rim and corner radius. Preserve dimensions and navigation. */
+@layer fc-page-topic-tiles {
 @media (forced-colors: none) {
   body.fc-site.fc-atonement-page #atonement-chapters .atonement-path__links > a.fc-button {
+    background: #1b3846 !important;
+    border-radius: 8px !important;
     --fcp-keyline: linear-gradient(#dcb868, #dcb868) !important;
     --fcp-shadow: inset 0 0 0 .5px #dcb868 !important;
-    border-color: #dcb868;
-    box-shadow: inset 0 0 0 .5px #dcb868;
+    border-color: #dcb868 !important;
+    box-shadow: inset 0 0 0 .5px #dcb868 !important;
   }
   body.fc-site.fc-atonement-page #atonement-chapters .atonement-path__links > a.fc-button:is(:hover, :focus-visible) {
+    background: #285066 !important;
     --fcp-keyline: linear-gradient(#f3d58c, #f3d58c) !important;
     --fcp-shadow: inset 0 0 0 .5px #f3d58c !important;
-    border-color: #f3d58c;
-    box-shadow: inset 0 0 0 .5px #f3d58c;
+    border-color: #f3d58c !important;
+    box-shadow: inset 0 0 0 .5px #f3d58c !important;
   }
+}
 }
 </style>
 </head><body class="fc-main-opening fc-site fc-atonement-page"><nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
