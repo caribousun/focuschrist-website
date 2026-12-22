@@ -1,0 +1,29 @@
+/* Joseph Millett story and Lives of Faith and Service: page-only additions. */
+.fc-life-story .fc-millett-sources { margin: 0 0 1.3em; padding-left: 1.4em; line-height: 1.85; }
+.fc-life-story .fc-millett-sources li { padding-block: 4px; }
+.fc-life-story .fc-millett-sources a { overflow-wrap: anywhere; }
+.fc-life-story #millett-lord-knew-him p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+
+/* Lives of Faith and Service index: existing life-card styles, two by two on desktop, one column on phones. */
+.fc-lives-index .fc-history-life-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.fc-lives-index .fc-lives-browse { margin-top: 28px; }
+@media (max-width: 700px) {
+  .fc-lives-index .fc-history-life-grid { grid-template-columns: 1fr; }
+}
+
+/* Paintings that follow a paragraph inside a section, or are followed by a paragraph: match the gap
+   John Tanner has between the end of a section's text and the next section's painting
+   (both sections' padding: 24px + 24px = 48px on desktop, 16px + 16px = 32px on phones). */
+.fc-life-story .fc-life-reading > p + .fc-life-picture { margin-top: 48px; }
+.fc-life-story .fc-life-reading > .fc-life-picture:has(+ p) { margin-bottom: 48px; }
+@media (max-width: 700px) {
+  .fc-life-story .fc-life-reading > p + .fc-life-picture { margin-top: 32px; }
+  .fc-life-story .fc-life-reading > .fc-life-picture:has(+ p) { margin-bottom: 32px; }
+}
+
+/* Church History, Lives of faith and service: four cards as a centered two by two grid at 960px and wider,
+   each card keeping the width of one of the three live columns; clear gap above the browse button. */
+@media (min-width: 960px) {
+  #faithful-lives .fc-history-life-grid { grid-template-columns: repeat(2, calc((100% - 48px) / 3)); justify-content: center; }
+}
+#faithful-lives .fc-history-life-grid + .fc-actions { margin-top: 28px; }

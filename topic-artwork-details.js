@@ -198,6 +198,15 @@
 
                         && document.body.classList.contains('fc-life-story');
 
+                    // Joseph Millett story: its Church biography (Canada site) and published journal excerpts.
+                    const millettSource = location.pathname === '/history/joseph-millett.html'
+
+                        && document.body.classList.contains('fc-life-story')
+
+                        && ((url.hostname === 'ca.churchofjesuschrist.org' && url.pathname === '/joseph-millett-man-of-faith')
+
+                            || (url.hostname === 'eugeneengland.org' && url.pathname === '/wp-content/uploads/sbi/articles/1975_a_001.pdf'));
+
                     const researchedHistoryHost = historyOwner && ['saintsbysea.byu.edu', 'rsc.byu.edu', 'www.churchhistorianspress.org', 'www.fairlatterdaysaints.org'].includes(url.hostname);
 
                     const tannerJournal = historyOwner && location.pathname === '/history/john-tanner.html' && url.href === 'https://catalog.churchofjesuschrist.org/assets/994fb2fe-d8b1-4156-a452-3a8fecacf538/1/42';
@@ -235,7 +244,7 @@
                     const sacredStorySource = location.pathname === '/art-study/sacred-stories.html'
                         && link.hasAttribute('data-sacred-stories-source')
                         && new Set(['rsc.byu.edu', 'heritage.uen.org', 'www.churchhistorianspress.org', 'ca.churchofjesuschrist.org', 'www.nps.gov', 'home.nps.gov', 'www.familysearch.org']).has(url.hostname);
-                    return url.protocol === 'https:' && (standardHost || sacredStorySource || (location.pathname === '/history/emma-hale-smith.html' && ['https://www.churchhistorianspress.org/the-first-fifty-years-of-relief-society/part-1/1-2/1-2-1','https://cofchrist.org/nauvoo-illinois-usa/'].includes(url.origin + url.pathname)) || researchedHistoryHost || tannerJournal || tannerBiography || hyrumBiography || familyArchive || portraitResearchScan || josephMaskCatalogue || josephByuStudy || josephReliefMinutes) && !link.querySelector('img');
+                    return url.protocol === 'https:' && (standardHost || sacredStorySource || (location.pathname === '/history/emma-hale-smith.html' && ['https://www.churchhistorianspress.org/the-first-fifty-years-of-relief-society/part-1/1-2/1-2-1','https://cofchrist.org/nauvoo-illinois-usa/'].includes(url.origin + url.pathname)) || researchedHistoryHost || millettSource || tannerJournal || tannerBiography || hyrumBiography || familyArchive || portraitResearchScan || josephMaskCatalogue || josephByuStudy || josephReliefMinutes) && !link.querySelector('img');
 
                 } catch (error) { return false; }
 
@@ -282,6 +291,13 @@
 
             }
 
+            // A picture placed partway through a section can name the passage it illustrates.
+            const namedPassage = location.pathname === '/history/joseph-millett.html' && figure.dataset.continuePassage
+                && document.getElementById(figure.dataset.continuePassage);
+            if (namedPassage) {
+                namedPassage.setAttribute('data-topic-reading-target', '');
+                return namedPassage;
+            }
             const section = figure.closest('.fc-marriage-era, section');
 
             let target = section && Array.from(section.querySelectorAll('h2,h3')).find(function (heading) {
