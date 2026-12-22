@@ -348,6 +348,153 @@ body.fc-site #every-thought figure.fc-study-visual[data-exclusive-artwork="look-
   }
 }
 </style>
+<style id="fc-look-unto-me-visual-corrections-1222">
+/* Look Unto Me visual corrections, FC-VISUAL-CORRECTIONS-1222 (2026-12-22).
+   Page-local only. No wording, links, artwork, hero geometry, navigation or
+   scripture reader behavior changes. Every background below is a distinct
+   atmospheric painting that supports its section; no figure background
+   repeats that figure's own foreground artwork. */
+
+/* 1. Opening scripture line, supporting line and pills: one designed panel
+   on a dawn hills painting instead of floating on the flat page ground. */
+body.fc-site #main-content .fc-opening-continuation {
+  border: 1px solid rgba(240,195,106,.45);
+  border-radius: 16px;
+  padding: clamp(1.5rem,3vw,2.3rem) clamp(1.25rem,3vw,2.5rem);
+  background:
+    linear-gradient(160deg, rgba(17,40,46,.80), rgba(12,29,36,.88) 58%, rgba(15,33,43,.90)),
+    url("../assets/page-art/look-unto-me/bg-opening-dawn.webp") center 38% / cover no-repeat,
+    #172f3b;
+  box-shadow: inset 0 1px 0 rgba(255,242,220,.08), 0 14px 32px rgba(5,17,23,.28);
+  text-align: center;
+}
+body.fc-site #main-content .fc-opening-continuation .fc-page-intro-copy {
+  margin-inline: auto;
+  max-width: 46rem;
+}
+body.fc-site #main-content .fc-opening-continuation .fc-page-intro-copy:first-child {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.18rem, 2vw, 1.38rem);
+  line-height: 1.55;
+  color: #fff2dc;
+}
+body.fc-site #main-content .fc-opening-continuation .fc-actions {
+  margin-top: 1.15rem;
+}
+
+/* 2. Figure backgrounds: a distinct atmospheric painting behind each card,
+   never the figure's own foreground scene. Only the custom property (and the
+   one direct figcaption background for the Peter panel) is redirected; all
+   framing, scrims and source pill treatment stay as approved. */
+body.fc-site #main-content figure.fc-study-visual[data-exclusive-artwork="look-harmony-setting"] {
+  --fc-explore-art: url("../assets/page-art/look-unto-me/bg-harmony-mist.webp");
+}
+body.fc-site #main-content figure.fc-study-visual[data-exclusive-artwork="look-christ-invitation"] {
+  --fc-explore-art: url("../assets/page-art/look-unto-me/bg-invitation-olive.webp");
+}
+body.fc-site #main-content figure.fc-study-visual[data-exclusive-artwork="look-honest-question"] {
+  --fc-explore-art: url("../assets/page-art/look-unto-me/bg-question-sea.webp");
+}
+body.fc-site #main-content figure.fc-study-visual[data-exclusive-artwork="first-look-unto-me-01"] {
+  --fc-explore-art: url("../assets/page-art/look-unto-me/bg-courtyard-sun.webp");
+}
+body.fc-site #main-content figure.fc-study-visual[data-exclusive-artwork="look-talk-learning"] {
+  --fc-explore-art: url("../assets/page-art/look-unto-me/bg-talk-kitchen.webp");
+}
+body.fc-site #main-content figure.fc-study-visual[data-exclusive-artwork="first-look-unto-me-02"] {
+  --fc-explore-art: url("../assets/page-art/look-unto-me/bg-lamp-alley.webp");
+}
+body.fc-site #main-content figure.fc-study-visual[data-exclusive-artwork="look-do-good-action"] {
+  --fc-explore-art: url("../assets/page-art/look-unto-me/bg-garden-morning.webp");
+}
+body.fc-site #main-content figure.fc-study-visual[data-exclusive-artwork="first-look-unto-me-03"] {
+  --fc-explore-art: url("../assets/page-art/look-unto-me/bg-park-path.webp");
+}
+body.fc-site #every-thought figure.fc-study-visual[data-exclusive-artwork="look-peter-rescue"] > figcaption {
+  background: linear-gradient(150deg, rgba(27,65,62,.88), rgba(18,49,56,.93) 52%, rgba(25,47,65,.95)),
+    url("../assets/page-art/look-unto-me/bg-peter-storm.webp") center 45% / cover no-repeat, #172f3b !important;
+}
+
+/* 2b. Card titles inside this page's study cards carried a generic heading
+   margin that left dead space above every title; titles now sit at the
+   card's own padding, as on the template pages. */
+body.fc-site #rejoice .fc-card .fc-card-title,
+body.fc-site #guided-study .fc-card .fc-card-title {
+  margin-top: 0;
+}
+
+/* 3. Rejoice in Christ cards: each scripture card carries its own painted
+   atmosphere under the established scrim, replacing the plain green
+   gradient. Gold rim and cream text stay. */
+body.fc-site #rejoice .fc-grid > .fc-card:nth-child(1) {
+  background: linear-gradient(155deg, rgba(24,54,45,.89), rgba(15,38,45,.94)),
+    url("../assets/page-art/look-unto-me/bg-rejoice-sunrise.webp") center / cover no-repeat, #1d3b38;
+}
+body.fc-site #rejoice .fc-grid > .fc-card:nth-child(2) {
+  background: linear-gradient(155deg, rgba(24,54,45,.89), rgba(15,38,45,.94)),
+    url("../assets/page-art/look-unto-me/bg-rejoice-road.webp") center / cover no-repeat, #1d3b38;
+}
+body.fc-site #rejoice .fc-grid > .fc-card:nth-child(3) {
+  background: linear-gradient(155deg, rgba(24,54,45,.89), rgba(15,38,45,.94)),
+    url("../assets/page-art/look-unto-me/bg-rejoice-olive.webp") center / cover no-repeat, #1d3b38;
+}
+body.fc-site #rejoice .fc-grid > .fc-card:nth-child(4) {
+  background: linear-gradient(155deg, rgba(24,54,45,.89), rgba(15,38,45,.94)),
+    url("../assets/page-art/look-unto-me/bg-rejoice-ridges.webp") center / cover no-repeat, #1d3b38;
+}
+
+/* 4. Guided study step cards: the same plain green gradient family as the
+   Rejoice cards; each step now carries the atmosphere of its verb. */
+body.fc-site #guided-study .fc-grid > .fc-card:nth-child(1) {
+  background: linear-gradient(155deg, rgba(24,54,45,.90), rgba(15,38,45,.95)),
+    url("../assets/page-art/look-unto-me/bg-guided-look.webp") center / cover no-repeat, #1d3b38;
+}
+body.fc-site #guided-study .fc-grid > .fc-card:nth-child(2) {
+  background: linear-gradient(155deg, rgba(24,54,45,.90), rgba(15,38,45,.95)),
+    url("../assets/page-art/look-unto-me/bg-guided-remember.webp") center / cover no-repeat, #1d3b38;
+}
+body.fc-site #guided-study .fc-grid > .fc-card:nth-child(3) {
+  background: linear-gradient(155deg, rgba(24,54,45,.90), rgba(15,38,45,.95)),
+    url("../assets/page-art/look-unto-me/bg-guided-talk.webp") center / cover no-repeat, #1d3b38;
+}
+body.fc-site #guided-study .fc-grid > .fc-card:nth-child(4) {
+  background: linear-gradient(155deg, rgba(24,54,45,.90), rgba(15,38,45,.95)),
+    url("../assets/page-art/look-unto-me/bg-guided-rejoice.webp") center / cover no-repeat, #1d3b38;
+}
+body.fc-site #guided-study .fc-grid > .fc-card:nth-child(5) {
+  background: linear-gradient(155deg, rgba(24,54,45,.90), rgba(15,38,45,.95)),
+    url("../assets/page-art/look-unto-me/bg-guided-act.webp") center / cover no-repeat, #1d3b38;
+}
+
+/* 5. Wilcox video card: the shared OWNER panel fill is declared !important
+   on the article itself, so an article-level background can never paint.
+   The warm conference hall painting is therefore applied directly to this
+   card's .fc-resource-card__body under a card-only selector. The source
+   line stays with its text at the natural 16px margin (an earlier
+   margin-top:auto pushed it to the foot of the stretched card and left a
+   blank void between the passage link and the source line), and the
+   thumbnail always fills its frame edge to edge. */
+body.fc-site #every-thought article.fc-resource-card[data-resource-key="look-wilcox-noble-birthright"] {
+  display: flex;
+  flex-direction: column;
+}
+body.fc-site #every-thought article.fc-resource-card[data-resource-key="look-wilcox-noble-birthright"] > .fc-resource-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, rgba(19,33,39,.90), rgba(12,25,31,.94)),
+    url("../assets/page-art/look-unto-me/bg-wilcox-hall.webp") center / cover no-repeat, #14232b;
+}
+body.fc-site #every-thought article.fc-resource-card[data-resource-key="look-wilcox-noble-birthright"] .fc-resource-card__source {
+  margin-top: 16px;
+}
+body.fc-site #every-thought article.fc-resource-card[data-resource-key="look-wilcox-noble-birthright"] > .fc-resource-card__image {
+  background: #241a12;
+}
+body.fc-site #every-thought article.fc-resource-card[data-resource-key="look-wilcox-noble-birthright"] > .fc-resource-card__image img {
+  object-fit: cover;
+}
+</style>
 </head>
 <body class="fc-site fc-signature-study fc-topic-page">
 <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation"><a href="../index.html" class="nav-logo">focusChrist</a><div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html" class="active" aria-current="page">Answers Library</a><a href="../art.html">Art</a><a href="../missionary.html" data-focuschrist-primary-missionary="true">Mission</a></span><a class="fc-nav-atonement" href="../atonement.html" aria-label="Christ’s Atonement">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a href="../church-history.html" data-focuschrist-primary-history="true">History</a><a href="../pioneers.html">Pioneers</a><a href="../watch.html" data-focuschrist-primary-watch="true">Watch</a><a href="../timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="../about.html">About</a></span></div><div class="hamburger-wrap"><a class="fc-search-trigger" data-site-search-trigger href="../search.html" aria-label="Search focusChrist"><span class="fc-search-icon" aria-hidden="true"></span><span class="fc-search-trigger-label">Search</span></a><span class="hamburger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="hamburgerMenu"></span><div class="hamburger-menu" id="hamburgerMenu"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html" class="active">Answers Library</a><a href="../art.html">Art</a><a href="../pioneers.html">Pioneers</a><a href="../timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="../about.html">About</a><hr><a href="https://www.churchofjesuschrist.org/?lang=eng" target="_blank" rel="noopener noreferrer">Church Website</a><a href="https://www.churchofjesuschrist.org/study?lang=eng&amp;platform=web" target="_blank" rel="noopener noreferrer">Gospel Library</a><a href="https://www.churchofjesuschrist.org/learn/come-follow-me?lang=eng" target="_blank" rel="noopener noreferrer">Come Follow Me</a><a href="https://www.churchofjesuschrist.org/temples?lang=eng" target="_blank" rel="noopener noreferrer">Temples</a><a href="https://www.churchofjesuschrist.org/welcome/our-history?lang=eng" target="_blank" rel="noopener noreferrer">Church History</a><a href="https://scriptures.byu.edu/" target="_blank" rel="noopener noreferrer">Citation Index</a><a href="https://www.churchofjesuschrist.org/tools?lang=eng&amp;activeTab=all" target="_blank" rel="noopener noreferrer">All Resources</a><hr><div class="menu-label">Study this page</div><a class="fc-inline-scripture" href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/6?lang=eng" target="_blank" rel="noopener noreferrer">Doctrine and Covenants 6</a><a href="https://newsroom.churchofjesuschrist.org/article/rejoice-in-christ-salt-lake-temple-celebration" target="_blank" rel="noopener noreferrer">2027 Youth Theme</a><hr><div class="menu-label">YouTube</div><a href="https://www.youtube.com/@theRisen636" target="_blank" rel="noopener noreferrer">@theRisen636</a></div></div></nav>
