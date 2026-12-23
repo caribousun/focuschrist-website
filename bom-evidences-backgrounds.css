@@ -2,6 +2,37 @@
    Replaces the Dec 22 background pass in full (FC-VISUAL-CORRECTIONS-1222,
    ELIZA-0303). Loaded only by book-of-mormon-evidences.html.
 
+   R3 (FC-VISUAL-CORRECTIONS-1222-R3, Dec 22, 2026): picture-card captions
+   no longer sit on the flat section-3 gradient. Each of the 27 standard
+   figures carries its own distinct caption painting (bom-bg-cap-*.webp,
+   scenery and still life only, never a crop of the figure's own artwork
+   and never repeated on the page) under a directional teal scrim modeled
+   on the approved Be Still / Spiritual Whirlwinds treatments: strongest
+   behind the words, lighter away from them, with a phone variant that
+   keeps the words above the picture. Reading-panel scrims now run
+   through per-panel variables; the three panels whose paintings were
+   genuinely too dark under the R2 scrim (translation-1,
+   literary-patterns-1, voices-1, all heading bands) are lightened, the
+   other 45 verified perceptible as built. The 12 visual-guide figures
+   are designed diagram cards whose captions ride on their host panel
+   paintings; they keep no flat surface of their own and are unchanged.
+
+   Caption-surface fix (same R3 assignment, after Albert's rendered
+   inspection of the first R3 build): the section 3b treatment painted
+   the figure as a whole, but the caption words sit in the figcaption
+   column, which is its own surface with no background, and the desktop
+   scrim was graded across the full figure width, so its heaviest zone
+   (.87 to .92) fell exactly on the caption column while the painting
+   was cover-cropped to the whole card. The captions therefore still
+   rendered nearly flat. Section 3c below moves the treatment onto the
+   caption surface itself: keyed figures return to the clean section 3
+   blend, and each figcaption becomes a bounded panel carrying its own
+   painting (sized and positioned for the caption box, focal area
+   visible) under a local scrim graded for the caption alone, strongest
+   behind the words and lighter toward the edges, with a text shadow.
+   Per-painting focal positions and scrim strengths for the brightest
+   paintings are set through --bom-cap-pos and --bom-cap-sa/sb/sc.
+
    Design: the post-hero opening is ONE bounded panel on one continuous
    painting. Every reading hub is broken into shorter reading panels
    (.bom-panel), each with its own full, bounded painting under a dark
@@ -88,11 +119,18 @@ html body.fc-site.fc-bom-evidences .bom-panel {
     padding: clamp(24px, 3.4vw, 40px);
     margin: 0 0 26px;
     background:
-        linear-gradient(180deg, rgba(13, 32, 43, .79) 0%, rgba(13, 32, 43, .85) 58%, rgba(13, 32, 43, .89) 100%),
+        linear-gradient(180deg, rgba(13, 32, 43, var(--bom-sa, .79)) 0%, rgba(13, 32, 43, var(--bom-sb, .85)) 58%, rgba(13, 32, 43, var(--bom-sc, .89)) 100%),
         var(--bom-panel-art) center / cover no-repeat,
         #122a36;
     box-shadow: inset 0 0 0 1px rgba(240, 195, 106, .10), 0 14px 30px rgba(4, 17, 24, .28);
 }
+/* R3: heading bands whose paintings were genuinely too dark under the
+   R2 scrim. These panels carry only a large gold section heading, so a
+   lighter scrim keeps contrast far above requirement while the painting
+   becomes recognizable. All other panels verified perceptible as built. */
+html body.fc-site.fc-bom-evidences .bom-panel[data-panel="translation-1"] { --bom-sa: .64; --bom-sb: .72; --bom-sc: .82; }
+html body.fc-site.fc-bom-evidences .bom-panel[data-panel="literary-patterns-1"] { --bom-sa: .66; --bom-sb: .74; --bom-sc: .84; }
+html body.fc-site.fc-bom-evidences .bom-panel[data-panel="voices-1"] { --bom-sa: .68; --bom-sb: .76; --bom-sc: .85; }
 html body.fc-site.fc-bom-evidences .bom-panel:last-child { margin-bottom: 0; }
 html body.fc-site.fc-bom-evidences .bom-panel > h2.fc-section-heading { margin-top: 0; }
 html body.fc-site.fc-bom-evidences .bom-panel > h3 { margin-top: .2rem; }
@@ -139,6 +177,110 @@ html body.fc-site.fc-bom-evidences figure.fc-study-visual:not(.bom-visual-guide)
         order: 0;
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* 3b. R3: every standard picture card carries its own caption         */
+/*     painting. The flat gradient above remains only as the fallback  */
+/*     for a card without a key. Scrim follows the approved template:  */
+/*     strongest behind the words (right on desktop, top on phone),    */
+/*     lighter away from them, so the painting stays recognizable.     */
+/* ------------------------------------------------------------------ */
+html body.fc-site.fc-bom-evidences figure.fc-study-visual:not(.bom-visual-guide):not(.jj-art):not(.fc-priesthood-scene):not(.fc-study-visual--panel):not(.fc-stand-series-art)[data-exclusive-artwork] {
+    background:
+        linear-gradient(100deg, rgba(11, 41, 37, .58) 0%, rgba(15, 44, 52, .72) 42%, rgba(12, 33, 47, .87) 74%, rgba(10, 29, 41, .92) 100%),
+        var(--bom-cap-art) center / cover no-repeat,
+        #122a36 !important;
+}
+@media (max-width: 700px) {
+    html body.fc-site.fc-bom-evidences figure.fc-study-visual:not(.bom-visual-guide):not(.jj-art):not(.fc-priesthood-scene):not(.fc-study-visual--panel):not(.fc-stand-series-art)[data-exclusive-artwork] {
+        background:
+            linear-gradient(180deg, rgba(11, 38, 36, .90) 0%, rgba(14, 45, 48, .85) 52%, rgba(12, 37, 52, .78) 100%),
+            var(--bom-cap-art) center 30% / cover no-repeat,
+            #122a36 !important;
+    }
+}
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-christwelcome"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-christwelcome.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-translation"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-translation.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-josephemma"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-josephemma.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-josephmartin"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-josephmartin.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-joseph-emma-walk"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-joseph-emma-walk.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-manuscripts"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-manuscripts.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-printing"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-printing.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-josephbible"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-josephbible.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-language-comparison"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-language-comparison.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-modernstudy"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-modernstudy.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-whitmer-fields"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-whitmer-fields.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-whitmer-traveler"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-whitmer-traveler.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-mary-whitmer-witness"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-mary-whitmer-witness.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-witnesses"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-witnesses.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-alma36prayer"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-alma36prayer.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-alma-helaman"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-alma-helaman.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-statistical-study"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-statistical-study.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-records-voices"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-records-voices.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-mormon-moroni"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-mormon-moroni.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-preservation"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-preservation.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-desertjourney"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-desertjourney.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-bountiful"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-bountiful.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-ancientmetalrecords"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-ancientmetalrecords.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-archaeology-context"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-archaeology-context.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-josephprayer"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-josephprayer.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-christchildren"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-christchildren.webp"); }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-christ-compassion"] { --bom-cap-art: url("/assets/page-art/bom-evidences/bg/bom-bg-cap-christ-compassion.webp"); }
+
+/* ------------------------------------------------------------------ */
+/* 3c. Caption-surface fix: the painting lives on the figcaption       */
+/*     itself, sized and positioned for the caption box, under a       */
+/*     local scrim graded for the caption alone. Keyed figures go      */
+/*     back to the clean section 3 blend so the painting does not      */
+/*     ghost around the caption panel at a different scale.            */
+/* ------------------------------------------------------------------ */
+html body.fc-site.fc-bom-evidences figure.fc-study-visual:not(.bom-visual-guide):not(.jj-art):not(.fc-priesthood-scene):not(.fc-study-visual--panel):not(.fc-stand-series-art)[data-exclusive-artwork] {
+    background: linear-gradient(165deg, #1e454c 0%, #15333f 55%, #102a3a 100%) !important;
+}
+html body.fc-site.fc-bom-evidences figure.fc-study-visual:not(.bom-visual-guide):not(.jj-art):not(.fc-priesthood-scene):not(.fc-study-visual--panel):not(.fc-stand-series-art)[data-exclusive-artwork] > figcaption {
+    background:
+        linear-gradient(102deg, rgba(11, 41, 37, var(--bom-cap-sa, .86)) 0%, rgba(15, 44, 52, var(--bom-cap-sb, .81)) 55%, rgba(12, 33, 47, var(--bom-cap-sc, .76)) 100%),
+        var(--bom-cap-art) var(--bom-cap-pos, 50% 50%) / cover no-repeat,
+        #122a36;
+    border: 1px solid rgba(240, 195, 106, .38);
+    border-radius: 12px;
+    padding: 18px 20px 20px;
+    text-shadow: 0 1px 3px rgba(8, 27, 37, .85);
+}
+@media (max-width: 700px) {
+    html body.fc-site.fc-bom-evidences figure.fc-study-visual:not(.bom-visual-guide):not(.jj-art):not(.fc-priesthood-scene):not(.fc-study-visual--panel):not(.fc-stand-series-art)[data-exclusive-artwork] > figcaption {
+        background:
+            linear-gradient(180deg, rgba(11, 38, 36, var(--bom-cap-sa, .90)) 0%, rgba(14, 45, 48, var(--bom-cap-sb, .85)) 55%, rgba(12, 37, 52, var(--bom-cap-sc, .80)) 100%),
+            var(--bom-cap-art) var(--bom-cap-pos, 50% 50%) / cover no-repeat,
+            #122a36;
+        padding: 15px 16px 17px;
+    }
+}
+/* Focal positions: keep each painting's subject inside the caption
+   box (the phone and tall-caption crop shows about three fifths of
+   the width). Unlisted paintings are centered compositions. */
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-alma36prayer"] { --bom-cap-pos: 62% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-ancientmetalrecords"] { --bom-cap-pos: 68% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-bountiful"] { --bom-cap-pos: 55% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-christwelcome"] { --bom-cap-pos: 58% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-desertjourney"] { --bom-cap-pos: 62% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-josephmartin"] { --bom-cap-pos: 32% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-language-comparison"] { --bom-cap-pos: 58% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-mormon-moroni"] { --bom-cap-pos: 38% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-records-voices"] { --bom-cap-pos: 40% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-translation"] { --bom-cap-pos: 62% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-whitmer-traveler"] { --bom-cap-pos: 62% 50%; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-witnesses"] { --bom-cap-pos: 58% 50%; }
+/* Per-painting scrim strengths: stronger for the brightest paintings
+   so the words keep their contrast while the scene still reads, and
+   lighter for bom-translation, a deep teal interior whose window and
+   table vanished under the standard scrim (its measured contrast had
+   ample headroom). */
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-christchildren"] { --bom-cap-sa: .92; --bom-cap-sb: .89; --bom-cap-sc: .86; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-mary-whitmer-witness"] { --bom-cap-sa: .92; --bom-cap-sb: .89; --bom-cap-sc: .86; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-translation"] { --bom-cap-sa: .80; --bom-cap-sb: .74; --bom-cap-sc: .68; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-whitmer-fields"] { --bom-cap-sa: .89; --bom-cap-sb: .86; --bom-cap-sc: .82; }
+html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork="bom-bountiful"] { --bom-cap-sa: .88; --bom-cap-sb: .85; --bom-cap-sc: .81; }
 
 /* ------------------------------------------------------------------ */
 /* 4. Short rows and link cards: clean color blend, no picture slices  */

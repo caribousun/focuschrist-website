@@ -495,6 +495,252 @@ body.fc-site #every-thought article.fc-resource-card[data-resource-key="look-wil
   object-fit: cover;
 }
 </style>
+<style id="fc-look-unto-me-visual-corrections-r3">
+/* Look Unto Me visual corrections R3, FC-VISUAL-CORRECTIONS-1222-R3 (2026-12-22).
+   Page-local only. Completes the study-grid omission found after R2: the
+   eleven .fc-study-grid articles carried no painting (grid 1 and
+   continue-study had no panel at all; the marked second grid in
+   #every-thought and the cross-reference cards were flat #182f3b).
+   Every long text card now carries its own distinct atmospheric oil
+   painting under a directional teal scrim in the Be Still / Spiritual
+   Whirlwinds pattern: strongest behind the heading, easing toward the
+   focal side so the scene stays recognizable, with a stronger vertical
+   scrim on phones. Scrim strengths were set from each painting's measured
+   luminance so body text keeps 4.5:1 or better. The R2 Rejoice and
+   Guided Study scrims (.89-.95 flat) are reworked to the same directional
+   pattern. No wording, links, foreground artwork, hero, menus, reader or
+   viewer changes; no shared file edits. */
+
+/* 1. Panel chrome for the study-grid articles that had none (first grid in
+   #every-thought and all of #continue-study): the same border, radius and
+   padding the page's reflow block already gives the second grid and the
+   cross-reference cards, so all eleven articles read as one panel system. */
+html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:first-of-type > article,
+html body.fc-site #main-content > #continue-study[data-connected-study] > .fc-study-grid > article {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  border: 1px solid rgba(240,195,106,.29);
+  border-radius: .9rem;
+  padding: clamp(.85rem,1.35vw,1.2rem);
+}
+html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:first-of-type > article > :is(h3,p),
+html body.fc-site #main-content > #continue-study[data-connected-study] > .fc-study-grid > article > :is(h3,p) {
+  margin: 0;
+}
+
+/* 2. #every-thought question cards: four distinct paintings.
+   Grid 1: a dawn study room (every thought) and storm light breaking
+   (doubt and fear). Grid 2 (owner-marked): a predawn field and morning
+   star (an answer has not come) and a misty crossroads at dawn
+   (I do not know what God wants). */
+html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:first-of-type > article:nth-child(1) {
+  background: linear-gradient(160deg, rgba(13,34,43,.93), rgba(14,38,46,.87) 48%, rgba(15,40,48,.76) 82%, rgba(16,42,50,.70)),
+    url("../assets/page-art/look-unto-me/bg-q-every-thought.webp") center 45% / cover no-repeat, #172f3b;
+}
+html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:first-of-type > article:nth-child(2) {
+  background: linear-gradient(160deg, rgba(13,34,43,.93), rgba(14,38,46,.87) 48%, rgba(15,40,48,.76) 82%, rgba(16,42,50,.70)),
+    url("../assets/page-art/look-unto-me/bg-q-doubt-fear.webp") center 40% / cover no-repeat, #172f3b;
+}
+html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:last-of-type > article:nth-child(1) {
+  background: linear-gradient(160deg, rgba(13,34,43,.93), rgba(14,38,46,.87) 48%, rgba(15,40,48,.76) 82%, rgba(16,42,50,.70)),
+    url("../assets/page-art/look-unto-me/bg-q-no-answer.webp") center 30% / cover no-repeat, #172f3b;
+}
+html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:last-of-type > article:nth-child(2) {
+  background: linear-gradient(160deg, rgba(13,34,43,.93), rgba(14,38,46,.88) 48%, rgba(15,40,48,.78) 82%, rgba(16,42,50,.72)),
+    url("../assets/page-art/look-unto-me/bg-q-guidance.webp") right 25% / cover no-repeat, #172f3b;
+}
+
+/* 3. Cross-reference cards: four short cards, four distinct paintings,
+   scrims weighted per painting (the night sea is near-black and takes the
+   lightest tail; the desert is the brightest and keeps the strongest). */
+html body.fc-site #main-content > #cross-references[data-connected-study] > .fc-study-grid > article:nth-child(1) {
+  background: linear-gradient(155deg, rgba(13,34,43,.88), rgba(14,38,46,.80) 52%, rgba(16,42,50,.62)),
+    url("../assets/page-art/look-unto-me/bg-x-sea-night.webp") center 55% / cover no-repeat, #172f3b;
+}
+html body.fc-site #main-content > #cross-references[data-connected-study] > .fc-study-grid > article:nth-child(2) {
+  background: linear-gradient(155deg, rgba(13,34,43,.93), rgba(14,38,46,.89) 52%, rgba(16,42,50,.80)),
+    url("../assets/page-art/look-unto-me/bg-x-desert.webp") center 60% / cover no-repeat, #172f3b;
+}
+html body.fc-site #main-content > #cross-references[data-connected-study] > .fc-study-grid > article:nth-child(3) {
+  background: linear-gradient(155deg, rgba(13,34,43,.92), rgba(14,38,46,.87) 52%, rgba(16,42,50,.76)),
+    url("../assets/page-art/look-unto-me/bg-x-camp-dawn.webp") center 45% / cover no-repeat, #172f3b;
+}
+html body.fc-site #main-content > #cross-references[data-connected-study] > .fc-study-grid > article:nth-child(4) {
+  background: linear-gradient(155deg, rgba(13,34,43,.93), rgba(14,38,46,.89) 52%, rgba(16,42,50,.80)),
+    url("../assets/page-art/look-unto-me/bg-x-cloud-path.webp") center 78% / cover no-repeat, #172f3b;
+}
+
+/* 4. Continue-study cards: a lamp and open book for guidance that is not
+   immediate, a rainbow over a valley for fear during a trial, and a still
+   dawn lake as the wide banner behind the Be Still promotion. */
+html body.fc-site #main-content > #continue-study[data-connected-study] > .fc-study-grid > article:nth-child(1) {
+  background: linear-gradient(155deg, rgba(13,34,43,.86), rgba(14,38,46,.78) 52%, rgba(16,42,50,.64)),
+    url("../assets/page-art/look-unto-me/bg-c-lamp-book.webp") center 42% / cover no-repeat, #172f3b;
+}
+html body.fc-site #main-content > #continue-study[data-connected-study] > .fc-study-grid > article:nth-child(2) {
+  background: linear-gradient(155deg, rgba(13,34,43,.94), rgba(14,38,46,.90) 52%, rgba(16,42,50,.82)),
+    url("../assets/page-art/look-unto-me/bg-c-rainbow.webp") center 28% / cover no-repeat, #172f3b;
+}
+html body.fc-site #main-content > #continue-study[data-connected-study] > .fc-study-grid > article.fc-study-promotion {
+  background: radial-gradient(ellipse 48% 60% at 50% 52%, rgba(13,34,43,.94), rgba(13,34,43,.93) 55%, rgba(13,34,43,.90) 78%, rgba(13,34,43,.86) 97%, rgba(14,38,46,.55) 115%, rgba(16,42,50,.32)),
+    url("../assets/page-art/look-unto-me/bg-c-still-lake.webp") center 24% / cover no-repeat, #172f3b;
+}
+/* Promo fix (Albert R3 verification): the first R3 pass put a flat
+   .90/.86 scrim over the center 55% crop, which is the painting's dark
+   treeline band, and any promotional ::before gradient stacked on top
+   compounded it, so the card read as flat teal. The scrim is now a
+   radial in the Be Still pattern, held at .86 or stronger across the
+   whole centered text block and easing to .32 at the corners so the
+   sky and peaks read above and beside the words; the crop moves to
+   center 24% (sunlit peaks and gold sky), and the card's ::before
+   carries no background of its own so no second gradient can stack
+   over the art. */
+html body.fc-site #main-content > #continue-study[data-connected-study] > .fc-study-grid > article.fc-study-promotion::before {
+  background: none !important;
+}
+
+/* 5. Rejoice in Christ cards: R2's flat .89/.94 scrim replaced with the
+   directional pattern over the same four R2 paintings; the scene now
+   reads toward the lower right while the title and verse stay on the
+   strongest part of the scrim. */
+html body.fc-site #main-content #rejoice .fc-grid > .fc-card:nth-child(1) {
+  background: linear-gradient(105deg, rgba(19,46,40,.94), rgba(15,38,44,.88) 50%, rgba(13,34,43,.74)),
+    url("../assets/page-art/look-unto-me/bg-rejoice-sunrise.webp") center 40% / cover no-repeat, #1d3b38;
+}
+html body.fc-site #main-content #rejoice .fc-grid > .fc-card:nth-child(2) {
+  background: linear-gradient(105deg, rgba(19,46,40,.94), rgba(15,38,44,.89) 50%, rgba(13,34,43,.76)),
+    url("../assets/page-art/look-unto-me/bg-rejoice-road.webp") center 60% / cover no-repeat, #1d3b38;
+}
+html body.fc-site #main-content #rejoice .fc-grid > .fc-card:nth-child(3) {
+  background: linear-gradient(105deg, rgba(19,46,40,.93), rgba(15,38,44,.86) 50%, rgba(13,34,43,.68)),
+    url("../assets/page-art/look-unto-me/bg-rejoice-olive.webp") center / cover no-repeat, #1d3b38;
+}
+html body.fc-site #main-content #rejoice .fc-grid > .fc-card:nth-child(4) {
+  background: linear-gradient(105deg, rgba(19,46,40,.94), rgba(15,38,44,.89) 50%, rgba(13,34,43,.76)),
+    url("../assets/page-art/look-unto-me/bg-rejoice-ridges.webp") center 62% / cover no-repeat, #1d3b38;
+}
+
+/* 6. Guided Study cards: same directional rework over the same five R2
+   paintings. The Remember meadow is the brightest painting on the page
+   and keeps the strongest tail; the wide Talk card keeps a stronger
+   scrim because its figure shares the card. */
+html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(1) {
+  background: linear-gradient(105deg, rgba(19,46,40,.93), rgba(15,38,44,.87) 50%, rgba(13,34,43,.72)),
+    url("../assets/page-art/look-unto-me/bg-guided-look.webp") center / cover no-repeat, #1d3b38;
+}
+html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(2) {
+  background: linear-gradient(105deg, rgba(19,46,40,.95), rgba(15,38,44,.92) 50%, rgba(13,34,43,.84)),
+    url("../assets/page-art/look-unto-me/bg-guided-remember.webp") center 55% / cover no-repeat, #1d3b38;
+}
+html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(3) {
+  background: linear-gradient(105deg, rgba(19,46,40,.94), rgba(15,38,44,.90) 50%, rgba(13,34,43,.84)),
+    url("../assets/page-art/look-unto-me/bg-guided-talk.webp") center / cover no-repeat, #1d3b38;
+}
+html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(4) {
+  background: linear-gradient(105deg, rgba(19,46,40,.94), rgba(15,38,44,.88) 50%, rgba(13,34,43,.74)),
+    url("../assets/page-art/look-unto-me/bg-guided-rejoice.webp") center / cover no-repeat, #1d3b38;
+}
+html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(5) {
+  background: linear-gradient(105deg, rgba(19,46,40,.94), rgba(15,38,44,.88) 50%, rgba(13,34,43,.74)),
+    url("../assets/page-art/look-unto-me/bg-guided-act.webp") center / cover no-repeat, #1d3b38;
+}
+
+/* 7. Seven Days day chips: single-line entries, treated under the
+   approved small-card blend rule. The flat #182f3b fill becomes the
+   site's card-fill blend (gold-lit deep teal gradient); dimensions,
+   borders and text are untouched. */
+html body.fc-site #main-content > #seven-days[data-connected-study] > ol > li {
+  background: radial-gradient(ellipse at 8% 0%, rgba(212,179,101,.10), transparent 70%),
+    linear-gradient(145deg, #315547, #1d3b38);
+}
+
+/* Phone: single-column cards are taller and text stacks from the top, so
+   the scrim turns vertical, strongest behind the heading, easing down. */
+@media (max-width: 700px) {
+  html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:first-of-type > article:nth-child(1) {
+    background: linear-gradient(180deg, rgba(13,34,43,.95), rgba(14,38,46,.90) 40%, rgba(15,40,48,.80) 72%, rgba(16,42,50,.64)),
+      url("../assets/page-art/look-unto-me/bg-q-every-thought.webp") center 45% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:first-of-type > article:nth-child(2) {
+    background: linear-gradient(180deg, rgba(13,34,43,.95), rgba(14,38,46,.90) 40%, rgba(15,40,48,.80) 72%, rgba(16,42,50,.66)),
+      url("../assets/page-art/look-unto-me/bg-q-doubt-fear.webp") center 40% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:last-of-type > article:nth-child(1) {
+    background: linear-gradient(180deg, rgba(13,34,43,.95), rgba(14,38,46,.90) 40%, rgba(15,40,48,.80) 72%, rgba(16,42,50,.60)),
+      url("../assets/page-art/look-unto-me/bg-q-no-answer.webp") 78% 30% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #every-thought[data-connected-study] > .fc-study-grid:last-of-type > article:nth-child(2) {
+    background: linear-gradient(180deg, rgba(13,34,43,.95), rgba(14,38,46,.90) 40%, rgba(15,40,48,.81) 72%, rgba(16,42,50,.64)),
+      url("../assets/page-art/look-unto-me/bg-q-guidance.webp") right 25% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #cross-references[data-connected-study] > .fc-study-grid > article:nth-child(1) {
+    background: linear-gradient(180deg, rgba(13,34,43,.90), rgba(14,38,46,.82) 55%, rgba(16,42,50,.68)),
+      url("../assets/page-art/look-unto-me/bg-x-sea-night.webp") center 55% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #cross-references[data-connected-study] > .fc-study-grid > article:nth-child(2) {
+    background: linear-gradient(180deg, rgba(13,34,43,.94), rgba(14,38,46,.90) 55%, rgba(16,42,50,.84)),
+      url("../assets/page-art/look-unto-me/bg-x-desert.webp") center 60% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #cross-references[data-connected-study] > .fc-study-grid > article:nth-child(3) {
+    background: linear-gradient(180deg, rgba(13,34,43,.93), rgba(14,38,46,.88) 55%, rgba(16,42,50,.80)),
+      url("../assets/page-art/look-unto-me/bg-x-camp-dawn.webp") center 45% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #cross-references[data-connected-study] > .fc-study-grid > article:nth-child(4) {
+    background: linear-gradient(180deg, rgba(13,34,43,.94), rgba(14,38,46,.90) 55%, rgba(16,42,50,.84)),
+      url("../assets/page-art/look-unto-me/bg-x-cloud-path.webp") center 78% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #continue-study[data-connected-study] > .fc-study-grid > article:nth-child(1) {
+    background: linear-gradient(180deg, rgba(13,34,43,.88), rgba(14,38,46,.80) 55%, rgba(16,42,50,.70)),
+      url("../assets/page-art/look-unto-me/bg-c-lamp-book.webp") center 42% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #continue-study[data-connected-study] > .fc-study-grid > article:nth-child(2) {
+    background: linear-gradient(180deg, rgba(13,34,43,.95), rgba(14,38,46,.91) 55%, rgba(16,42,50,.85)),
+      url("../assets/page-art/look-unto-me/bg-c-rainbow.webp") center 28% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content > #continue-study[data-connected-study] > .fc-study-grid > article.fc-study-promotion {
+    background: radial-gradient(ellipse 84% 92% at 50% 50%, rgba(13,34,43,.94), rgba(13,34,43,.90) 50%, rgba(14,38,46,.68) 78%, rgba(16,42,50,.40)),
+      url("../assets/page-art/look-unto-me/bg-c-still-lake.webp") center 24% / cover no-repeat, #172f3b;
+  }
+  html body.fc-site #main-content #rejoice .fc-grid > .fc-card:nth-child(1) {
+    background: linear-gradient(180deg, rgba(19,46,40,.94), rgba(15,38,44,.88) 55%, rgba(13,34,43,.78)),
+      url("../assets/page-art/look-unto-me/bg-rejoice-sunrise.webp") center 40% / cover no-repeat, #1d3b38;
+  }
+  html body.fc-site #main-content #rejoice .fc-grid > .fc-card:nth-child(2) {
+    background: linear-gradient(180deg, rgba(19,46,40,.95), rgba(15,38,44,.90) 55%, rgba(13,34,43,.80)),
+      url("../assets/page-art/look-unto-me/bg-rejoice-road.webp") center 60% / cover no-repeat, #1d3b38;
+  }
+  html body.fc-site #main-content #rejoice .fc-grid > .fc-card:nth-child(3) {
+    background: linear-gradient(180deg, rgba(19,46,40,.94), rgba(15,38,44,.87) 55%, rgba(13,34,43,.74)),
+      url("../assets/page-art/look-unto-me/bg-rejoice-olive.webp") center / cover no-repeat, #1d3b38;
+  }
+  html body.fc-site #main-content #rejoice .fc-grid > .fc-card:nth-child(4) {
+    background: linear-gradient(180deg, rgba(19,46,40,.95), rgba(15,38,44,.90) 55%, rgba(13,34,43,.80)),
+      url("../assets/page-art/look-unto-me/bg-rejoice-ridges.webp") center 62% / cover no-repeat, #1d3b38;
+  }
+  html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(1) {
+    background: linear-gradient(180deg, rgba(19,46,40,.94), rgba(15,38,44,.88) 55%, rgba(13,34,43,.76)),
+      url("../assets/page-art/look-unto-me/bg-guided-look.webp") center / cover no-repeat, #1d3b38;
+  }
+  html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(2) {
+    background: linear-gradient(180deg, rgba(19,46,40,.96), rgba(15,38,44,.93) 55%, rgba(13,34,43,.86)),
+      url("../assets/page-art/look-unto-me/bg-guided-remember.webp") center 55% / cover no-repeat, #1d3b38;
+  }
+  html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(3) {
+    background: linear-gradient(180deg, rgba(19,46,40,.95), rgba(15,38,44,.91) 55%, rgba(13,34,43,.85)),
+      url("../assets/page-art/look-unto-me/bg-guided-talk.webp") center / cover no-repeat, #1d3b38;
+  }
+  html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(4) {
+    background: linear-gradient(180deg, rgba(19,46,40,.94), rgba(15,38,44,.88) 55%, rgba(13,34,43,.78)),
+      url("../assets/page-art/look-unto-me/bg-guided-rejoice.webp") center / cover no-repeat, #1d3b38;
+  }
+  html body.fc-site #main-content #guided-study .fc-grid > .fc-card:nth-child(5) {
+    background: linear-gradient(180deg, rgba(19,46,40,.94), rgba(15,38,44,.88) 55%, rgba(13,34,43,.78)),
+      url("../assets/page-art/look-unto-me/bg-guided-act.webp") center / cover no-repeat, #1d3b38;
+  }
+}
+</style>
 </head>
 <body class="fc-site fc-signature-study fc-topic-page">
 <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation"><a href="../index.html" class="nav-logo">focusChrist</a><div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html" class="active" aria-current="page">Answers Library</a><a href="../art.html">Art</a><a href="../missionary.html" data-focuschrist-primary-missionary="true">Mission</a></span><a class="fc-nav-atonement" href="../atonement.html" aria-label="Christ’s Atonement">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a href="../church-history.html" data-focuschrist-primary-history="true">History</a><a href="../pioneers.html">Pioneers</a><a href="../watch.html" data-focuschrist-primary-watch="true">Watch</a><a href="../timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="../about.html">About</a></span></div><div class="hamburger-wrap"><a class="fc-search-trigger" data-site-search-trigger href="../search.html" aria-label="Search focusChrist"><span class="fc-search-icon" aria-hidden="true"></span><span class="fc-search-trigger-label">Search</span></a><span class="hamburger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="hamburgerMenu"></span><div class="hamburger-menu" id="hamburgerMenu"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html" class="active">Answers Library</a><a href="../art.html">Art</a><a href="../pioneers.html">Pioneers</a><a href="../timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="../about.html">About</a><hr><a href="https://www.churchofjesuschrist.org/?lang=eng" target="_blank" rel="noopener noreferrer">Church Website</a><a href="https://www.churchofjesuschrist.org/study?lang=eng&amp;platform=web" target="_blank" rel="noopener noreferrer">Gospel Library</a><a href="https://www.churchofjesuschrist.org/learn/come-follow-me?lang=eng" target="_blank" rel="noopener noreferrer">Come Follow Me</a><a href="https://www.churchofjesuschrist.org/temples?lang=eng" target="_blank" rel="noopener noreferrer">Temples</a><a href="https://www.churchofjesuschrist.org/welcome/our-history?lang=eng" target="_blank" rel="noopener noreferrer">Church History</a><a href="https://scriptures.byu.edu/" target="_blank" rel="noopener noreferrer">Citation Index</a><a href="https://www.churchofjesuschrist.org/tools?lang=eng&amp;activeTab=all" target="_blank" rel="noopener noreferrer">All Resources</a><hr><div class="menu-label">Study this page</div><a class="fc-inline-scripture" href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/6?lang=eng" target="_blank" rel="noopener noreferrer">Doctrine and Covenants 6</a><a href="https://newsroom.churchofjesuschrist.org/article/rejoice-in-christ-salt-lake-temple-celebration" target="_blank" rel="noopener noreferrer">2027 Youth Theme</a><hr><div class="menu-label">YouTube</div><a href="https://www.youtube.com/@theRisen636" target="_blank" rel="noopener noreferrer">@theRisen636</a></div></div></nav>
