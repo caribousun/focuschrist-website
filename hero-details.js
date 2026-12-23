@@ -395,6 +395,768 @@
         "studyLabel": "Explore the pioneer study"
     }
 });
+    Object.assign(records, {
+    "before-bethlehem": {
+        "title": "Jesus Christ Before Bethlehem",
+        "paragraphs": [
+            "The story of Jesus Christ reaches beyond Bethlehem. These passages introduce the Son who was with the Father, the Creator through whom life came, and the Lord whose covenant love prepared a people to receive Him."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/ot/gen/1?lang=eng&id=p20-p23#p20",
+        "sourceLabel": "Read Genesis 1:20–23",
+        "study": "jesus-christ/before-bethlehem.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "mortal-ministry": {
+        "title": "The Mortal Ministry of Jesus Christ",
+        "paragraphs": [
+            "Jesus enters rivers, homes, roads and crowded places. Follow particular encounters to see how His divine mission unfolds through obedience, invitation, service and love for real people."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/3?lang=eng&id=p10-p14#p10",
+        "sourceLabel": "Read Luke 3:10–14",
+        "study": "jesus-christ/mortal-ministry.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "miracles-and-compassion": {
+        "title": "The Miracles and Compassion of Jesus Christ",
+        "paragraphs": [
+            "The Gospels describe people whose needs interrupt the road, enter a home or become visible in a crowd. Attend to the particular person in each account and to the Savior’s response."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/8?lang=eng&id=p47-p48#p47",
+        "sourceLabel": "Read Luke 8:47–48",
+        "study": "jesus-christ/miracles-and-compassion.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "barren-fig": {
+        "title": "The Barren Fig Tree",
+        "paragraphs": [
+            "The gardener asks for time to dig and nourish. Jesus places urgent repentance beside a patient opportunity to bear fruit."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/13?lang=eng&id=p6-p7#p6",
+        "sourceLabel": "Read Luke 13:6-7",
+        "study": "jesus-christ/parables/barren-fig.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "birds-lilies": {
+        "title": "Birds and Lilies",
+        "paragraphs": [
+            "Jesus draws attention to creatures and flowers while speaking of daily needs. The invitation is to seek the kingdom with trust in the Father’s care."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/6?lang=eng&id=p26#p26",
+        "sourceLabel": "Read Matthew 6:26",
+        "study": "jesus-christ/parables/birds-lilies.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "blind-guides": {
+        "title": "The Blind Leading the Blind",
+        "paragraphs": [
+            "A guide cannot supply sight that the guide does not possess. Jesus’ brief question asks disciples to consider whom they follow."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/6?lang=eng&id=p39#p39",
+        "sourceLabel": "Read Luke 6:39",
+        "study": "jesus-christ/parables/blind-guides.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "bridegroom": {
+        "title": "The Bridegroom and His Guests",
+        "paragraphs": [
+            "The bridegroom’s presence makes the occasion one of joy. Jesus answers a question about fasting through the significance of His own mission."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/9?lang=eng&id=p15#p15",
+        "sourceLabel": "Read Matthew 9:15",
+        "study": "jesus-christ/parables/bridegroom.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "budding-fig": {
+        "title": "The Budding Fig Tree",
+        "paragraphs": [
+            "New leaves tell an observer something about the season. Jesus invites discernment while leaving the day and hour unknown."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/24?lang=eng&id=p32#p32",
+        "sourceLabel": "Read Matthew 24:32",
+        "study": "jesus-christ/parables/budding-fig.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "children-marketplace": {
+        "title": "Children in the Marketplace",
+        "paragraphs": [
+            "When every invitation is refused, the problem may lie deeper than the invitation. Jesus uses children’s play to uncover inconsistent resistance to John and Himself."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/11?lang=eng&id=p16-p19#p16",
+        "sourceLabel": "Read Matthew 11:16–19",
+        "study": "jesus-christ/parables/children-marketplace.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "closed-door": {
+        "title": "The Closed Door",
+        "paragraphs": [
+            "People outside appeal to having been near the master. Jesus’ picture asks whether familiarity has become a faithful response."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/13?lang=eng&id=p25#p25",
+        "sourceLabel": "Read Luke 13:25",
+        "study": "jesus-christ/parables/closed-door.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "divided-house": {
+        "title": "A Divided Kingdom and House",
+        "paragraphs": [
+            "An accusation fails to explain the deliverance before the hearers. Jesus exposes the contradiction through a kingdom and household divided."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/3?lang=eng&id=p25#p25",
+        "sourceLabel": "Read Mark 3:25",
+        "study": "jesus-christ/parables/divided-house.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "doorkeeper": {
+        "title": "The Doorkeeper",
+        "paragraphs": [
+            "The master leaves work for each servant and watchfulness for the porter. The unknown hour does not erase their present responsibility."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/13?lang=eng&id=p34#p34",
+        "sourceLabel": "Read Mark 13:34",
+        "study": "jesus-christ/parables/doorkeeper.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "faithful-servant": {
+        "title": "The Faithful and Unfaithful Servant",
+        "paragraphs": [
+            "Someone else's daily bread is placed in a servant's care. The master's absence reveals how that trust will be used."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/24?lang=eng&id=p45#p45",
+        "sourceLabel": "Read Matthew 24:45",
+        "study": "jesus-christ/parables/faithful-servant.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "friend-midnight": {
+        "title": "The Friend at Midnight",
+        "paragraphs": [
+            "An unexpected guest leaves a host asking for bread in the night. Jesus places persistence beside the Father’s goodness."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/11?lang=eng&id=p5-p6#p5",
+        "sourceLabel": "Read Luke 11:5–6",
+        "study": "jesus-christ/parables/friend-midnight.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "good-samaritan": {
+        "title": "The Good Samaritan",
+        "paragraphs": [
+            "A question about who counts as a neighbor becomes a story about acting as one. Follow the mercy that begins on the road and continues at the inn."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p33#p33",
+        "sourceLabel": "Read Luke 10:33",
+        "study": "jesus-christ/parables/good-samaritan.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "good-shepherd": {
+        "title": "The Good Shepherd and the Door",
+        "paragraphs": [
+            "The shepherd knows, calls, leads, and gives His life. Jesus identifies Himself through a sustained picture of care and willing sacrifice."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/10?lang=eng&id=p3#p3",
+        "sourceLabel": "Read John 10:3",
+        "study": "jesus-christ/parables/good-shepherd.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "grain-wheat": {
+        "title": "The Grain of Wheat",
+        "paragraphs": [
+            "As His hour approaches, Jesus speaks of a grain that falls into the earth. The image connects His coming death with life and fruitfulness."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/12?lang=eng&id=p24#p24",
+        "sourceLabel": "Read John 12:24",
+        "study": "jesus-christ/parables/grain-wheat.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "great-supper": {
+        "title": "The Great Supper",
+        "paragraphs": [
+            "The supper is ready, but the first invitees excuse themselves. The widening invitation brings overlooked people toward a place at the table."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/14?lang=eng&id=p18#p18",
+        "sourceLabel": "Read Luke 14:18",
+        "study": "jesus-christ/parables/great-supper.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "growing-seed": {
+        "title": "The Seed Growing Secretly",
+        "paragraphs": [
+            "Between sowing and harvest, growth unfolds beyond the farmer’s control. Mark’s brief parable invites patient attention to God’s kingdom."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p26-p29#p26",
+        "sourceLabel": "Read Mark 4:26–29",
+        "study": "jesus-christ/parables/growing-seed.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "hearing": {
+        "title": "Hearing and Living His Word",
+        "paragraphs": [
+            "Jesus’ teaching asks for more than recognition. Follow the movement from listening and understanding to patience, discernment, and action."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p18-p23#p18",
+        "sourceLabel": "Read Matthew 13:18–23",
+        "study": "jesus-christ/parables/hearing.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "hen-chicks": {
+        "title": "The Hen Gathering Her Chicks",
+        "paragraphs": [
+            "A protective gathering becomes the image of Jesus’ lament. The invitation carries love, sorrow, and respect for the hearers’ response."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/23?lang=eng&id=p37#p37",
+        "sourceLabel": "Read Matthew 23:37",
+        "study": "jesus-christ/parables/hen-chicks.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "hidden-treasure": {
+        "title": "The Hidden Treasure",
+        "paragraphs": [
+            "A discovery changes what one man is willing to arrange his life around. Jesus’ one-verse picture joins the kingdom’s worth with joy."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p44#p44",
+        "sourceLabel": "Read Matthew 13:44",
+        "study": "jesus-christ/parables/hidden-treasure.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "householder": {
+        "title": "The Householder’s Treasure",
+        "paragraphs": [
+            "After understanding comes the task of bringing learning forward. Jesus closes His kingdom comparisons with a householder’s old and new treasures."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p51-p52#p51",
+        "sourceLabel": "Read Matthew 13:51–52",
+        "study": "jesus-christ/parables/householder.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "king-war": {
+        "title": "The King Considering War",
+        "paragraphs": [
+            "Before advancing, a king weighs what he can meet. Jesus uses the decision to deepen His call to deliberate discipleship."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/14?lang=eng&id=p31#p31",
+        "sourceLabel": "Read Luke 14:31",
+        "study": "jesus-christ/parables/king-war.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "kingdom": {
+        "title": "The Kingdom of God",
+        "paragraphs": [
+            "Jesus teaches the kingdom through growth, discovery, invitation, and judgment. Each image contributes something particular; none needs to carry the whole meaning by itself."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p30-p32#p30",
+        "sourceLabel": "Read Mark 4:30-32",
+        "study": "jesus-christ/parables/kingdom.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "laborers-vineyard": {
+        "title": "The Laborers in the Vineyard",
+        "paragraphs": [
+            "Equal generosity becomes difficult for workers who expected more. The vineyard story examines gratitude, comparison, and resentment."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/20?lang=eng&id=p1-p2#p1",
+        "sourceLabel": "Read Matthew 20:1-2",
+        "study": "jesus-christ/parables/laborers-vineyard.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "lamp": {
+        "title": "The Lamp on a Stand",
+        "paragraphs": [
+            "A lamp brings light into the room. Follow this recurring image through Jesus’ teaching about witness, attention, and what a person receives within."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p21-p25#p21",
+        "sourceLabel": "Read Mark 4:21–25",
+        "study": "jesus-christ/parables/lamp.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "leaven": {
+        "title": "The Leaven",
+        "paragraphs": [
+            "A woman’s work with meal becomes a picture of the kingdom. The change reaches throughout the batch before the story ends."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p33#p33",
+        "sourceLabel": "Read Matthew 13:33",
+        "study": "jesus-christ/parables/leaven.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "lost-coin": {
+        "title": "The Lost Coin",
+        "paragraphs": [
+            "A lamp, a broom, and a careful search show that one missing coin still matters. Its recovery calls neighbors into the joy."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p8#p8",
+        "sourceLabel": "Read Luke 15:8",
+        "study": "jesus-christ/parables/lost-coin.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "lost-sheep": {
+        "title": "The Lost Sheep",
+        "paragraphs": [
+            "The missing one is worth a search and the finding is worth a celebration. Read how Jesus answers criticism of His welcome."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/18?lang=eng&id=p12-p14#p12",
+        "sourceLabel": "Read Matthew 18:12–14",
+        "study": "jesus-christ/parables/lost-sheep.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "mercy": {
+        "title": "Mercy, Repentance, and the Joy of Returning",
+        "paragraphs": [
+            "Jesus teaches mercy through searches, debts, patient care, and the welcome of a father. These studies invite us to receive His compassion, respond honestly, and make room for another person’s return."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p17-p21#p17",
+        "sourceLabel": "Read Luke 15:17-21",
+        "study": "jesus-christ/parables/mercy.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "minas": {
+        "title": "The Ten Pounds or Minas",
+        "paragraphs": [
+            "People expect the kingdom immediately; Jesus tells of work during an absence. Luke’s account joins waiting with stewardship."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/19?lang=eng&id=p12-p13#p12",
+        "sourceLabel": "Read Luke 19:12–13",
+        "study": "jesus-christ/parables/minas.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "mote-beam": {
+        "title": "The Mote and the Beam",
+        "paragraphs": [
+            "A speck and a beam expose the distortion of hypocritical judgment. Clearer help begins with truthful self-examination."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/7?lang=eng&id=p3-p5#p3",
+        "sourceLabel": "Read Matthew 7:3-5",
+        "study": "jesus-christ/parables/mote-beam.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "mustard-seed": {
+        "title": "The Mustard Seed",
+        "paragraphs": [
+            "Jesus places a small seed beside the branches it becomes. The kingdom’s beginning does not reveal the full reach of its growth."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p31-p32#p31",
+        "sourceLabel": "Read Matthew 13:31–32",
+        "study": "jesus-christ/parables/mustard-seed.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "neighbor": {
+        "title": "Loving Our Neighbor",
+        "paragraphs": [
+            "The neighbor in Jesus’ teaching is someone whose need calls for attention. Explore the difference between noticing, welcoming, and following through with care."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/14?lang=eng&id=p12-p14#p12",
+        "sourceLabel": "Read Luke 14:12-14",
+        "study": "jesus-christ/parables/neighbor.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "net": {
+        "title": "The Fishing Net",
+        "paragraphs": [
+            "The net gathers a mixed catch, and the shore becomes a place of separation. Jesus connects an ordinary fishing scene with the seriousness of judgment."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p47-p50#p47",
+        "sourceLabel": "Read Matthew 13:47–50",
+        "study": "jesus-christ/parables/net.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "new-patch": {
+        "title": "The New Patch",
+        "paragraphs": [
+            "A damaged garment helps Jesus answer a question about fasting. The small comparison asks His hearers to understand His ministry before forcing it into familiar expectations."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/9?lang=eng&id=p14-p17#p14",
+        "sourceLabel": "Read Matthew 9:14–17",
+        "study": "jesus-christ/parables/new-patch.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "new-wineskins": {
+        "title": "New Wine and Wineskins",
+        "paragraphs": [
+            "Wine needs a vessel able to receive it. Jesus uses this ordinary image to help His hearers consider the significance of His presence and teaching."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/9?lang=eng&id=p14-p17#p14",
+        "sourceLabel": "Read Matthew 9:14–17",
+        "study": "jesus-christ/parables/new-wineskins.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "parent-gifts": {
+        "title": "A Parent’s Good Gifts",
+        "paragraphs": [
+            "A child’s request for food becomes a way to think about prayer. Jesus directs trust toward the Father’s goodness."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/7?lang=eng&id=p9#p9",
+        "sourceLabel": "Read Matthew 7:9",
+        "study": "jesus-christ/parables/parent-gifts.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "pearl": {
+        "title": "The Pearl of Great Price",
+        "paragraphs": [
+            "A merchant recognizes something worth a wholehearted response. The pearl invites a careful look at seeking, discerning, and choosing."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p45-p46#p45",
+        "sourceLabel": "Read Matthew 13:45–46",
+        "study": "jesus-christ/parables/pearl.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "persistent-widow": {
+        "title": "The Persistent Widow and the Judge",
+        "paragraphs": [
+            "A widow keeps bringing a claim that a judge dismisses. Jesus directs weary hearers toward continued prayer and the goodness of God."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/18?lang=eng&id=p3#p3",
+        "sourceLabel": "Read Luke 18:3",
+        "study": "jesus-christ/parables/persistent-widow.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "pharisee-publican": {
+        "title": "The Pharisee and the Publican",
+        "paragraphs": [
+            "Two people pray, but their posture toward God and others differs. Jesus invites a searching look at comparison, confidence, and mercy."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/18?lang=eng&id=p10#p10",
+        "sourceLabel": "Read Luke 18:10",
+        "study": "jesus-christ/parables/pharisee-publican.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "prodigal-son": {
+        "title": "The Prodigal Son and His Brother",
+        "paragraphs": [
+            "One son comes home from far away; the other stands outside the celebration. The father goes toward both, and the story leaves an invitation before us."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p20#p20",
+        "sourceLabel": "Read Luke 15:20",
+        "study": "jesus-christ/parables/prodigal-son.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "returning-spirit": {
+        "title": "The Returning Unclean Spirit",
+        "paragraphs": [
+            "An emptied house is not the same as a renewed life. This unsettling comparison asks for a response deeper than a temporary change."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/12?lang=eng&id=p44#p44",
+        "sourceLabel": "Read Matthew 12:44",
+        "study": "jesus-christ/parables/returning-spirit.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "rich-fool": {
+        "title": "The Rich Fool",
+        "paragraphs": [
+            "Do not trust possessions to secure your life. Jesus teaches this through a rich man whose abundant harvest leads him to expect many years of ease that are not his to guarantee."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/12?lang=eng&id=p16#p16",
+        "sourceLabel": "Read Luke 12:16",
+        "study": "jesus-christ/parables/rich-fool.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "rich-man-lazarus": {
+        "title": "The Rich Man and Lazarus",
+        "paragraphs": [
+            "A suffering man lies at a rich man’s gate. The account moves from that ignored need toward a call to hear the word already given."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/16?lang=eng&id=p19#p19",
+        "sourceLabel": "Read Luke 16:19",
+        "study": "jesus-christ/parables/rich-man-lazarus.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "royal-wedding": {
+        "title": "The Wedding of the King’s Son",
+        "paragraphs": [
+            "The wedding invitation is refused, widened, and finally answered. Matthew’s account asks readers to take both the welcome and their response seriously."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/22?lang=eng&id=p3#p3",
+        "sourceLabel": "Read Matthew 22:3",
+        "study": "jesus-christ/parables/royal-wedding.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "salt": {
+        "title": "Salt of the Earth",
+        "paragraphs": [
+            "The image of salt asks whether discipleship retains the qualities that give it meaning. Read the saying in its several Gospel settings."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/5?lang=eng&id=p13#p13",
+        "sourceLabel": "Read Matthew 5:13",
+        "study": "jesus-christ/parables/salt.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "servant-duty": {
+        "title": "The Servant’s Duty",
+        "paragraphs": [
+            "Completed service is not leverage over God. Jesus’ household picture challenges entitlement while calling disciples toward faithfulness."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/17?lang=eng&id=p7#p7",
+        "sourceLabel": "Read Luke 17:7",
+        "study": "jesus-christ/parables/servant-duty.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "settle-adversary": {
+        "title": "Settling with an Adversary",
+        "paragraphs": [
+            "There is still an opportunity on the road before judgment. Jesus’ comparison invites timely, responsible attention to conflict."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/5?lang=eng&id=p25#p25",
+        "sourceLabel": "Read Matthew 5:25",
+        "study": "jesus-christ/parables/settle-adversary.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "sheep-goats": {
+        "title": "The Sheep and the Goats",
+        "paragraphs": [
+            "The King remembers meals, visits, clothing, and welcome. This judgment scene places ordinary acts of care within our response to Christ."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p35#p35",
+        "sourceLabel": "Read Matthew 25:35",
+        "study": "jesus-christ/parables/sheep-goats.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "sheep-sabbath": {
+        "title": "The Sheep in the Pit",
+        "paragraphs": [
+            "It is lawful to do good on the Sabbath. Jesus teaches this mercy through a sheep rescued from a pit: if a sheep is worth lifting out, a person is worth helping."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/12?lang=eng&id=p11#p11",
+        "sourceLabel": "Read Matthew 12:11",
+        "study": "jesus-christ/parables/sheep-sabbath.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "sower": {
+        "title": "The Sower",
+        "paragraphs": [
+            "The same seed meets different ground. Jesus explains what can prevent His word from taking root and what makes room for enduring fruit."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p4,p19#p4",
+        "sourceLabel": "Read Matthew 13:4, 19",
+        "study": "jesus-christ/parables/sower.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "stewardship": {
+        "title": "Faithful Stewardship and the Cost of Discipleship",
+        "paragraphs": [
+            "Jesus asks how people use what has been entrusted to them. These studies explore responsibility, generosity, honest preparation, and the freedom to serve without comparison."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/16?lang=eng&id=p10-p12#p10",
+        "sourceLabel": "Read Luke 16:10-12",
+        "study": "jesus-christ/parables/stewardship.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "strong-man": {
+        "title": "The Strong Man",
+        "paragraphs": [
+            "Jesus answers an accusation by asking how an existing hold can be broken. The comparison directs attention to His authority to deliver."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/11?lang=eng&id=p17-p22#p17",
+        "sourceLabel": "Read Luke 11:17–22",
+        "study": "jesus-christ/parables/strong-man.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "talents": {
+        "title": "The Talents",
+        "paragraphs": [
+            "Different amounts are entrusted to different servants. The returning master asks what each has done with the responsibility received."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p14-p15#p14",
+        "sourceLabel": "Read Matthew 25:14-15",
+        "study": "jesus-christ/parables/talents.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "ten-virgins": {
+        "title": "The Ten Virgins",
+        "paragraphs": [
+            "All ten wait and all ten sleep, but their preparation differs. The midnight announcement reveals what they have brought to the waiting."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p1#p1",
+        "sourceLabel": "Read Matthew 25:1",
+        "study": "jesus-christ/parables/ten-virgins.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "thief-night": {
+        "title": "The Householder and the Thief",
+        "paragraphs": [
+            "The unknown hour makes readiness necessary. This brief comparison concerns surprise, preparation, and the life being lived before the arrival."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/24?lang=eng&id=p43#p43",
+        "sourceLabel": "Read Matthew 24:43",
+        "study": "jesus-christ/parables/thief-night.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "tower-builder": {
+        "title": "The Tower Builder",
+        "paragraphs": [
+            "A foundation does not finish a tower. Jesus asks those following Him to consider the commitment they are beginning."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/14?lang=eng&id=p28#p28",
+        "sourceLabel": "Read Luke 14:28",
+        "study": "jesus-christ/parables/tower-builder.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "tree-fruit": {
+        "title": "A Tree and Its Fruit",
+        "paragraphs": [
+            "Fruit reveals what an outward appearance can conceal. Jesus connects discernment with conduct, speech, and what the heart cultivates."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/6?lang=eng&id=p43#p43",
+        "sourceLabel": "Read Luke 6:43",
+        "study": "jesus-christ/parables/tree-fruit.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "two-debtors": {
+        "title": "The Two Debtors",
+        "paragraphs": [
+            "A brief story changes the conversation at Simon’s table. Forgiveness invites him to look again at a woman whose love he has overlooked."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/7?lang=eng&id=p41-p42#p41",
+        "sourceLabel": "Read Luke 7:41-42",
+        "study": "jesus-christ/parables/two-debtors.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "two-sons": {
+        "title": "The Two Sons",
+        "paragraphs": [
+            "One son changes his mind; another never turns agreement into action. Jesus makes the difference between a response and its appearance clear."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/21?lang=eng&id=p29#p29",
+        "sourceLabel": "Read Matthew 21:29",
+        "study": "jesus-christ/parables/two-sons.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "unjust-steward": {
+        "title": "The Unjust Steward",
+        "paragraphs": [
+            "A failing manager prepares urgently for his dismissal. This difficult parable becomes clearer when read with Jesus’ teaching about honesty and faithfulness."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/16?lang=eng&id=p5-p6#p5",
+        "sourceLabel": "Read Luke 16:5-6",
+        "study": "jesus-christ/parables/unjust-steward.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "unmerciful-servant": {
+        "title": "The Unmerciful Servant",
+        "paragraphs": [
+            "A servant receives compassion and then refuses it to another. Jesus asks how mercy received should change the way we respond."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/18?lang=eng&id=p32-p33#p32",
+        "sourceLabel": "Read Matthew 18:32-33",
+        "study": "jesus-christ/parables/unmerciful-servant.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "vine-branches": {
+        "title": "The True Vine and the Branches",
+        "paragraphs": [
+            "A branch lives through its connection to the vine. Jesus joins abiding, love, obedience, and fruitfulness in His farewell teaching."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/15?lang=eng&id=p1-p5#p1",
+        "sourceLabel": "Read John 15:1-5",
+        "study": "jesus-christ/parables/vine-branches.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "watchful-servants": {
+        "title": "Servants Waiting for Their Lord",
+        "paragraphs": [
+            "The lamps are ready and the door can be opened. Jesus pictures waiting that is attentive, then surprises His hearers with the master’s welcome."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/12?lang=eng&id=p35#p35",
+        "sourceLabel": "Read Luke 12:35",
+        "study": "jesus-christ/parables/watchful-servants.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "wedding-places": {
+        "title": "Choosing the Lower Place",
+        "paragraphs": [
+            "At a meal, Jesus notices the places people choose. His teaching moves from seeking honor to offering generous welcome."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/14?lang=eng&id=p7-p8#p7",
+        "sourceLabel": "Read Luke 14:7-8",
+        "study": "jesus-christ/parables/wedding-places.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "watchfulness": {
+        "title": "Prayer, Readiness, and His Return",
+        "paragraphs": [
+            "Jesus joins prayer with humility, readiness with service, and hope with honest attention to uncertainty. These studies invite steady faithfulness without pretending to know the time or outcome."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/18?lang=eng&id=p9-p14#p9",
+        "sourceLabel": "Read Luke 18:9-14",
+        "study": "jesus-christ/parables/watchfulness.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "wheat-tares": {
+        "title": "The Wheat and the Tares",
+        "paragraphs": [
+            "The servants want to pull out what does not belong. The owner’s answer asks them to consider what their haste might also destroy."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p24-p25,p37-p39#p24",
+        "sourceLabel": "Read Matthew 13:24–25, 37–39",
+        "study": "jesus-christ/parables/wheat-tares.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "wicked-tenants": {
+        "title": "The Wicked Tenants",
+        "paragraphs": [
+            "A vineyard is entrusted to people who begin acting as though it belongs entirely to them. The story confronts rejection and accountability."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/21?lang=eng&id=p33#p33",
+        "sourceLabel": "Read Matthew 21:33",
+        "study": "jesus-christ/parables/wicked-tenants.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "wise-foolish-builders": {
+        "title": "The Wise and Foolish Builders",
+        "paragraphs": [
+            "Jesus pictures a life that can stand by taking us beneath the walls to the foundation. His invitation is to let heard words become practiced truth."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/6?lang=eng&id=p47-p49#p47",
+        "sourceLabel": "Read Luke 6:47–49",
+        "study": "jesus-christ/parables/wise-foolish-builders.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "woman-childbirth": {
+        "title": "Sorrow Turning to Joy",
+        "paragraphs": [
+            "Jesus acknowledges the disciples’ approaching sorrow and promises reunion. A childbirth comparison allows pain and coming joy to appear in the same teaching."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/16?lang=eng&id=p21#p21",
+        "sourceLabel": "Read John 16:21",
+        "study": "jesus-christ/parables/woman-childbirth.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "redeemer-and-risen-lord": {
+        "title": "The Redeemer and Risen Lord",
+        "paragraphs": [
+            "The Savior’s final mortal days reveal willing love through service, suffering and sacrifice. His Resurrection opens the story beyond the tomb. This journey connects each scene to the deeper Atonement study."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/1?lang=eng&id=p9-p11#p9",
+        "sourceLabel": "Read Acts 1:9–11",
+        "study": "jesus-christ/redeemer-and-risen-lord.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "restoration-and-today": {
+        "title": "Jesus Christ in the Restoration and Today",
+        "paragraphs": [
+            "Latter-day Saints testify that Jesus Christ lives and continues His work. Read the recorded witnesses carefully, then consider what His life and teachings invite us to do in the world we inhabit now."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/76?lang=eng&id=p19-p24#p19",
+        "sourceLabel": "Read Doctrine and Covenants 76:19–24",
+        "study": "jesus-christ/restoration-and-today.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "risen-savior-in-the-book-of-mormon": {
+        "title": "The Risen Savior in the Book of Mormon",
+        "paragraphs": [
+            "The people at Bountiful meet the risen Jesus Christ in a setting distinct from the Gospel accounts. Explore His actions and words in these encounters, then follow the connections to the fuller Book of Mormon and Resurrection studies."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/11?lang=eng&id=p1-p7#p1",
+        "sourceLabel": "Read 3 Nephi 11:1–7",
+        "study": "jesus-christ/risen-savior-in-the-book-of-mormon.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    },
+    "teachings-and-parables": {
+        "title": "The Teachings and Parables of Jesus Christ",
+        "paragraphs": [
+            "Jesus teaches crowds, answers questions and speaks with individuals. His words invite a changed heart and a changed life. Begin with these encounters, then follow the connected parables into their own complete studies."
+        ],
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/5?lang=eng&id=p1-p12#p1",
+        "sourceLabel": "Read Matthew 5:1–12",
+        "study": "jesus-christ/teachings-and-parables.html#fc-opening-retained",
+        "studyLabel": "Continue Study"
+    }
+});
     const script = document.currentScript;
     const siteBase = new URL('.', script ? script.src : window.location.href);
     const dialog = document.createElement('dialog');
