@@ -95,14 +95,20 @@ main.fc-restored-reading #official-sources > ul { padding-inline-start: 1.2rem; 
 main.fc-restored-reading #official-sources > ul > li + li { margin-block-start: .55rem; }
 /* Override the shared green action style only for scripture references in this study. */
 body.fc-site main.fc-restored-reading > .fc-deep-study .fc-study-visual-sources > a.fc-inline-scripture {
-  display: inline !important;
-  padding: 0 !important;
-  min-height: 0 !important;
+  display: inline-flex !important;
+  box-sizing: border-box;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: .5rem .85rem !important;
+  min-height: 44px !important;
+  max-width: 100%;
   border: 0 !important;
   background: transparent !important;
   color: #f3cf83 !important;
   box-shadow: none;
-  text-align: start;
+  text-align: center !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 body.fc-site main.fc-restored-reading > .fc-deep-study .fc-study-visual-sources > a.fc-inline-scripture:hover {
   color: #fff2d9 !important;
