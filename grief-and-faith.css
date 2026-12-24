@@ -1,0 +1,207 @@
+/* Private candidate. Page-specific treatment only. Existing hero and shared controls remain untouched. */
+html body.fc-site.fc-grief-enriched #main-content {
+  --grief-paper: #fff2dc;
+  --grief-muted: #e8e3d8;
+  --grief-gold: #f3cf83;
+  --grief-panel: #173746;
+  --grief-gap: clamp(32px,4vw,48px);
+  max-width: 1040px;
+  margin-inline: auto;
+}
+html body.fc-site.fc-grief-enriched #main-content > .fc-deep-study:not(:first-child) {
+  margin-block-start: clamp(40px,5vw,72px);
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-panel {
+  position: relative;
+  display: block;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: clamp(22px,3.5vw,37px);
+  margin-block: 0 clamp(24px,3.2vw,40px);
+  border: 1px solid rgba(220,177,90,.55);
+  border-radius: 14px;
+  background: linear-gradient(100deg,rgba(12,37,45,.91),rgba(17,49,60,.79) 60%,rgba(15,37,47,.48)),var(--grief-panel-art,none) center / cover no-repeat, #173746 !important;
+  box-shadow: inset 0 0 0 3px rgba(255,215,130,.07), 0 8px 28px rgba(1,13,20,.16);
+  color: var(--grief-paper);
+  overflow-wrap: anywhere;
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-panel h2 {
+  margin: 0 0 .6em;
+  color: var(--grief-gold);
+  font-family: Georgia,serif;
+  font-size: clamp(1.85rem,3vw,2.35rem);
+  line-height: 1.18;
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-panel p {
+  color: var(--grief-paper);
+  max-width: 70ch;
+  line-height: 1.7;
+  margin-block: .85em;
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-panel .fc-inline-scripture,
+html body.fc-site.fc-grief-enriched #main-content .grief-story-source a {
+  color: #ffe1a4;
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-story {
+  border: 1px solid rgba(224,183,99,.48);
+  background: linear-gradient(130deg,#183d49,#173343 72%,#143b3c);
+  border-radius: 18px;
+  padding: clamp(20px,3vw,32px);
+  margin-block: 24px 32px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-story h3 {color: var(--grief-gold);font-family: Georgia,serif;line-height: 1.2;margin-block: 0 .65em}
+html body.fc-site.fc-grief-enriched #main-content .grief-story p {color:var(--grief-muted);line-height:1.67}
+html body.fc-site.fc-grief-enriched #main-content .grief-story-source {display:flex;flex-wrap:wrap;gap: .65rem;align-items:center;margin-block-start:1rem}
+html body.fc-site.fc-grief-enriched #main-content figure.grief-feature {
+  display:flex !important;
+  flex-direction:column !important;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  overflow:hidden;
+  padding:0 !important;
+  border-radius:18px;
+  border:1px solid rgba(220,177,90,.52);
+  background:linear-gradient(145deg,#183d49,#172f40) !important;
+  margin-block:26px 36px;
+}
+html body.fc-site.fc-grief-enriched #main-content figure.grief-feature figcaption {
+  order:0;
+  display:block;
+  box-sizing:border-box;
+  padding:clamp(20px,3vw,32px) !important;
+  width:100%;
+  max-width:none;
+  min-width:0;
+}
+html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > a {
+  order:1;
+  display:block;
+  width:100%;
+  height:auto !important;
+  min-width:0;
+  box-sizing:border-box;
+  margin:0;
+}
+html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > a img {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  height:auto !important;
+  max-height:min(68vh,680px);
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  object-position:center;
+  margin-inline:auto;
+}
+@media(max-width:700px) {
+  html body.fc-site.fc-grief-enriched #main-content .grief-reading-panel {
+    padding:18px;
+    background:linear-gradient(180deg,rgba(12,37,45,.9),rgba(17,49,60,.78) 78%,rgba(15,37,47,.60)),var(--grief-panel-art,none) center / cover no-repeat,#173746 !important;
+  }
+  html body.fc-site.fc-grief-enriched #main-content .grief-story {padding:18px}
+  html body.fc-site.fc-grief-enriched #main-content figure.grief-feature figcaption {padding:18px !important}
+}
+/* Reset inherited browser figure side margins. The first retained figure lacked fc-study-visual. */
+html body.fc-site.fc-grief-enriched #main-content figure.grief-feature {
+  margin-inline:0 !important;
+  max-width:100%;
+}
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="1"] {
+ --grief-panel-art:url('assets/page-art/grief-and-faith/bg-01-morning-on-the-river.webp');
+ background:linear-gradient(102deg, rgba(12,35,44,.85) 0%,rgba(15,39,48,.78) 52%,rgba(17,47,55,.42) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){
+ html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="1"]{
+ background:linear-gradient(180deg,rgba(12,35,44,.80),rgba(15,39,48,.79) 74%,rgba(17,47,55,.58)),var(--grief-panel-art) 68% center/cover no-repeat,#173746 !important;
+ }
+}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="3"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-02-path-after-rain.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.82) 0%,rgba(15,39,48,.78) 60%,rgba(17,47,55,.39) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="3"]{background:linear-gradient(180deg,rgba(12,35,44,.83),rgba(15,39,48,.81) 73%,rgba(17,47,55,.60)),var(--grief-panel-art) 70% center/cover no-repeat,#173746 !important;}}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="6"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-03-dawn-of-hope.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.84) 0%,rgba(15,39,48,.77) 64%,rgba(17,47,55,.39) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="6"]{background:linear-gradient(180deg,rgba(12,35,44,.86),rgba(15,39,48,.81) 73%,rgba(17,47,55,.60)),var(--grief-panel-art) 68% center/cover no-repeat,#173746 !important;}}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="2"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-04-quiet-olive-garden.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.84) 0%,rgba(15,39,48,.77) 64%,rgba(17,47,55,.39) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="2"]{background:linear-gradient(180deg,rgba(12,35,44,.85),rgba(15,39,48,.81) 73%,rgba(17,47,55,.60)),var(--grief-panel-art) 76% center/cover no-repeat,#173746 !important;}}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="4"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-05-light-in-the-evening.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.82) 0%,rgba(15,39,48,.76) 64%,rgba(17,47,55,.40) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="4"]{background:linear-gradient(180deg,rgba(12,35,44,.84),rgba(15,39,48,.79) 73%,rgba(17,47,55,.60)),var(--grief-panel-art) 78% center/cover no-repeat,#173746 !important;}}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="5"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-06-stories.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.84) 0%,rgba(15,39,48,.77) 64%,rgba(17,47,55,.39) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="5"]{background:linear-gradient(180deg,rgba(12,35,44,.85),rgba(15,39,48,.81) 73%,rgba(17,47,55,.60)),var(--grief-panel-art) 70% center/cover no-repeat,#173746 !important;}}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="7"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-07-family.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.84) 0%,rgba(15,39,48,.77) 64%,rgba(17,47,55,.39) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="7"]{background:linear-gradient(180deg,rgba(12,35,44,.85),rgba(15,39,48,.81) 73%,rgba(17,47,55,.60)),var(--grief-panel-art) 70% center/cover no-repeat,#173746 !important;}}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="8"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-08-seasons.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.84) 0%,rgba(15,39,48,.77) 64%,rgba(17,47,55,.39) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="8"]{background:linear-gradient(180deg,rgba(12,35,44,.85),rgba(15,39,48,.81) 73%,rgba(17,47,55,.60)),var(--grief-panel-art) 70% center/cover no-repeat,#173746 !important;}}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="9"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-09-carry.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.84) 0%,rgba(15,39,48,.77) 64%,rgba(17,47,55,.39) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="9"]{background:linear-gradient(180deg,rgba(12,35,44,.85),rgba(15,39,48,.81) 73%,rgba(17,47,55,.60)),var(--grief-panel-art) 70% center/cover no-repeat,#173746 !important;}}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="10"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-10-invitation.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.84) 0%,rgba(15,39,48,.77) 64%,rgba(17,47,55,.39) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="10"]{background:linear-gradient(180deg,rgba(12,35,44,.85),rgba(15,39,48,.81) 73%,rgba(17,47,55,.60)),var(--grief-panel-art) 70% center/cover no-repeat,#173746 !important;}}
+/* Continuation panels maintain the visual rhythm without stretching or repeating the same painting. */
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-continuation {
+  box-sizing:border-box; min-width:0; padding:clamp(22px,3.5vw,37px);
+  margin-block:0 clamp(20px,3vw,32px); border:1px solid rgba(218,178,97,.42);
+  border-radius:14px;background:linear-gradient(115deg,#153642 0%,#193b43 64%,#19383c 100%) !important;
+  color:var(--grief-paper);box-shadow:inset 0 0 0 3px rgba(255,215,130,.035)
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-continuation p{
+ color:var(--grief-paper);max-width:70ch;line-height:1.7;margin-block:.8em;
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-continuation h3,
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-panel h3{
+ color:var(--grief-gold);font-family:Georgia,serif;line-height:1.25;margin-block:.2em .7em;
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-continuation a{color:#ffe1a4}
+@media(max-width:700px){
+ html body.fc-site.fc-grief-enriched #main-content .grief-reading-continuation{padding:18px}
+}
+
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="hardship"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-11-when-life-changes.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.86) 0%,rgba(15,39,48,.77) 64%,rgba(17,47,55,.39) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="sources"] {
+ --grief-panel-art:url("assets/page-art/grief-and-faith/bg-12-source-library.webp");
+ background:linear-gradient(102deg,rgba(12,35,44,.88) 0%,rgba(15,39,48,.80) 64%,rgba(17,47,55,.52) 100%),var(--grief-panel-art) right center/cover no-repeat,#173746 !important;
+}
+@media(max-width:700px){
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="hardship"],
+html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="sources"]{
+ background:linear-gradient(180deg,rgba(12,35,44,.87),rgba(15,39,48,.82) 73%,rgba(17,47,55,.67)),var(--grief-panel-art) 70% center/cover no-repeat,#173746 !important;
+}}
