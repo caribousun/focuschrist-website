@@ -620,3 +620,13 @@ html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > figcapt
 html body.fc-site.fc-grief-enriched #main-content figure.grief-feature:has(>figcaption[data-grief-bg="75"]){--grief-original-edge:url("assets/page-art/grief-and-faith/paragraph-19-quiet-invitation-960.webp");}
 html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > figcaption[data-grief-bg="57"]::after{background:linear-gradient(90deg,rgba(10,31,38,.76),rgba(13,40,47,.66) 60%,rgba(13,40,47,.50) 80%,rgba(13,40,47,0) 100%)!important;}
 @media(max-width:1049px){html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > figcaption[data-grief-bg="57"]::after{background:linear-gradient(180deg,rgba(10,31,38,.78),rgba(13,40,47,.65))!important;}}
+
+/* Two section titles are headings within the study flow, not separate cards or pills. */
+html body.fc-site.fc-grief-enriched #main-content :is(#jesus-wept,#resurrection-hope) > h2.grief-section-heading{
+  display:block!important;color:var(--grief-gold)!important;font-family:Georgia,serif!important;
+  font-size:clamp(1.55rem,2.6vw,2rem)!important;line-height:1.22!important;
+  margin:0 0 clamp(12px,1.6vw,18px)!important;padding:0!important;
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  cursor:auto!important;text-align:left!important;
+}
