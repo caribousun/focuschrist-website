@@ -370,24 +370,37 @@ html body.fc-site.fc-grief-enriched #main-content [data-grief-bg="87"]{--grief-s
 html body.fc-site.fc-grief-enriched #main-content [data-grief-bg="88"]{--grief-specific-art:url("assets/page-art/grief-and-faith/panel-backgrounds/bg-reading-88.webp");}
 html body.fc-site.fc-grief-enriched #main-content [data-grief-bg="89"]{--grief-specific-art:url("assets/page-art/grief-and-faith/panel-backgrounds/bg-reading-89.webp");}
 
-/* Wyatt Dec 24: fit the whole artwork card to the full, uncropped image.
-   No empty letterbox bars, no copied caption background beside the artwork.
-   Width is bounded by the image's declared aspect ratio and 66vh/680px
-   image height; outer card and image stay aligned. Phone fills available width. */
+/* Wyatt Dec 24: full-width feature cards, aligned with surrounding panel edges.
+   Be Still two-column feature layout on larger screens: illustrated caption on
+   its own surface and the uncropped foreground in a separate image column.
+   On narrow screens, words precede the artwork. */
 html body.fc-site.fc-grief-enriched #main-content figure.grief-feature,html body.fc-site.fc-grief-enriched #main-content figure.grief-feature.fc-study-visual{
-  width:min(100%,99vh,1020px)!important;
-  max-width:100%!important;margin-inline:auto!important;
-}
-html body.fc-site.fc-grief-enriched #main-content figure.grief-feature:has(> a > img[width="1536"][height="864"]){
-  width:min(100%,117.3333vh,1208px)!important;
+ width:100%!important;max-width:100%!important;margin-inline:0!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
 }
 html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > a{
-  width:100%!important;min-width:0!important;max-width:100%!important;
-  height:auto!important;min-height:0!important;max-height:none!important;
-  aspect-ratio:auto!important;background:none!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ height:auto!important;max-height:none!important;min-height:0!important;
+ aspect-ratio:auto!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;background:none!important;
 }
-html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > a > img {
-  display:block!important;width:100%!important;max-width:100%!important;
-  height:auto!important;min-height:0!important;max-height:none!important;
-  aspect-ratio:auto!important;object-fit:contain!important;margin-inline:0!important;
+html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > a > img{
+ display:block!important;width:100%!important;max-width:100%!important;
+ height:auto!important;max-height:none!important;min-height:0!important;
+ aspect-ratio:auto!important;object-fit:contain!important;border:0!important;
+ margin:0!important;border-radius:0!important;
+}
+@media(min-width:1050px){
+ html body.fc-site.fc-grief-enriched #main-content figure.grief-feature,html body.fc-site.fc-grief-enriched #main-content figure.grief-feature.fc-study-visual{
+  display:grid!important;grid-template-columns:minmax(0,44%) minmax(0,56%)!important;
+  align-items:stretch!important;grid-template-rows:auto!important;gap:0!important;
+ }
+ html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > figcaption[data-grief-bg]{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-self:stretch!important;grid-column:1;grid-row:1;min-width:0!important;
+  padding:clamp(22px,2.1vw,34px)!important;
+ }
+ html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > a{
+  grid-column:2;grid-row:1;align-self:center!important;
+ }
 }
