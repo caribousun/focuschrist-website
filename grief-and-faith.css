@@ -224,10 +224,12 @@ html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure
   line-height:1.35; text-align:left; overflow-wrap:break-word;
 }
 html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure > summary::after {
-  content:"+"; flex:none; width:42px;height:42px; display:grid;place-items:center;
-  border:1px solid #d8b56c;border-radius:50%;font-size:1.5rem;color:#ffe1a4;background:#173b42;
+  content:""; flex:none; width:42px;height:42px; display:block; box-sizing:border-box; padding:0; margin:0;
+  border:1px solid #d8b56c;border-radius:50%; background-color:#173b42;
+  background-image:linear-gradient(#ffe1a4,#ffe1a4),linear-gradient(#ffe1a4,#ffe1a4);
+  background-size:12px 3px,3px 12px; background-position:center; background-repeat:no-repeat;
 }
-html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure[open] > summary::after {content:"−"}
+html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure[open] > summary::after {content:"";background-image:linear-gradient(#ffe1a4,#ffe1a4);background-size:12px 3px;}
 html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure > summary:focus-visible {outline:3px solid #f4ce80;outline-offset:-5px}
 html body.fc-site.fc-grief-enriched #main-content .grief-story-disclosure-content {
   padding:clamp(10px,2.5vw,24px);border-top:1px solid rgba(225,184,99,.45);min-width:0;
