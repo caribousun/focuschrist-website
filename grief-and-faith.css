@@ -205,3 +205,39 @@ html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="hardship"],
 html body.fc-site.fc-grief-enriched #main-content [data-grief-panel="sources"]{
  background:linear-gradient(180deg,rgba(12,35,44,.87),rgba(15,39,48,.82) 73%,rgba(17,47,55,.67)),var(--grief-panel-art) 70% center/cover no-repeat,#173746 !important;
 }}
+
+/* Story disclosures: only on Grief and Faith, preserving existing art and reading panels. */
+html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure {
+  display:block; box-sizing:border-box; min-width:0;
+  margin-block:0 24px; border:1px solid rgba(225,184,99,.76);border-radius:18px;
+  background:linear-gradient(125deg,#123b3b 0%,#184350 58%,#223c46 100%) !important;
+  box-shadow:inset 0 0 0 3px rgba(255,216,133,.08),0 12px 25px rgba(0,13,20,.13);
+  overflow:hidden;
+}
+html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure > summary {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:64px;
+  padding:20px 24px; box-sizing:border-box; cursor:pointer; list-style:none; color:var(--grief-gold);
+}
+html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure > summary::-webkit-details-marker {display:none}
+html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure > summary h3 {
+  margin:0; font-family:Georgia,serif; color:var(--grief-gold);font-size:clamp(1.12rem,2.1vw,1.42rem);
+  line-height:1.35; text-align:left; overflow-wrap:break-word;
+}
+html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure > summary::after {
+  content:"+"; flex:none; width:42px;height:42px; display:grid;place-items:center;
+  border:1px solid #d8b56c;border-radius:50%;font-size:1.5rem;color:#ffe1a4;background:#173b42;
+}
+html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure[open] > summary::after {content:"−"}
+html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure > summary:focus-visible {outline:3px solid #f4ce80;outline-offset:-5px}
+html body.fc-site.fc-grief-enriched #main-content .grief-story-disclosure-content {
+  padding:clamp(10px,2.5vw,24px);border-top:1px solid rgba(225,184,99,.45);min-width:0;
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-story-disclosure:not([open]) > .grief-story-disclosure-content {display:none!important}
+html body.fc-site.fc-grief-enriched #main-content .grief-story-disclosure-content > .grief-story {margin-top:0}
+html body.fc-site.fc-grief-enriched #main-content .grief-paragraph-art {margin-block:24px 30px}
+@media(max-width:700px) {
+ html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure > summary{padding:16px 14px;gap:.7rem}
+ html body.fc-site.fc-grief-enriched #main-content details.grief-story-disclosure > summary::after{width:36px;height:36px}
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-art-viewer-copy[hidden]{display:none!important}
+html body.fc-site.fc-grief-enriched #main-content .grief-story-heading-source{margin:0 0 18px;padding:0}
