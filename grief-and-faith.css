@@ -404,3 +404,14 @@ html body.fc-site.fc-grief-enriched #main-content figure.grief-feature > a > img
   grid-column:2;grid-row:1;align-self:center!important;
  }
 }
+
+/* Heading-only sections are compact illustrated headings, not pills or tall panels. */
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-panel:is([data-grief-panel="2"],[data-grief-panel="6"]){
+  padding:clamp(10px,1.25vw,16px) clamp(16px,2.5vw,30px)!important;
+  margin-block:0 clamp(14px,2vw,22px)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:auto!important;border-radius:10px!important;
+}
+html body.fc-site.fc-grief-enriched #main-content .grief-reading-panel:is([data-grief-panel="2"],[data-grief-panel="6"]) > h2{
+  margin:0!important;line-height:1.22!important;font-size:clamp(1.55rem,2.6vw,2rem)!important;
+}
