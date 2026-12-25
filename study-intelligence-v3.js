@@ -553,11 +553,34 @@
         return null;
     }
 
+    function resolveSensitiveBranchChoice(query) {
+        const safety = window.focusChristQuestionSafety;
+        if (!safety || typeof safety.evaluate !== 'function') return query;
+        const turns = recentHistory();
+        if (turns.length < 2) return query;
+        const user = turns[turns.length - 2], assistant = turns[turns.length - 1];
+        if (user.role !== 'user' || assistant.role !== 'assistant') return query;
+        const previous = safety.evaluate(user.content);
+        if (previous.kind !== 'brief-sensitive-topic' || assistant.content !== previous.response) return query;
+        const key = String(query || '').trim().toLowerCase().replace(/[?.!]+$/, '').trim().replace(/\s+/g, ' ');
+        const keys = [ ['understand church teachings', 'understanding church teachings', 'church teachings', 'teachings'], ['find support', 'finding support', 'support'], ['support someone else', 'supporting someone else'] ];
+        const index = keys.findIndex(function (choices) { return choices.indexOf(key) !== -1; });
+        return index !== -1 && previous.options[index] ? previous.options[index].question : query;
+    }
+
     async function askV3(query, additionalReference) {
+        if (currentMode() === 'ask') query = resolveSensitiveBranchChoice(query);
         const topicSafety = window.focusChristQuestionSafety && window.focusChristQuestionSafety.evaluate(query);
         if (topicSafety && topicSafety.kind === 'brief-sensitive-topic') {
-            return { answer: topicSafety.response, sources: [], clarification: true,
+            return { answer: topicSafety.response, sources: [], clarification: true, sensitiveBranchClarification: true,
                 clarificationOptions: topicSafety.options, profile: currentMode() };
+        }
+        if (currentMode() === 'ask' && topicSafety && topicSafety.allowed && topicSafety.reviewedSensitiveBranch === true) {
+            const branch = bankKnowledgeReference(query);
+            if (branch && !branch.suggestion && branch.bankLayer === 'exact' && branch.bankLocal === true && branch.bankRecordId === topicSafety.reviewedSensitiveBranchId) {
+                return Object.assign({}, branch, {profile: 'high-stakes', contextEntryId: branch.bankRecordId, contextQuestion: branch.canonicalQuestion || null});
+            }
+            return {answer: 'I do not have a reviewed answer for that exact question yet. You can choose another starting question or talk with a trusted qualified person.', sources: [], profile: 'high-stakes'};
         }
 
         // Resolve an incomplete identity from the visitor's words only. A local
@@ -876,7 +899,7 @@
             choice.className = 'ask-followup-button';
             choice.textContent = option.label;
             choice.addEventListener('click', function () {
-                if (result.friendlyFallback) {
+                if (result.friendlyFallback || result.sensitiveBranchClarification) {
                     if (input.disabled) return;
                     input.value = option.question;
                     if (typeof window.sendMessage === 'function') window.sendMessage();

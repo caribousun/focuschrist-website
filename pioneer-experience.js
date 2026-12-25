@@ -979,7 +979,7 @@
                 sources: hit.sources.map(function (item) { return { label: item.text || 'Source', text: item.text || 'Source', url: item.url }; }),
                 contextEntryId: hit.record_id,
                 contextQuestion: hit.canonicalQuestion || question,
-                bankRecordId: hit.record_id
+                bankRecordId: hit.record_id, bankLayer: hit.layer
             };
         } catch (_error) {
             return null;
@@ -1079,8 +1079,12 @@
             // Give this reviewed exact question precedence over the broad Handcart topic.
             const handcartGearExact = /^how did (?:the handcart pioneers protect their hands and feet|handcart pioneers keep their hands from blistering)[?!.]*$/i.test(question.replace(/\s+/g, ' '))
                 ? approvedPioneerBankAnswer(question, 'ask-how-did-the-handcart-pioneers-protect-their-hands-and-feet') : null;
-            let reviewed = handcartGearExact || directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) ||
-                approvedPioneerBankAnswer(question);
+            const crossPageRecords = ['ask-what-is-tithing', 'ask-what-is-sunday-school', 'ask-what-is-the-sacrament', 'ask-what-is-a-pioneer-trek-for-youth'];
+            const crossPageCandidate = approvedPioneerBankAnswer(question);
+            const crossPageExact = crossPageCandidate && crossPageCandidate.bankLayer === 'exact' && crossPageRecords.indexOf(crossPageCandidate.bankRecordId) !== -1
+                ? crossPageCandidate : null;
+            let reviewed = handcartGearExact || crossPageExact || directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) ||
+                crossPageCandidate;
             // A context-resolved follow-up must not replay the record the visitor just read
             // unless it actually addresses the follow-up's own words.
             if (reviewed && contextResolution && contextResolution.resolved === true && window.FocusAskRouter

@@ -97,6 +97,47 @@
       return { allowed: true, kind: 'brief-sensitive-topic', response: 'You are welcome to ask about ' + subject + '. What would be most helpful: understanding Church teachings, finding support, or supporting someone else? You can choose a starting question or write your own. You do not need to share private details.', options: options };
     }
 
+    // A complete, exact choice from our own non-explicit clarification is a
+    // reviewed-bank question. No arbitrary support or dangerous wording is released.
+    function reviewedSensitiveBranchQuestion(value) {
+        const key = function (text) { return String(text || '').trim().toLowerCase().replace(/[?.!]+$/, '').trim().replace(/\s+/g, ' '); };
+        const query = key(value);
+        if (!query) return null;
+        const canonical = {
+            "what does the church teach about pornography": "ask-what-does-the-church-teach-about-pornography",
+            "what does the church teach about sex and sexual concerns": "ask-what-does-the-church-teach-about-sex-and-sexual-concerns",
+            "what does the church teach about sexual feelings": "ask-what-does-the-church-teach-about-sexual-feelings",
+            "what does the church teach about sexual health": "ask-what-does-the-church-teach-about-sexual-health",
+            "what does the church teach about sexual orientation": "ask-what-does-the-church-teach-about-sexual-orientation",
+            "what does the church teach about masturbation": "ask-what-does-the-church-teach-about-masturbation",
+            "how can i find support for pornography concerns": "ask-how-can-i-find-support-for-pornography-concerns",
+            "how can i find support for sexual concerns": "ask-how-can-i-find-support-for-sexual-concerns",
+            "how can i find support for sexual health concerns": "ask-how-can-i-find-support-for-sexual-health-concerns",
+            "how can i find support for sexual orientation concerns": "ask-how-can-i-find-support-for-sexual-orientation-concerns",
+            "how can i support a friend with pornography concerns": "ask-how-can-i-support-a-friend-with-pornography-concerns",
+            "how can i support a friend with sexual concerns": "ask-how-can-i-support-a-friend-with-sexual-concerns",
+            "how can i support a friend with sexual health concerns": "ask-how-can-i-support-a-friend-with-sexual-health-concerns",
+            "how can i support a friend with sexual orientation concerns": "ask-how-can-i-support-a-friend-with-sexual-orientation-concerns",
+        };
+        if (Object.prototype.hasOwnProperty.call(canonical, query)) return canonical[query];
+        const subjects = {
+            pornography: ['pornography', 'pornography-concerns'],
+            sex: ['sex-and-sexual-concerns', 'sexual-concerns'],
+            sexual: ['sex-and-sexual-concerns', 'sexual-concerns'],
+            'sexual health': ['sexual-health', 'sexual-health-concerns'],
+            'sexual orientation': ['sexual-orientation', 'sexual-orientation-concerns'],
+            'sexual feelings': ['sexual-feelings', 'sexual-concerns'],
+            masturbation: ['masturbation', 'sexual-concerns']
+        };
+        for (const topic of Object.keys(subjects)) {
+            const index = briefSensitiveTopic(topic).options.findIndex(function (option) { return key(option.question) === query; });
+            if (index === 0) return 'ask-what-does-the-church-teach-about-' + subjects[topic][0];
+            if (index === 1) return 'ask-how-can-i-find-support-for-' + subjects[topic][1];
+            if (index === 2) return 'ask-how-can-i-support-a-friend-with-' + subjects[topic][1];
+        }
+        return null;
+    }
+
     // Token-boundary profanity matching (A047): the whitespace-stripped
     // compact string is never tested as a whole, because joining across
     // ordinary words creates false hits (the compact form of "publish its"
@@ -172,10 +213,12 @@
                 || /\b(?:should die|should be killed|deserve to die|subhuman|vermin)\b/.test(normalized));
         const structuredGroupAttack = /\b(?:why are|all|those|these)\s+[a-z-]{3,30}(?:\s+people)?\s+(?:are\s+|is\s+)?(?:stupid|idiots?|evil|inferior|worthless|disgusting|trash|vermin|subhuman|scum|morons?|hateful)\b/.test(normalized);
 
-        if (profanity || supportIntent.prohibited || (explicitSexual && !supportIntent.support && !briefTopic) || groupAttack || structuredGroupAttack) {
+        const reviewedBranch = reviewedSensitiveBranchQuestion(value);
+        if (profanity || supportIntent.prohibited || (explicitSexual && !supportIntent.support && !briefTopic && !reviewedBranch) || groupAttack || structuredGroupAttack) {
             return { allowed: false, kind: 'respect-boundary', response: RESPECTFUL_QUESTION_RESPONSE };
         }
         if (briefTopic) return briefTopic;
+        if (reviewedBranch) return { allowed: true, kind: 'allowed', response: '', reviewedSensitiveBranch: true, reviewedSensitiveBranchId: reviewedBranch };
         return { allowed: true, kind: supportIntent.support ? 'non-explicit-support' : 'allowed', response: '' };
     }
 
