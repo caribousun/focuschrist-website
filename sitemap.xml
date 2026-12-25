@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://focuschrist.com/timelines/world-and-scripture-timeline.html</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://focuschrist.com/</loc><lastmod>2026-09-06</lastmod></url>
   <url><loc>https://focuschrist.com/ask.html</loc><lastmod>2026-12-16</lastmod></url>
@@ -35,7 +35,7 @@
   <url><loc>https://focuschrist.com/answers/death-of-a-child.html</loc><lastmod>2026-09-06</lastmod></url>
   <url><loc>https://focuschrist.com/answers/divorce-and-faith.html</loc><lastmod>2026-09-06</lastmod></url>
   <url><loc>https://focuschrist.com/general-conference.html</loc><lastmod>2026-09-07</lastmod></url>
-  <url><loc>https://focuschrist.com/answers/grief-and-faith.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://focuschrist.com/answers/grief-and-faith.html</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://focuschrist.com/assets/page-art/grief-and-faith/11-with-you-at-the-funeral-full.webp</image:loc></image:image><image:image><image:loc>https://focuschrist.com/assets/page-art/grief-and-faith/03-the-empty-chair-full.webp</image:loc></image:image><image:image><image:loc>https://focuschrist.com/assets/page-art/grief-and-faith/paragraph-01-widow-of-nain-full.webp</image:loc></image:image><image:image><image:loc>https://focuschrist.com/assets/page-art/grief-and-faith/paragraph-02-mary-at-home-full.webp</image:loc></image:image><image:image><image:loc>https://focuschrist.com/assets/page-art/grief-and-faith/01-martha-meets-jesus-full.webp</image:loc></image:image><image:image><image:loc>https://focuschrist.com/assets/page-art/grief-and-faith/05-you-are-not-alone-full.webp</image:loc></image:image></url>
   <url><loc>https://focuschrist.com/answers/stand-forever.html</loc><lastmod>2026-09-07</lastmod></url>
 <url><loc>https://focuschrist.com/answers/god-our-heavenly-father.html</loc></url>
 <url><loc>https://focuschrist.com/answers/restored-church-of-jesus-christ.html</loc></url>
