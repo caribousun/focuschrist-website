@@ -1,10 +1,83 @@
 /* Shared first-screen invitation. Required text stays in normal document flow. */
 (() => {
+  // Prepared openings already contain their accessible Continue link. Use the same
+  // measured-fit principle without recreating links or moving meaningful copy.
+  function fitPreparedOpening(opening, hero) {
+    const cue = opening.querySelector(':scope > .fc-unified-continue');
+    const copy = opening.querySelector('.fc-container--standard');
+    const title = opening.querySelector('h1');
+    const lead = opening.querySelector('.fc-page-intro-copy');
+    if (!cue || !copy || !title || !lead) return;
+    const body = document.body;
+    const root = document.documentElement;
+    const visual = window.visualViewport;
+    let queued = false;
+    const openingProps = ['min-height', 'gap', 'padding-top', 'padding-bottom'];
+    function reset() {
+      openingProps.forEach(name => opening.style.removeProperty(name));
+      copy.style.removeProperty('gap');
+      title.style.removeProperty('font-size');
+      lead.style.removeProperty('font-size');
+      body.style.removeProperty('--fc-prepared-hero-height');
+    }
+    function measure() {
+      queued = false;
+      reset();
+      // Do not reduce type while a reader is deliberately magnifying the page.
+      if (visual && visual.scale > 1.05) return;
+      const viewport = Math.floor(Math.min(window.innerHeight, visual ? visual.height : window.innerHeight));
+      const top = () => opening.getBoundingClientRect().top + window.scrollY;
+      const bottom = () => cue.getBoundingClientRect().bottom + window.scrollY;
+      const target = viewport - 14;
+      if (bottom() <= target + 1) return;
+      function fitHeight() {
+        opening.style.setProperty('min-height', Math.max(0, viewport - top()) + 'px', 'important');
+      }
+      fitHeight();
+      if (bottom() <= target + 1) return;
+      // Keep the approved hero and the readable introduction first; remove only
+      // surplus spacing, then make a measured, bounded typography adjustment.
+      opening.style.setProperty('gap', '4px', 'important');
+      opening.style.setProperty('padding-top', '6px', 'important');
+      opening.style.setProperty('padding-bottom', '14px', 'important');
+      copy.style.setProperty('gap', '4px', 'important');
+      const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+      const sizes = [{el: title, min: 1.5 * rem}, {el: lead, min: .9 * rem}];
+      for (const slot of sizes) {
+        if (bottom() <= target + 1) break;
+        const size = parseFloat(getComputedStyle(slot.el).fontSize);
+        for (let next = Math.floor(size - 1); next >= slot.min && bottom() > target + 1; next--) {
+          slot.el.style.setProperty('font-size', next + 'px', 'important');
+        }
+      }
+      // A particularly short viewport may need the shared hero height to give
+      // back only the measured deficit. Never replace the image with contain
+      // or hide copy. At accessibility extremes the page remains scrollable.
+      if (bottom() > target + 1) {
+        const current = hero.getBoundingClientRect().height;
+        const next = Math.max(180, Math.floor(current - (bottom() - target)));
+        if (next < current) {
+          body.style.setProperty('--fc-prepared-hero-height', next + 'px', 'important');
+          fitHeight();
+        }
+      }
+    }
+    const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(measure); } };
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    if (visual) visual.addEventListener('resize', schedule);
+    if (document.fonts) document.fonts.ready.then(schedule);
+    measure();
+  }
   function init() {
     const hero = document.querySelector('.fc-visual-hero,[data-covenant-hero-slot],.cfm-desktop-picture,.gc-intro-visual');
     if (!hero) return;
     const opening = document.querySelector('.fc-life-opening,.jj-opening,.fc-topic-opening .fc-page-intro,.fc-page-intro,.cfm-hero__copy,.gc-page-opening > div,.joseph-bridge-intro,.research-opening');
-    if (!opening || opening.hasAttribute('data-unified-opening')) return;
+    if (!opening) return;
+    if (opening.hasAttribute('data-unified-opening')) {
+      if (opening.hasAttribute('data-fc-fit-prepared')) fitPreparedOpening(opening, hero);
+      return;
+    }
     opening.setAttribute('data-unified-opening', '');
     const briefDescriptions = {
       '/answers/stand-forever.html': 'Study foundational questions, honest inquiry, and revelation.',
