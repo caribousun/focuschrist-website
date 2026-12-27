@@ -7122,6 +7122,29 @@
       ]
     },
     {
+      "title": "Before the journey began",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/elizabeth-panting-study/33-family-opening-full.webp",
+      "fullImage": "/assets/page-art/elizabeth-panting-study/33-family-opening-full.webp",
+      "alt": "Elizabeth sits outside an English cottage holding baby Jane and Christopher’s hand before their journey.",
+      "id": "art-200f22a8f357",
+      "occurrences": [
+        {
+          "id": "source-9bae378bd5f7",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"../assets/page-art/elizabeth-panting-study/33-family-opening-full.webp\"]:has(img[src=\"../assets/page-art/elizabeth-panting-study/33-family-opening-full.webp\"])",
+          "title": "Before the journey began"
+        }
+      ],
+      "categories": [
+        "Church History",
+        "Pioneers"
+      ]
+    },
+    {
       "title": "Before the plains: across the Atlantic",
       "category": "Church History",
       "thumbnail": "/assets/page-art/history-stories/moyle-atlantic-crossing-960.webp",
@@ -36272,15 +36295,15 @@
     }
   ],
   "stats": {
-    "artworks": 1584,
-    "occurrences": 1675,
+    "artworks": 1585,
+    "occurrences": 1676,
     "byKind": {
       "artwork": 65,
       "gallery-only": 375,
       "hero": 130,
       "legacy": 27,
       "missionary": 13,
-      "topic": 1118
+      "topic": 1119
     }
   }
 }

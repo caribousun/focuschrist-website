@@ -182,3 +182,15 @@ html body.fc-site.fc-panting-study #picture-panting-hero[data-fc-wide-compositio
     background: linear-gradient(145deg, #143b40, #162b3b) !important;
   }
 }
+
+/* Opening family art uses the established study figure and the intact chapter picker. */
+html body.fc-site.fc-panting-study #main-content .fc-panting-opening-aside {
+  display:flex; flex-direction:column; align-self:start; min-width:0;
+  width:100%; gap:clamp(1rem,2vw,1.6rem);
+}
+html body.fc-site.fc-panting-study #main-content .fc-panting-opening-aside .fc-panting-opening-art {
+  max-width:100%; width:100%; align-self:stretch;
+}
+html body.fc-site.fc-panting-study #main-content .fc-panting-opening-aside .fc-panting-opening-art > a > img {
+  display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:contain;
+}
