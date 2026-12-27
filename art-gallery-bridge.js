@@ -28,12 +28,30 @@
     function tell(action, extra) { if (embedded) parent.postMessage(Object.assign({ channel: 'focuschrist-art-gallery', action }, extra || {}), location.origin); }
     try {
         const index = location.pathname === '/art-study/sacred-stories.html'
-            ? '/sacred-stories-gallery.json?v=20261206-140' : '/art-gallery.json?v=20261202-doctrine-art';
+            ? '/sacred-stories-gallery.json?v=20261206-140' : '/art-gallery.json?v=20261227-native-study-reconciliation-5';
         const response = await fetch(index);
         if (!response.ok) throw new Error('Gallery index unavailable');
         const catalog = await response.json();
-        const source = catalog.artworks.flatMap(art => art.occurrences).find(item => item.id === requested);
-        if (!source || source.page !== (location.pathname === '/' ? '/index.html' : location.pathname)) throw new Error('Unknown artwork source');
+        const art = catalog.artworks.find(item => item.occurrences.some(occ => occ.id === requested));
+        const source = art && art.occurrences.find(occ => occ.id === requested);
+        if (source && source.kind === 'gallery-only' && !source.sensitiveGate) {
+            // A previously shared catalog-only link still opens the same artwork.
+            const target = new URL('/art-gallery.html', location.origin);
+            target.searchParams.set('picture', art.id);
+            if (embedded) { tell('navigate', {url: target.href}); return; }
+            location.replace(target.href); return;
+        }
+        if (!source) throw new Error('Unknown artwork source');
+        const here = location.pathname === '/' ? '/index.html' : location.pathname;
+        const pantingMoved = new Set(['source-967983c762cf','source-f5e34887f7a7','source-9340996241a8','source-cdb9ce1e0069']);
+        if (source.page !== here) {
+            if (here === '/pioneers.html' && pantingMoved.has(requested) && source.page === '/history/elizabeth-crook-panting.html') {
+                const target = new URL(source.page, location.origin);
+                target.search = location.search;
+                location.replace(target.href); return;
+            }
+            throw new Error('Unknown artwork source');
+        }
         const trigger = document.querySelector(source.selector);
         if (!trigger) throw new Error('Artwork no longer on this page');
         const sensitiveGate = trigger.closest('details.atonement-sensitive');

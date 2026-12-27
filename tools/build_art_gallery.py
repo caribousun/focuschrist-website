@@ -76,8 +76,13 @@ def asset(page, value):
     if Path(path).suffix.lower() == '.svg':
         from evidences_visual_guides_qa import records, svg_errors
         entry = next((e for e in records() if '/' + e['asset'] == path), None)
-        if page != '/book-of-mormon-evidences.html' or not entry or svg_errors((ROOT / path.lstrip('/')).read_bytes(), entry):
+        if page != '/book-of-mormon-evidences.html' or not entry:
             raise ValueError('Unreviewed analytical SVG: ' + value)
+        raw = (ROOT / path.lstrip('/')).read_bytes()
+        if svg_errors(raw, entry):
+            from gallery_current_delivery import analytical_successor
+            if not analytical_successor(path.lstrip('/'),raw,entry,ROOT):
+                raise ValueError('Unreviewed analytical SVG: ' + value)
         return path
     if Path(path).suffix.lower() not in {'.jpg', '.jpeg', '.png', '.webp', '.avif'}:
         raise ValueError('Artwork does not identify an image: ' + value)
@@ -112,13 +117,98 @@ def gallery_source(name, raw, root=ROOT):
     """Index actual reviewed Emma owners; historical projections stay historical."""
     from owner_integration_contract import HUB, STORIES, CHART, INTRO, LANDING, validate_file
     if name in {HUB, CHART, INTRO, LANDING, *STORIES}:
-        validate_file(name, raw, root)
-        return raw
+        from gallery_current_delivery import gallery_owner_source
+        return gallery_owner_source(name, raw, root)
     from artwork_display_delivery import inverse
     return inverse(name, raw)
 
 
+def load_study_art_registry():
+    path = ROOT / 'docs/gallery-study-art-registry.json'
+    if not path.is_file():
+        return {'version': 1, 'standalone': [], 'identityMigrations': [], 'categoryTags': {}}
+    record = json.loads(path.read_text(encoding='utf-8'))
+    if record.get('version') != 1:
+        raise ValueError('Unknown gallery study art registry version')
+    return record
+
+
+def referenced_scene_asset(page, full):
+    # The public source document or one of its local linked styles must actually
+    # refer to the registered artwork. Responsive derivatives do not create
+    # another art identity: the builder still groups by family and byte hash.
+    raw = (ROOT / page.lstrip('/')).read_text(encoding='utf-8')
+    paths = [(page, raw)]
+    for href in re.findall(r'<link\b[^>]*?href=["\']([^"\']+\.css(?:\?[^"\']*)?)["\']', raw, re.I):
+        url = urlsplit(urljoin(ORIGIN + page, href))
+        if url.netloc not in {'focuschrist.com','www.focuschrist.com'}:
+            continue
+        path = ROOT / unquote(url.path).lstrip('/')
+        if path.is_file(): paths.append((url.path, path.read_text(encoding='utf-8')))
+    for source, body in paths:
+        for value in re.findall(r'["\']([^"\'<>\s,]+\.(?:webp|jpg|jpeg|png|avif)(?:\?[^"\'<>\s,]*)?)["\']', body, re.I):
+            url = urlsplit(urljoin(ORIGIN + source,value))
+            if url.netloc in {'focuschrist.com','www.focuschrist.com'} and unquote(url.path) == full:
+                return True
+        if source == page:
+            for value in re.findall(r'([^\s,"\']+\.(?:webp|jpg|jpeg|png|avif))\s+\d+w', body, re.I):
+                url = urlsplit(urljoin(ORIGIN + page,value))
+                if url.netloc in {'focuschrist.com','www.focuschrist.com'} and unquote(url.path) == full:
+                    return True
+    return False
+
+
+def standalone_study_entries(registry,pages):
+    for row in registry['standalone']:
+        occur = row['occurrence']
+        page = occur['page']
+        if page not in pages or occur['kind'] != 'gallery-only' or occur.get('sensitiveGate'):
+            raise ValueError('Invalid standalone artwork owner: ' + page)
+        full = asset(page,row['fullImage']); thumb = asset(page,row['thumbnail'])
+        origin = urlsplit(occur.get('sourceHref') or '')
+        if origin.netloc or origin.scheme or (origin.path and origin.path != page):
+            raise ValueError('Invalid standalone source destination: ' + page)
+        if origin.path:
+            if not referenced_scene_asset(page,full) and not referenced_scene_asset(page,thumb):
+                raise ValueError('Standalone artwork is not referenced by actual source: ' + full)
+            if origin.fragment:
+                doc = Document()
+                doc.feed((ROOT / page.lstrip('/')).read_text(encoding='utf-8'))
+                if sum(n.attrs.get('id') == origin.fragment for n in doc.root.walk()) != 1:
+                    raise ValueError('Missing or ambiguous standalone source anchor: ' + page + '#' + origin.fragment)
+        elif not (row.get('retainedArtId') and occur.get('archiveReason')):
+            raise ValueError('Unverified standalone archive entry: '+full)
+        yield {'fullImage':full,'thumbnail':thumb,'title':row['title'],'alt':row['alt'],
+               'category':row['category'],'categories':row['categories'],'occurrence':occur,
+               'retainedArtId':row.get('retainedArtId')}
+
+
+# Two exact current study figure links sit in otherwise excluded layout areas.
+# Keep generic navigation and outside-main exclusions; permit these exact
+# authored artwork triggers only, with the exact owner figure and container.
+NATIVE_LAYOUT_EXCEPTIONS = {
+    ('/book-of-mormon-evidences.html', 'assets/page-art/bom-evidences/translation.webp'): (
+        'assets/page-art/bom-evidences/translation-960.webp', 'data-enriched-study-art', 'bom-translation', 'nav', 'class', 'fc-study-hub'),
+    ('/pioneers.html', 'assets/page-art/visual-rhythm-journey/pioneers-traveler-full.webp'): (
+        'assets/page-art/visual-rhythm-journey/pioneers-traveler-960.webp', 'data-topic-art', 'pioneers-traveler', 'section', 'id', 'guided-reflections'),
+}
+
+
+def native_layout_exception(page, node, parents, image):
+    key = (page, node.attrs.get('href'))
+    expected = NATIVE_LAYOUT_EXCEPTIONS.get(key)
+    if not expected or node.tag != 'a' or not image or node.parent.tag != 'figure':
+        return False
+    thumb, attr_name, attr_value, tag, container_attr, container_value = expected
+    if image.attrs.get('src') != thumb or node.parent.attrs.get(attr_name) != attr_value:
+        return False
+    if any(p.tag == 'dialog' or p.has('fc-resource-card') or 'data-linked-picture-reference' in p.attrs for p in parents):
+        return False
+    return any(p.tag == tag and (p.has(container_value) if container_attr == 'class' else p.attrs.get(container_attr) == container_value) for p in parents)
+
+
 def build():
+    registry = load_study_art_registry()
     pages = sorted({('/index.html' if urlsplit(x.text).path in {'', '/'} else urlsplit(x.text).path)
                     for x in ET.parse(ROOT / 'sitemap.xml').getroot().findall('{*}url/{*}loc')})
     pages = [p for p in pages if p != '/art-gallery.html' and (ROOT / p.lstrip('/')).is_file()]
@@ -129,7 +219,12 @@ def build():
     journey_file=ROOT / 'docs/jesus-journey/artworks.json'
     journey=json.loads(journey_file.read_text(encoding='utf-8')) if journey_file.is_file() else {}
     entries = []
+    seen_native_layout_exceptions = set()
     for page in pages:
+        # Sacred Stories already has a separate reviewed runtime catalog with
+        # stable art-sacred-* IDs; do not also index its 141 native figures.
+        if page == '/art-study/sacred-stories.html':
+            continue
         doc = Document()
         from artwork_display_delivery import inverse
         # Display-only Home sizes do not replace the gallery's full original.
@@ -147,10 +242,11 @@ def build():
                    ['data-artwork-detail-content', 'data-missionary-detail-content'] if key in n.attrs}
         for node in nodes:
             parents = list(ancestors(node))
-            if any(p.tag == 'dialog' or p.has('fc-resource-card') or p.tag == 'nav' for p in parents):
-                continue
             image = first(node, lambda n: n.tag == 'img')
             attrs = node.attrs
+            layout_exception = native_layout_exception(page, node, parents, image)
+            if any(p.tag == 'dialog' or p.has('fc-resource-card') or p.tag == 'nav' for p in parents) and not layout_exception:
+                continue
             kind = ''
             record = None
             selector = ''
@@ -183,7 +279,7 @@ def build():
                 full = image.attrs.get('data-full-src') or thumb
                 title = text(first(node, lambda n: n.has('caption'))) or alt
                 selector = '.gallery-item:has(img' + attr('src', image.attrs['src']) + ')'
-            elif node.tag == 'a' and image and 'href' in attrs and any(p.tag == 'main' for p in parents) and not any('data-linked-picture-reference' in p.attrs for p in parents) and (
+            elif node.tag == 'a' and image and 'href' in attrs and (any(p.tag == 'main' for p in parents) or layout_exception) and not any('data-linked-picture-reference' in p.attrs for p in parents) and (
                     node.parent.tag == 'figure' or node.has('fc-marriage-era__art') or node.has('fc-foundation-card__image')):
                 kind = 'topic' if any(n.tag == 'script' and 'topic-artwork-details.js' in n.attrs.get('src', '') for n in nodes) else 'full'
                 if kind == 'full' and 'data-full-image-viewer' not in attrs:
@@ -198,6 +294,11 @@ def build():
                 title = text(heading) or alt or page_title
             if not kind:
                 continue
+            if layout_exception:
+                key = (page, attrs.get('href'))
+                if key in seen_native_layout_exceptions:
+                    raise ValueError('Ambiguous reviewed layout artwork: ' + str(key))
+                seen_native_layout_exceptions.add(key)
             journey_figure=next((p for p in parents if 'data-journey-art' in p.attrs),None)
             if journey_figure is not None:
                 key=journey_figure.attrs['data-journey-art']; approved=journey.get(key,{})
@@ -210,7 +311,9 @@ def build():
                     if hashlib.sha256(path.read_bytes()).hexdigest()!=approved.get(field+'_sha256'):
                         raise ValueError('Changed journey discovery derivative '+key)
                 if asset(page,full)!='/'+approved['asset'] or asset(page,thumb)!='/'+approved['thumbnail']:
-                    raise ValueError('Journey figure and artwork registry disagree '+key)
+                    from gallery_current_delivery import gallery_levite_delivery
+                    if not gallery_levite_delivery(key,page.lstrip('/'),asset(page,full),asset(page,thumb),approved,ROOT):
+                        raise ValueError('Journey figure and artwork registry disagree '+key)
             full = asset(page, full)
             sensitive_gate = attrs.get('data-sensitive-scene')
             if sensitive_gate:
@@ -222,6 +325,36 @@ def build():
                                 'id': stable('source-', page + '|' + kind + '|' + birth_source_identity(page, kind, THREE_SOURCE_IDENTITIES.get((page, kind, selector), selector))),
                                 'page': page, 'pageTitle': page_title, 'category': category(page), 'kind': kind, 'selector': selector, 'title': title,
                                 **({'sensitiveGate': sensitive_gate} if sensitive_gate else {})}})
+    # Independently reviewed background and gallery-only source records are
+    # additive to the native trigger catalog. All original source review checks
+    # above remain unchanged and still execute first.
+    if seen_native_layout_exceptions != set(NATIVE_LAYOUT_EXCEPTIONS):
+        raise ValueError('Missing exact reviewed layout artwork: ' + str(set(NATIVE_LAYOUT_EXCEPTIONS) - seen_native_layout_exceptions))
+    entries.extend(standalone_study_entries(registry,pages))
+    migrations = {(r['page'],r['kind'],r['selector'],r['fullImage']):r for r in registry['identityMigrations']}
+    # Previously reused documentary sources are now pinned to their original
+    # exact section. Match the old selector only where same page, art, kind and
+    # known explicit migration agree, rather than rewriting arbitrary matches.
+    for r in registry['identityMigrations']:
+        if (r['page'],r['kind'],r['fullImage']) == (r['previousPage'],r['previousKind'],r['previousImage']) and r['selector'].startswith('#'):
+            migrations[(r['page'],r['kind'],r['previousSelector'],r['fullImage'])] = r
+    for entry in entries:
+        occur = entry['occurrence']
+        mig = migrations.get((occur['page'],occur['kind'],occur.get('selector'),entry['fullImage']))
+        if mig:
+            occur['id'] = mig['sourceId']
+            occur['selector'] = mig['selector']
+            entry['retainedArtId'] = mig['artId']
+            # Reviewed gallery accessibility copy for the exact current delivered
+            # art only. The original journey review and derivative checks above
+            # still have to pass; this is not a pixel-lineage exception.
+            if mig.get('galleryAlt'):
+                correction = mig['galleryAlt']
+                for field, key in (('fullImage', 'assetSha256'), ('thumbnail', 'thumbnailSha256')):
+                    if hashlib.sha256((ROOT / entry[field].lstrip('/')).read_bytes()).hexdigest() != correction[key]:
+                        raise ValueError('Changed gallery alt correction asset: ' + entry[field])
+                entry['alt'] = correction['text']
+        entry['categories'] = sorted(set(entry.get('categories',[entry['category']]) + registry['categoryTags'].get(entry['fullImage'],[])))
     # The full-size URL is authoritative; exact duplicate files share an identity too.
     # Numeric responsive suffixes are removed only for grouping matching image families.
     groups = {}
@@ -238,15 +371,18 @@ def build():
     artworks = []
     for identity, group in groups.items():
         # Prefer substantive study panels to the older Art drawer for duplicates.
-        group.sort(key=lambda e: ({'artwork': 0, 'topic': 1, 'missionary': 2, 'hero': 3, 'legacy': 4, 'full': 5}[e['occurrence']['kind']], e['occurrence']['page']))
+        group.sort(key=lambda e: ({'artwork': 0, 'topic': 1, 'missionary': 2, 'hero': 3, 'legacy': 4, 'full': 5, 'gallery-only': 6}[e['occurrence']['kind']], e['occurrence']['page']))
         chosen = group[0]
         item = {key: chosen[key] for key in ['title', 'category', 'thumbnail', 'fullImage', 'alt']}
         if Path(chosen['fullImage']).suffix.lower() == '.svg':
             item['mediaType'] = 'analytical-svg'
             item['countsAsPhotographicArtwork'] = False
-        item['id'] = stable('art-', birth_art_identity(THREE_ART_IDENTITIES.get(identity, identity)))
+        retained = {e['retainedArtId'] for e in group if e.get('retainedArtId')}
+        if len(retained) > 1:
+            raise ValueError('Conflicting retained artwork IDs on duplicate source family: '+identity)
+        item['id'] = next(iter(retained)) if retained else stable('art-', birth_art_identity(THREE_ART_IDENTITIES.get(identity, identity)))
         item['occurrences'] = list({e['occurrence']['id']: e['occurrence'] for e in group}.values())
-        item['categories'] = sorted({e['category'] for e in group})
+        item['categories'] = sorted({c for e in group for c in e.get('categories',[e['category']])})
         artworks.append(item)
     artworks.sort(key=lambda item: (item['title'].casefold(), item['id']))
     occurrence_ids = [o['id'] for a in artworks for o in a['occurrences']]
@@ -267,3 +403,4 @@ if __name__ == '__main__':
     else:
         destination.write_text(output, encoding='utf-8', newline='\n')
         print(json.loads(output)['stats'])
+

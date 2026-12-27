@@ -19,9 +19,9 @@
 <meta name="twitter:image" content="https://focuschrist.com/assets/heroes/art.webp">
 <link rel="stylesheet" href="site-header.css?v=20260926-toolbar-readability-1">
 <link rel="stylesheet" href="site-system.css?v=sha256-0625bcfe6a038dd6f961">
-<link rel="stylesheet" href="art-gallery.css?v=20261201-shared-opening">
+<link rel="stylesheet" href="art-gallery.css?v=20261227-native-study-reconciliation-5">
 <script defer src="site-common.js?v=20261201-first-frame-1"></script>
-<script defer src="art-gallery.js?v=20261208-sitewide-books"></script>
+<script defer src="art-gallery.js?v=20261227-native-study-reconciliation-5"></script>
 <link rel="stylesheet" href="site-search.css?v=20260929-result-hitbox-1"><script src="site-search.js?v=20260919-focused-answers-1" defer></script><link rel="stylesheet" href="/unified-opening.css?v=20261006-balanced-opening-1">
 <link rel="stylesheet" href="/opening-main-first-frame.css?v=20261201-1">
 <style data-gallery-wayfinding>
@@ -141,6 +141,15 @@
 <button class="fc-button" type="button" data-gallery-close>Close</button>
 </div>
 <iframe id="artGalleryFrame" title="Artwork and study" hidden></iframe>
+<section id="artGalleryStandalone" class="fc-gallery-standalone" hidden aria-labelledby="artGalleryStandaloneTitle">
+  <h2 id="artGalleryStandaloneTitle"></h2>
+  <div class="fc-gallery-standalone-media"><img id="artGalleryStandaloneImage" alt=""></div>
+  <div class="fc-gallery-standalone-actions">
+    <a class="fc-button" data-fc-pill-role="reading" id="artGalleryStandaloneStudy" hidden>Open Study</a>
+    <a class="fc-button" data-fc-pill-role="reading" id="artGalleryStandaloneFull" target="_blank" rel="noopener noreferrer">Full-Size Image</a>
+    <button class="fc-button" type="button" data-gallery-close data-fc-pill-role="close">Close</button>
+  </div>
+</section>
 </dialog>
 </body>
 </html>

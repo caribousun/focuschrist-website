@@ -10,6 +10,11 @@
     const frame = document.getElementById('artGalleryFrame');
     const loading = document.getElementById('artGalleryLoading');
     const fallback = document.getElementById('artGalleryFallback');
+    const standalone = document.getElementById('artGalleryStandalone');
+    const standaloneImage = document.getElementById('artGalleryStandaloneImage');
+    const standaloneTitle = document.getElementById('artGalleryStandaloneTitle');
+    const standaloneStudy = document.getElementById('artGalleryStandaloneStudy');
+    const standaloneFull = document.getElementById('artGalleryStandaloneFull');
     let artworks = [], returnFocus = null, timer, active = null;
     const pageSize = 12;
     const heading = document.getElementById('artGalleryPageHeading');
@@ -52,6 +57,9 @@
     function reset() {
         clearTimeout(timer);
         frame.src = 'about:blank';
+        frame.hidden = true;
+        standalone.hidden = true;
+        standaloneImage.removeAttribute('src');
         active = null;
         document.body.classList.remove('fc-dialog-open');
         grid.removeAttribute('aria-busy');
@@ -76,6 +84,27 @@
         if (source.sensitiveGate) { location.assign(originalURL(source).href); return; }
         active = { art, source };
         returnFocus = trigger;
+        if (source.kind === 'gallery-only') {
+            clearTimeout(timer);
+            frame.hidden = true;
+            loading.hidden = true;
+            standalone.hidden = false;
+            standaloneTitle.textContent = art.title;
+            standaloneImage.alt = art.alt || art.title;
+            standaloneImage.src = art.fullImage;
+            standaloneFull.href = art.fullImage;
+            standaloneStudy.hidden = !source.sourceHref;
+            if (source.sourceHref) standaloneStudy.href = new URL(source.sourceHref, location.origin).href;
+            const share = new URL(location.href);
+            share.searchParams.set('picture', art.id);
+            if (page > 1) share.searchParams.set('gallery-page', String(page));
+            else share.searchParams.delete('gallery-page');
+            history.replaceState(null, '', share);
+            grid.removeAttribute('aria-busy'); render(); show();
+            standalone.querySelector('[data-gallery-close]').focus({preventScroll:true});
+            return;
+        }
+        standalone.hidden = true;
         const url = originalURL(source);
         fallback.href = url.href;
         frame.title = 'Artwork study: ' + art.title;
@@ -202,7 +231,7 @@
         card.className = 'fc-gallery-card'; card.dataset.galleryCard = art.id;
         if (art.collection === 'sacred-stories') card.dataset.sacredStories = '';
         const link = document.createElement('a');
-        link.className = 'fc-gallery-picture'; link.href = originalURL(art.occurrences[0]);
+        link.className = 'fc-gallery-picture'; link.href = art.occurrences[0].kind === 'gallery-only' ? art.fullImage : originalURL(art.occurrences[0]);
         link.setAttribute('aria-label', 'Explore artwork: ' + art.title);
         if (art.collection !== 'sacred-stories') link.setAttribute('aria-haspopup', 'dialog');
         if (art.occurrences[0].sensitiveGate) {
@@ -219,14 +248,14 @@
         });
         const heading = document.createElement('h3'); heading.textContent = art.title;
         const origin = document.createElement('p');
-        origin.textContent = art.collection === 'sacred-stories' ? art.collectionLabel + ' · ' + art.theme : art.occurrences[0].pageTitle;
+        origin.textContent = art.collection === 'sacred-stories' ? art.collectionLabel + ' · ' + art.theme : (art.occurrences[0].kind === 'gallery-only' && !art.occurrences[0].sourceHref ? 'Gallery collection' : art.occurrences[0].pageTitle);
         card.append(link, heading, origin);
         if (art.occurrences.length > 1) {
             const details = document.createElement('details');
             const summary = document.createElement('summary'); summary.textContent = 'Also appears in ' + (art.occurrences.length - 1) + ' other ' + (art.occurrences.length === 2 ? 'study' : 'studies');
             details.appendChild(summary);
             art.occurrences.slice(1).forEach(source => {
-                const other = document.createElement('a'); other.href = originalURL(source); other.textContent = source.pageTitle;
+                const other = document.createElement('a'); other.href = source.kind === 'gallery-only' ? (source.sourceHref || art.fullImage) : originalURL(source); other.textContent = source.pageTitle;
                 other.addEventListener('click', event => { if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); open(art, other, source); });
                 details.appendChild(other);
             });
@@ -241,8 +270,8 @@
         });
     }
     const stories = loadCatalog('sacred-stories-gallery.json?v=20261206-140').catch(() => null);
-    const bookCatalog = loadCatalog('art-gallery-books.json?v=20261208-sitewide-books');
-    Promise.all([loadCatalog('art-gallery.json?v=20261202-doctrine-art'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
+    const bookCatalog = loadCatalog('art-gallery-books.json?v=20261227-native-study-reconciliation-5');
+    Promise.all([loadCatalog('art-gallery.json?v=20261227-native-study-reconciliation-5'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
         if (!storyCatalog && entry.get('collection') === 'sacred-stories') throw new Error('Sacred Stories unavailable');
         artworks = [...catalog.artworks, ...(storyCatalog?.artworks || [])];
         if (bookData.version !== 1 || !bookData.byArt) throw new Error('Gallery book index unavailable');

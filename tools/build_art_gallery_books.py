@@ -11,7 +11,7 @@ import re
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 from lxml import html
 from lxml.cssselect import CSSSelector
@@ -45,6 +45,8 @@ ROUTE_BOOK = {
     '/art-study/suffer-the-little-children.html': 'nt',
     '/art-study/the-good-shepherd.html': 'nt',
     '/answers/look-unto-me-doctrine-and-covenants-6-36.html': 'dc-testament',
+    '/come-follow-me-2026-12-07.html': 'ot',
+    '/come-follow-me-2026-12-14.html': 'ot',
 }
 # These image families have an explicit single-canon series or directly named passage.
 IMAGE_PATTERNS = {
@@ -156,13 +158,39 @@ def main():
                 collections.add('Pioneers')
             if page in ROUTE_BOOK:
                 found.add(ROUTE_BOOK[page])
+            elif page == '/come-follow-me-2026-12-21.html':
+                found.update({'ot','nt'})
             elif page.startswith('/jesus-christ/parables/'):
                 found.add('nt')
-            if occur['kind']=='legacy':
+            if occur['kind']=='legacy' or (occur['kind']=='gallery-only' and not occur.get('sourceHref')):
                 found.update(by_title.get(normalize(occur.get('title',art['title'])), set()))
             root,sets,skip,records=load(page)
             if root is None:
                 unavailable.add(page);continue
+            if page == '/come-follow-me.html':
+                # The current lesson changes weekly; derive the actual chapter
+                # canon from the visible lesson metadata rather than hard-code a year.
+                lesson = (root.xpath('string(//title)') + ' ' +
+                          ' '.join(root.xpath('//meta[@name="description"]/@content')))
+                for canon, names in BOOKS.items():
+                    if re.search(r'(?<![\w])(?:'+names+r')\s+\d{1,3}(?!\d)', lesson, re.I):
+                        found.add(canon)
+            if occur['kind'] == 'gallery-only':
+                # Standalone, reviewed scene/backgrounds have a real section link
+                # instead of an original artwork trigger. Never treat page-wide
+                # navigation or a previous gallery-only source as scripture evidence.
+                origin = urlsplit(occur.get('sourceHref') or '')
+                if origin.netloc or origin.scheme or (origin.path and origin.path != page):
+                    raise RuntimeError('Unexpected gallery-only source: '+str(origin))
+                if origin.fragment and origin.fragment not in {'main-content','weekly-reader','art-gallery','portrait-research','story-opening','main'}:
+                    anchors = root.xpath('//*[@id=$anchor]', anchor=origin.fragment)
+                    if len(anchors) != 1:
+                        raise RuntimeError('Missing or ambiguous gallery-only anchor: '+page+'#'+origin.fragment)
+                    local = local_canons(anchors[0], skip)
+                    if len(pick(anchors[0], 'figure')) <= 2 and len(local) == 1:
+                        found.update(local)
+                counts['gallery-only source'] += 1
+                continue
             try:
                 el=first(root,occur['selector'])
             except Exception as e:
@@ -200,3 +228,4 @@ def main():
         if out.read_text()!=output: raise SystemExit('Artwork book index needs regeneration')
     else: out.write_text(output)
 if __name__=='__main__': main()
+
