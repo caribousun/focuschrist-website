@@ -1,0 +1,154 @@
+/* Elizabeth Crook Panting private study candidate. Scoped to body.fc-panting-study.
+   Words, date, heading and source pills sit above each story picture on desktop and phone. */
+
+/* Story column: text first, full-width picture beneath its own words */
+body.fc-panting-study #main-content .fc-panting-story {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+body.fc-panting-study #main-content .fc-panting-copy {
+  max-width: 78ch;
+}
+body.fc-panting-study #main-content .fc-panting-date {
+  margin: 0 0 .35rem !important;
+  font-size: .8rem !important;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #e8c98a !important;
+}
+body.fc-panting-study #main-content .fc-panting-copy h2 {
+  margin-top: 0;
+}
+body.fc-panting-study #main-content .fc-panting-sources {
+  margin-top: 1rem;
+}
+
+/* Picture beneath its words, full width of the panel, uncropped 3:2 */
+body.fc-panting-study #main-content figure.fc-study-visual.fc-life-figure.fc-panting-figure {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0;
+  align-self: center;
+}
+body.fc-panting-study #main-content figure.fc-panting-figure > a > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+/* Roadmap links */
+body.fc-panting-study #main-content .bsk-roadmap-list a {
+  color: inherit;
+  text-decoration: none;
+}
+body.fc-panting-study #main-content .bsk-roadmap-list a:hover,
+body.fc-panting-study #main-content .bsk-roadmap-list a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Anchor landings clear the fixed header */
+body.fc-panting-study #main-content section[id] {
+  scroll-margin-top: 92px;
+}
+
+/* Full-width story picture under its words (overrides the template's fit-content figure) */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-panting-study #main-content figure.fc-study-visual.fc-life-figure.fc-panting-figure {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-panting-study #main-content figure.fc-panting-figure > a > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+/* Caption belongs to the picture, so it sits above it with the section's words */
+body.fc-panting-study #main-content .fc-panting-caption {
+  margin: 1rem 0 0 !important;
+  padding: .55rem 0 .55rem .9rem;
+  border-left: 3px solid #d9b26b;
+  max-width: 72ch;
+  font-size: .95rem !important;
+  line-height: 1.5 !important;
+  color: #efe4cc !important;
+  font-style: italic;
+}
+
+/* 19-part roadmap: two columns of ten and nine on desktop, one column on phones */
+@media (min-width: 901px) {
+  body.fc-be-still-rebuild.fc-life-story-template.fc-panting-study #main-content .fc-life-opening-panel ol.bsk-roadmap-list--two-col {
+    grid-template-rows: repeat(10, auto);
+  }
+}
+
+/* Preserve full original family composition on every viewport, without cropping. */
+@media (min-width: 701px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-panting-study .fc-topic-opening a.fc-visual-hero.fc-visual-hero.fc-topic-unique-hero::before {
+    background-position: 50% 0% !important;
+  }
+}
+
+/* Owner-visible hero correction: one naturally proportioned 3:2 picture,
+   entirely visible in the existing first-frame opening. No artwork duplication. */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-panting-study:has([data-fc-opening-prepared]) {
+  --fc-prepared-hero-height: min(66.666667vw, 60svh) !important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-panting-study .fc-topic-opening #picture-panting-hero {
+  height: var(--fc-prepared-hero-height) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  background: linear-gradient(90deg, #102b37, #183946 50%, #102b37) !important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-panting-study .fc-topic-opening #picture-panting-hero::before {
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  transform: none !important;
+  mask-image: none !important;
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+@media (max-width: 700px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-panting-study:has([data-fc-opening-prepared]) {
+    --fc-prepared-hero-height: 66.666667vw !important;
+  }
+}
+
+/* Compact accessible directory; the long list is expanded only by the visitor. */
+html body.fc-site.fc-panting-study #main-content .fc-panting-directory {
+  width:100%; min-width:0; align-self:start; padding:0;
+}
+html body.fc-site.fc-panting-study #main-content .fc-panting-directory-summary {
+  display:flex; align-items:center; gap:.75rem; justify-content:space-between;
+  min-height:52px; padding: .75rem 1rem; cursor:pointer; list-style:none;
+  color:#f3cf83; font-size:1rem; font-weight:650;
+  border-radius:inherit;
+}
+html body.fc-site.fc-panting-study #main-content .fc-panting-directory-summary::-webkit-details-marker { display:none }
+html body.fc-site.fc-panting-study #main-content .fc-panting-directory-summary:focus-visible { outline:2px solid #f3cf83; outline-offset:2px }
+html body.fc-site.fc-panting-study #main-content .fc-panting-directory-summary > span { font-size:1.35rem; line-height:1; }
+html body.fc-site.fc-panting-study #main-content .fc-panting-directory[open] .fc-panting-directory-summary > span { transform:rotate(45deg) }
+html body.fc-site.fc-panting-study #main-content .fc-panting-directory ol {
+  margin:0; padding: .7rem 1rem 1rem; border-top:1px solid rgba(217,178,107,.38);
+}
+@media (max-width:700px) {
+  html body.fc-site.fc-panting-study #main-content .fc-panting-directory ol { display:grid; grid-template-columns:1fr; grid-template-rows:none }
+}
