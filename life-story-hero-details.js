@@ -122,6 +122,15 @@
     fullImage.dataset.fullImageAlt = image.alt;
     fullImage.dataset.fullImageTitle = record.title;
     fullImage.dataset.fullImageVersions = '[]';
+    // Keep the original gallery trigger unchanged; offer both approved hero artworks.
+    if (key === 'panting-hero') {
+      const landscape = new URL('01-hero-desktop-wide.webp', imageSource).href;
+      fullImage.href = landscape;
+      fullImage.dataset.fullImageVersions = JSON.stringify([
+        { src: landscape, label: 'Landscape hero (2172 × 724)' },
+        { src: imageSource, label: 'Original artwork (1536 × 1024)' }
+      ]);
+    }
     returnFocus = trigger;
     document.body.classList.add('fc-dialog-open');
     if (!dialog.open) dialog.showModal();
