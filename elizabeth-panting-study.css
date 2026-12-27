@@ -142,18 +142,24 @@ html body.fc-site.fc-panting-study .fc-panting-chapter-links a span {
   color:#e2bb72; font-size:.76rem; letter-spacing:.06em; text-transform:uppercase;
 }
 html body.fc-site.fc-panting-study .fc-panting-chapter-links a strong {font-size:1rem;font-weight:650}
-html body.fc-site.fc-panting-study .fc-panting-records {
-  margin: .9rem 0 .25rem; border: 1px solid rgba(217,178,107,.44);
-  border-radius:14px; background:rgba(10,28,37,.74); width:fit-content; max-width:100%;
+/* Use the shared site sapphire reading pill, not a separate disclosure card. */
+html body.fc-site.fc-panting-study #main-content .fc-panting-records {
+  margin:.85rem 0 .25rem; padding:0 !important; border:0 !important;
+  border-radius:0 !important; background:none !important; box-shadow:none !important;
+  width:fit-content; max-width:100%;
 }
-html body.fc-site.fc-panting-study .fc-panting-records > summary {
-  cursor:pointer; list-style:none; display:flex; align-items:center; min-height:44px; padding:.45rem .9rem;
-  color:#e8c787; font-weight:620; font-size:.88rem; gap:.6rem;
+html body.fc-site.fc-panting-study #main-content .fc-panting-records > summary {
+  cursor:pointer; list-style:none; display:inline-flex !important; align-items:center;
+  justify-content:center; min-height:44px !important; width:fit-content !important;
+  max-width:100%; margin:0 !important; padding:.48rem 1rem !important;
+  font-size:.88rem !important; line-height:1.2 !important;
 }
-html body.fc-site.fc-panting-study .fc-panting-records > summary::before {content:"+"; font-size:1.15rem;}
-html body.fc-site.fc-panting-study .fc-panting-records[open] > summary::before {content:"−";}
-html body.fc-site.fc-panting-study .fc-panting-records > summary::-webkit-details-marker {display:none}
-html body.fc-site.fc-panting-study .fc-panting-record-links {padding:0 .65rem .65rem; margin-top:0; gap:.4rem;}
+html body.fc-site.fc-panting-study #main-content .fc-panting-records > summary::before,
+html body.fc-site.fc-panting-study #main-content .fc-panting-records > summary::after {
+  content:none !important; display:none !important;
+}
+html body.fc-site.fc-panting-study #main-content .fc-panting-records > summary::-webkit-details-marker {display:none}
+html body.fc-site.fc-panting-study .fc-panting-record-links {padding:.65rem 0 .25rem; margin-top:0; gap:.4rem; max-width:100%;}
 html body.fc-site.fc-panting-study .fc-panting-copy > p:not([class]) {font-size:clamp(1.03rem,1.3vw,1.13rem);line-height:1.65;}
 html body.fc-site.fc-panting-study .fc-panting-chapter-links a:focus-visible,
 html body.fc-site.fc-panting-study .fc-panting-records summary:focus-visible {outline:2px solid #f3cf83; outline-offset:2px;}
@@ -164,3 +170,15 @@ html body.fc-site.fc-panting-study .fc-panting-records summary:focus-visible {ou
 }
 
 html body.fc-site.fc-panting-study #main-content .fc-panting-copy { width:100%; max-width:88ch; align-self:center; }
+
+/* Select the approved wide composition from actual hero geometry, not a device-size breakpoint. */
+html body.fc-site.fc-panting-study #picture-panting-hero[data-fc-wide-composition]::before {background-image:var(--topic-hero-desktop) !important;background-size:cover !important;background-position:center center !important;}
+
+/* The shared life-story phone template splits the illustrated opening into two panels.
+   Keep the historical scene behind the reading copy only; the compact chapter picker
+   uses the same enamel palette as its navigation cards, not a second copy of the scene. */
+@media (max-width: 700px) {
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-panting-study #main-content .fc-life-opening-panel .bsk-side-card.fc-panting-directory {
+    background: linear-gradient(145deg, #143b40, #162b3b) !important;
+  }
+}

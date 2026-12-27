@@ -33,6 +33,16 @@
       study: '#miller-search-before-witness',
       studyLabel: 'Continue Lesson'
     },
+    'panting-hero': {
+      title: 'A mother and her children on the Willie trail',
+      paragraphs: [
+        'Elizabeth Crook Panting crossed the Atlantic and traveled west with the Willie handcart company in 1856 alongside her children Christopher and Jane.'
+      ],
+      source: 'https://history.churchofjesuschrist.org/chd/individual/elizabeth-crook-1827?lang=eng',
+      sourceLabel: 'Elizabeth Crook | Church History Biographical Database',
+      study: '#story-opening',
+      studyLabel: 'Continue Lesson'
+    },
     'moyle-hero': {
       title: 'A family on the road in 1856',
       paragraphs: [
@@ -119,6 +129,19 @@
     copy.scrollTop = 0;
     dialog.querySelector('[data-hero-close]').focus({ preventScroll: true });
     return true;
+  }
+
+  // Only Elizabeth has a wide and a portrait composition verified to contain
+  // the full family. Select by the real painted box after the shared fit pass.
+  const pantingHero = document.querySelector('a[data-hero-record="panting-hero"]');
+  if (pantingHero) {
+    const chooseComposition = function () {
+      const box = pantingHero.getBoundingClientRect();
+      if (box.height > 0) pantingHero.toggleAttribute('data-fc-wide-composition', box.width / box.height >= 1.12);
+    };
+    chooseComposition();
+    if ('ResizeObserver' in window) new ResizeObserver(chooseComposition).observe(pantingHero);
+    else window.addEventListener('resize', chooseComposition);
   }
 
   document.querySelectorAll('a[data-hero-viewer]').forEach(function (trigger) {
