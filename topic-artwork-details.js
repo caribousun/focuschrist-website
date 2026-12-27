@@ -241,10 +241,21 @@
 
                     );
 
+                    const pantingSource = location.pathname === '/history/elizabeth-crook-panting.html'
+                        && document.body.classList.contains('fc-panting-study')
+                        && ['https://www.tellmystorytoo.com/member_pdfs/elizabeth-crook-panting_1900_486.pdf',
+                            'https://www.tellmystorytoo.com/member_pdfs/eliza-crook_1607_373.pdf',
+                            'https://saintsbysea.byu.edu/mii/account/1185',
+                            'https://saintsbysea.byu.edu/mii/account/1193',
+                            'https://saintsbysea.byu.edu/mii/voyage/343',
+                            'https://home.nps.gov/places/rocky-ridge-willie-rescue-site.htm',
+                            'https://www.nps.gov/articles/000/mormon-pioneer-trail-junior-ranger.htm',
+                            'https://wilfordwoodruffpapers.org/day-in-church-history/1856-10-05'].includes(url.href);
+
                     const sacredStorySource = location.pathname === '/art-study/sacred-stories.html'
                         && link.hasAttribute('data-sacred-stories-source')
                         && new Set(['rsc.byu.edu', 'heritage.uen.org', 'www.churchhistorianspress.org', 'ca.churchofjesuschrist.org', 'www.nps.gov', 'home.nps.gov', 'www.familysearch.org']).has(url.hostname);
-                    return url.protocol === 'https:' && (standardHost || sacredStorySource || (location.pathname === '/history/emma-hale-smith.html' && ['https://www.churchhistorianspress.org/the-first-fifty-years-of-relief-society/part-1/1-2/1-2-1','https://cofchrist.org/nauvoo-illinois-usa/'].includes(url.origin + url.pathname)) || researchedHistoryHost || millettSource || tannerJournal || tannerBiography || hyrumBiography || familyArchive || portraitResearchScan || josephMaskCatalogue || josephByuStudy || josephReliefMinutes) && !link.querySelector('img');
+                    return url.protocol === 'https:' && (standardHost || sacredStorySource || pantingSource || (location.pathname === '/history/emma-hale-smith.html' && ['https://www.churchhistorianspress.org/the-first-fifty-years-of-relief-society/part-1/1-2/1-2-1','https://cofchrist.org/nauvoo-illinois-usa/'].includes(url.origin + url.pathname)) || researchedHistoryHost || millettSource || tannerJournal || tannerBiography || hyrumBiography || familyArchive || portraitResearchScan || josephMaskCatalogue || josephByuStudy || josephReliefMinutes) && !link.querySelector('img');
 
                 } catch (error) { return false; }
 
@@ -292,7 +303,7 @@
             }
 
             // A picture placed partway through a section can name the passage it illustrates.
-            const namedPassage = ['/history/joseph-millett.html', '/history/john-tanner.html', '/history/eleazer-miller.html', '/history/john-rowe-moyle.html'].includes(location.pathname) && figure.dataset.continuePassage
+            const namedPassage = ['/history/joseph-millett.html', '/history/john-tanner.html', '/history/eleazer-miller.html', '/history/john-rowe-moyle.html', '/history/elizabeth-crook-panting.html'].includes(location.pathname) && figure.dataset.continuePassage
                 && document.getElementById(figure.dataset.continuePassage);
             if (namedPassage) {
                 namedPassage.setAttribute('data-topic-reading-target', '');
