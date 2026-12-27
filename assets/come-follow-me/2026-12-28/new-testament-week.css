@@ -1,0 +1,854 @@
+/* Come, Follow Me December 28, 2026 to January 3, 2027 (Matthew 1; Luke 1): page-specific hero artwork,
+   painterly doodle panels, comparison rows, and phone ordering. Loaded only by this week's page. */
+body.fc-site.cfm-page .cfm-hero {
+  background-image: url("/assets/come-follow-me/2026-12-28/hero-annunciation-desktop-v3.webp");
+  background-position: center 30%;
+}
+body.fc-site.cfm-page .cfm-desktop-picture img {
+  object-fit: cover;
+  object-position: center 30%;
+}
+@media (max-width: 700px) {
+  body.fc-site.cfm-page .cfm-hero {
+    background-image: none !important;
+    background-color: #17323f !important;
+  }
+  body.fc-site.cfm-page .cfm-hero::before {
+    background-image: url("/assets/come-follow-me/2026-12-28/hero-annunciation-mobile-v3.webp") !important;
+    background-position: center 22% !important;
+    background-size: cover !important;
+  }
+  body.fc-site.cfm-page .cfm-hero::after {
+    background: linear-gradient(0deg, rgba(4, 24, 34, 0.92) 0%, rgba(4, 24, 34, 0.52) 42%, rgba(4, 24, 34, 0.04) 72%);
+  }
+}
+
+/* Section pictures keep their own 4:3 shape. */
+#weekly-reader .wk-haggai-artlead > .wk-haggai-art {
+  margin: 0;
+  min-width: 0;
+  align-self: center;
+}
+#weekly-reader .wk-haggai-artlead > .wk-haggai-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 9px;
+}
+#weekly-reader .wk-haggai-artlead > .wk-haggai-art figcaption {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  margin-top: 6px;
+  color: #ead8b8;
+}
+
+/* Painterly doodle panels: small painted vignettes that match the lesson. */
+#weekly-reader .nt-doodle {
+  margin: 0;
+  min-width: 0;
+  align-self: center;
+}
+#weekly-reader .nt-doodle img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid rgba(220, 179, 107, 0.38);
+  box-shadow: 0 8px 20px rgba(4, 14, 20, 0.35);
+}
+
+/* Practice and reflection inset boxes with a painterly doodle beside the words. */
+#weekly-reader .cx-practice.xm-practice {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid rgba(220, 179, 107, 0.30);
+  border-left: 3px solid #d9b26b;
+  background: linear-gradient(135deg, rgba(16, 56, 58, 0.86) 0%, rgba(13, 42, 56, 0.88) 55%, rgba(11, 31, 48, 0.90) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 221, 160, 0.14), 0 8px 22px rgba(4, 15, 22, 0.24);
+  color: #f0ead9;
+}
+#weekly-reader .nt-practice {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 30%);
+  gap: clamp(14px, 2.2vw, 28px);
+  align-items: center;
+}
+#weekly-reader .xm-practice .wk-practice-words {
+  min-width: 0;
+}
+#weekly-reader .xm-practice .wk-practice-words p {
+  max-width: 68ch;
+  line-height: 1.62;
+  color: #f0ead9;
+}
+#weekly-reader .xm-practice .wk-practice-words strong {
+  color: #ffdda0;
+}
+#weekly-reader .xm-practice .wk-practice-words .wk-link-list {
+  margin-top: 12px;
+}
+
+/* Story panels: painterly depth in the focusChrist green, teal, and blue palette. */
+#weekly-reader .xs-story {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(16px, 2.6vw, 36px);
+  align-items: center;
+  margin: clamp(20px, 2.8vw, 34px) 0 clamp(10px, 1.4vw, 16px);
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: 14px;
+  border: 1px solid rgba(220, 179, 107, 0.34);
+  background: linear-gradient(135deg, rgba(16, 56, 58, 0.86) 0%, rgba(12, 40, 54, 0.88) 55%, rgba(10, 30, 48, 0.92) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 221, 160, 0.16), 0 10px 26px rgba(4, 15, 22, 0.28);
+  overflow: hidden;
+}
+#weekly-reader .xs-story--flip {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+}
+#weekly-reader .xs-story-art {
+  margin: 0;
+  min-width: 0;
+}
+#weekly-reader .xs-story-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid rgba(220, 179, 107, 0.38);
+  box-shadow: 0 8px 20px rgba(4, 14, 20, 0.35);
+}
+#weekly-reader .xs-story-art figcaption {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  margin-top: 6px;
+  color: #ead8b8;
+}
+#weekly-reader .xs-story-copy {
+  min-width: 0;
+  color: #f0ead9;
+}
+#weekly-reader .xs-story-copy .wr-kicker {
+  color: #e6be74;
+}
+#weekly-reader .xs-story-copy h3 {
+  margin: 0.25rem 0 0.6rem;
+  color: #ffdda0;
+}
+#weekly-reader .xs-story-copy p {
+  line-height: 1.62;
+  color: #f0ead9;
+}
+#weekly-reader .xs-story-media {
+  min-width: 0;
+}
+#weekly-reader .nt-credit {
+  margin: 0 0 clamp(16px, 2vw, 24px);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #d7c7a4;
+  text-align: right;
+}
+#weekly-reader .nt-credit a {
+  color: #ffda96;
+}
+
+/* Credited quotation panel with painted hills behind the words. */
+#weekly-reader .nt-quote {
+  position: relative;
+  margin: clamp(18px, 2.4vw, 28px) 0;
+  padding: clamp(20px, 2.8vw, 34px) clamp(20px, 3vw, 40px);
+  border-radius: 14px;
+  border: 1px solid rgba(220, 179, 107, 0.36);
+  background-color: #0f323d;
+  background-image:
+    linear-gradient(115deg, rgba(9, 32, 42, 0.90) 0%, rgba(12, 42, 52, 0.80) 55%, rgba(10, 30, 46, 0.66) 100%),
+    url("/assets/come-follow-me/2026-12-28/doodle-hills.webp");
+  background-size: cover;
+  background-position: center 45%;
+  box-shadow: inset 0 1px 0 rgba(255, 221, 160, 0.16), 0 10px 26px rgba(4, 15, 22, 0.28);
+}
+#weekly-reader .nt-quote p {
+  margin: 0 0 10px;
+  max-width: 64ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+  color: #fff3dc;
+}
+#weekly-reader .nt-quote footer {
+  font-size: 0.84rem;
+  color: #f0dcb4;
+}
+#weekly-reader .nt-quote footer a {
+  color: #ffda96;
+}
+
+/* Then and now comparison rows. */
+#weekly-reader .nt-compare {
+  margin: clamp(18px, 2.4vw, 28px) 0;
+  padding: clamp(16px, 2.2vw, 26px);
+  border-radius: 14px;
+  border: 1px solid rgba(220, 179, 107, 0.32);
+  background: linear-gradient(140deg, rgba(18, 52, 58, 0.88), rgba(12, 36, 50, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 221, 160, 0.12), 0 10px 24px rgba(4, 15, 22, 0.26);
+}
+#weekly-reader .nt-compare-head h3 {
+  margin: 0.2rem 0 0.8rem;
+  color: #ffdda0;
+}
+#weekly-reader .nt-compare-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  padding: 0 12px 8px;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e6be74;
+}
+#weekly-reader .nt-compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+#weekly-reader .nt-compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(8, 26, 36, 0.42);
+  border: 1px solid rgba(220, 179, 107, 0.16);
+  line-height: 1.55;
+  color: #f0ead9;
+}
+#weekly-reader .nt-compare-ref {
+  display: inline-block;
+  margin-right: 4px;
+}
+#weekly-reader .nt-compare-now {
+  border-left: 2px solid rgba(220, 179, 107, 0.45);
+  padding-left: 14px;
+}
+
+/* Titles of Jesus Christ with a painterly scroll doodle. */
+#weekly-reader .nt-titles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 32%);
+  gap: clamp(16px, 2.4vw, 30px);
+  align-items: center;
+  margin: clamp(18px, 2.4vw, 28px) 0;
+  padding: clamp(16px, 2.2vw, 26px);
+  border-radius: 14px;
+  border: 1px solid rgba(220, 179, 107, 0.32);
+  background: linear-gradient(140deg, rgba(16, 50, 56, 0.88), rgba(11, 34, 48, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 221, 160, 0.12), 0 10px 24px rgba(4, 15, 22, 0.26);
+}
+#weekly-reader .nt-titles h3 {
+  margin: 0.2rem 0 0.6rem;
+  color: #ffdda0;
+}
+#weekly-reader .nt-titles p {
+  line-height: 1.6;
+  color: #f0ead9;
+}
+#weekly-reader ul.xm-symbols {
+  list-style: none;
+  margin: 12px 0 4px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+#weekly-reader ul.xm-symbols > li.xm-symbol {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  line-height: 1.52;
+  color: #f0ead9;
+}
+#weekly-reader ul.xm-symbols > li.xm-symbol::before {
+  content: "\2726";
+  color: #e6be74;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* Family activity panels: painterly backgrounds under a readable dark veil. */
+#weekly-reader .family-activity.family-draw,
+#weekly-reader .family-activity.family-act {
+  position: relative;
+  border-radius: 14px !important;
+  border: 1px solid rgba(220, 179, 107, 0.36) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 221, 160, 0.16), 0 12px 28px rgba(4, 15, 22, 0.30) !important;
+  color: #f0ead9 !important;
+  overflow: hidden;
+  background-size: cover !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+}
+#weekly-reader .family-activity.family-draw {
+  background-color: #10353b !important;
+  background-image:
+    linear-gradient(100deg, rgba(10, 40, 44, 0.93) 0%, rgba(12, 46, 52, 0.84) 48%, rgba(9, 28, 42, 0.42) 100%),
+    url("/assets/come-follow-me/2026-12-28/doodle-prayer-lamp.webp") !important;
+}
+#weekly-reader .family-activity.family-act {
+  background-color: #0f323d !important;
+  background-image:
+    linear-gradient(100deg, rgba(11, 38, 46, 0.93) 0%, rgba(13, 45, 52, 0.84) 48%, rgba(10, 29, 44, 0.42) 100%),
+    url("/assets/come-follow-me/2026-12-28/doodle-lilies.webp") !important;
+}
+#weekly-reader .family-activity .wr-kicker {
+  color: #e6be74 !important;
+}
+#weekly-reader .family-activity h3 {
+  color: #ffdda0 !important;
+}
+#weekly-reader .family-activity .wk-materials {
+  color: #d7e4df !important;
+}
+#weekly-reader .family-activity .cx-family-verse {
+  background: linear-gradient(135deg, rgba(8, 28, 34, 0.62), rgba(11, 36, 46, 0.56)) !important;
+  border-left: 3px solid #d9b26b !important;
+  border-radius: 8px;
+  color: #f5eedb !important;
+}
+#weekly-reader .family-activity .wk-activity-steps > li {
+  color: #f0ead9 !important;
+}
+#weekly-reader .family-activity .wk-activity-steps > li b {
+  color: #ffdda0 !important;
+}
+
+/* Closing reflection note with a painterly doodle. */
+#weekly-reader .cx-end-note {
+  border-radius: 14px;
+  border: 1px solid rgba(220, 179, 107, 0.34) !important;
+  background: linear-gradient(135deg, rgba(15, 52, 56, 0.88) 0%, rgba(12, 38, 52, 0.90) 58%, rgba(10, 28, 44, 0.92) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 221, 160, 0.16), 0 10px 24px rgba(4, 15, 22, 0.28);
+}
+#weekly-reader .cx-end-note .nt-doodle {
+  max-width: 360px;
+  margin: 6px auto 14px;
+}
+
+@media (max-width: 760px) {
+  #weekly-reader .xs-story,
+  #weekly-reader .xs-story--flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  /* On phones the words that belong to a picture go above that picture. */
+  #weekly-reader .xs-story > .xs-story-copy {
+    order: 1;
+  }
+  #weekly-reader .xs-story > .xs-story-media {
+    order: 2;
+  }
+  #weekly-reader .nt-practice,
+  #weekly-reader .nt-titles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #weekly-reader .nt-practice .nt-doodle,
+  #weekly-reader .nt-titles .nt-doodle {
+    max-width: 320px;
+    width: 100%;
+    justify-self: center;
+  }
+  #weekly-reader .nt-compare-cols {
+    display: none;
+  }
+  #weekly-reader .nt-compare-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  #weekly-reader .nt-compare-now {
+    border-left: 0;
+    border-top: 2px solid rgba(220, 179, 107, 0.45);
+    padding: 6px 0 0;
+  }
+  #weekly-reader .nt-compare-row .nt-compare-then::before {
+    content: "Then: ";
+    color: #e6be74;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+  #weekly-reader .nt-compare-row .nt-compare-now::before {
+    content: "Now: ";
+    color: #e6be74;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+  #weekly-reader .nt-credit {
+    text-align: left;
+  }
+}
+
+@media (max-width: 760px) {
+  #weekly-reader .family-activity.family-draw {
+    background-image:
+      linear-gradient(180deg, rgba(10, 40, 44, 0.93) 0%, rgba(12, 46, 52, 0.86) 60%, rgba(9, 28, 42, 0.62) 100%),
+      url("/assets/come-follow-me/2026-12-28/doodle-prayer-lamp.webp") !important;
+    background-position: right bottom !important;
+  }
+  #weekly-reader .family-activity.family-act {
+    background-image:
+      linear-gradient(180deg, rgba(11, 38, 46, 0.93) 0%, rgba(13, 45, 52, 0.86) 60%, rgba(10, 29, 44, 0.62) 100%),
+      url("/assets/come-follow-me/2026-12-28/doodle-lilies.webp") !important;
+    background-position: right bottom !important;
+  }
+}
+
+/* Family activity doodles sit under the steps, centered and clearly visible. */
+#weekly-reader .family-activity > .nt-doodle {
+  max-width: 340px;
+  width: 100%;
+  margin: 16px auto 2px;
+}
+
+/* The family panels carry their own visible doodle, so the faint background copy is removed. */
+#weekly-reader .family-activity.family-draw,
+#weekly-reader .family-activity.family-act {
+  background-image: linear-gradient(135deg, rgba(16, 56, 58, 0.88) 0%, rgba(12, 40, 54, 0.90) 55%, rgba(10, 30, 48, 0.92) 100%) !important;
+}
+
+/* Then and now: heading on the left, a painterly scroll doodle on the right. */
+#weekly-reader .nt-compare-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 28%);
+  gap: clamp(14px, 2.2vw, 28px);
+  align-items: center;
+  margin-bottom: 12px;
+}
+#weekly-reader .nt-compare-head h3 {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  #weekly-reader .nt-compare-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #weekly-reader .nt-compare-head .nt-doodle {
+    max-width: 320px;
+    width: 100%;
+    justify-self: center;
+    margin-top: 6px;
+  }
+}
+
+
+/* ===== GOLD LINE DOODLES (Malachi and Christmas style) and painted panel backgrounds ===== */
+#weekly-reader .nt-doodle--gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#weekly-reader svg.nt-gold {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 420px;
+  margin: 0 auto;
+  color: #efc985;
+  overflow: visible;
+  pointer-events: none;
+}
+#weekly-reader .nt-doodle--gold,
+#weekly-reader .nt-doodle--gold img {
+  border: 0;
+  box-shadow: none;
+}
+#weekly-reader .nt-story-art-doodle {
+  display: flex;
+  justify-content: center;
+}
+#weekly-reader .nt-story-art-doodle .nt-doodle-art {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+}
+#weekly-reader svg.nt-corner {
+  display: block;
+  width: 74px;
+  height: auto;
+  float: right;
+  margin: -4px 0 4px 12px;
+  color: #efc985;
+  pointer-events: none;
+}
+#weekly-reader svg.nt-trail {
+  display: block;
+  width: min(300px, 60%);
+  height: auto;
+  margin: 10px 4px 0 auto;
+  color: #e6be74;
+  opacity: .85;
+  pointer-events: none;
+}
+#weekly-reader .cx-family-jumps svg.nt-trail,
+#weekly-reader .fx-menu svg.nt-trail,
+#weekly-reader aside svg.nt-trail {
+  display: none;
+}
+
+/* Painted backgrounds reused from the Christmas Come, Follow Me page, under a readable veil. */
+#weekly-reader .family-activity.family-draw {
+  background-color: #10353b !important;
+  background-image:
+    linear-gradient(100deg, rgba(10, 40, 44, 0.92) 0%, rgba(12, 46, 52, 0.82) 52%, rgba(9, 28, 42, 0.58) 100%),
+    url("/assets/come-follow-me/2026-12-28/panel-symbols-room-bg.webp") !important;
+  background-size: cover !important;
+  background-position: right center !important;
+}
+#weekly-reader .family-activity.family-act {
+  background-color: #0f323d !important;
+  background-image:
+    linear-gradient(100deg, rgba(11, 38, 46, 0.92) 0%, rgba(13, 45, 52, 0.82) 52%, rgba(10, 29, 44, 0.58) 100%),
+    url("/assets/come-follow-me/2026-12-28/panel-gift-savior-bg.webp") !important;
+  background-size: cover !important;
+  background-position: right center !important;
+}
+#weekly-reader .xs-story {
+  background-color: #0f323d;
+  background-image:
+    linear-gradient(110deg, rgba(9, 34, 42, 0.90) 0%, rgba(12, 44, 52, 0.82) 55%, rgba(10, 30, 46, 0.70) 100%),
+    url("/assets/come-follow-me/2026-12-28/panel-bethlehem-night-bg.webp");
+  background-size: cover;
+  background-position: right center;
+}
+#weekly-reader .nt-quote {
+  background-image:
+    linear-gradient(115deg, rgba(9, 32, 42, 0.88) 0%, rgba(12, 42, 52, 0.76) 55%, rgba(10, 30, 46, 0.62) 100%),
+    url("/assets/come-follow-me/2026-12-28/panel-bethlehem-night-bg.webp");
+}
+#weekly-reader .nt-compare {
+  background-color: #102f3a;
+  background-image:
+    linear-gradient(140deg, rgba(14, 46, 54, 0.90), rgba(10, 32, 46, 0.86)),
+    url("/assets/come-follow-me/2026-12-28/panel-symbols-room-bg.webp");
+  background-size: cover;
+  background-position: center;
+}
+#weekly-reader .nt-titles {
+  background-color: #102f3a;
+  background-image:
+    linear-gradient(140deg, rgba(14, 46, 54, 0.90), rgba(10, 32, 46, 0.86)),
+    url("/assets/come-follow-me/2026-12-28/panel-gift-savior-bg.webp");
+  background-size: cover;
+  background-position: center;
+}
+#weekly-reader .cx-practice.xm-practice {
+  background-color: #10353b !important;
+  background-image:
+    linear-gradient(135deg, rgba(16, 56, 58, 0.84) 0%, rgba(13, 42, 56, 0.80) 55%, rgba(11, 31, 48, 0.78) 100%),
+    url("/assets/come-follow-me/2026-12-28/panel-bethlehem-night-bg.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+#weekly-reader .cx-end-note {
+  background-color: #0f323d !important;
+  background-image:
+    linear-gradient(135deg, rgba(15, 52, 56, 0.86) 0%, rgba(12, 38, 52, 0.82) 58%, rgba(10, 28, 44, 0.80) 100%),
+    url("/assets/come-follow-me/2026-12-28/panel-gift-savior-bg.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+@media (max-width: 760px) {
+  #weekly-reader .nt-practice .nt-doodle--gold,
+  #weekly-reader .nt-titles .nt-doodle--gold {
+    max-width: 280px;
+  }
+  #weekly-reader .family-activity > .nt-doodle--gold {
+    max-width: 280px;
+  }
+  #weekly-reader svg.nt-corner {
+    width: 58px;
+  }
+}
+
+/* Porter story doodle: caption sits centered under the doodle. */
+#weekly-reader .xs-story-art.nt-story-art-doodle {
+  display: block !important;
+  text-align: center;
+}
+#weekly-reader .nt-story-art-doodle .nt-doodle-art {
+  margin: 0 auto;
+}
+#weekly-reader .nt-story-art-doodle figcaption {
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ===== CAS: recognizable picture-behind-text backgrounds on every panel, balanced layouts ===== */
+#weekly-reader .wk-reading-context,
+#weekly-reader .wk-haggai-artlead,
+#weekly-reader .nt-compare,
+#weekly-reader .nt-titles,
+#weekly-reader .cx-practice.xm-practice,
+#weekly-reader .xs-story,
+#weekly-reader .nt-quote,
+#weekly-reader .family-lead.fx-family-lead,
+#weekly-reader .family-activity.family-draw,
+#weekly-reader .family-activity.family-act,
+#weekly-reader .cx-end-note {
+  background-color: #12303c !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+/* veil: darker where the words sit (left), lighter where the picture shows (right) */
+#weekly-reader .wk-reading-context {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 50%, rgba(9, 28, 40, 0.50) 100%), url("/assets/come-follow-me/2026-12-28/bg-bethlehem-hills.webp") !important;
+  background-position: center 40% !important;
+}
+#weekly-reader #wr-restored .wk-haggai-artlead {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 52%, rgba(9, 28, 40, 0.46) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-temple-hall.webp") !important;
+  background-position: center 35% !important;
+}
+#weekly-reader .nt-compare {
+  background-image: linear-gradient(120deg, rgba(9, 30, 40, 0.86) 0%, rgba(11, 36, 46, 0.80) 55%, rgba(9, 28, 40, 0.70) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-temple-hall.webp") !important;
+  background-position: center 30% !important;
+}
+#weekly-reader .nt-titles {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 55%, rgba(9, 28, 40, 0.42) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-bethlehem-sky.webp") !important;
+  background-position: center 45% !important;
+}
+#weekly-reader #wr-restored .cx-practice.xm-practice {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 55%, rgba(9, 28, 40, 0.44) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-temple-hall.webp") !important;
+  background-position: right center !important;
+}
+#weekly-reader #wr-waiting .wk-haggai-artlead {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 52%, rgba(9, 28, 40, 0.46) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-scrolls.webp") !important;
+}
+#weekly-reader .xs-story--porter {
+  background-image: linear-gradient(260deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 52%, rgba(9, 28, 40, 0.46) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-lamp-window.webp") !important;
+  background-position: center 40% !important;
+}
+#weekly-reader #wr-waiting .nt-quote {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.68) 55%, rgba(9, 28, 40, 0.46) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-bethlehem-sky.webp") !important;
+  background-position: center 60% !important;
+}
+#weekly-reader #wr-waiting .cx-practice.xm-practice {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 55%, rgba(9, 28, 40, 0.44) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-scrolls.webp") !important;
+  background-position: right center !important;
+}
+#weekly-reader #wr-mary .wk-haggai-artlead {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 52%, rgba(9, 28, 40, 0.46) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-nazareth-court.webp") !important;
+  background-position: center 40% !important;
+}
+#weekly-reader .xs-story--visit {
+  background-image: linear-gradient(260deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 52%, rgba(9, 28, 40, 0.46) 100%), url("/assets/come-follow-me/2026-12-28/bg-bethlehem-hills.webp") !important;
+  background-position: center 55% !important;
+}
+#weekly-reader #wr-mary .cx-practice.xm-practice {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 55%, rgba(9, 28, 40, 0.44) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-hill-country.webp") !important;
+  background-position: right center !important;
+}
+#weekly-reader #wr-joseph .wk-haggai-artlead {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.84) 0%, rgba(11, 36, 46, 0.70) 52%, rgba(9, 28, 40, 0.42) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-carpenter-bench.webp") !important;
+  background-position: center 62% !important;
+}
+#weekly-reader .xs-story--nephi {
+  background-image: linear-gradient(260deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 52%, rgba(9, 28, 40, 0.46) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-judaean-path.webp") !important;
+}
+#weekly-reader #wr-joseph .cx-practice.xm-practice {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 55%, rgba(9, 28, 40, 0.44) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-bethlehem-sky.webp") !important;
+  background-position: right center !important;
+}
+#weekly-reader .family-lead.fx-family-lead {
+  background-image: linear-gradient(260deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.66) 52%, rgba(9, 28, 40, 0.40) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-hill-country.webp") !important;
+}
+#weekly-reader .family-activity.family-draw {
+  background-image: linear-gradient(110deg, rgba(9, 30, 40, 0.82) 0%, rgba(11, 36, 46, 0.72) 55%, rgba(9, 28, 40, 0.52) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-temple-hall.webp") !important;
+  background-position: right center !important;
+}
+#weekly-reader .family-activity.family-act {
+  background-image: linear-gradient(110deg, rgba(9, 30, 40, 0.82) 0%, rgba(11, 36, 46, 0.72) 55%, rgba(9, 28, 40, 0.52) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-judaean-path.webp") !important;
+  background-position: right center !important;
+}
+#weekly-reader .cx-end-note {
+  background-image: linear-gradient(100deg, rgba(9, 30, 40, 0.62) 0%, rgba(11, 36, 46, 0.70) 40%, rgba(9, 28, 40, 0.78) 100%), url("/assets/come-follow-me/2026-12-28/bg-set-bethlehem-sky.webp") !important;
+  background-position: center 35% !important;
+}
+
+/* This week's reading: gold doodle fills the space under the buttons on the right. */
+#weekly-reader .nt-reading-doodle {
+  display: none;
+}
+@media (min-width: 761px) {
+  #weekly-reader .nt-reading-doodle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    margin: 14px 0 0;
+    min-height: 0;
+  }
+  #weekly-reader .nt-reading-doodle svg.nt-gold {
+    max-width: 330px;
+    max-height: 100%;
+  }
+  #weekly-reader .wk-reading-controls {
+    justify-content: flex-start !important;
+  }
+}
+@media (max-width: 760px) {
+  #weekly-reader .nt-reading-doodle {
+    display: flex;
+    justify-content: center;
+    margin: 12px auto 0;
+  }
+  #weekly-reader .nt-reading-doodle svg.nt-gold {
+    max-width: 240px;
+  }
+  #weekly-reader .wk-reading-context,
+  #weekly-reader .wk-haggai-artlead,
+  #weekly-reader .nt-compare,
+  #weekly-reader .nt-titles,
+  #weekly-reader .cx-practice.xm-practice,
+  #weekly-reader .xs-story,
+  #weekly-reader .nt-quote,
+  #weekly-reader .family-lead.fx-family-lead,
+  #weekly-reader .family-activity.family-draw,
+  #weekly-reader .family-activity.family-act,
+  #weekly-reader .cx-end-note {
+    background-image: linear-gradient(180deg, rgba(9, 30, 40, 0.80) 0%, rgba(11, 36, 46, 0.72) 60%, rgba(9, 28, 40, 0.58) 100%), var(--nt-bg) !important;
+  }
+  #weekly-reader .wk-reading-context { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-bethlehem-hills.webp"); }
+  #weekly-reader #wr-restored .wk-haggai-artlead,
+  #weekly-reader .nt-compare,
+  #weekly-reader #wr-restored .cx-practice.xm-practice,
+  #weekly-reader .family-activity.family-draw { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-set-temple-hall.webp"); }
+  #weekly-reader .nt-titles,
+  #weekly-reader #wr-waiting .nt-quote,
+  #weekly-reader #wr-joseph .cx-practice.xm-practice { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-set-bethlehem-sky.webp"); }
+  #weekly-reader #wr-waiting .wk-haggai-artlead,
+  #weekly-reader #wr-waiting .cx-practice.xm-practice { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-set-scrolls.webp"); }
+  #weekly-reader .xs-story--porter { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-set-lamp-window.webp"); }
+  #weekly-reader #wr-mary .wk-haggai-artlead { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-set-nazareth-court.webp"); }
+  #weekly-reader .xs-story--visit { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-bethlehem-hills.webp"); }
+  #weekly-reader #wr-mary .cx-practice.xm-practice,
+  #weekly-reader .family-lead.fx-family-lead { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-set-hill-country.webp"); }
+  #weekly-reader #wr-joseph .wk-haggai-artlead { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-set-carpenter-bench.webp"); }
+  #weekly-reader .xs-story--nephi,
+  #weekly-reader .family-activity.family-act { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-set-judaean-path.webp"); }
+  #weekly-reader .cx-end-note { --nt-bg: url("/assets/come-follow-me/2026-12-28/bg-set-bethlehem-sky.webp"); }
+}
+
+/* Reflection: the harp doodle fills the left column that the template grid reserves for it. */
+@media (min-width: 825px) {
+  #weekly-reader .fx-week-close .cx-end-note > .wk-doodle-reflection {
+    grid-column: 1;
+    grid-row: 1 / span 7;
+    margin: 0;
+    justify-self: center;
+    align-self: center;
+    width: 100%;
+    max-width: 340px;
+  }
+  #weekly-reader .fx-week-close .cx-end-note > :not(.wk-doodle-reflection) {
+    grid-column: 2;
+  }
+}
+
+/* Reflection doodle: large enough to fill its column on desktop, and clearly visible on phones. */
+@media (min-width: 825px) {
+  #weekly-reader .fx-week-close .cx-end-note > .wk-doodle-reflection svg.nt-gold {
+    max-width: 100%;
+    width: 100%;
+  }
+  #weekly-reader .fx-week-close .cx-end-note > .wk-doodle-reflection {
+    max-width: 380px;
+  }
+}
+@media (max-width: 824px) {
+  #weekly-reader .fx-week-close .cx-end-note > .wk-doodle-reflection {
+    max-width: 300px;
+    width: 80%;
+    margin: 10px auto 14px;
+  }
+  #weekly-reader .nt-reading-doodle svg.nt-gold {
+    max-width: 200px;
+  }
+}
+
+/* Reflection: widen the doodle column and let the harp fill it. */
+@media (min-width: 825px) {
+  #weekly-reader .fx-week-close .cx-end-note {
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.25fr) !important;
+  }
+  #weekly-reader .fx-week-close .cx-end-note > .wk-doodle-reflection {
+    width: 100% !important;
+    max-width: 360px !important;
+    justify-self: stretch !important;
+  }
+  #weekly-reader .fx-week-close .cx-end-note > .wk-doodle-reflection svg.nt-gold {
+    width: 100% !important;
+    max-width: 360px !important;
+  }
+}
+@media (max-width: 824px) {
+  #weekly-reader .fx-week-close .cx-end-note > .wk-doodle-reflection {
+    width: 260px !important;
+    max-width: 260px !important;
+  }
+  #weekly-reader .fx-week-close .cx-end-note > .wk-doodle-reflection svg.nt-gold {
+    width: 100% !important;
+    max-width: 260px !important;
+  }
+}
+
+/* Captions sit over the panel's background picture; a soft dark backing keeps them at 4.5:1 or better. */
+#weekly-reader .wk-haggai-artlead > .wk-haggai-art figcaption,
+#weekly-reader .xs-story-art figcaption,
+#weekly-reader .nt-story-art-doodle figcaption {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 10px 4px;
+  border-radius: 8px;
+  background: rgba(7, 24, 33, 0.72);
+  color: #f3e6cc !important;
+}
+#weekly-reader .wk-haggai-artlead > .wk-haggai-art figcaption a,
+#weekly-reader .xs-story-art figcaption a {
+  color: #f6d79a !important;
+}
+
+/* Phone: gold kickers over lighter parts of the background pictures get a soft dark backing. */
+@media (max-width: 760px) {
+  #weekly-reader .wk-haggai-artlead .wr-kicker,
+  #weekly-reader .xs-story .wr-kicker,
+  #weekly-reader .nt-titles .wr-kicker,
+  #weekly-reader .family-lead .wr-kicker,
+  #weekly-reader .cx-end-note .wr-kicker {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 2px 8px 3px;
+    border-radius: 7px;
+    background: rgba(7, 24, 33, 0.62);
+  }
+}
+
+/* Study with children: let the hill-country background show around the picture instead of flat dark bars. */
+#weekly-reader #wr-children .family-art,
+#weekly-reader #wr-children .family-art img {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+@media (max-width: 760px) {
+  #weekly-reader #wr-joseph .wk-haggai-artlead {
+    background-image: linear-gradient(180deg, rgba(9, 30, 40, 0.86) 0%, rgba(11, 36, 46, 0.80) 60%, rgba(9, 28, 40, 0.68) 100%), var(--nt-bg) !important;
+  }
+}
