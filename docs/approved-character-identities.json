@@ -94,10 +94,38 @@
         "sha256": "b791eff6c39b3a8007eb04a4498f9021878f251514ee93f1d142aaaac65c5c7e"
       },
       "approval_evidence": [
-        "Wyatt, originating Focus task: Approved with that exact likeness. Update all pictures that have her with this new"
+        "Wyatt, originating Focus task: Approved with that exact likeness. Update all pictures that have her with this new",
+        "Owner approval, 2026-12-26 18:20 Mountain: locked the revised Elizabeth likeness in the approved 20 foregrounds and 22 unchanged backgrounds.",
+        "Owner approval, 2026-12-26 18:26 Mountain: approved the unique Pioneers portrait."
       ],
       "reuse_allowed_with_required_research": true,
-      "constraints": "Actual reference pixels required. Preserve recognizable face with event-appropriate age and distinct detailed expressions fitting each scene. Photograph-quality detail, natural skin, eyes and anatomy. The identity is an approved artistic interpretation, not an authenticated photograph."
+      "constraints": "Actual reference pixels required. Preserve recognizable face with event-appropriate age and distinct detailed expressions fitting each scene. Photograph-quality detail, natural skin, eyes and anatomy. The identity is an approved artistic interpretation, not an authenticated photograph. For new depictions, use the original reference and approved Dec 26 expression references in combination; preserve facial structure, do not freeze the neutral expression, use different appropriate scene-specific natural emotion and gaze. All reuse must be unique new compositions, never duplicate illustrations across pages.",
+      "approved_expression_reference_variants": [
+        {
+          "asset": "assets/page-art/elizabeth-panting-study/12-gift-full.webp",
+          "sha256": "3343d02874f7bb0ab2a4738c5f0049630c6ac61ea3265ca333555eb2b30fcd5b",
+          "adult_character": "Elizabeth, adult woman in image; children/other person are not the identity.",
+          "expression": "Grateful relief, open natural smile through tears; 1856 age 28–29"
+        },
+        {
+          "asset": "assets/page-art/elizabeth-panting-study/03-railway-full.webp",
+          "sha256": "7a68ebe48d604c8630e790eb17494ca586d5417247f409a19e2820319aace752",
+          "adult_character": "Elizabeth, adult woman in image; children/other person are not the identity.",
+          "expression": "Warm maternal smile, lowered gaze; 1856 age 28"
+        },
+        {
+          "asset": "assets/page-art/elizabeth-panting-study/19-new-life-full.webp",
+          "sha256": "b0e749f19e61feb0d3819af0e5af5653b99b64f4629c342fa74ecf0891d75113",
+          "adult_character": "Elizabeth, adult woman in image; children/other person are not the identity.",
+          "expression": "Later adult age-appropriate appearance and joy"
+        },
+        {
+          "asset": "assets/page-art/elizabeth-panting-index-full.webp",
+          "sha256": "1248bed064d52f4a3f912140982db594db2425fbd507c6c7e11e616cbc2e368f",
+          "adult_character": "Elizabeth alone; direct eye contact",
+          "expression": "Hopeful warm restrained smile, realistic 1856 age 28–29"
+        }
+      ]
     },
     {
       "character": "Jane Panting Bell",
