@@ -1267,8 +1267,8 @@
     {
       "title": "A family’s memories carried forward",
       "category": "Church History",
-      "thumbnail": "/assets/page-art/elizabeth-panting-study/34-journey-remembered-full.webp",
-      "fullImage": "/assets/page-art/elizabeth-panting-study/34-journey-remembered-full.webp",
+      "thumbnail": "/assets/page-art/elizabeth-panting-study/34-journey-remembered-portrait-full.webp",
+      "fullImage": "/assets/page-art/elizabeth-panting-study/34-journey-remembered-portrait-full.webp",
       "alt": "Older and younger hands turn the pages of a family album beside worn books and photographs.",
       "id": "art-7a599b7b07aa",
       "occurrences": [
@@ -1278,7 +1278,7 @@
           "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
           "category": "Church History",
           "kind": "topic",
-          "selector": "a[href=\"../assets/page-art/elizabeth-panting-study/34-journey-remembered-full.webp\"]:has(img[src=\"../assets/page-art/elizabeth-panting-study/34-journey-remembered-full.webp\"])",
+          "selector": "a[href=\"../assets/page-art/elizabeth-panting-study/34-journey-remembered-portrait-full.webp\"]:has(img[src=\"../assets/page-art/elizabeth-panting-study/34-journey-remembered-portrait-full.webp\"])",
           "title": "A family’s memories carried forward"
         }
       ],
@@ -23670,6 +23670,29 @@
       ]
     },
     {
+      "title": "Passing kindness forward",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/elizabeth-panting-study/35-pause-and-reflect-full.webp",
+      "fullImage": "/assets/page-art/elizabeth-panting-study/35-pause-and-reflect-full.webp",
+      "alt": "A child offers a loaf of bread to an elderly neighbor while her parent brings groceries.",
+      "id": "art-0a7d45683d57",
+      "occurrences": [
+        {
+          "id": "source-cc90c66b9b24",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"../assets/page-art/elizabeth-panting-study/35-pause-and-reflect-full.webp\"]:has(img[src=\"../assets/page-art/elizabeth-panting-study/35-pause-and-reflect-full.webp\"])",
+          "title": "Passing kindness forward"
+        }
+      ],
+      "categories": [
+        "Church History",
+        "Pioneers"
+      ]
+    },
+    {
       "title": "Patient cultivation",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/jesus-journey/collection-mercy-05-960.webp",
@@ -36318,15 +36341,15 @@
     }
   ],
   "stats": {
-    "artworks": 1586,
-    "occurrences": 1677,
+    "artworks": 1587,
+    "occurrences": 1678,
     "byKind": {
       "artwork": 65,
       "gallery-only": 375,
       "hero": 130,
       "legacy": 27,
       "missionary": 13,
-      "topic": 1120
+      "topic": 1121
     }
   }
 }

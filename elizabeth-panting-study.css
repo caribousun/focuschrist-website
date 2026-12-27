@@ -232,3 +232,24 @@ html body.fc-site.fc-panting-study #journey-remembered .fc-panting-remembrance-a
     width:100%; height:auto; aspect-ratio:2/3; object-fit:contain;
   }
 }
+
+/* Reflection: picture fills the full question-list height on desktop, with the entire picture below the questions on phones. */
+html body.fc-site.fc-panting-study #main-content #reflect .fc-panting-reflect-grid {
+  display:grid; grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);
+  align-items:stretch; gap:clamp(1.25rem,3vw,2.5rem);
+}
+html body.fc-site.fc-panting-study #main-content #reflect .fc-panting-reflect-grid > .fc-life-questions {
+  width:100%; max-width:none; min-width:0; margin-block:0;
+}
+html body.fc-site.fc-panting-study #main-content #reflect .fc-panting-reflect-art {
+  width:100%; min-width:0; max-width:100%; margin:0; align-self:stretch;
+}
+@media (min-width:901px) {
+  html body.fc-site.fc-panting-study #main-content #reflect .fc-panting-reflect-art {position:relative; min-height:0;}
+  html body.fc-site.fc-panting-study #main-content #reflect .fc-panting-reflect-art > a {position:absolute; inset:0; display:block; width:100%; height:100%; overflow:hidden;}
+  html body.fc-site.fc-panting-study #main-content #reflect .fc-panting-reflect-art > a > img {width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center;}
+}
+@media (max-width:900px) {
+  html body.fc-site.fc-panting-study #main-content #reflect .fc-panting-reflect-grid {grid-template-columns:minmax(0,1fr);}
+  html body.fc-site.fc-panting-study #main-content #reflect .fc-panting-reflect-art > a > img {width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;}
+}
