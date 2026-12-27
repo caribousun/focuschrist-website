@@ -194,3 +194,21 @@ html body.fc-site.fc-panting-study #main-content .fc-panting-opening-aside .fc-p
 html body.fc-site.fc-panting-study #main-content .fc-panting-opening-aside .fc-panting-opening-art > a > img {
   display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:contain;
 }
+
+/* The closing family-history scene fills the open desktop side; phones read then view. */
+html body.fc-site.fc-panting-study #journey-remembered .fc-panting-remembrance-grid {
+  display:grid; grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);
+  align-items:center; gap:clamp(1.25rem,3vw,2.5rem);
+}
+html body.fc-site.fc-panting-study #journey-remembered .fc-panting-remembrance-copy {
+  width:100%; min-width:0; max-width:none;
+}
+html body.fc-site.fc-panting-study #journey-remembered .fc-panting-remembrance-art {
+  width:100%; min-width:0; max-width:100%; align-self:center;
+}
+html body.fc-site.fc-panting-study #journey-remembered .fc-panting-remembrance-art > a > img {
+  display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:contain;
+}
+@media (max-width: 900px) {
+  html body.fc-site.fc-panting-study #journey-remembered .fc-panting-remembrance-grid {grid-template-columns:minmax(0,1fr);}
+}

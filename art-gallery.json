@@ -1265,6 +1265,29 @@
       ]
     },
     {
+      "title": "A family’s memories carried forward",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/elizabeth-panting-study/34-journey-remembered-full.webp",
+      "fullImage": "/assets/page-art/elizabeth-panting-study/34-journey-remembered-full.webp",
+      "alt": "Older and younger hands turn the pages of a family album beside worn books and photographs.",
+      "id": "art-7a599b7b07aa",
+      "occurrences": [
+        {
+          "id": "source-f9536f2703bf",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"../assets/page-art/elizabeth-panting-study/34-journey-remembered-full.webp\"]:has(img[src=\"../assets/page-art/elizabeth-panting-study/34-journey-remembered-full.webp\"])",
+          "title": "A family’s memories carried forward"
+        }
+      ],
+      "categories": [
+        "Church History",
+        "Pioneers"
+      ]
+    },
+    {
       "title": "A father shares the mercy he remembers",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/sitewide/bom-alma-helaman-960.webp",
@@ -36295,15 +36318,15 @@
     }
   ],
   "stats": {
-    "artworks": 1585,
-    "occurrences": 1676,
+    "artworks": 1586,
+    "occurrences": 1677,
     "byKind": {
       "artwork": 65,
       "gallery-only": 375,
       "hero": 130,
       "legacy": 27,
       "missionary": 13,
-      "topic": 1119
+      "topic": 1120
     }
   }
 }
