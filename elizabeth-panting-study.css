@@ -212,3 +212,23 @@ html body.fc-site.fc-panting-study #journey-remembered .fc-panting-remembrance-a
 @media (max-width: 900px) {
   html body.fc-site.fc-panting-study #journey-remembered .fc-panting-remembrance-grid {grid-template-columns:minmax(0,1fr);}
 }
+
+/* Desktop: the portrait is precisely as tall as the full reading copy, without distorting the image. */
+@media (min-width: 901px) {
+  html body.fc-site.fc-panting-study #main-content #journey-remembered .fc-panting-remembrance-grid {align-items:stretch;}
+  html body.fc-site.fc-panting-study #main-content #journey-remembered .fc-panting-remembrance-art {
+    position:relative; align-self:stretch; min-height:0; margin:0;
+  }
+  html body.fc-site.fc-panting-study #main-content #journey-remembered .fc-panting-remembrance-art > a {
+    position:absolute; inset:0; display:block; width:100%; height:100%; overflow:hidden;
+  }
+  html body.fc-site.fc-panting-study #main-content #journey-remembered .fc-panting-remembrance-art > a > img {
+    display:block; width:100%; height:100%; max-height:none; aspect-ratio:auto;
+    object-fit:cover; object-position:center;
+  }
+}
+@media (max-width:900px) {
+  html body.fc-site.fc-panting-study #main-content #journey-remembered .fc-panting-remembrance-art > a > img {
+    width:100%; height:auto; aspect-ratio:2/3; object-fit:contain;
+  }
+}
