@@ -152,3 +152,73 @@ body.fc-site[data-pioneers-refinement] #timeline-handcart-study .fc-handcart-rou
 @media(min-width:1001px) {
  body.fc-site[data-pioneers-refinement] #pioneer-arrival-witness .pioneer-story-card .pioneer-story-copy > h3 {margin-top:8px!important}
 }
+
+/* R2: keep recognizable scenic composition at the heading instead of enlarging a
+   panoramic landscape until only its empty sky survives in a long reading panel.
+   The same established scene continues underneath the text; the top layer fades
+   seamlessly down into that underlying backdrop. No artwork, layout or controls move. */
+body.fc-site[data-pioneers-refinement] :is(.pioneer-story-chapter,.pioneer-visual-chapter,#timeline-handcart-study,#guided-reflections,#connected-study,section:has(> .journal-grid),.fc-resource-section,section.fc-section--warm:has(.fc-card--interactive),#related-studies,#ask-pioneers > .qa-container,nav[aria-label="Pioneer study sections"]) {
+  position:relative;
+  isolation:isolate;
+}
+body.fc-site[data-pioneers-refinement] :is(.pioneer-story-chapter,.pioneer-visual-chapter,#timeline-handcart-study,#guided-reflections,#connected-study,section:has(> .journal-grid),.fc-resource-section,section.fc-section--warm:has(.fc-card--interactive),#related-studies,#ask-pioneers > .qa-container,nav[aria-label="Pioneer study sections"])::before {
+  content:"";
+  display:block;
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:0 0 auto 0;
+  height:min(100%,clamp(360px,42vw,600px));
+  border-radius:inherit;
+  background:linear-gradient(110deg,rgba(10,30,37,.69),rgba(10,30,37,.51)),var(--pioneer-section-scene,none) center center/cover no-repeat;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 53%,transparent 100%);
+  opacity:1;
+}
+body.fc-site[data-pioneers-refinement] :is(#pioneer-rescue-story,#pioneer-music,#pioneer-arrival-witness,#timeline-handcart-study)::before {
+  background:linear-gradient(110deg,rgba(9,29,38,.60),rgba(11,32,40,.44)),var(--pioneer-section-scene,none) center 60%/cover no-repeat;
+}
+body.fc-site[data-pioneers-refinement] #connected-study > h2,
+body.fc-site[data-pioneers-refinement] .fc-resource-section > h2 {
+  color:var(--fc-gold-light,#f3cc83);
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:400;
+  font-size:clamp(1.75rem,3vw,2.5rem);
+  line-height:1.2;
+}
+@media(max-width:700px) {
+  body.fc-site[data-pioneers-refinement] :is(.pioneer-story-chapter,.pioneer-visual-chapter,#timeline-handcart-study,#guided-reflections,#connected-study,section:has(> .journal-grid),.fc-resource-section,section.fc-section--warm:has(.fc-card--interactive),#related-studies,#ask-pioneers > .qa-container,nav[aria-label="Pioneer study sections"])::before {
+    height:min(100%,clamp(360px,65vh,570px));
+    background-position:center center;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);
+  }
+}
+/* Bright windows and light landscapes need a quieter local scrim behind small text. */
+body.fc-site[data-pioneers-refinement] #ask-pioneers > .qa-container::before {
+  background:linear-gradient(110deg,rgba(10,30,37,.81),rgba(10,30,37,.72)),var(--pioneer-section-scene) center/cover no-repeat;
+}
+body.fc-site[data-pioneers-refinement] #guided-reflections::before {
+  background:linear-gradient(110deg,rgba(10,30,37,.77),rgba(10,30,37,.64)),var(--pioneer-section-scene) center/cover no-repeat;
+}
+/* The longer second musical study should not leave half a row empty beside its text. */
+body.fc-site[data-pioneers-refinement] #pioneer-music-redeemer-river {align-items:start;row-gap:18px}
+body.fc-site[data-pioneers-refinement] #pioneer-music-redeemer-river .pioneer-music-feature-reading {grid-column:1/-1}
+body.fc-site[data-pioneers-refinement] #pioneer-music-redeemer-river :is(.pioneer-music-feature-lede,.pioneer-music-feature-reading) > p:last-child {margin-bottom:0}
+body.fc-site[data-pioneers-refinement] .fc-resource-next > a {border-radius:999px}
+@media(min-width:1001px) {
+ body.fc-site[data-pioneers-refinement] #pioneer-music-redeemer-river .pioneer-music-feature-lede {align-self:center}
+}
+/* Keep the quieter instructional labels and published journal attributions readable. */
+body.fc-site[data-pioneers-refinement] #ask-pioneers :is(.pioneer-composer-label,.pioneer-ai-notice) {color:#d2dad2}
+body.fc-site[data-pioneers-refinement] :is(.pioneer-visual-chapter--departure,.pioneer-visual-chapter--legacy)::before {
+  background:linear-gradient(110deg,rgba(10,30,37,.78),rgba(10,30,37,.69)),var(--pioneer-section-scene) center/cover no-repeat!important;
+}
+body.fc-site[data-pioneers-refinement] .journal-grid .journal-source {color:#c7d2cd}
+body.fc-site[data-pioneers-refinement] #related-studies .fc-study-featured .fc-study-continuation-card::before {
+  background:linear-gradient(180deg,rgba(10,28,37,.10) 0%,rgba(10,28,37,.68) 26%,rgba(10,28,37,.77) 48%,rgba(10,28,37,.94) 92%);
+}
+body.fc-site[data-pioneers-refinement] #related-studies .fc-study-secondary a[href*="john-tanner"] .fc-study-card-copy {
+  background:linear-gradient(115deg,rgba(11,32,42,.84),rgba(11,32,42,.72)),url("/assets/page-art/church-history/bg/journey-meetinghouse.webp") center/cover no-repeat;
+}
+body.fc-site[data-pioneers-refinement] #related-studies .fc-study-secondary a[href*="john-rowe-moyle"] .fc-study-card-copy {
+  background:linear-gradient(115deg,rgba(11,32,42,.84),rgba(11,32,42,.72)),url("/assets/page-art/elizabeth-panting-study/bg-30.webp") center/cover no-repeat;
+}
