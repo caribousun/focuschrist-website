@@ -106,3 +106,23 @@ html body.fc-home-presentation .fc-resource-section[data-visual-resources] {
 html body.fc-home-presentation #connected-study {
  background:linear-gradient(145deg,rgba(10,36,35,.75),rgba(14,42,49,.87) 65%,rgba(12,36,50,.78)),url('/assets/page-art/atonement/flagship/bg-grace-02.webp') center 55%/cover no-repeat,#153442!important;
 }
+
+/* Owner's homepage spacing correction: outer section rhythm only.
+   Inner card padding, image ratios, typography and the shared hero stay intact. */
+html body.fc-home-presentation main > section.fc-section,
+html body.fc-home-presentation main > section#home-sacred-stories {
+  padding-block:16px!important;
+}
+html body.fc-home-presentation main > section.fc-resource-section {
+  margin-block-start:16px!important;
+  margin-block-end:0!important;
+}
+html body.fc-home-presentation main > section#connected-study {
+  margin-block-start:32px!important;
+}
+@media(max-width:800px){
+  html body.fc-home-presentation main > section.fc-section,
+  html body.fc-home-presentation main > section#home-sacred-stories {padding-block:10px!important}
+  html body.fc-home-presentation main > section.fc-resource-section {margin-block-start:10px!important}
+  html body.fc-home-presentation main > section#connected-study {margin-block-start:20px!important}
+}
