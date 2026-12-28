@@ -196,3 +196,10 @@ html body.fc-site.fc-missionary-page main > section#connected-study[data-mission
  background:linear-gradient(115deg,rgba(9,34,37,.88),rgba(17,40,52,.78)),url("assets/missionary/journey/connected-window-study.webp") center/cover no-repeat,#152e3a!important;
 }
 }
+
+/* Center each guide group heading over its own study choices. */
+@media screen {
+html body.fc-site.fc-missionary-page .fc-mission-journey-guide .fc-mission-guide-group > h3 {
+ text-align:center!important;
+}
+}
