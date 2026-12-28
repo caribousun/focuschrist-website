@@ -269,3 +269,15 @@ body.fc-site.fc-answer-depth main#main-content[data-bom-refinement] .bom-directo
 @media(prefers-reduced-motion:reduce){
   main#main-content[data-bom-refinement] > [data-bom-panel] {background-attachment:scroll!important}
 }
+
+/* Gold Continue has dark lettering: cancel the legacy eight-direction teal outline. */
+body.fc-site.fc-answer-depth main#main-content[data-bom-refinement] .bom-entry-panel .fc-study-nav > a[href="#continue-study"] {
+  color:#302314!important;
+  font-weight:600!important;
+  text-shadow:none!important;
+  -webkit-text-stroke:0!important;
+  background:
+    radial-gradient(at 12% -35%,rgba(255,248,219,.506),transparent 58%),
+    linear-gradient(119deg,#fff0ba,#f4daa0 31%,#dcb568 71%,#b68a3f),
+    linear-gradient(128deg,#e4c88c,#887049)!important;
+}
