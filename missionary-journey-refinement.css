@@ -179,3 +179,13 @@ html body.fc-site.fc-missionary-page #christ-earthquake-community figure.fc-stud
   margin-inline:0!important;width:100%;max-width:100%;box-sizing:border-box;
 }
 }
+
+/* Align the Worldwide Work introduction with its heading on wider layouts. */
+@media screen and (min-width:801px) {
+html body.fc-site.fc-missionary-page .fc-missionary-world-heading {
+  align-items:center!important;
+}
+html body.fc-site.fc-missionary-page .fc-missionary-world-heading > p {
+  align-self:center!important;margin-block:0!important;
+}
+}
