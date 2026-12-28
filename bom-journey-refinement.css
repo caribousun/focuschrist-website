@@ -1,0 +1,271 @@
+/* Book of Mormon, scoped scenic journey. The shared opening and all other routes are untouched. */
+main[data-bom-refinement] {
+  --bom-cream:#f4e7d3;
+  --bom-gold:#f2cc86;
+  --bom-rim:rgba(215,181,112,.52);
+  --bom-glass:rgba(11,35,41,.64);
+}
+main[data-bom-refinement] > [data-bom-panel] {
+  box-sizing:border-box;
+  position:relative;
+  width:100%;
+  min-width:0;
+  min-height:0!important;
+  height:auto!important;
+  margin:24px 0!important;
+  padding:clamp(18px,3vw,34px)!important;
+  border:1px solid var(--bom-rim)!important;
+  border-radius:18px;
+  background-color:#122e37!important;
+  background-image:linear-gradient(115deg,rgba(8,33,36,.88),rgba(16,40,52,.72)),var(--bom-scene)!important;
+  background-size:cover!important;
+  background-position:center!important;
+  box-shadow:0 7px 24px rgba(4,18,24,.17);
+  overflow:clip;
+  color:var(--bom-cream);
+  scroll-margin-top:100px;
+}
+main[data-bom-refinement] > [data-bom-panel] > :first-child {margin-top:0!important}
+main[data-bom-refinement] > [data-bom-panel] > :last-child {margin-bottom:0!important}
+main[data-bom-refinement] > [data-bom-panel] h2 {
+  color:var(--bom-gold);font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.16;
+  margin:0 0 18px!important;max-width:100%;text-wrap:balance;font-weight:400;
+}
+main[data-bom-refinement] > [data-bom-panel] > h3,
+main[data-bom-refinement] .bom-reading-step > h3 {
+  color:var(--bom-gold);line-height:1.23;font-size:clamp(1.32rem,2.1vw,1.85rem);
+  margin:20px 0 10px!important;
+}
+main[data-bom-refinement] > [data-bom-panel] .fc-eyebrow {
+  color:#efcd8c;letter-spacing:.16em;font-size:.83rem;
+  line-height:1.35;margin:0 0 10px!important;
+}
+main[data-bom-refinement] > [data-bom-panel] p {
+  margin-block:0 13px;line-height:1.66;overflow-wrap:break-word;
+}
+main[data-bom-refinement] > [data-bom-panel] p:last-child{margin-bottom:0}
+main[data-bom-refinement] .bom-intro-panel > h2:not(:first-child) {margin-top:22px!important;font-size:clamp(1.5rem,2.35vw,2rem)}
+main[data-bom-refinement] .bom-entry-panel {padding:20px clamp(18px,3vw,30px)!important}
+main[data-bom-refinement] .bom-entry-panel .lede {font-size:clamp(1.05rem,1.6vw,1.22rem);margin:0 0 16px!important;max-width:80ch}
+main[data-bom-refinement] .bom-entry-panel .fc-study-nav {
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px!important;
+  padding:0!important;margin:14px 0!important;border:0!important;background:none!important;
+}
+main[data-bom-refinement] .bom-entry-panel .fc-study-nav > a,
+main[data-bom-refinement] .bom-directory-links > a {
+  display:flex;align-items:center;justify-content:center;gap:.4em;text-align:center;
+  min-height:44px;min-width:0;padding:9px 12px!important;border-radius:999px!important;
+  color:#fff0d4!important;background:linear-gradient(125deg,#377d63,#17453b)!important;
+  border:1px solid #bc9f68!important;box-shadow:none;text-decoration:none!important;font-weight:650;
+  line-height:1.25;white-space:normal;overflow-wrap:anywhere;
+}
+main[data-bom-refinement] .bom-entry-panel .fc-actions {margin:12px 0 0!important;text-align:center}
+main[data-bom-refinement] .bom-entry-panel .fc-actions a {max-width:100%;white-space:normal}
+main[data-bom-refinement] [data-bom-panel] > .fc-study-panel {
+  margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;
+}
+main[data-bom-refinement] [data-bom-panel] .fc-study-feature {gap:24px!important;align-items:center}
+main[data-bom-refinement] [data-bom-panel] .fc-study-panel > *:last-child {margin-bottom:0!important}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual {
+  box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:stretch;gap:0!important;margin:18px 0!important;padding:0!important;
+  width:100%!important;min-width:0;max-width:none!important;border:1px solid var(--bom-rim)!important;
+  border-radius:14px!important;background:rgba(9,31,38,.56)!important;box-shadow:none!important;overflow:hidden;
+}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual > a:first-child {
+  display:flex!important;align-items:center;justify-content:center;background:rgba(6,23,29,.75);min-width:0;max-width:none!important;
+  width:100%!important;margin:0!important;padding:0!important;overflow:hidden;
+}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual > a:first-child > img {
+  display:block!important;width:100%!important;height:auto!important;max-width:100%;
+  max-height:none!important;object-fit:contain!important;border-radius:0!important;margin:0!important;
+}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual > figcaption,
+main[data-bom-refinement] [data-bom-panel] article.fc-study-visual > div {
+  display:flex!important;flex-direction:column;justify-content:center;gap:0;
+  box-sizing:border-box;min-width:0;max-width:none!important;width:100%!important;
+  margin:0!important;padding:clamp(16px,2.3vw,26px)!important;
+  background:linear-gradient(135deg,rgba(14,44,46,.70),rgba(15,39,52,.88))!important;
+  border:0!important;border-radius:0!important;overflow-wrap:anywhere;
+}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual figcaption:before,
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual figcaption:after {content:none!important;background:none!important}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual h3 {font-size:clamp(1.25rem,2vw,1.72rem);line-height:1.2;color:#f3d397;margin:0 0 10px!important}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual .fc-study-visual-label {margin:0 0 7px!important;color:#e5c68e;font-size:.78rem}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual p {margin-block:0 12px!important}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual .fc-study-visual-sources {
+  display:flex!important;align-items:center;flex-wrap:wrap;gap:8px!important;margin:2px 0 0!important;width:100%;max-width:100%;
+}
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual .fc-study-visual-sources a,
+main[data-bom-refinement] [data-bom-panel] .fc-study-visual p > a.fc-inline-scripture:only-child:not(:has(+*)) {
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:fit-content!important;max-width:100%!important;min-height:44px;
+  padding:9px 15px!important;border:1px solid #bc9f68!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#34769a,#183a59)!important;color:#fff0d5!important;
+  font-size:.93rem;font-weight:650;line-height:1.25;text-decoration:none!important;text-align:center;white-space:normal!important;
+}
+main[data-bom-refinement] [data-bom-panel] article.fc-study-visual .fc-button {width:fit-content;max-width:100%;min-height:44px;white-space:normal;line-height:1.25;text-wrap:balance;padding-inline:18px}
+main[data-bom-refinement] .bom-reading-step {
+  min-width:0;border-top:1px solid rgba(215,181,112,.30);padding:16px 0 0;margin:22px 0 0;
+}
+main[data-bom-refinement] .bom-reading-step > h3:first-child {margin-top:0!important}
+main[data-bom-refinement] > [data-bom-christ] {border-color:rgba(246,207,131,.77)!important;
+  background-image:linear-gradient(120deg,rgba(8,31,32,.83),rgba(16,37,49,.74)),var(--bom-scene)!important;
+  box-shadow:0 0 0 1px rgba(233,195,117,.13),0 8px 25px rgba(4,18,24,.22);
+}
+main[data-bom-refinement] > [data-bom-christ] > h2 {font-size:clamp(2rem,3.4vw,2.8rem)}
+main[data-bom-refinement] > [data-bom-panel] details:not(.bom-story-directory details) {
+  box-sizing:border-box;border:1px solid rgba(215,181,112,.48)!important;
+  border-radius:12px!important;background:rgba(13,41,47,.82)!important;margin:16px 0 0!important;padding:0!important;overflow:hidden;
+}
+main[data-bom-refinement] > [data-bom-panel] details:not(.bom-story-directory details)>summary {
+  padding:14px 16px!important;min-height:44px;box-sizing:border-box;line-height:1.3;color:#f0d6a2;
+}
+main[data-bom-refinement] > [data-bom-panel] details:not(.bom-story-directory details)>p {padding:0 16px 14px!important;margin:0!important}
+main[data-bom-refinement] .bom-story-directory {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;
+  margin:20px 0!important;padding:0!important;background:none!important;border:0!important;
+}
+main[data-bom-refinement] .bom-story-directory > details {
+  min-width:0;margin:0!important;padding:12px!important;border:1px solid rgba(215,181,112,.52)!important;
+  border-radius:13px!important;background:rgba(11,38,43,.79)!important;
+}
+main[data-bom-refinement] .bom-story-directory > details > summary {
+  padding:6px 4px 10px!important;color:var(--bom-gold);text-align:center;font-weight:700;
+  min-height:44px;line-height:1.25;font-size:1rem;
+}
+main[data-bom-refinement] .bom-directory-links {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;margin:0!important;padding:0!important;
+}
+main[data-bom-refinement] .bom-directory-links a {font-size:.9rem;padding:8px!important;min-height:48px;border-radius:12px!important}
+main[data-bom-refinement] .bom-directory-links a span {color:#f5cf81;font-weight:750}
+main[data-bom-refinement] .bom-directory-links a:last-child:nth-child(odd) {grid-column:1/-1}
+main[data-bom-refinement] .bom-source-panel .source-list {margin:0 0 16px!important;padding-inline-start:1.3em;max-width:100%;overflow-wrap:anywhere}
+main[data-bom-refinement] .bom-source-panel .source-list li {margin:9px 0;line-height:1.5}
+main[data-bom-refinement] .bom-source-panel .cta-row {display:flex;flex-wrap:wrap;gap:10px}
+main[data-bom-refinement] .bom-source-panel .cta-row a {white-space:normal;max-width:100%}
+main[data-bom-refinement] #continue-study .fc-study-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;
+}
+main[data-bom-refinement] #continue-study .fc-study-grid > article {
+  grid-column:auto!important;min-width:0;border-radius:14px!important;overflow:hidden;
+  border:1px solid var(--bom-rim)!important;box-shadow:none;
+}
+main[data-bom-refinement] #continue-study .fc-choice-media {
+  height:100%!important;width:100%!important;mask-image:none!important;-webkit-mask-image:none!important;
+}
+main[data-bom-refinement] #continue-study .fc-choice-media img {width:100%!important;height:100%!important;object-fit:cover!important;mask-image:none!important;-webkit-mask-image:none!important}
+main[data-bom-refinement] #continue-study .fc-choice-media:after {
+  background:linear-gradient(180deg,rgba(7,26,34,.05),rgba(9,31,39,.65) 55%,rgba(9,31,39,.88))!important;
+}
+body:has(main[data-bom-refinement]) #related-studies {
+  background-image:linear-gradient(115deg,rgba(8,33,36,.87),rgba(15,39,51,.76)),url('/assets/bom-journey/related-study.webp')!important;
+  background-size:cover!important;background-position:center!important;
+}
+@media (max-width:800px){
+ main[data-bom-refinement] > [data-bom-panel]{padding:18px!important;margin:17px 0!important;border-radius:14px}
+ main[data-bom-refinement] > [data-bom-panel] h2{font-size:clamp(1.55rem,5.8vw,2.1rem);margin-bottom:13px!important}
+ main[data-bom-refinement] .bom-entry-panel .fc-study-nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+ main[data-bom-refinement] .bom-story-directory{grid-template-columns:1fr!important;gap:10px!important}
+ main[data-bom-refinement] .bom-story-directory details{padding:10px!important}
+ main[data-bom-refinement] .bom-directory-links {gap:6px!important}
+ main[data-bom-refinement] .bom-directory-links a{font-size:.82rem;min-height:48px;padding:7px!important}
+ main[data-bom-refinement] [data-bom-panel] .fc-study-visual {grid-template-columns:1fr!important;margin:14px 0!important;gap:0!important}
+ main[data-bom-refinement] [data-bom-panel] .fc-study-visual > a:first-child{grid-row:2}
+ main[data-bom-refinement] [data-bom-panel] .fc-study-visual > figcaption,
+ main[data-bom-refinement] [data-bom-panel] article.fc-study-visual > div {grid-row:1;padding:16px!important}
+ main[data-bom-refinement] .bom-reading-step{margin-top:14px;padding-top:12px}
+ main[data-bom-refinement] #continue-study .fc-study-grid{grid-template-columns:1fr!important}
+ main[data-bom-refinement] #continue-study .fc-study-grid>article{min-height:230px}
+}
+@media (max-width:350px){
+ main[data-bom-refinement] > [data-bom-panel]{padding:14px!important}
+ main[data-bom-refinement] .bom-directory-links{grid-template-columns:1fr!important}
+ main[data-bom-refinement] .bom-entry-panel .fc-study-nav>a{font-size:.86rem;padding-inline:7px!important}
+}
+
+/* Distinct atmospheric scene registry. */
+main[data-bom-refinement] [data-bom-panel="chapter-01"] {--bom-scene:url("/assets/bom-journey/chapter-01.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-02"] {--bom-scene:url("/assets/bom-journey/chapter-02.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-03"] {--bom-scene:url("/assets/bom-journey/chapter-03.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-04"] {--bom-scene:url("/assets/bom-journey/chapter-04.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-05"] {--bom-scene:url("/assets/bom-journey/chapter-05.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-06"] {--bom-scene:url("/assets/bom-journey/chapter-06.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-07"] {--bom-scene:url("/assets/bom-journey/chapter-07.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-08"] {--bom-scene:url("/assets/bom-journey/chapter-08.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-09"] {--bom-scene:url("/assets/bom-journey/chapter-09.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-10"] {--bom-scene:url("/assets/bom-journey/chapter-10.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-11"] {--bom-scene:url("/assets/bom-journey/chapter-11.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-12"] {--bom-scene:url("/assets/bom-journey/chapter-12.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-13"] {--bom-scene:url("/assets/bom-journey/chapter-13.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-14"] {--bom-scene:url("/assets/bom-journey/chapter-14.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-15"] {--bom-scene:url("/assets/bom-journey/chapter-15.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-16"] {--bom-scene:url("/assets/bom-journey/chapter-16.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-17"] {--bom-scene:url("/assets/bom-journey/chapter-17.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-18"] {--bom-scene:url("/assets/bom-journey/chapter-18.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-19"] {--bom-scene:url("/assets/bom-journey/chapter-19.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-20"] {--bom-scene:url("/assets/bom-journey/chapter-20.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-21"] {--bom-scene:url("/assets/bom-journey/chapter-21.webp")}
+main[data-bom-refinement] [data-bom-panel="chapter-22"] {--bom-scene:url("/assets/bom-journey/chapter-22.webp")}
+main[data-bom-refinement] [data-bom-panel="identity"] {--bom-scene:url("/assets/bom-journey/identity.webp")}
+main[data-bom-refinement] [data-bom-panel="two-witnesses"] {--bom-scene:url("/assets/bom-journey/two-witnesses.webp")}
+main[data-bom-refinement] [data-bom-panel="intro-film"] {--bom-scene:url("/assets/bom-journey/intro-film.webp")}
+main[data-bom-refinement] [data-bom-panel="nephi-teaching"] {--bom-scene:url("/assets/bom-journey/nephi-teaching.webp")}
+main[data-bom-refinement] [data-bom-panel="journey-guide"] {--bom-scene:url("/assets/bom-journey/journey-guide.webp")}
+main[data-bom-refinement] [data-bom-panel="read-book"] {--bom-scene:url("/assets/bom-journey/read-book.webp")}
+main[data-bom-refinement] [data-bom-panel="reflection"] {--bom-scene:url("/assets/bom-journey/reflection.webp")}
+main[data-bom-refinement] [data-bom-panel="seek"] {--bom-scene:url("/assets/bom-journey/seek.webp")}
+main[data-bom-refinement] [data-bom-panel="entry"] {--bom-scene:url("/assets/bom-journey/entry.webp")}
+main[data-bom-refinement] [data-bom-panel="continue"] {--bom-scene:url("/assets/bom-journey/continue.webp")}
+main[data-bom-refinement] [data-bom-panel="guided-study"] {--bom-scene:url("/assets/bom-journey/guided-study.webp")}
+main[data-bom-refinement] [data-bom-panel="sources"] {--bom-scene:url("/assets/bom-journey/sources.webp")}
+
+/* Keep a tall chapter's scenic layer viewport-sized instead of enlarging
+   a single image to four thousand pixels. The text scrim stays continuous. */
+main#main-content[data-bom-refinement] > :is(.bom-story,.bom-journey,#guided-practice,#scripture-study,#watch-and-reflect) {
+  background-attachment:scroll,fixed!important;
+  background-size:cover,cover!important;
+  background-position:center,center!important;
+}
+main#main-content[data-bom-refinement] .bom-reading-step {
+  margin:18px 0 0;padding:18px!important;border:1px solid rgba(215,181,112,.35);
+  border-radius:13px;background:rgba(9,31,37,.31);
+}
+main#main-content[data-bom-refinement] .bom-reading-step > :last-child {margin-bottom:0!important}
+main#main-content[data-bom-refinement] .bom-reading-step .fc-study-visual:last-child {margin-bottom:0!important}
+body.fc-site.fc-answer-depth main#main-content[data-bom-refinement] .bom-entry-panel .fc-study-nav > a {
+  border-radius:999px!important;border:1px solid #bc9f68!important;
+  background:linear-gradient(125deg,#377d63,#17453b)!important;
+}
+body.fc-site.fc-answer-depth main#main-content[data-bom-refinement] .bom-entry-panel .fc-study-nav > a[href="#continue-study"] {
+  background:linear-gradient(125deg,#ffe8a9,#c2994e)!important;color:#30241b!important;
+}
+body.fc-site.fc-answer-depth main#main-content[data-bom-refinement] [data-bom-panel] .fc-study-visual p.fc-study-visual-sources > a:not(.fc-button--primary):not([hidden]) {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:fit-content!important;max-width:100%!important;min-height:44px!important;
+  padding:9px 15px!important;border:1px solid #bc9f68!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#34769a,#183a59)!important;color:#fff0d5!important;
+  font-size:.93rem!important;line-height:1.25!important;text-decoration:none!important;white-space:normal!important;
+}
+main#main-content[data-bom-refinement] > section[data-focuschrist-evidences-entry] {
+  padding:0!important;margin:24px 0!important;width:100%;
+}
+main#main-content[data-bom-refinement] > section[data-focuschrist-evidences-entry] > .fc-container--standard {width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+main#main-content[data-bom-refinement] > section[data-focuschrist-evidences-entry] .fc-study-promotion {margin:0!important;width:100%!important}
+main#main-content[data-bom-refinement] .bom-story-directory {grid-template-columns:1fr!important}
+main#main-content[data-bom-refinement] .bom-story-directory > details {border:1px solid rgba(215,181,112,.55)!important;background:rgba(11,38,43,.80)!important;box-shadow:none!important}
+body.fc-site.fc-answer-depth main#main-content[data-bom-refinement] .bom-directory-links > a {border-radius:999px!important;background:linear-gradient(125deg,#377d63,#17453b)!important;border:1px solid #bc9f68!important}
+@media(min-width:801px){
+  main#main-content[data-bom-refinement] .bom-directory-links {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  main#main-content[data-bom-refinement] .bom-story-directory > details:nth-child(2) .bom-directory-links,
+  main#main-content[data-bom-refinement] .bom-story-directory > details:nth-child(3) .bom-directory-links {grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  main#main-content[data-bom-refinement] .bom-directory-links a:last-child:nth-child(odd) {grid-column:auto}
+}
+@media(max-width:800px){
+  main#main-content[data-bom-refinement] > :is(.bom-intro-panel,#watch-and-study,#people-and-promises,#personal-reflections) {background-attachment:scroll,fixed!important}
+  main#main-content[data-bom-refinement] .bom-reading-step {margin:14px 0 0;padding:12px!important}
+  main#main-content[data-bom-refinement] .bom-reading-step .fc-study-visual {margin-inline:-4px!important;width:calc(100% + 8px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  main#main-content[data-bom-refinement] > [data-bom-panel] {background-attachment:scroll!important}
+}
