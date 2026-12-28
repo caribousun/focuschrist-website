@@ -1,0 +1,192 @@
+/* Birth of Christ: exact page-local reading presentation. */
+html body.fc-site.fc-birth-page[data-birth-refinement] #promised-son{--birth-section:url("/assets/watch/journey/jerusalem-path.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #promised-son > figure:nth-of-type(1){--birth-card:url("/assets/bom-journey/chapter-05.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #promised-son > figure:nth-of-type(2){--birth-card:url("/assets/missionary/journey/galilean-village.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #prophets-witness{--birth-section:url("/assets/bom-journey/chapter-08.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #prophets-witness > figure:nth-of-type(1){--birth-card:url("/assets/bom-journey/chapter-12.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #prophets-witness > figure:nth-of-type(2){--birth-card:url("/assets/bom-journey/chapter-10.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #prophets-witness > figure:nth-of-type(3){--birth-card:url("/assets/bom-journey/chapter-15.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #prepare-the-way{--birth-section:url("/assets/missionary/journey/ancient-doorway.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #prepare-the-way > figure:nth-of-type(1){--birth-card:url("/assets/bom-journey/chapter-16.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #prepare-the-way > figure:nth-of-type(2){--birth-card:url("/assets/bom-journey/chapter-19.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #mary-and-elisabeth{--birth-section:url("/assets/page-art/atonement/flagship/bg-remember-02.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #mary-and-elisabeth > figure:nth-of-type(1){--birth-card:url("/assets/bom-journey/chapter-07.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #mary-and-elisabeth > figure:nth-of-type(2){--birth-card:url("/assets/missionary/journey/olive-grove.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #mary-and-elisabeth > figure:nth-of-type(3){--birth-card:url("/assets/bom-journey/chapter-17.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #joseph-and-journey{--birth-section:url("/assets/watch/journey/ancient-wooded-hill.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #joseph-and-journey > figure:nth-of-type(1){--birth-card:url("/assets/bom-journey/chapter-13.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #joseph-and-journey > figure:nth-of-type(2){--birth-card:url("/assets/bom-journey/chapter-09.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #savior-born{--birth-section:url("/assets/watch/journey/dusk-stone-path.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #savior-born > figure:nth-of-type(1){--birth-card:url("/assets/bom-journey/chapter-01.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #shepherds{--birth-section:url("/assets/watch/journey/quiet-foothills.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #shepherds > figure:nth-of-type(1){--birth-card:url("/assets/watch/journey/quiet-lake-evening.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #temple-witnesses{--birth-section:url("/assets/bom-journey/chapter-18.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #temple-witnesses > figure:nth-of-type(1){--birth-card:url("/assets/missionary/journey/gathering-hillside.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #temple-witnesses > figure:nth-of-type(2){--birth-card:url("/assets/missionary/journey/guide-orchard.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #wise-men-and-egypt{--birth-section:url("/assets/missionary/journey/card-road-to-village.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #wise-men-and-egypt > figure:nth-of-type(1){--birth-card:url("/assets/bom-journey/chapter-20.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #wise-men-and-egypt > figure:nth-of-type(2){--birth-card:url("/assets/page-art/look-unto-me/bg-rejoice-olive.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #wise-men-and-egypt > figure:nth-of-type(3){--birth-card:url("/assets/bom-journey/read-book.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #promised-sign{--birth-section:url("/assets/bom-journey/chapter-14.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #promised-sign > figure:nth-of-type(1){--birth-card:url("/assets/bom-journey/chapter-11.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #promised-sign > figure:nth-of-type(2){--birth-card:url("/assets/page-art/look-unto-me/bg-rejoice-sunrise.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #word-made-flesh{--birth-section:url("/assets/page-art/look-unto-me/bg-opening-dawn.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #word-made-flesh > figure:nth-of-type(1){--birth-card:url("/assets/missionary/journey/galilee-shore.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #word-made-flesh > figure:nth-of-type(2){--birth-card:url("/assets/page-art/look-unto-me/bg-c-lamp-book.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light{--birth-section:url("/assets/watch/journey/family-home.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure:nth-of-type(1){--birth-card:url("/assets/missionary/journey/card-lamplit-window.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study{--birth-section:url("/assets/bom-journey/continue.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #promised-son > details{--birth-card:url("/assets/bom-journey/identity.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #prophets-witness > details{--birth-card:url("/assets/bom-journey/two-witnesses.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #prepare-the-way > details{--birth-card:url("/assets/bom-journey/seek.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #mary-and-elisabeth > details{--birth-card:url("/assets/watch/journey/conversation-window.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #savior-born > details{--birth-card:url("/assets/page-art/atonement/flagship/bg-healing-03.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #temple-witnesses > details{--birth-card:url("/assets/watch/journey/sunlit-scriptures.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #wise-men-and-egypt > details{--birth-card:url("/assets/bom-journey/entry.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #promised-sign > details{--birth-card:url("/assets/bom-journey/reflection.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] [data-resource-key="birth-samuel-signs"]{--birth-card:url("/assets/watch/journey/study-library.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] [data-resource-key="birth-mary-mother-jesus"]{--birth-card:url("/assets/missionary/journey/card-open-scriptures.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] [data-resource-key="birth-christ-child"]{--birth-card:url("/assets/missionary/journey/connected-window-study.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] [data-resource-key="birth-presented-temple"]{--birth-card:url("/assets/bom-journey/guided-study.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] [data-resource-key="birth-samuel-fulfilled"]{--birth-card:url("/assets/watch/journey/paired-books.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] [data-resource-key="birth-light-life-world"]{--birth-card:url("/assets/page-art/atonement/flagship/bg-remember-03.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] [data-resource-key="birth-everlasting-light"]{--birth-card:url("/assets/missionary/journey/quiet-study-table.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] [data-resource-key="birth-greatest-gift"]{--birth-card:url("/assets/watch/journey/morning-scripture-desk.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study > .fc-study-grid > article:nth-child(1){--birth-card:url("/assets/watch/journey/garden-tomb-dawn.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study > .fc-study-grid > article:nth-child(2){--birth-card:url("/assets/bom-journey/nephi-teaching.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study > .fc-study-grid > article:nth-child(3){--birth-card:url("/assets/watch/journey/clearing-clouds.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study > .fc-study-grid > article:nth-child(4){--birth-card:url("/assets/missionary/journey/open-bible-table.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .fc-birth-reading-intro{--birth-section:url("/assets/bom-journey/intro-film.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-controls{--birth-section:url("/assets/bom-journey/journey-guide.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] #related-studies{--birth-section:url("/assets/bom-journey/related-study.webp")}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter,html body.fc-site.fc-birth-page[data-birth-refinement] #related-studies {
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0 0 32px!important;
+ padding:clamp(22px,2.7vw,35px)!important;border:1px solid rgba(205,174,112,.58)!important;border-radius:22px!important;
+ position:relative;isolation:isolate;
+ background:linear-gradient(115deg,rgba(10,30,37,.88),rgba(13,39,48,.76)),var(--birth-section,none) center/cover no-repeat,#142f3a!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter[hidden]{display:none!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter::before,html body.fc-site.fc-birth-page[data-birth-refinement] #related-studies::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:min(100%,clamp(320px,42vw,580px));border-radius:inherit;
+ background:linear-gradient(112deg,rgba(10,30,37,.74),rgba(13,39,48,.64)),var(--birth-section,none) center/cover no-repeat!important;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 53%,transparent 100%);
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] #related-studies{width:min(var(--fc-standard,1040px),calc(100% - 2 * var(--fc-body-gutter,24px)))!important;margin:0 auto 32px!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter > :is(h2,.fc-eyebrow){text-align:center;margin-inline:auto!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter > h2{font:400 clamp(1.9rem,3.2vw,2.65rem)/1.23 Georgia,serif!important;color:#f3cf83!important;margin:8px 0 24px!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter > .fc-eyebrow{margin:0 0 8px!important;color:#f3d29a!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter > p:not(.fc-eyebrow){margin:0 0 18px!important;line-height:1.72}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual{
+ display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;gap:0!important;align-items:center!important;
+ background:linear-gradient(115deg,rgba(10,30,37,.80),rgba(12,39,48,.69)),var(--birth-card,none) center/cover no-repeat,#142f3a!important;
+ border:1px solid rgba(205,174,112,.62)!important;border-radius:15px!important;overflow:hidden!important;
+ margin:18px 0 22px!important;padding:0!important;min-width:0!important;width:100%!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual::before,html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual::after{display:none!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual > a{display:block!important;align-self:center!important;width:100%!important;min-width:0!important;border:0!important;border-radius:13px!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual > a > img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0!important;border-radius:13px!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual > figcaption{background:none!important;padding:clamp(18px,2.4vw,28px)!important;min-width:0!important;max-width:none!important;width:100%!important;box-sizing:border-box!important;color:#f4eee1!important;line-height:1.62!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual figcaption h3{font:400 clamp(1.25rem,1.85vw,1.65rem)/1.25 Georgia,serif!important;color:#f3cf83!important;margin:6px 0 12px!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual-label{color:#f4d49a!important;letter-spacing:.13em!important;font-size:.76rem!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual-sources{margin-top:14px!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual-sources a.fc-inline-scripture{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;width:auto!important;max-width:100%!important;min-height:44px!important;
+ padding:11px 20px!important;border-radius:999px!important;border:1px solid #cca76b!important;background:linear-gradient(125deg,#327399,#173851)!important;
+ color:#fff4dc!important;font-weight:700!important;text-decoration:none!important;text-shadow:none!important;box-shadow:none!important;line-height:1.3!important
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-inline-scripture{text-decoration:none!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter > details{
+ margin:20px 0!important;border:1px solid rgba(205,174,112,.62)!important;border-radius:14px!important;padding:10px 18px!important;
+ background:linear-gradient(110deg,rgba(10,30,37,.78),rgba(13,39,48,.72)),var(--birth-card,none) center/cover no-repeat,#142f3a!important;color:#f4eee0!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter > details > summary{min-height:44px!important;line-height:1.4!important;padding:12px 0!important;cursor:pointer;color:#f4d69c!important;font-size:1.02rem!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-discussion{padding:20px 22px!important;border:1px solid rgba(205,174,112,.36)!important;border-radius:14px!important;background:rgba(11,32,42,.72)!important;margin:18px 0!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-discussion > h3{margin:0 0 10px!important;color:#f3cf83!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-discussion > :last-child{margin-bottom:0!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card{
+ border:1px solid rgba(205,174,112,.65)!important;border-radius:15px!important;overflow:hidden!important;
+ background:linear-gradient(112deg,rgba(11,30,39,.82),rgba(12,39,47,.70)),var(--birth-card,none) center/cover no-repeat,#142f3a!important;
+ min-width:0!important;box-shadow:none!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card[data-chapter-resource="full-width"]{display:grid!important;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)!important;align-items:center!important;margin:20px 0!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card__image{width:100%!important;aspect-ratio:16/9!important;background:#102a35!important;border:0!important;align-self:center!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card__image img{width:100%!important;height:100%!important;object-fit:contain!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card__body{padding:20px!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-self:stretch!important;justify-content:center!important;gap:8px!important;background:none!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card__body > :is(h3,p){margin:0!important;line-height:1.45!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card__body h3{font:400 clamp(1.15rem,1.7vw,1.48rem)/1.25 Georgia,serif!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card__body h3 a{text-decoration:none!important;color:#f3cf83!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card__kind{color:#f4d49a!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card__source{color:#f1e7d3!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-grid{gap:20px!important;align-items:stretch!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-grid > .fc-resource-card{display:grid!important;grid-template-rows:auto 1fr!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study .fc-study-grid > article{
+ display:grid!important;grid-template-rows:auto auto 1fr!important;padding:0!important;min-width:0!important;overflow:hidden!important;
+ border:1px solid rgba(205,174,112,.62)!important;border-radius:15px!important;
+ background:linear-gradient(110deg,rgba(10,30,37,.84),rgba(13,39,48,.70)),var(--birth-card,none) center/cover no-repeat!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study .fc-study-grid > article > a{display:block!important;width:100%!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study .fc-study-grid > article > a > img{display:block!important;width:100%!important;height:auto!important;margin:0!important;aspect-ratio:3/2!important;object-fit:contain!important;border-radius:0!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study .fc-study-grid > article > h3{font:400 clamp(1.2rem,1.75vw,1.5rem)/1.3 Georgia,serif!important;padding:17px 19px 0!important;margin:0 0 9px!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study .fc-study-grid > article > h3 > a{color:#f3cf83!important;text-decoration:none!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study .fc-study-grid > article > p{padding:0 19px 20px!important;margin:0!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] #continue-study .fc-actions{justify-content:center!important;gap:12px!important;margin:22px auto 0!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .fc-birth-reading-intro,html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-controls{
+ padding:clamp(20px,2.6vw,32px)!important;margin:0 0 24px!important;border:1px solid rgba(205,174,112,.58)!important;border-radius:18px!important;
+ background:linear-gradient(110deg,rgba(10,30,37,.82),rgba(13,39,48,.70)),var(--birth-section,none) center/cover no-repeat,#142f3a!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .fc-birth-reading-intro > p{margin:0 0 16px!important;max-width:none!important;line-height:1.7!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .fc-birth-reading-intro > p:last-child{margin-bottom:0!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-controls .jj-chapter-position{font-family:Georgia,serif;font-size:1.15rem!important;color:#f3cf83!important;margin:0 0 10px!important;text-align:center}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-controls .jj-reading-guide{text-align:center;margin:0 0 16px!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-controls .jj-chapter-picker > summary,html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-controls .jj-mode,
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-steps > button{
+ min-height:44px!important;border-radius:999px!important;border:1px solid #c8ab72!important;font-weight:700!important;
+ color:#f8efdc!important;background:linear-gradient(110deg,#327c60,#164639)!important;text-shadow:none!important;box-shadow:none!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-steps > button:not(:disabled):last-child{
+ color:#271b11!important;background:linear-gradient(115deg,#ffebae,#c89b4b)!important;text-shadow:none!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-steps > button:disabled{opacity:.65!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] .jj-chapter-picker[open] .jj-local-nav a{border:1px solid rgba(205,174,112,.62)!important;border-radius:12px!important;background:rgba(14,45,57,.92)!important;text-decoration:none!important;min-height:44px!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] .jj-chapter-picker[open] .jj-local-nav a[aria-current="step"]{background:linear-gradient(110deg,#347e64,#174639)!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] .jj-chapter-picker[open] .jj-local-nav .jj-chapter-label{color:#fff3dc!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-steps{margin:0 0 32px!important}
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content :is(a,button,summary):focus-visible{outline:3px solid #f4cb7a!important;outline-offset:3px!important}
+@media(max-width:800px){
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual,html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card[data-chapter-resource="full-width"]{grid-template-columns:minmax(0,1fr)!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual > a,html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual > figcaption{grid-column:1!important;grid-row:auto!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+}
+@media(max-width:700px){
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter,html body.fc-site.fc-birth-page[data-birth-refinement] #related-studies{padding:18px 13px!important;border-radius:17px!important;margin-bottom:20px!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter::before,html body.fc-site.fc-birth-page[data-birth-refinement] #related-studies::before{height:min(100%,clamp(320px,65vh,540px));mask-image:linear-gradient(to bottom,#000,#000 56%,transparent)}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > .jj-chapter > h2{font-size:clamp(1.55rem,6.4vw,2rem)!important;margin:8px 0 18px!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual > figcaption{padding:16px!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-visual-sources > a{padding:10px 15px!important;font-size:.89rem!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-study-discussion{padding:16px!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content .fc-resource-card__body{padding:16px!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main > .fc-birth-reading-intro,html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-controls{padding:16px!important;margin-bottom:20px!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-steps{margin-bottom:20px!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] .jj-chapter-picker[open] .jj-local-nav a{min-width:0!important}
+}
+/* The Christmas closing scene has a longer reflection; keep its picture whole,
+   then let the remaining original reflection span the card rather than make an empty column. */
+@media(min-width:801px){
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure{grid-template-rows:auto auto 1fr auto auto auto!important;align-items:start!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure > a{grid-column:1!important;grid-row:1/4!important;align-self:center!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure > figcaption{display:contents!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure > figcaption > p{min-width:0!important;margin:0!important;color:#f4eee1!important;padding:0 24px 12px!important;line-height:1.65!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure > figcaption > p:nth-child(1){grid-column:2!important;grid-row:1!important;padding-top:24px!important;color:#f4d49a!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure > figcaption > p:nth-child(2){grid-column:2!important;grid-row:2!important;font:400 1.4rem/1.35 Georgia,serif!important;color:#f3cf83!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure > figcaption > p:nth-child(3){grid-column:2!important;grid-row:3!important;align-self:center!important;padding-bottom:20px!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure > figcaption > p:nth-child(4){grid-column:1/-1!important;grid-row:4!important;padding-top:20px!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure > figcaption > p:nth-child(5){grid-column:1/-1!important;grid-row:5!important}
+ html body.fc-site.fc-birth-page[data-birth-refinement] #christ-christmas-light > figure > figcaption > p:nth-child(6){grid-column:1/-1!important;grid-row:6!important;padding-bottom:24px!important}
+}
+/* Measured legibility correction on the brighter opening scenes and featured destination. */
+html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > :is(#promised-son,#wise-men-and-egypt)::before{
+ background:linear-gradient(110deg,rgba(10,30,37,.82),rgba(13,39,48,.76)),var(--birth-section,none) center/cover no-repeat!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] #related-studies .fc-study-featured .fc-study-continuation-card::before {
+ background:linear-gradient(180deg,rgba(10,28,37,.14),rgba(10,28,37,.72) 22%,rgba(10,28,37,.87) 44%,rgba(10,28,37,.96) 94%)!important;
+}
