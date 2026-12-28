@@ -109,3 +109,45 @@ html body.fc-site:has(main.fc-art-curation) #connected-study article h3 {color:#
 @media screen and (min-width:801px){
  html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article{grid-row:span 2!important}
 }
+/* Art R2: the photo owns the entire study-card surface. Keep an uninterrupted
+   translucent reading scrim instead of masking the lower part to solid teal. */
+@media screen {
+html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article>.fc-choice-media{
+ position:absolute!important;inset:0!important;overflow:hidden!important;
+}
+html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article>.fc-choice-media>img{
+ display:block!important;width:100%!important;height:100%!important;min-height:0!important;
+ max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;
+ object-position:center 34%!important;mask-image:none!important;-webkit-mask-image:none!important;
+}
+html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article>.fc-choice-media::after{
+ background:linear-gradient(180deg,rgba(7,25,32,.06) 0%,rgba(8,27,35,.18) 25%,rgba(8,27,35,.60) 55%,rgba(10,32,40,.75) 100%)!important;
+}
+html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article :is(h3,p){
+ text-shadow:0 1px 3px #071c24,0 0 11px rgba(7,26,32,.76)!important;
+}
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card[href="ask.html#ask-question"]{
+ --art-destination:url('/assets/heroes/mobile-scene/ask-20260920.webp');--art-destination-pos:center 22%;
+}
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card[href="answers.html"]{
+ --art-destination:url('/assets/heroes/mobile-scene/answers-20260920.webp');--art-destination-pos:center 61%;
+}
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card[href="watch.html"]{
+ --art-destination:url('/assets/heroes/mobile-scene/watch-20260920.webp');--art-destination-pos:center 24%;
+}
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card:is([href="ask.html#ask-question"],[href="answers.html"],[href="watch.html"]){
+ background-image:linear-gradient(180deg,rgba(8,25,33,.04) 0%,rgba(8,25,33,.18) 26%,rgba(8,25,33,.67) 52%,rgba(8,25,33,.78) 100%),var(--art-destination)!important;
+ background-position:center,var(--art-destination-pos)!important;
+ background-size:cover,cover!important;background-repeat:no-repeat!important;
+ padding:clamp(92px,10vw,128px) 20px 20px!important;
+}
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card :is(h3,p){
+ text-shadow:0 1px 4px #061720,0 0 10px rgba(5,21,28,.86)!important;
+}
+}
+@media screen {
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card[href="ask.html#ask-question"]{--art-destination-pos:center top}
+@media(max-width:570px){
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article{padding-block-start:106px!important}
+}
+}
