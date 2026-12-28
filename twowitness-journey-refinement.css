@@ -1,0 +1,246 @@
+/* Two witnesses study: distinct scenic art and standard study layout. */
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #watch-and-study{--twowitness-section-scene:url("/assets/watch/journey/paired-books.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #bible-history{--twowitness-section-scene:url("/assets/page-art/church-history/bg/journey-archive-letters.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #book-of-mormon-history{--twowitness-section-scene:url("/assets/bom-journey/chapter-02.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #prophets-and-records{--twowitness-section-scene:url("/assets/bom-journey/identity.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #christ-in-both-records{--twowitness-section-scene:url("/assets/missionary/journey/galilean-village.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide{--twowitness-section-scene:url("/assets/watch/journey/sunlit-scriptures.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #watch-and-reflect{--twowitness-section-scene:url("/assets/watch/journey/auditorium-garden.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #scripture-study{--twowitness-section-scene:url("/assets/missionary/journey/quiet-study-table.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice{--twowitness-section-scene:url("/assets/watch/journey/conversation-window.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #personal-reflections{--twowitness-section-scene:url("/assets/page-art/look-unto-me/bg-c-still-lake.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study{--twowitness-section-scene:url("/assets/bom-journey/continue.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] .fc-twowitness-sources{--twowitness-section-scene:url("/assets/bom-journey/sources.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies{--twowitness-section-scene:url("/assets/bom-journey/related-study.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-isaiah-call{--twowitness-card-scene:url("/assets/bom-journey/chapter-05.webp");--fc-explore-art:url("/assets/bom-journey/chapter-05.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-moses-brass-serpent{--twowitness-card-scene:url("/assets/missionary/journey/card-sunrise-mountains.webp");--fc-explore-art:url("/assets/missionary/journey/card-sunrise-mountains.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-nephi-reads-isaiah{--twowitness-card-scene:url("/assets/bom-journey/chapter-08.webp");--fc-explore-art:url("/assets/bom-journey/chapter-08.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-alma-preserves-abinadi{--twowitness-card-scene:url("/assets/bom-journey/chapter-12.webp");--fc-explore-art:url("/assets/bom-journey/chapter-12.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-moroni-quotes-malachi{--twowitness-card-scene:url("/assets/page-art/elizabeth-panting-study/bg-02.webp");--fc-explore-art:url("/assets/page-art/elizabeth-panting-study/bg-02.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-ezekiel-two-sticks{--twowitness-card-scene:url("/assets/missionary/journey/ancient-doorway.webp");--fc-explore-art:url("/assets/missionary/journey/ancient-doorway.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-lehi-joseph-counsel{--twowitness-card-scene:url("/assets/bom-journey/chapter-19.webp");--fc-explore-art:url("/assets/bom-journey/chapter-19.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-mosiah-engraved-stone{--twowitness-card-scene:url("/assets/bom-journey/chapter-10.webp");--fc-explore-art:url("/assets/bom-journey/chapter-10.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-christ-isaiah-nazareth{--twowitness-card-scene:url("/assets/bom-journey/chapter-18.webp");--fc-explore-art:url("/assets/bom-journey/chapter-18.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-christ-wilderness-temptation{--twowitness-card-scene:url("/assets/watch/journey/quiet-foothills.webp");--fc-explore-art:url("/assets/watch/journey/quiet-foothills.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-christ-roof-paralytic{--twowitness-card-scene:url("/assets/missionary/journey/card-road-to-village.webp");--fc-explore-art:url("/assets/missionary/journey/card-road-to-village.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-christ-sabbath-grainfield{--twowitness-card-scene:url("/assets/bom-journey/chapter-09.webp");--fc-explore-art:url("/assets/bom-journey/chapter-09.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-christ-heals-servant-ear{--twowitness-card-scene:url("/assets/watch/journey/dusk-stone-path.webp");--fc-explore-art:url("/assets/watch/journey/dusk-stone-path.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #watch-and-reflect figure[data-topic-art="bible-bountiful-witness"]{--twowitness-card-scene:url("/assets/bom-journey/chapter-15.webp");--fc-explore-art:url("/assets/bom-journey/chapter-15.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #scripture-study > figure:nth-of-type(1){--twowitness-card-scene:url("/assets/missionary/journey/connected-window-study.webp");--fc-explore-art:url("/assets/missionary/journey/connected-window-study.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #scripture-study > figure:nth-of-type(2){--twowitness-card-scene:url("/assets/bom-journey/entry.webp");--fc-explore-art:url("/assets/bom-journey/entry.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > figure:nth-of-type(1){--twowitness-card-scene:url("/assets/missionary/journey/modern-park.webp");--fc-explore-art:url("/assets/missionary/journey/modern-park.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > figure:nth-of-type(2){--twowitness-card-scene:url("/assets/missionary/journey/community-garden.webp");--fc-explore-art:url("/assets/missionary/journey/community-garden.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #emmaus-scripture-study{--twowitness-card-scene:url("/assets/watch/journey/jerusalem-path.webp");--fc-explore-art:url("/assets/watch/journey/jerusalem-path.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] figure[data-linked-picture-reference="bb-philip-isaiah"]{--twowitness-card-scene:url("/assets/watch/journey/ancient-wooded-hill.webp");--fc-explore-art:url("/assets/watch/journey/ancient-wooded-hill.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] figure[data-linked-picture-reference="come-and-see"]{--twowitness-card-scene:url("/assets/missionary/journey/galilee-shore.webp");--fc-explore-art:url("/assets/missionary/journey/galilee-shore.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice .fc-study-grid > article:nth-of-type(1){--twowitness-card-scene:url("/assets/watch/journey/morning-scripture-desk.webp");--fc-explore-art:url("/assets/watch/journey/morning-scripture-desk.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice .fc-study-grid > article:nth-of-type(2){--twowitness-card-scene:url("/assets/missionary/journey/card-garden-path.webp");--fc-explore-art:url("/assets/missionary/journey/card-garden-path.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice .fc-study-grid > article:nth-of-type(3){--twowitness-card-scene:url("/assets/bom-journey/guided-study.webp");--fc-explore-art:url("/assets/bom-journey/guided-study.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #watch-and-study .fc-resource-card__body{--twowitness-card-scene:url("/assets/missionary/journey/card-open-scriptures.webp");--fc-explore-art:url("/assets/missionary/journey/card-open-scriptures.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #watch-and-reflect .fc-resource-card__body{--twowitness-card-scene:url("/assets/page-art/atonement/flagship/bg-remember-03.webp");--fc-explore-art:url("/assets/page-art/atonement/flagship/bg-remember-03.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies .fc-study-secondary:nth-child(2) .fc-study-card-copy{--twowitness-card-scene:url("/assets/bom-journey/read-book.webp");--fc-explore-art:url("/assets/bom-journey/read-book.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies .fc-study-secondary:nth-child(3) .fc-study-card-copy{--twowitness-card-scene:url("/assets/bom-journey/reflection.webp");--fc-explore-art:url("/assets/bom-journey/reflection.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide > details{--twowitness-card-scene:url("/assets/watch/journey/study-library.webp");--fc-explore-art:url("/assets/watch/journey/study-library.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main > .notice{--twowitness-card-scene:url("/assets/missionary/journey/card-lesson-study.webp");--fc-explore-art:url("/assets/missionary/journey/card-lesson-study.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main > p.lede{--twowitness-card-scene:url("/assets/bom-journey/intro-film.webp");--fc-explore-art:url("/assets/bom-journey/intro-film.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-moses-brass-serpent .fc-bible-history-note{--twowitness-card-scene:url("/assets/page-art/church-history/bg/source-saints-library-bg.webp");--fc-explore-art:url("/assets/page-art/church-history/bg/source-saints-library-bg.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #study-moroni-quotes-malachi .fc-bible-history-note{--twowitness-card-scene:url("/assets/page-art/church-history/bg/journey-meetinghouse.webp");--fc-explore-art:url("/assets/page-art/church-history/bg/journey-meetinghouse.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #scripture-study > details{--twowitness-card-scene:url("/assets/bom-journey/seek.webp");--fc-explore-art:url("/assets/bom-journey/seek.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > details{--twowitness-card-scene:url("/assets/missionary/journey/guide-orchard.webp");--fc-explore-art:url("/assets/missionary/journey/guide-orchard.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #personal-reflections > details:nth-of-type(1){--twowitness-card-scene:url("/assets/page-art/atonement/flagship/bg-healing-03.webp");--fc-explore-art:url("/assets/page-art/atonement/flagship/bg-healing-03.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #personal-reflections > details:nth-of-type(2){--twowitness-card-scene:url("/assets/missionary/journey/card-welcome-door.webp");--fc-explore-art:url("/assets/missionary/journey/card-welcome-door.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #personal-reflections > details:nth-of-type(3){--twowitness-card-scene:url("/assets/page-art/look-unto-me/bg-rejoice-sunrise.webp");--fc-explore-art:url("/assets/page-art/look-unto-me/bg-rejoice-sunrise.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(1){--twowitness-card-scene:url("/assets/page-art/look-unto-me/bg-rejoice-olive.webp");--fc-explore-art:url("/assets/page-art/look-unto-me/bg-rejoice-olive.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(2){--twowitness-card-scene:url("/assets/page-art/church-history/bg/journey-kirtland-hills.webp");--fc-explore-art:url("/assets/page-art/church-history/bg/journey-kirtland-hills.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(3){--twowitness-card-scene:url("/assets/bom-journey/chapter-11.webp");--fc-explore-art:url("/assets/bom-journey/chapter-11.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(4){--twowitness-card-scene:url("/assets/page-art/church-history/bg/journey-kirtland-ledger.webp");--fc-explore-art:url("/assets/page-art/church-history/bg/journey-kirtland-ledger.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(5){--twowitness-card-scene:url("/assets/missionary/journey/gathering-hillside.webp");--fc-explore-art:url("/assets/missionary/journey/gathering-hillside.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(6){--twowitness-card-scene:url("/assets/bom-journey/chapter-06.webp");--fc-explore-art:url("/assets/bom-journey/chapter-06.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(7){--twowitness-card-scene:url("/assets/page-art/look-unto-me/bg-c-lamp-book.webp");--fc-explore-art:url("/assets/page-art/look-unto-me/bg-c-lamp-book.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(8){--twowitness-card-scene:url("/assets/missionary/journey/card-bread-blanket.webp");--fc-explore-art:url("/assets/missionary/journey/card-bread-blanket.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(9){--twowitness-card-scene:url("/assets/missionary/journey/home-entry.webp");--fc-explore-art:url("/assets/missionary/journey/home-entry.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(10){--twowitness-card-scene:url("/assets/watch/journey/garden-tomb-dawn.webp");--fc-explore-art:url("/assets/watch/journey/garden-tomb-dawn.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(11){--twowitness-card-scene:url("/assets/watch/journey/service-garden.webp");--fc-explore-art:url("/assets/watch/journey/service-garden.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference:nth-child(12){--twowitness-card-scene:url("/assets/watch/journey/family-home.webp");--fc-explore-art:url("/assets/watch/journey/family-home.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #fc-bible-study-shelves .fc-bible-shelf--histories{--fc-shelf-art:url("/assets/bom-journey/journey-guide.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #fc-bible-study-shelves .fc-bible-shelf--study{--fc-shelf-art:url("/assets/bom-journey/two-witnesses.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study .fc-study-grid > article:nth-child(1){--twowitness-destination:url("/assets/page-art/exclusive/mormon-nephi-purpose-800.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study .fc-study-grid > article:nth-child(2){--twowitness-destination:url("/assets/heroes/topics/christian-desktop.webp")}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study .fc-study-grid > article:nth-child(3){--twowitness-destination:url("/assets/heroes/church-history.webp")}
+/* Main framed sections retain the existing content rail. A separately framed upper
+   scene makes the actual landscape visible behind the heading, even on tall chapters. */
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > .fc-deep-study,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies {
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0 0 32px!important;
+ padding:clamp(24px,2.8vw,36px)!important;border:1px solid rgba(205,174,112,.55)!important;border-radius:22px!important;
+ position:relative;isolation:isolate;
+ background:linear-gradient(115deg,rgba(10,30,37,.88),rgba(13,39,48,.72)),var(--twowitness-section-scene,none) center/cover no-repeat,#142f3a!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > .fc-deep-study::before,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies::before {
+ content:"";display:block;position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;
+ height:min(100%,clamp(320px,42vw,580px));border-radius:inherit;
+ background:linear-gradient(115deg,rgba(10,30,37,.74),rgba(13,39,48,.64)),var(--twowitness-section-scene,none) center/cover no-repeat!important;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 52%,transparent 100%);
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies {
+ width:min(var(--fc-standard,1040px),calc(100% - 2 * var(--fc-body-gutter,24px)))!important;
+ margin:0 auto 32px!important
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > .fc-deep-study > :is(h2,.fc-eyebrow),
+html body.fc-site.fc-bible-together[data-twowitness-refinement] :is(#watch-and-study,#watch-and-reflect) .fc-study-heading > :is(h2,.fc-eyebrow) {text-align:center;margin-inline:auto}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > .fc-deep-study > h2 {margin:8px 0 18px!important;font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#f3cf83;line-height:1.22}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > .fc-deep-study > .fc-eyebrow {margin:0 0 8px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > :is(#bible-history,#book-of-mormon-history,#prophets-and-records,#christ-in-both-records,#cross-reference-guide) > p:not(.fc-eyebrow) {max-width:80ch;margin:0 auto 24px;text-align:center;line-height:1.7}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content :is(#watch-and-study,#watch-and-reflect) > .fc-study-panel {
+ background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;width:100%!important;max-width:none!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content :is(#watch-and-study,#watch-and-reflect) > .fc-study-panel::before,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content :is(#watch-and-study,#watch-and-reflect) > .fc-study-panel::after {display:none!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene {
+ margin:20px 0 0!important;padding:clamp(18px,2.2vw,26px)!important;border:1px solid rgba(205,174,112,.55)!important;border-radius:16px!important;
+ background:linear-gradient(115deg,rgba(9,30,39,.80),rgba(9,30,39,.68)),var(--twowitness-card-scene,none) center/cover no-repeat,#142f3a!important;
+ overflow-wrap:break-word;min-width:0;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;align-items:start!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] .fc-twowitness-scene-heading {text-align:center;max-width:90ch;margin:0 auto!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] .fc-twowitness-scene-heading > .fc-eyebrow {margin:0 0 8px!important;color:#f3d29a!important;font-size:.74rem!important;line-height:1.45}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] .fc-twowitness-scene-heading > h3 {font:400 clamp(1.35rem,2vw,1.8rem)/1.22 Georgia,'Times New Roman',serif;color:#f3cf83!important;margin:0!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene .fc-bible-picture {
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;
+ width:100%!important;max-width:none!important;gap:20px!important;min-width:0;margin:0!important;padding:0!important;
+ background:rgba(11,33,41,.54)!important;border:1px solid rgba(205,174,112,.46)!important;border-radius:14px!important;overflow:hidden;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene .fc-bible-picture > a {
+ display:block!important;min-width:0!important;width:100%!important;aspect-ratio:3/2!important;background:transparent!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene .fc-bible-picture img {
+ display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;border-radius:12px!important
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene .fc-bible-picture figcaption {
+ min-width:0!important;max-width:none!important;padding:clamp(14px,2.2vw,24px) clamp(14px,2.2vw,24px) clamp(14px,2.2vw,24px) 0!important;
+ color:#f3eee0!important;background:none!important;line-height:1.65!important
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-picture figcaption > h4 {font:400 clamp(1.2rem,1.65vw,1.5rem)/1.25 Georgia,serif!important;color:#f3cf83!important;margin:6px 0 12px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene-reading {
+ max-width:none!important;width:100%!important;margin:0!important;padding:0 2px!important;min-width:0!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene-reading > p {line-height:1.72!important;margin:0 0 14px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene-reading > :last-child {margin-bottom:0!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene-reading > h4 {font-family:Georgia,serif;font-weight:400;font-size:1.23rem!important;color:#f3cf83!important;margin:16px 0 10px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual:not(.fc-bible-picture) {
+ background:linear-gradient(115deg,rgba(10,30,37,.84),rgba(13,39,48,.73)),var(--twowitness-card-scene,none) center/cover no-repeat,#152f3a!important;
+ border:1px solid rgba(205,174,112,.56)!important;border-radius:15px!important;overflow:hidden;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual:not(.fc-bible-picture) > figcaption {
+ padding:clamp(16px,2.4vw,26px)!important;min-width:0!important;align-self:center!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual:not(.fc-bible-picture) img {object-fit:contain!important;width:100%!important;height:auto!important;max-height:none!important;border-radius:12px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual:not(.fc-bible-picture) h3 {font-family:Georgia,serif;font-weight:400;color:#f3cf83!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual :is(p.fc-study-visual-sources,figcaption>p:has(> a.fc-inline-scripture:only-child)) {
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;margin:12px 0 0!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual :is(p.fc-study-visual-sources > a,figcaption>p>a.fc-inline-scripture):not(.fc-button--primary):not([hidden]){
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;width:fit-content!important;max-width:100%!important;min-height:44px!important;
+ padding:9px 15px!important;border:1px solid #bc9f68!important;border-radius:999px!important;background:linear-gradient(135deg,#34769a,#183a59)!important;
+ color:#fff0d5!important;font-size:.93rem!important;font-weight:650!important;line-height:1.25!important;text-decoration:none!important;white-space:normal!important;box-shadow:none!important;text-shadow:none!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual figure a:focus-visible,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual > a:focus-visible {outline:2px solid #f3cf83;outline-offset:2px}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content figure[data-linked-picture-reference] > figcaption > a.fc-button {display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;width:fit-content!important;max-width:100%;border-radius:999px!important;line-height:1.25;white-space:normal;margin-top:12px;background:linear-gradient(125deg,#377d63,#17453b)!important;color:#fff0d5!important;border:1px solid #bc9f68!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference-grid {gap:12px 14px!important;margin:20px 0!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide > details {
+ background:linear-gradient(115deg,rgba(9,30,39,.82),rgba(12,36,44,.66)),var(--twowitness-card-scene,none) center 60%/cover no-repeat,#142f3a!important;
+ border:1px solid rgba(205,174,112,.6)!important;border-radius:14px!important;padding:10px 18px!important;margin:0!important;min-width:0!important;overflow-wrap:anywhere;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference > summary {min-height:44px!important;display:list-item!important;align-content:center;font-weight:700;line-height:1.45;color:#fff0d5!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference > p {line-height:1.62;margin:8px 0 12px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #cross-reference-guide .fc-bible-reference > p > a[href*="/study/scriptures/"] {display:inline-flex!important;min-height:44px!important;align-items:center;justify-content:center;max-width:100%;padding:7px 14px;border:1px solid #bc9f68;border-radius:999px;background:linear-gradient(135deg,#34769a,#183a59);color:#fff0d5!important;line-height:1.25;text-decoration:none!important;margin:3px 0}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > .fc-study-grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > .fc-study-grid > article {
+ min-width:0!important;grid-column:auto!important;padding:20px!important;border:1px solid rgba(205,174,112,.55)!important;border-radius:14px!important;
+ background:linear-gradient(115deg,rgba(10,30,37,.85),rgba(13,39,48,.75)),var(--twowitness-card-scene,none) center/cover no-repeat,#142f3a!important
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > .fc-study-grid > article > h3 {font:400 1.25rem/1.3 Georgia,serif;color:#f3cf83!important;margin:0 0 12px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice #emmaus-scripture-study {grid-column:1/-1!important;grid-row:auto!important;width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #emmaus-scripture-study > a {display:block;min-width:0;width:100%}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] .fc-resource-card__body {padding:18px!important;background:linear-gradient(115deg,rgba(13,38,48,.87),rgba(12,34,45,.77)),var(--twowitness-card-scene,none) center/cover no-repeat,#142f3a!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #watch-and-study .fc-study-feature,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #watch-and-reflect .fc-study-media-row {align-items:center!important;gap:20px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #watch-and-study .fc-study-reading,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #watch-and-reflect .fc-study-reading {margin-top:20px!important;padding-top:16px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main > .notice {background:linear-gradient(115deg,rgba(12,37,44,.83),rgba(12,37,44,.68)),var(--twowitness-card-scene,none) center/cover no-repeat!important;border:1px solid rgba(205,174,112,.52)!important;border-radius:14px!important;margin-bottom:32px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #fc-bible-study-shelves .fc-bible-shelf-links>a,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #fc-bible-study-shelves .fc-bible-shelf-finish>a {
+ border-radius:999px!important;min-height:46px!important;height:auto!important;padding:8px 10px!important;text-shadow:none!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #fc-bible-study-shelves .fc-bible-shelf-finish>.fc-bible-next {background:linear-gradient(120deg,#ffeab5,#d6aa58)!important;color:#302413!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] .fc-twowitness-sources .source-list {margin:12px 0 16px!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] .fc-twowitness-sources .source-list li {padding:8px 0}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study .fc-study-grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study .fc-study-grid > article {
+ grid-column:auto!important;grid-row:auto!important;min-width:0!important;
+ background:linear-gradient(180deg,rgba(10,28,37,.10) 0%,rgba(10,28,37,.42) 30%,rgba(10,28,37,.86) 60%,rgba(10,28,37,.96) 100%),var(--twowitness-destination) center/cover no-repeat!important;
+ border:1px solid rgba(205,174,112,.60)!important;border-radius:14px!important;overflow:hidden!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study .fc-study-grid > article > .fc-choice-media,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study .fc-study-grid > article::before,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study .fc-study-grid > article::after {display:none!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies .fc-study-secondary .fc-study-card-copy {background:linear-gradient(115deg,rgba(11,32,42,.85),rgba(11,32,42,.72)),var(--twowitness-card-scene,none) center/cover no-repeat!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies .fc-study-featured .fc-study-continuation-card::before {background:linear-gradient(180deg,rgba(10,28,37,.10),rgba(10,28,37,.68) 28%,rgba(10,28,37,.80) 48%,rgba(10,28,37,.94) 92%)!important}
+@media(max-width:1000px){html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > .fc-study-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > .fc-study-grid > article:nth-of-type(3){grid-column:1/-1!important}}
+@media(max-width:800px){
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene .fc-bible-picture,
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice #emmaus-scripture-study,
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > .fc-study-grid,
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] #continue-study .fc-study-grid {grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene .fc-bible-picture figcaption {padding:0 14px 16px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] #guided-practice > .fc-study-grid > article {padding:16px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content figure[data-linked-picture-reference] {display:block!important}
+}
+@media(max-width:700px){
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > .fc-deep-study,
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies {padding:18px 13px!important;border-radius:17px!important;margin-bottom:20px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > .fc-deep-study::before,
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies::before {height:min(100%,clamp(320px,65vh,540px));mask-image:linear-gradient(to bottom,#000,#000 56%,transparent)}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > .fc-deep-study > h2 {font-size:clamp(1.55rem,6.5vw,2rem)!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > :is(#bible-history,#book-of-mormon-history,#prophets-and-records,#christ-in-both-records,#cross-reference-guide) > p:not(.fc-eyebrow){text-align:start!important;margin:0 0 18px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene {padding:12px!important;margin-top:14px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene-grid {gap:14px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene-reading {padding:0 2px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual:not(.fc-bible-picture) > figcaption{padding:14px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual p.fc-study-visual-sources > a {padding:10px 13px!important;font-size:.88rem!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main > .notice {margin-bottom:20px!important}
+}
+/* Keep remaining disclosures visually distinct instead of leaving flat blocks. */
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content :is(#scripture-study,#guided-practice,#personal-reflections) > details,
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-history-note {
+ background:linear-gradient(115deg,rgba(10,30,37,.84),rgba(12,36,44,.70)),var(--twowitness-card-scene,none) center 60%/cover no-repeat,#142f3a!important;
+ border:1px solid rgba(205,174,112,.6)!important;border-radius:14px!important;padding:10px 18px!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > p.lede {
+ padding:20px 24px!important;margin:0 0 24px!important;line-height:1.7!important;
+ background:linear-gradient(115deg,rgba(10,30,37,.84),rgba(13,39,48,.68)),var(--twowitness-card-scene,none) center/cover no-repeat!important;
+ border:1px solid rgba(205,174,112,.52)!important;border-radius:16px!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-twowitness-sources .source-list {
+ display:flex!important;flex-wrap:wrap!important;gap:12px!important;justify-content:center!important;list-style:none!important;padding:0!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-twowitness-sources .source-list > li {border:none!important;padding:0!important;margin:0!important}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-twowitness-sources .source-list > li > a {
+ display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #bc9f68;border-radius:999px;background:linear-gradient(135deg,#34769a,#183a59);color:#fff0d5!important;text-align:center;text-decoration:none!important
+}
+/* Override legacy grid stretch and fixed-width third scripture chip in the original page CSS. */
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content section.fc-bible-scene[id] .fc-bible-picture figcaption p.fc-study-visual-sources {
+ display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-start!important;align-items:center!important;
+}
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content section.fc-bible-scene[id] .fc-bible-picture figcaption p.fc-study-visual-sources > a:not(.fc-button--primary),
+html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-study-visual figcaption p.fc-study-visual-sources > a:not(.fc-button--primary) {
+ flex:0 0 auto!important;width:max-content!important;max-width:100%!important;justify-self:start!important;grid-column:auto!important;
+}
+@media(max-width:700px){
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > p.lede{padding:16px!important;margin-bottom:20px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene .fc-bible-picture figcaption p.fc-study-visual-sources {gap:6px!important}
+ html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content .fc-bible-scene .fc-bible-picture figcaption p.fc-study-visual-sources > a {font-size:.85rem!important;padding:8px 12px!important}
+}
