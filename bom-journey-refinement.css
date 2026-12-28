@@ -281,3 +281,61 @@ body.fc-site.fc-answer-depth main#main-content[data-bom-refinement] .bom-entry-p
     linear-gradient(119deg,#fff0ba,#f4daa0 31%,#dcb568 71%,#b68a3f),
     linear-gradient(128deg,#e4c88c,#887049)!important;
 }
+
+/* Mixed official story + original artwork pairs are complete vertical cards,
+   never a two-column artwork inside a half-width card. */
+main#main-content[data-bom-refinement] .fc-study-media-pair {
+  box-sizing:border-box;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:16px!important;margin:14px 0 0!important;
+}
+main#main-content[data-bom-refinement] .fc-study-media-pair > :is(article.fc-resource-card,figure.fc-study-visual) {
+  box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto 1fr;align-self:stretch!important;align-items:stretch!important;
+  min-width:0!important;width:100%!important;height:100%!important;max-width:none!important;
+  padding:0!important;margin:0!important;gap:0!important;border:1px solid var(--bom-rim)!important;
+  border-radius:14px!important;background:rgba(9,31,38,.72)!important;overflow:hidden;
+}
+main#main-content[data-bom-refinement] .fc-study-media-pair > :is(article.fc-resource-card,figure.fc-study-visual) > a:first-child {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:3/2!important;
+  margin:0!important;padding:0!important;grid-row:1;min-width:0;overflow:hidden;
+  background:linear-gradient(145deg,#17313b,#0b2630)!important;
+}
+main#main-content[data-bom-refinement] .fc-study-media-pair > :is(article.fc-resource-card,figure.fc-study-visual) > a:first-child img {
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;margin:0!important;
+}
+main#main-content[data-bom-refinement] .fc-study-media-pair > :is(article.fc-resource-card,figure.fc-study-visual) > :is(figcaption,.fc-resource-card__body) {
+  grid-row:2;display:flex!important;flex-direction:column;justify-content:flex-start!important;align-items:flex-start;
+  width:100%!important;min-width:0;max-width:none!important;box-sizing:border-box;
+  margin:0!important;padding:20px!important;border:0!important;background:linear-gradient(135deg,rgba(14,44,46,.78),rgba(15,39,52,.92))!important;
+}
+main#main-content[data-bom-refinement] .fc-study-media-pair .fc-resource-card__kind,
+main#main-content[data-bom-refinement] .fc-study-media-pair .fc-study-visual-label {margin:0 0 8px!important;color:#e5c68e;font-size:.78rem!important;line-height:1.4}
+main#main-content[data-bom-refinement] .fc-study-media-pair :is(.fc-resource-card__body,figcaption) h3 {margin:0 0 10px!important;font-size:clamp(1.25rem,2vw,1.60rem)!important;line-height:1.22!important;color:#f3d397}
+main#main-content[data-bom-refinement] .fc-study-media-pair :is(.fc-resource-card__body,figcaption)>p:last-child {margin-bottom:0!important}
+main#main-content[data-bom-refinement] figure[data-linked-picture-reference] figcaption .fc-button {width:fit-content;max-width:100%;min-height:44px;white-space:normal;line-height:1.25;text-wrap:balance;padding-inline:18px}
+@media(max-width:800px){
+  main#main-content[data-bom-refinement] .fc-study-media-pair {grid-template-columns:1fr!important;gap:12px!important}
+  main#main-content[data-bom-refinement] .fc-study-media-pair > :is(article.fc-resource-card,figure.fc-study-visual) {height:auto!important}
+  main#main-content[data-bom-refinement] .fc-study-media-pair > article.fc-resource-card > a:first-child {aspect-ratio:16/9!important}
+  main#main-content[data-bom-refinement] .fc-study-media-pair > figure.fc-study-visual > a:first-child {grid-row:2}
+  main#main-content[data-bom-refinement] .fc-study-media-pair > figure.fc-study-visual > figcaption {grid-row:1;padding:16px!important}
+}
+/* The lead's existing resource explanation now lives in its own card, so the
+   two complete captions have useful content rather than large blank space. */
+main#main-content[data-bom-refinement] .fc-study-media-pair .fc-resource-card__body > p:not(.fc-resource-card__kind):not(.fc-resource-card__source) {
+  font-size:1rem!important;line-height:1.66!important;margin:0 0 13px!important;color:var(--bom-cream)!important;
+}
+main#main-content[data-bom-refinement] .fc-study-media-pair .fc-resource-card__source {margin-top:auto!important;padding-top:6px!important;line-height:1.35!important}
+/* Explicit placement prevents an implicit zero-width second grid column on phones. */
+main#main-content[data-bom-refinement] .fc-study-media-pair > :is(article.fc-resource-card,figure.fc-study-visual) > a:first-child {grid-column:1!important;grid-row:1!important}
+main#main-content[data-bom-refinement] .fc-study-media-pair > :is(article.fc-resource-card,figure.fc-study-visual) > :is(figcaption,.fc-resource-card__body) {grid-column:1!important;grid-row:2!important}
+@media(max-width:800px){
+  main#main-content[data-bom-refinement] .fc-study-media-pair > figure.fc-study-visual > a:first-child {grid-column:1!important;grid-row:2!important}
+  main#main-content[data-bom-refinement] .fc-study-media-pair > figure.fc-study-visual > figcaption {grid-column:1!important;grid-row:1!important}
+}
+@media(max-width:800px){
+  main#main-content[data-bom-refinement] .fc-study-media-pair > figure.fc-study-visual[data-bom-story-art] > figcaption {grid-column:1!important;grid-row:1!important}
+  main#main-content[data-bom-refinement] .fc-study-media-pair > figure.fc-study-visual[data-bom-story-art] > a:first-child {grid-column:1!important;grid-row:2!important}
+}
