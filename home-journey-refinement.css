@@ -1,0 +1,43 @@
+/* Home-only refinements; no geometry or artwork changes to the opening hero. */
+html body.fc-home-presentation main > .fc-section:not(.fc-page-intro) {padding-block:clamp(16px,2.6vw,30px)}
+html body.fc-home-presentation main > .fc-home-atonement-flagship {padding-top:4px}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-study-promotion {
+ position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;
+ gap:clamp(18px,2.4vw,30px);padding:clamp(16px,2.4vw,30px)!important;min-height:0!important;height:auto!important;
+ text-align:left!important;border:1px solid rgba(221,182,112,.65);border-radius:18px;overflow:hidden;
+ background:#153442!important;
+}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-study-promotion::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,rgba(10,36,35,.89),rgba(14,42,49,.72) 65%,rgba(12,36,50,.52))}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-home-feature-copy {min-width:0;display:block;text-align:left}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-study-promotion > img.fc-home-bg {z-index:-2}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-home-feature-copy h2 {color:#f5d28a;font-size:clamp(1.7rem,3vw,2.65rem);line-height:1.16;margin:.35rem 0 .65rem;text-align:left}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-home-feature-copy p:not(.fc-eyebrow) {color:#f1eadb;line-height:1.55;margin:.45rem 0 .9rem}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-home-preview {margin:0!important;border:1px solid rgba(221,182,112,.5);border-radius:14px;overflow:hidden}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-home-preview img {width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-actions {margin:0!important;gap:.6rem;justify-content:flex-start;display:flex;flex-wrap:wrap}
+html body.fc-home-presentation .fc-home-horizontal-feature .fc-actions > a {white-space:normal;min-height:44px;text-align:center}
+html body.fc-home-presentation .fc-home-atonement-flagship .fc-actions [data-fc-pill-role="progress"] {background:linear-gradient(115deg,#fff2c3,#e3c278 58%,#bc8e3f)!important;color:#332613!important;border:1px solid #d7b16b!important}
+html body.fc-home-presentation .fc-home-compact-split {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(16px,2.5vw,28px);padding:clamp(16px,2.4vw,28px);border:1px solid rgba(209,176,108,.5);border-radius:18px;background:linear-gradient(135deg,rgba(32,78,68,.52),rgba(17,43,62,.60))}
+html body.fc-home-presentation .fc-home-compact-copy {min-width:0}
+html body.fc-home-presentation .fc-home-compact-split .fc-home-featured-art {margin:0!important;max-width:none!important;width:100%!important}
+html body.fc-home-presentation .fc-home-compact-split .fc-home-featured-art img {width:100%;height:auto;object-fit:contain}
+html body.fc-home-presentation .fc-home-compact-split .fc-home-journey-invitation {display:block!important}
+html body.fc-home-presentation .fc-home-compact-split .fc-home-journey-invitation p {margin:.65rem 0 1rem}
+html body.fc-home-presentation .fc-home-compact-split .fc-actions {justify-content:flex-start;margin:0}
+html body.fc-home-presentation .fc-home-compact-split .fc-section-heading {font-size:clamp(1.65rem,2.7vw,2.35rem);line-height:1.18;margin:.35rem 0 .55rem;text-align:left}
+html body.fc-home-presentation .fc-home-compact-split .fc-home-section-copy {margin:0}
+html body.fc-home-presentation #home-sacred-stories .fc-home-sacred-split .fc-hsd-art {margin:0!important;width:100%!important;display:block}
+html body.fc-home-presentation #home-sacred-stories .fc-home-sacred-split .fc-hsd-art img {width:100%;height:auto;object-fit:contain;display:block}
+html body.fc-home-presentation #home-sacred-stories .fc-home-sacred-split .fc-hsd-copy {margin:0!important;text-align:left!important}
+html body.fc-home-presentation .fc-home-purpose-section > .fc-container--standard {padding:clamp(16px,2.2vw,28px);box-sizing:border-box;border:1px solid rgba(209,176,108,.5);border-radius:18px;background:linear-gradient(135deg,rgba(32,78,68,.46),rgba(17,43,62,.44))}
+html body.fc-home-presentation .fc-home-purpose-paths {margin-top:16px}
+html body.fc-home-presentation .fc-home-reading-paths {margin-top:16px}
+html body.fc-home-presentation .fc-home-card-copy {padding:clamp(14px,1.8vw,22px)}
+html body.fc-home-presentation .fc-home-card-action {align-self:flex-start;margin-top:auto;padding:.45rem .85rem!important;border:1px solid rgba(221,182,112,.75);border-radius:999px;min-height:40px;display:inline-flex;align-items:center;gap:.3rem;font-size:.88rem;color:#f5d28a;background:linear-gradient(135deg,#245147,#173547)}
+html body.fc-home-presentation .fc-home-card-action > span[aria-hidden] {display:none}
+@media(max-width:800px){
+ html body.fc-home-presentation .fc-home-horizontal-feature .fc-study-promotion,html body.fc-home-presentation .fc-home-compact-split {grid-template-columns:minmax(0,1fr);gap:14px}
+ html body.fc-home-presentation .fc-home-horizontal-feature .fc-actions > a {width:100%}
+ html body.fc-home-presentation .fc-home-compact-split .fc-actions {display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+ html body.fc-home-presentation .fc-home-compact-split .fc-actions > a {white-space:normal}
+}
