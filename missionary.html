@@ -71,6 +71,7 @@
   html[data-fc-mobile-opening-art="ready"] body.fc-site.fc-site .fc-visual-hero.fc-visual-hero--missionary.fc-visual-hero--missionary.fc-visual-hero--missionary::before {background-image:none !important}
 }
 </style>
+<link rel="stylesheet" href="missionary-journey-refinement.css?v=20261228-1">
 </head>
 <body class="fc-main-opening fc-site fc-missionary-page">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
@@ -120,9 +121,9 @@
             </section><section class="fc-mobile-opening-notes fc-opening-compact-region" aria-label="Continue the introduction"><span class="fc-page-intro-scripture">“Go ye into all the world, and preach the gospel to every creature.”   Mark 16:15</span>
                 </section>
 
-<div class="fc-container--standard"><p class="fc-mission-directory-label" id="mission-directory-label">On this page: go to a section</p><nav class="fc-mission-directory" aria-labelledby="mission-directory-label"><a class="fc-button" href="#commission-heading">The Savior’s call</a><a class="fc-button" href="#early-missionaries-heading">Early missionaries</a><a class="fc-button" href="#love-share-invite-heading">Love, share, invite</a><a class="fc-button" href="#worldwide-heading">A worldwide work</a><a class="fc-button" href="#ways-to-serve">Ways to serve</a><a class="fc-button" href="#visit-heading">A first conversation</a></nav></div>
+<div class="fc-container--standard fc-mission-journey-guide"><p class="fc-eyebrow">Explore the journey</p><h2 class="fc-section-heading" id="mission-directory-label">Choose a path</h2><nav class="fc-mission-directory" aria-labelledby="mission-directory-label"><div class="fc-mission-guide-group"><h3>Start with the Savior</h3><div><a class="fc-button" href="#commission-heading">The Savior’s call</a><a class="fc-button" href="#missionary-purpose-heading">The missionary purpose</a><a class="fc-button" href="#early-missionaries-heading">Early missionaries</a></div></div><div class="fc-mission-guide-group"><h3>Learn and serve</h3><div><a class="fc-button" href="#missionary-work-heading">What missionaries do</a><a class="fc-button" href="#love-share-invite-heading">Love, share, invite</a><a class="fc-button" href="#worldwide-heading">A worldwide work</a><a class="fc-button" href="#missionary-scriptures-heading">Scriptures for serving</a><a class="fc-button" href="#ways-to-serve">Ways to serve</a></div></div><div class="fc-mission-guide-group"><h3>Take a next step</h3><div><a class="fc-button" href="#visit-heading">A first conversation</a></div></div></nav></div>
 
-        <section class="fc-section fc-missionary-commission" aria-labelledby="commission-heading">
+        <section class="fc-section fc-missionary-commission" aria-labelledby="commission-heading" data-mission-journey-panel="commission">
             <div class="fc-container--standard fc-missionary-commission-grid">
                 <div>
                     <p class="fc-eyebrow">Christ's commission</p>
@@ -147,7 +148,7 @@
             </div>
         </section>
 
-        <section class="fc-section fc-section--dark" aria-labelledby="early-missionaries-heading">
+        <section class="fc-section fc-section--dark" aria-labelledby="early-missionaries-heading" data-mission-journey-panel="history">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow fc-missionary-center">Restoration and early missionaries</p>
                 <h2 class="fc-section-heading fc-section-heading--center" id="early-missionaries-heading">From a Book of Mormon in hand to a worldwide witness</h2>
@@ -209,14 +210,8 @@
             </div>
         </section>
 
-        <section class="fc-section fc-missionary-purpose" aria-labelledby="missionary-purpose-heading">
+        <section class="fc-section fc-missionary-purpose" aria-labelledby="missionary-purpose-heading" data-mission-journey-panel="purpose">
             <div class="fc-container--standard fc-missionary-split">
-                <figure class="fc-missionary-visual fc-missionary-visual--purpose">
-                    <a class="fc-art-link" href="assets/missionary/christ-centered-world.webp?v=20261123-approved-christ" target="_blank" rel="noopener noreferrer" data-missionary-detail="missionary-purpose" aria-haspopup="dialog" aria-label="Learn about the Christ-centered missionary purpose">
-                    <img src="assets/missionary/christ-centered-world.webp?v=20261123-approved-christ" alt="Jesus Christ centered before the world as missionaries teach and serve people in different communities" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>One Savior, one invitation, carried with love throughout the world.</figcaption>
-                </figure>
                 <div class="fc-missionary-copy">
                     <p class="fc-eyebrow">The missionary purpose</p>
                     <h2 class="fc-section-heading" id="missionary-purpose-heading">Help people draw closer to the Savior</h2>
@@ -226,10 +221,17 @@
                         <a class="fc-button" href="https://www.churchofjesuschrist.org/study/manual/preach-my-gospel-2023/03-chapter-1?lang=eng" target="_blank" rel="noopener noreferrer">Read the Missionary Purpose</a>
                     </div>
                 </div>
+            
+                <figure class="fc-missionary-visual fc-missionary-visual--purpose">
+                    <a class="fc-art-link" href="assets/missionary/christ-centered-world.webp?v=20261123-approved-christ" target="_blank" rel="noopener noreferrer" data-missionary-detail="missionary-purpose" aria-haspopup="dialog" aria-label="Learn about the Christ-centered missionary purpose">
+                    <img src="assets/missionary/christ-centered-world.webp?v=20261123-approved-christ" alt="Jesus Christ centered before the world as missionaries teach and serve people in different communities" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>One Savior, one invitation, carried with love throughout the world.</figcaption>
+                </figure>
             </div>
         </section>
 
-        <section class="fc-section fc-section--warm" aria-labelledby="missionary-work-heading">
+        <section class="fc-section fc-section--warm" aria-labelledby="missionary-work-heading" data-mission-journey-panel="work">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow fc-missionary-center">Faith expressed through action</p>
                 <h2 class="fc-section-heading fc-section-heading--center" id="missionary-work-heading">What Missionaries Do</h2>
@@ -259,7 +261,7 @@
             </div>
         </section>
 
-        <section class="fc-section fc-mission-study" id="mission-seventy-return" aria-labelledby="mission-seventy-return-heading">
+        <section class="fc-section fc-mission-study" id="mission-seventy-return" aria-labelledby="mission-seventy-return-heading" data-mission-journey-panel="seventy">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow">Learning from the Savior</p>
                 <h2 class="fc-section-heading" id="mission-seventy-return-heading">Bring your joy back to Him</h2>
@@ -274,7 +276,7 @@
             </div>
         </section>
 
-        <section class="fc-section fc-missionary-every-member" aria-labelledby="love-share-invite-heading">
+        <section class="fc-section fc-missionary-every-member" aria-labelledby="love-share-invite-heading" data-mission-journey-panel="love">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow fc-missionary-center">A pattern for every disciple</p>
                 <h2 class="fc-section-heading fc-section-heading--center" id="love-share-invite-heading">Love, Share, Invite</h2>
@@ -302,7 +304,7 @@
             </div>
         </section>
 
-        <section class="fc-section fc-mission-study" id="mission-samaritans-stay" aria-labelledby="mission-samaritans-stay-heading">
+        <section class="fc-section fc-mission-study" id="mission-samaritans-stay" aria-labelledby="mission-samaritans-stay-heading" data-mission-journey-panel="samaritans">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow">An invitation to know Him</p>
                 <h2 class="fc-section-heading" id="mission-samaritans-stay-heading">They asked Him to stay</h2>
@@ -317,7 +319,7 @@
             </div>
         </section>
 
-        <section class="fc-section fc-missionary-world" aria-labelledby="worldwide-heading">
+        <section class="fc-section fc-missionary-world" aria-labelledby="worldwide-heading" data-mission-journey-panel="world">
             <div class="fc-container--standard">
                 <div class="fc-missionary-world-heading">
                     <div>
@@ -334,7 +336,7 @@
             </div>
         </section>
 
-        <section class="fc-section fc-section--warm" aria-labelledby="missionary-scriptures-heading">
+        <section class="fc-section fc-section--warm" aria-labelledby="missionary-scriptures-heading" data-mission-journey-panel="scriptures">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow fc-missionary-center">Scriptures that shape the work</p>
                 <h2 class="fc-section-heading fc-section-heading--center" id="missionary-scriptures-heading">Study the invitation to serve and gather</h2>
@@ -363,11 +365,11 @@
             </div>
         </section>
 
-        <section class="fc-deep-study fc-container--standard" id="christ-earthquake-community" data-connected-study>
+        <section class="fc-deep-study fc-container--standard" id="christ-earthquake-community" data-mission-journey-panel="gather" data-connected-study>
 <h2>A place to gather</h2>
 <figure class="fc-study-visual" data-exclusive-artwork="christ-earthquake-community"><a href="/assets/page-art/christ-world/christ-earthquake-community-full.webp" aria-haspopup="dialog" aria-label="Explore artwork: A place to gather" data-full-image-alt="Christ looks across a relief center where people share blankets and supplies near damaged buildings." data-topic-study="#ways-to-serve" data-topic-study-label="Continue the surrounding study"><img style="--study-image-ratio:1586/992;aspect-ratio:auto 1586/992" src="/assets/page-art/christ-world/christ-earthquake-community-960.webp" srcset="/assets/page-art/christ-world/christ-earthquake-community-480.webp 480w, /assets/page-art/christ-world/christ-earthquake-community-960.webp 960w, /assets/page-art/christ-world/christ-earthquake-community-full.webp 1586w" sizes="(max-width:700px) calc(100vw - 36px), 960px" width="1586" height="992" loading="lazy" decoding="async" alt="Christ looks across a relief center where people share blankets and supplies near damaged buildings."></a><figcaption><p class="fc-study-visual-label">Explore and study</p><p>When neighbors are in need, disciples of Jesus Christ can answer with practical care.</p><p>Working together after a disaster helps neighbors begin to rebuild their lives.</p><p>Matthew 25 draws our attention to people who need food, shelter and care. Some of us can carry supplies; others can cook, organize or listen. A community needs each of these gifts. As neighbors find their footing again, a meal together can bring the pleasure of ordinary company as well as relief.</p><p>Who nearby could use practical help and a patient listener?</p><p class="fc-study-visual-sources"><a class="fc-inline-scripture" href="https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&amp;id=p35-p40#p35" target="_blank" rel="noopener noreferrer">Matthew 25:35-40</a></p></figcaption></figure>
 </section>
-<section class="fc-section fc-section--dark" id="ways-to-serve" aria-labelledby="serve-heading">
+<section class="fc-section fc-section--dark" id="ways-to-serve" aria-labelledby="serve-heading" data-mission-journey-panel="serve">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow fc-missionary-center">Called to serve</p>
                 <h2 class="fc-section-heading fc-section-heading--center" id="serve-heading">Different Assignments, the Same Savior</h2>
@@ -421,7 +423,7 @@
             </div>
         </section>
 
-        <section class="fc-section fc-mission-study" id="mission-beside-his-missionaries" aria-labelledby="mission-beside-his-missionaries-heading">
+        <section class="fc-section fc-mission-study" id="mission-beside-his-missionaries" aria-labelledby="mission-beside-his-missionaries-heading" data-mission-journey-panel="beside">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow">His care along the way</p>
                 <h2 class="fc-section-heading" id="mission-beside-his-missionaries-heading">He goes with them</h2>
@@ -437,7 +439,7 @@
             </div>
         </section>
 
-        <section class="fc-section fc-mission-study" id="mission-peace-to-this-house" aria-labelledby="mission-peace-to-this-house-heading">
+        <section class="fc-section fc-mission-study" id="mission-peace-to-this-house" aria-labelledby="mission-peace-to-this-house-heading" data-mission-journey-panel="peace">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow">A welcome and a conversation</p>
                 <h2 class="fc-section-heading" id="mission-peace-to-this-house-heading">Begin with peace</h2>
@@ -475,7 +477,7 @@
 
         <div class="fc-container--standard fc-mission-contextual-ask"><p>Bring a question from your reading or a conversation you are preparing for.</p><div class="fc-actions"><a class="fc-button" href="ask.html?topic=following%20Jesus%20Christ%20through%20missionary%20service&amp;return=%2Fmissionary.html%23visit-heading#ask-question">Ask about this study</a></div></div>
 
-        <section class="fc-section fc-section--dark" aria-labelledby="continue-journey-heading">
+        <section class="fc-section fc-section--dark" aria-labelledby="continue-journey-heading" data-mission-journey-panel="journey">
             <div class="fc-container--standard">
                 <p class="fc-eyebrow fc-missionary-center">Continue the journey</p>
                 <h2 class="fc-section-heading fc-section-heading--center" id="continue-journey-heading">Choose a path to learn or serve</h2>
@@ -513,7 +515,7 @@
             </div>
         </section>
 
-<section class="fc-resource-section" data-visual-resources aria-labelledby="visual-resources-title"><p class="fc-eyebrow">Watch, read, and reflect</p><h2 id="visual-resources-title">Faith shared through words and service</h2><p class="fc-resource-intro">These messages join personal testimony with sincere care for another person.</p><div class="fc-resource-grid"><article class="fc-resource-card" data-resource-key="mission-what-missionaries-do"><a class="fc-resource-card__image" href="https://www.churchofjesuschrist.org/media/video/2019-07-0010-missionaries-of-jesus-christ?lang=eng" aria-label="Watch What Do Missionaries Do? on the Church website" target="_blank" rel="noopener noreferrer"><img src="assets/resources/mission-what-missionaries-do.jpg" width="1200" height="630" alt="What Do Missionaries Do? official video preview" loading="lazy" decoding="async"><span class="fc-resource-card__play" aria-hidden="true">▶</span></a><div class="fc-resource-card__body"><p class="fc-resource-card__kind">Church video</p><h3><a href="https://www.churchofjesuschrist.org/media/video/2019-07-0010-missionaries-of-jesus-christ?lang=eng" target="_blank" rel="noopener noreferrer">What Do Missionaries Do?</a></h3><p>See how missionaries seek to follow Jesus Christ by teaching His gospel and serving people.</p><p class="fc-resource-card__source">The Church of Jesus Christ of Latter-day Saints</p></div></article><article class="fc-resource-card" data-resource-key="mission-sharing-heart"><a class="fc-resource-card__image" href="https://www.churchofjesuschrist.org/media/video/2019-04-1040-dieter-f-uchtdorf?lang=eng" aria-label="Watch Missionary Work: Sharing What Is in Your Heart on the Church website" target="_blank" rel="noopener noreferrer"><img src="assets/resources/mission-sharing-heart.jpg" width="1200" height="630" alt="Missionary Work: Sharing What Is in Your Heart official video preview" loading="lazy" decoding="async"><span class="fc-resource-card__play" aria-hidden="true">▶</span></a><div class="fc-resource-card__body"><p class="fc-resource-card__kind">Church video</p><h3><a href="https://www.churchofjesuschrist.org/media/video/2019-04-1040-dieter-f-uchtdorf?lang=eng" target="_blank" rel="noopener noreferrer">Missionary Work: Sharing What Is in Your Heart</a></h3><p>Explore simple, respectful ways disciples can love, share, and invite.</p><p class="fc-resource-card__source">The Church of Jesus Christ of Latter-day Saints</p></div></article></div><p class="fc-resource-next"><a href="watch.html#love-and-service">Continue with sharing and service <span aria-hidden="true">→</span></a></p></section><section class="fc-deep-study fc-study-hub" id="connected-study" data-connected-study><h2>Study before a conversation, or continue afterward</h2><p>Meeting missionaries can bring both curiosity and uncertainty. You can prepare by reading a short passage and bringing your own questions. You may ask what a term means, request the source of a teaching, or say that you need more time. A respectful conversation makes room for your background and your choices.</p><p>In <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/matt/28?lang=eng&amp;id=p18-p20#p18" target="_blank" rel="noopener noreferrer">Matthew 28:18-20</a>, the risen Jesus commissions His disciples to teach and baptize, and promises His presence. Read the commission with its focus on Him. It explains the Christian invitation to discipleship; it does not remove another person's freedom to consider, ask, or decline an invitation.</p><div class="fc-study-grid"><article><h3><a href="answers/jesus-christ-latter-day-saint-beliefs.html">Start with Jesus Christ</a></h3><p>Learn what Latter-day Saints mean by His Atonement and Resurrection. Bring a question about how those beliefs shape daily discipleship.</p></article><article><h3><a href="answers/what-is-the-book-of-mormon.html">Read a passage before discussing the book</a></h3><p>Explore its purpose and try a focused reading. Separate questions about its teachings from questions about its origin.</p></article><article class="fc-study-promotion" style="grid-column:1 / -1" data-balanced-study-row="last"><h3><a href="answers/prayer-and-personal-revelation.html">Consider the invitation to pray</a></h3><p>Learn about prayer and recognizing guidance, including times when answers come slowly.</p></article></div><p>After a conversation, return to the original passage and write down what was explained, what you understood differently, and what remains open. You do not need to resolve every question in one visit.</p></section>
+<section class="fc-resource-section" data-visual-resources aria-labelledby="visual-resources-title" data-mission-journey-panel="resources"><p class="fc-eyebrow">Watch, read, and reflect</p><h2 id="visual-resources-title">Faith shared through words and service</h2><p class="fc-resource-intro">These messages join personal testimony with sincere care for another person.</p><div class="fc-resource-grid"><article class="fc-resource-card" data-resource-key="mission-what-missionaries-do"><a class="fc-resource-card__image" href="https://www.churchofjesuschrist.org/media/video/2019-07-0010-missionaries-of-jesus-christ?lang=eng" aria-label="Watch What Do Missionaries Do? on the Church website" target="_blank" rel="noopener noreferrer"><img src="assets/resources/mission-what-missionaries-do.jpg" width="1200" height="630" alt="What Do Missionaries Do? official video preview" loading="lazy" decoding="async"><span class="fc-resource-card__play" aria-hidden="true">▶</span></a><div class="fc-resource-card__body"><p class="fc-resource-card__kind">Church video</p><h3><a href="https://www.churchofjesuschrist.org/media/video/2019-07-0010-missionaries-of-jesus-christ?lang=eng" target="_blank" rel="noopener noreferrer">What Do Missionaries Do?</a></h3><p>See how missionaries seek to follow Jesus Christ by teaching His gospel and serving people.</p><p class="fc-resource-card__source">The Church of Jesus Christ of Latter-day Saints</p></div></article><article class="fc-resource-card" data-resource-key="mission-sharing-heart"><a class="fc-resource-card__image" href="https://www.churchofjesuschrist.org/media/video/2019-04-1040-dieter-f-uchtdorf?lang=eng" aria-label="Watch Missionary Work: Sharing What Is in Your Heart on the Church website" target="_blank" rel="noopener noreferrer"><img src="assets/resources/mission-sharing-heart.jpg" width="1200" height="630" alt="Missionary Work: Sharing What Is in Your Heart official video preview" loading="lazy" decoding="async"><span class="fc-resource-card__play" aria-hidden="true">▶</span></a><div class="fc-resource-card__body"><p class="fc-resource-card__kind">Church video</p><h3><a href="https://www.churchofjesuschrist.org/media/video/2019-04-1040-dieter-f-uchtdorf?lang=eng" target="_blank" rel="noopener noreferrer">Missionary Work: Sharing What Is in Your Heart</a></h3><p>Explore simple, respectful ways disciples can love, share, and invite.</p><p class="fc-resource-card__source">The Church of Jesus Christ of Latter-day Saints</p></div></article></div><p class="fc-resource-next"><a href="watch.html#love-and-service">Continue with sharing and service <span aria-hidden="true">→</span></a></p></section><section class="fc-deep-study fc-study-hub" id="connected-study" data-mission-journey-panel="connected" data-connected-study><h2>Study before a conversation, or continue afterward</h2><p>Meeting missionaries can bring both curiosity and uncertainty. You can prepare by reading a short passage and bringing your own questions. You may ask what a term means, request the source of a teaching, or say that you need more time. A respectful conversation makes room for your background and your choices.</p><p>In <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/matt/28?lang=eng&amp;id=p18-p20#p18" target="_blank" rel="noopener noreferrer">Matthew 28:18-20</a>, the risen Jesus commissions His disciples to teach and baptize, and promises His presence. Read the commission with its focus on Him. It explains the Christian invitation to discipleship; it does not remove another person's freedom to consider, ask, or decline an invitation.</p><div class="fc-study-grid"><article><h3><a href="answers/jesus-christ-latter-day-saint-beliefs.html">Start with Jesus Christ</a></h3><p>Learn what Latter-day Saints mean by His Atonement and Resurrection. Bring a question about how those beliefs shape daily discipleship.</p></article><article><h3><a href="answers/what-is-the-book-of-mormon.html">Read a passage before discussing the book</a></h3><p>Explore its purpose and try a focused reading. Separate questions about its teachings from questions about its origin.</p></article><article class="fc-study-promotion" style="grid-column:1 / -1" data-balanced-study-row="last"><h3><a href="answers/prayer-and-personal-revelation.html">Consider the invitation to pray</a></h3><p>Learn about prayer and recognizing guidance, including times when answers come slowly.</p></article></div><p>After a conversation, return to the original passage and write down what was explained, what you understood differently, and what remains open. You do not need to resolve every question in one visit.</p></section>
 </main>
 
     <dialog class="fc-missionary-detail-dialog" id="missionaryDetailDialog" aria-labelledby="missionaryDetailTitle" aria-describedby="missionaryDetailCopy">

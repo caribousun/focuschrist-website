@@ -1,0 +1,149 @@
+/* Missionary page-only journey. Existing hero, sources, scripts and artwork unchanged. */
+@media screen {
+html body.fc-site.fc-missionary-page .fc-mission-journey-guide,
+html body.fc-site.fc-missionary-page main > section[data-mission-journey-panel]{
+  box-sizing:border-box;
+  width:min(1040px,calc(100% - 32px))!important;
+  max-width:1040px!important;
+  margin:clamp(16px,2.6vw,30px) auto!important;
+  padding:clamp(18px,3vw,34px)!important;
+  border:1px solid #caaa727e;border-radius:20px;
+  background:linear-gradient(115deg,rgba(9,34,37,.86),rgba(17,40,52,.69)),var(--mission-scene) center/cover no-repeat,#152e3a!important;
+}
+html body.fc-site.fc-missionary-page main > section[data-mission-journey-panel] > .fc-container--standard {
+  max-width:none!important;width:100%!important;margin-inline:0!important;padding-inline:0!important;box-sizing:border-box
+}
+html body.fc-site.fc-missionary-page .fc-mission-journey-guide{--mission-scene:url("assets/missionary/journey/guide-orchard.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="commission"]{--mission-scene:url("assets/missionary/journey/galilee-shore.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="history"]{--mission-scene:url("assets/missionary/journey/new-york-lane.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="purpose"]{--mission-scene:url("assets/missionary/journey/open-bible-table.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="work"]{--mission-scene:url("assets/missionary/journey/community-supplies.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="seventy"]{--mission-scene:url("assets/missionary/journey/olive-grove.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="love"]{--mission-scene:url("assets/missionary/journey/home-entry.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="samaritans"]{--mission-scene:url("assets/missionary/journey/samarian-well.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="world"]{--mission-scene:url("assets/missionary/journey/world-city.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="scriptures"]{--mission-scene:url("assets/missionary/journey/galilean-village.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="serve"]{--mission-scene:url("assets/missionary/journey/modern-park.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="beside"]{--mission-scene:url("assets/missionary/journey/modern-street.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="peace"]{--mission-scene:url("assets/missionary/journey/ancient-doorway.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="journey"]{--mission-scene:url("assets/missionary/journey/study-globe.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="resources"]{--mission-scene:url("assets/missionary/journey/community-garden.webp")}
+html body.fc-site.fc-missionary-page .fc-mission-journey-guide > h2{color:#f3d18f;font-size:clamp(1.65rem,3.1vw,2.6rem);margin:0 0 16px;text-align:left}
+html body.fc-site.fc-missionary-page .fc-mission-journey-guide .fc-mission-directory{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.85fr)!important;gap:clamp(12px,2vw,24px);margin:0!important}
+html body.fc-site.fc-missionary-page .fc-mission-guide-group h3{font:600 1rem/1.3 var(--fc-sans,Arial,sans-serif);margin:0 0 10px;color:#f3d498}
+html body.fc-site.fc-missionary-page .fc-mission-guide-group > div{display:grid;grid-template-columns:1fr;gap:7px}
+html body.fc-site.fc-missionary-page .fc-mission-guide-group:nth-child(2)>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body.fc-site.fc-missionary-page .fc-mission-guide-group .fc-button{width:100%;min-height:44px;justify-content:center;margin:0!important;font-size:.84rem;line-height:1.3;padding:9px 12px}
+html body.fc-site.fc-missionary-page .fc-mission-guide-group:last-child .fc-button {background:linear-gradient(105deg,#66a388,#17483e)!important;border-color:#f2c870!important}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel] .fc-section-heading{margin-bottom:clamp(10px,1.5vw,18px)}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel] .fc-section-intro{margin-bottom:clamp(14px,2vw,22px)}
+html body.fc-site.fc-missionary-page .fc-mission-study-art{margin:0;min-width:0;border-radius:14px;background:#122e39}
+html body.fc-site.fc-missionary-page .fc-mission-study-art img{height:auto!important;width:100%;object-fit:contain!important}
+html body.fc-site.fc-missionary-page .fc-mission-study-art figcaption{padding:12px 15px;font-size:.91rem;line-height:1.45;background:transparent!important}
+html body.fc-site.fc-missionary-page .fc-mission-reflection{margin:0;padding:14px 18px;background:rgba(8,29,36,.59);border-radius:0 12px 12px 0}
+html body.fc-site.fc-missionary-page .fc-mission-reflection h3{font-size:1.2rem;color:#f3d498}
+html body.fc-site.fc-missionary-page .fc-mission-study > .fc-container--standard > p{margin:0;line-height:1.58}
+html body.fc-site.fc-missionary-page .fc-mission-study > .fc-container--standard > .fc-eyebrow{margin-bottom:0}
+html body.fc-site.fc-missionary-page .fc-mission-study > .fc-container--standard > .fc-section-heading{margin:0}
+html body.fc-site.fc-missionary-page .fc-mission-study .fc-actions{margin:0;gap:8px;justify-content:flex-start}
+html body.fc-site.fc-missionary-page .fc-mission-study > .fc-container--standard{display:grid;gap:12px}
+html body.fc-site.fc-missionary-page .fc-missionary-photo-pair{margin-block:20px!important;gap:18px!important}
+html body.fc-site.fc-missionary-page .fc-missionary-photo-card{border-radius:14px;border-color:#c7aa7285}
+html body.fc-site.fc-missionary-page .fc-missionary-photo-card img{height:auto!important;object-fit:contain!important;width:100%}
+html body.fc-site.fc-missionary-page .fc-missionary-photo-card figcaption{background:rgba(11,33,42,.63);min-height:0!important;padding:14px 16px}
+html body.fc-site.fc-missionary-page .fc-missionary-timeline{margin:20px auto 0}
+html body.fc-site.fc-missionary-page .fc-missionary-timeline li{padding-bottom:17px}
+html body.fc-site.fc-missionary-page .fc-mission-history-reading{margin-block:18px}
+html body.fc-site.fc-missionary-page .fc-mission-history-reading h3{color:#f3d498}
+html body.fc-site.fc-missionary-page :is(.fc-missionary-work-grid,.fc-missionary-practice-grid,.fc-missionary-scripture-grid,.fc-missionary-service-grid,.fc-missionary-journey-grid){gap:clamp(10px,1.5vw,16px)!important;margin-top:18px!important;background:none!important;border:0!important;overflow:visible!important}
+html body.fc-site.fc-missionary-page :is(.fc-missionary-work-card,.fc-missionary-practice-grid>.fc-card,.fc-missionary-scripture-grid>.fc-card,.fc-missionary-service-grid>.fc-card,.fc-missionary-journey-grid>.fc-card){
+  position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;min-width:0;
+  border:1px solid #c8a66e80!important;border-radius:15px!important;
+  min-height:0!important;padding:clamp(18px,2.4vw,24px)!important;
+  background:linear-gradient(155deg,rgba(7,26,33,.57) 0%,rgba(9,28,38,.74) 48%,rgba(10,30,40,.80) 100%),var(--card-scene) center/cover no-repeat,#102e38!important;
+  color:#fff0dc!important;text-shadow:0 1px 3px #091d23;
+}
+html body.fc-site.fc-missionary-page :is(.fc-missionary-work-card,.fc-missionary-practice-grid>.fc-card,.fc-missionary-scripture-grid>.fc-card,.fc-missionary-service-grid>.fc-card,.fc-missionary-journey-grid>.fc-card) :is(h3,p:not(.fc-eyebrow)){color:#fff0dc!important}
+html body.fc-site.fc-missionary-page .fc-missionary-work-card > span{margin:0 0 12px}
+html body.fc-site.fc-missionary-page .fc-missionary-work-card h3{font-size:1.28rem}
+html body.fc-site.fc-missionary-page .fc-missionary-work-card p{line-height:1.56;margin-top:10px}
+html body.fc-site.fc-missionary-page :is(.fc-missionary-scripture-grid,.fc-missionary-journey-grid)>a > .fc-choice-media{display:none!important}
+html body.fc-site.fc-missionary-page :is(.fc-missionary-scripture-grid,.fc-missionary-journey-grid)>a::before{display:none!important}
+html body.fc-site.fc-missionary-page .fc-missionary-work-card:nth-child(1){--card-scene:url("assets/missionary/journey/card-open-scriptures.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-work-card:nth-child(2){--card-scene:url("assets/missionary/journey/card-welcome-door.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-work-card:nth-child(3){--card-scene:url("assets/missionary/journey/card-bread-blanket.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-work-card:nth-child(4){--card-scene:url("assets/missionary/journey/card-park-path.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-practice-grid>.fc-card:nth-child(1){--card-scene:url("assets/missionary/journey/card-lamplit-window.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-practice-grid>.fc-card:nth-child(2){--card-scene:url("assets/missionary/journey/card-garden-path.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-practice-grid>.fc-card:nth-child(3){--card-scene:url("assets/missionary/journey/card-lakeshore.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-scripture-grid>.fc-card:nth-child(1){--card-scene:url("assets/missionary/journey/harbor-ship.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-scripture-grid>.fc-card:nth-child(2){--card-scene:url("assets/missionary/journey/card-sunrise-mountains.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-scripture-grid>.fc-card:nth-child(3){--card-scene:url("assets/missionary/journey/card-road-to-village.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-scripture-grid>.fc-card:nth-child(4){--card-scene:url("assets/missionary/journey/quiet-study-table.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-service-grid>.fc-card:nth-child(1){--card-scene:url("assets/missionary/journey/card-meetinghouse.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-service-grid>.fc-card:nth-child(2){--card-scene:url("assets/missionary/journey/card-food-parcels.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-service-grid>.fc-card:nth-child(3){--card-scene:url("assets/missionary/journey/card-senior-study.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card:nth-child(1){--card-scene:url("assets/missionary/journey/card-lesson-study.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card:nth-child(2){--card-scene:url("assets/heroes/church-history.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card:nth-child(3){--card-scene:url("assets/missionary/journey/card-travel-journals.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card:nth-child(4){--card-scene:url("assets/missionary/journey/card-first-meeting.webp")}
+html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card{padding-top:clamp(62px,6vw,90px)!important;background:linear-gradient(180deg,rgba(7,28,36,.15),rgba(9,29,39,.66) 38%,rgba(10,29,39,.79)),var(--card-scene) center/cover no-repeat!important}
+html body.fc-site.fc-missionary-page .fc-missionary-service-grid .fc-text-link{padding-top:14px;color:#f6d38e}
+html body.fc-site.fc-missionary-page section[data-mission-journey-panel="resources"] .fc-resource-card__image img{object-fit:contain!important;background:#102630}
+html body.fc-site.fc-missionary-page #connected-study [data-fc-choice-card] > .fc-choice-media {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;mask:none!important;-webkit-mask:none!important}
+html body.fc-site.fc-missionary-page #connected-study [data-fc-choice-card] > .fc-choice-media img{width:100%!important;height:100%!important;object-fit:cover!important;mask:none!important;-webkit-mask:none!important}
+html body.fc-site.fc-missionary-page #connected-study [data-fc-choice-card] > .fc-choice-media::after{background:linear-gradient(180deg,rgba(9,30,40,.13),rgba(10,31,40,.55) 35%,rgba(10,29,39,.79))!important}
+@media(min-width:801px){
+ html body.fc-site.fc-missionary-page .fc-mission-study > .fc-container--standard{
+   grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-auto-rows:auto;column-gap:24px;row-gap:12px;align-items:start
+ }
+ html body.fc-site.fc-missionary-page .fc-mission-study > .fc-container--standard > .fc-eyebrow{grid-column:1/-1;grid-row:1}
+ html body.fc-site.fc-missionary-page .fc-mission-study > .fc-container--standard > .fc-section-heading{grid-column:1/-1;grid-row:2}
+ html body.fc-site.fc-missionary-page .fc-mission-study > .fc-container--standard > p:nth-of-type(2){grid-column:1/-1;grid-row:3}
+ html body.fc-site.fc-missionary-page .fc-mission-study-art{grid-column:2;grid-row:4/span 3;align-self:start}
+ html body.fc-site.fc-missionary-page .fc-mission-study > .fc-container--standard > p:nth-of-type(3){grid-column:1;grid-row:4}
+ html body.fc-site.fc-missionary-page .fc-mission-study .fc-actions{grid-column:1;grid-row:5}
+ html body.fc-site.fc-missionary-page .fc-mission-study .fc-mission-reflection{grid-column:1;grid-row:6}
+ html body.fc-site.fc-missionary-page .fc-missionary-commission-grid{gap:24px!important;margin-bottom:16px}
+ html body.fc-site.fc-missionary-page .fc-missionary-commission-artwork{max-width:780px;margin-inline:auto!important}
+ html body.fc-site.fc-missionary-page .fc-missionary-photo-pair{grid-auto-rows:auto!important;grid-template-rows:none!important;align-items:stretch!important}
+ html body.fc-site.fc-missionary-page .fc-missionary-photo-card{display:grid!important;grid-template-rows:subgrid!important;grid-row:span 2!important;row-gap:0!important}
+ html body.fc-site.fc-missionary-page .fc-missionary-photo-card>a{grid-row:1;align-self:stretch}
+ html body.fc-site.fc-missionary-page .fc-missionary-photo-card figcaption{grid-row:2}
+ html body.fc-site.fc-missionary-page :is(.fc-missionary-practice-grid,.fc-missionary-scripture-grid,.fc-missionary-journey-grid,.fc-missionary-service-grid){grid-auto-rows:auto!important;grid-template-rows:none!important;align-items:stretch!important}
+ html body.fc-site.fc-missionary-page :is(.fc-missionary-practice-grid,.fc-missionary-scripture-grid,.fc-missionary-service-grid)>.fc-card{display:grid!important;grid-template-rows:subgrid!important;grid-row:span 4!important;align-items:start!important;row-gap:8px!important}
+ html body.fc-site.fc-missionary-page :is(.fc-missionary-practice-grid,.fc-missionary-scripture-grid,.fc-missionary-service-grid)>.fc-card>.fc-eyebrow{grid-area:1/1!important;margin:0!important}
+ html body.fc-site.fc-missionary-page :is(.fc-missionary-practice-grid,.fc-missionary-scripture-grid,.fc-missionary-service-grid)>.fc-card>h3{grid-area:2/1!important;margin:0!important}
+ html body.fc-site.fc-missionary-page :is(.fc-missionary-practice-grid,.fc-missionary-scripture-grid,.fc-missionary-service-grid)>.fc-card>p:not(.fc-eyebrow){grid-area:3/1!important;margin:0!important}
+ html body.fc-site.fc-missionary-page :is(.fc-missionary-scripture-grid,.fc-missionary-service-grid)>.fc-card>:is(.fc-text-link,.fc-choice-pill){grid-area:4/1!important;margin:0!important;align-self:end}
+ html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card{display:grid!important;grid-template-rows:subgrid!important;grid-row:span 3!important;align-items:start!important;row-gap:8px!important}
+ html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card>h3{grid-area:1/1!important;margin:0!important}
+ html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card>p{grid-area:2/1!important;margin:0!important}
+ html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card>.fc-choice-pill{grid-area:3/1!important;margin:0!important;align-self:end}
+ html body.fc-site.fc-missionary-page .fc-missionary-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body.fc-site.fc-missionary-page .fc-resource-grid{grid-template-rows:none!important;grid-auto-rows:auto!important;align-items:stretch!important}
+ html body.fc-site.fc-missionary-page .fc-resource-card{display:grid!important;grid-row:span 5!important;grid-template-rows:subgrid!important;row-gap:0!important}
+ html body.fc-site.fc-missionary-page .fc-resource-card__image{grid-row:1!important;align-self:stretch}
+ html body.fc-site.fc-missionary-page .fc-resource-card__body{display:grid!important;grid-row:2/span 4!important;grid-template-rows:subgrid!important;align-items:start!important;row-gap:0!important}
+ html body.fc-site.fc-missionary-page .fc-resource-card__body>*{margin-top:0!important}
+}
+@media(max-width:800px){
+ html body.fc-site.fc-missionary-page .fc-mission-journey-guide .fc-mission-directory{grid-template-columns:1fr!important;gap:14px}
+ html body.fc-site.fc-missionary-page .fc-mission-guide-group>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.fc-site.fc-missionary-page .fc-mission-guide-group:last-child>div{grid-template-columns:1fr}
+ html body.fc-site.fc-missionary-page .fc-mission-guide-group .fc-button{overflow-wrap:anywhere}
+ html body.fc-site.fc-missionary-page .fc-mission-study>.fc-container--standard{gap:11px}
+ html body.fc-site.fc-missionary-page .fc-missionary-journey-grid>.fc-card{padding-top:74px!important}
+ html body.fc-site.fc-missionary-page .fc-missionary-timeline li{padding-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){html body.fc-site.fc-missionary-page *{scroll-behavior:auto}}
+}
+@media screen {
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="gather"]{--mission-scene:url("assets/missionary/journey/gathering-hillside.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="connected"]{--mission-scene:url("assets/missionary/journey/connected-window-study.webp")}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="purpose"] .fc-missionary-split{display:flex!important;flex-direction:column!important;gap:20px!important;align-items:stretch!important}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="purpose"] .fc-missionary-visual--purpose{margin:0}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="gather"] .fc-study-visual{margin-block:12px!important}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="gather"] .fc-study-visual img{max-height:600px;object-fit:contain!important}
+html body.fc-site.fc-missionary-page [data-mission-journey-panel="connected"] .fc-study-grid{gap:14px!important}
+}
