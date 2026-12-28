@@ -1,0 +1,90 @@
+/* Ask: illustrated study surfaces only. Keep hero, answer engine, reader and artwork dialogs intact. */
+html body.fc-site .ask-main {
+ --ask-panel-gold: rgba(209,176,108,.56);
+ --ask-panel-inset: clamp(16px,2.25vw,30px);
+ --ask-panel-scrim: linear-gradient(105deg,rgba(10,36,35,.88),rgba(14,42,49,.79) 54%,rgba(12,36,50,.57));
+}
+html body.fc-site .ask-main > :is(.ask-conversation-section,.ask-topic-section,.ask-scene-pair,.ask-continue-section,.ask-emmaus-section,.fc-resource-section,#connected-study) {
+ box-sizing:border-box; margin-top:clamp(20px,3vw,36px)!important;
+ padding:var(--ask-panel-inset)!important;border:1px solid var(--ask-panel-gold)!important;border-radius:18px!important;
+ background:var(--ask-panel-scrim),var(--ask-panel-image) center/cover no-repeat,#153442!important;
+}
+html body.fc-site .ask-main > .ask-conversation-section {--ask-panel-image:url('/assets/page-art/atonement/flagship/bg-resurrection-02.webp')}
+html body.fc-site .ask-main > .ask-topic-section {--ask-panel-image:url('/assets/page-art/art-page/bg/art-bg-ask-candle-desk.webp')}
+html body.fc-site .ask-main > .ask-scene-pair {--ask-panel-image:url('/assets/page-art/bom-evidences/bg/bom-bg-card-path-christ.webp')}
+html body.fc-site .ask-main > .ask-continue-section {--ask-panel-image:url('/assets/page-art/atonement/flagship/bg-remember-01.webp')}
+html body.fc-site .ask-main > .ask-emmaus-section {--ask-panel-image:url('/assets/page-art/atonement/flagship/bg-closing.webp')}
+html body.fc-site .ask-main > .fc-resource-section {--ask-panel-image:url('/assets/page-art/church-history/bg/reflection-prayer-bg.webp')}
+html body.fc-site .ask-main > #connected-study {--ask-panel-image:url('/assets/page-art/church-history/bg/connected-study-bg.webp')}
+html body.fc-site .ask-main > section :is(.ask-section-heading,.ask-study-heading,.ask-section-label) {color:#f5d28a!important;line-height:1.18}
+html body.fc-site .ask-main > section :is(.ask-study-intro,.ask-section-copy,.fc-resource-intro) {color:#f1eadb!important}
+html body.fc-site .ask-main .ask-ai-notice {color:#e2ded1!important}
+html body.fc-site .ask-main .ask-starters {
+ background:linear-gradient(105deg,rgba(10,36,35,.88),rgba(14,42,49,.75) 55%,rgba(12,36,50,.56)),url('/assets/page-art/atonement/flagship/bg-grace-02.webp') center 55%/cover no-repeat,#153442!important;
+ border-color:var(--ask-panel-gold)!important;
+ margin-top:18px!important;
+}
+html body.fc-site .ask-main .ask-starter {min-height:52px;color:#f5d28a!important;border-color:var(--ask-panel-gold)!important;background:linear-gradient(135deg,rgba(15,41,47,.93),rgba(20,51,65,.91))!important}
+html body.fc-site .ask-main .ask-starter:hover,html body.fc-site .ask-main .ask-starter:focus-visible {background:#285b58!important}
+html body.fc-site .ask-main .ask-conversation-feature {grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,2.4vw,30px);margin-bottom:16px;align-items:center}
+html body.fc-site .ask-main .ask-conversation-art img {min-height:0!important;max-height:none!important;height:auto!important;object-fit:contain!important;aspect-ratio:2/1!important}
+html body.fc-site .ask-main .ask-conversation-actions {margin-top:14px}
+html body.fc-site .ask-main #chatBox {margin-bottom:0!important;border-color:rgba(209,176,108,.42)!important}
+html body.fc-site .ask-main #chatBox:not(:has(.message)) {min-height:0!important}
+html body.fc-site .ask-main #chatBox .ask-welcome {padding:18px 8px}
+html body.fc-site .ask-main .ask-scene-pair {gap:clamp(12px,2vw,22px)}
+html body.fc-site .ask-main .ask-scene-pair .ask-scene-card {display:flex;flex-direction:column;border-color:var(--ask-panel-gold)!important}
+html body.fc-site .ask-main .ask-scene-card .fc-art-link {order:2}
+html body.fc-site .ask-main .ask-scene-card figcaption {order:1;padding:12px 16px;color:#f1eadb;background:linear-gradient(105deg,rgba(10,36,35,.93),rgba(14,42,49,.88));flex:1}
+html body.fc-site .ask-main .ask-scene-card figcaption strong {color:#f5d28a;display:block}
+html body.fc-site .ask-main .ask-scene-card img {aspect-ratio:3/2!important;object-fit:contain!important;width:100%;height:auto!important}
+html body.fc-site .ask-main .ask-continue-layout {gap:clamp(16px,2.2vw,30px);margin-top:20px}
+html body.fc-site .ask-main .ask-continue-card:nth-child(1){--ask-tile:url('/assets/page-art/art-page/bg/art-bg-library-shelves.webp')}
+html body.fc-site .ask-main .ask-continue-card:nth-child(2){--ask-tile:url('/assets/page-art/art-page/bg/art-bg-featured-palettes.webp')}
+html body.fc-site .ask-main .ask-continue-card:nth-child(3){--ask-tile:url('/assets/page-art/art-page/bg/art-bg-watch-theater.webp')}
+html body.fc-site .ask-main .ask-continue-card:nth-child(4){--ask-tile:url('/assets/page-art/life-story-backgrounds/tanner-04-prairie-road-bg-1280.webp')}
+html body.fc-site .ask-main .ask-continue-card:nth-child(5){--ask-tile:url('/assets/page-art/art-page/bg/art-bg-related-scrolls.webp')}
+html body.fc-site .ask-main .ask-continue-card {background:linear-gradient(100deg,rgba(11,41,39,.94),rgba(14,42,49,.78) 55%,rgba(12,36,50,.43)),var(--ask-tile) center/cover no-repeat,#153442!important;border-color:var(--ask-panel-gold)!important;padding:14px 38px 14px 15px!important;min-height:68px;gap:3px;color:#f1eadb!important}
+html body.fc-site .ask-main .ask-continue-card strong {color:#f5d28a!important}
+html body.fc-site .ask-main .ask-continue-card span {color:#f1eadb!important}
+html body.fc-site .ask-main .ask-continue-card:hover,html body.fc-site .ask-main .ask-continue-card:focus-visible {border-color:#f5d28a!important;box-shadow:0 0 0 2px rgba(245,210,138,.25)}
+html body.fc-site .ask-main .ask-continue-art img {height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
+html body.fc-site .ask-main .ask-emmaus-art {display:grid!important;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:center;gap:clamp(16px,2vw,24px);background:none!important;border:none!important;box-shadow:none!important;overflow:visible!important;max-width:none!important}
+html body.fc-site .ask-main .ask-emmaus-art .fc-art-link {grid-column:2;grid-row:1;border:1px solid var(--ask-panel-gold);border-radius:14px;overflow:hidden}
+html body.fc-site .ask-main .ask-emmaus-art img {height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block}
+html body.fc-site .ask-main .ask-emmaus-art figcaption {grid-column:1;grid-row:1;background:none!important;padding:0!important;color:#f5d28a!important;font:normal clamp(1.28rem,2vw,1.85rem)/1.35 Georgia,'Times New Roman',serif!important;text-align:left!important}
+html body.fc-site .ask-main .fc-resource-card[data-resource-key="ask-god-wants-prayer"] {--ask-resource-url:url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp')}
+html body.fc-site .ask-main .fc-resource-card[data-resource-key="ask-prayer-changed-life"] {--ask-resource-url:url('/assets/page-art/bom-evidences/bg/bom-bg-card-source-scripture.webp')}
+html body.fc-site .ask-main .fc-resource-card__body {background:linear-gradient(105deg,rgba(10,36,35,.94),rgba(14,42,49,.79) 55%,rgba(12,36,50,.54)),var(--ask-resource-url) center/cover no-repeat,#153442!important}
+html body.fc-site .ask-main .fc-resource-card__body > p {color:#f1eadb}
+@media(min-width:801px){
+ html body.fc-site .ask-main .fc-resource-section .fc-resource-grid {grid-template-rows:repeat(5,auto);row-gap:0!important;align-items:stretch}
+ html body.fc-site .ask-main .fc-resource-section .fc-resource-grid > .fc-resource-card {display:grid!important;grid-template-rows:subgrid;grid-row:span 5;gap:0!important}
+ html body.fc-site .ask-main .fc-resource-section .fc-resource-card__image {grid-row:1;aspect-ratio:40/21!important;display:block;overflow:hidden;background:#142e36!important}
+ html body.fc-site .ask-main .fc-resource-section .fc-resource-card__image > img {width:100%!important;height:100%!important;object-fit:contain!important}
+ html body.fc-site .ask-main .fc-resource-section .fc-resource-card__body {display:grid!important;grid-template-rows:subgrid;grid-row:span 4;gap:0!important;align-items:start}
+ html body.fc-site .ask-main .fc-resource-section .fc-resource-card__kind {grid-row:1;margin:0 0 .25rem!important}
+ html body.fc-site .ask-main .fc-resource-section .fc-resource-card__body > h3 {grid-row:2;margin:0 0 .5rem!important}
+ html body.fc-site .ask-main .fc-resource-section .fc-resource-card__body > p:not(.fc-resource-card__kind,.fc-resource-card__source) {grid-row:3;margin:0 0 .8rem!important}
+ html body.fc-site .ask-main .fc-resource-section .fc-resource-card__source {grid-row:4;align-self:end;margin:0!important}
+}
+@media(max-width:800px){
+ html body.fc-site .ask-main .ask-conversation-feature {grid-template-columns:minmax(0,1fr);gap:14px}
+ html body.fc-site .ask-main .ask-conversation-copy {grid-row:1}
+ html body.fc-site .ask-main .ask-continue-layout {grid-template-columns:minmax(0,1fr);grid-template-areas:"links" "art"}
+ html body.fc-site .ask-main .ask-emmaus-art {grid-template-columns:minmax(0,1fr);gap:12px}
+ html body.fc-site .ask-main .ask-emmaus-art figcaption {grid-column:1;grid-row:1}
+ html body.fc-site .ask-main .ask-emmaus-art .fc-art-link {grid-column:1;grid-row:2}
+}
+@media(max-width:720px){
+ html body.fc-site .ask-main .ask-input-area {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ html body.fc-site .ask-main .ask-input-area textarea {grid-column:1/-1}
+ html body.fc-site .ask-main .ask-input-area .ask-action {min-height:44px;padding-inline:10px}
+ html body.fc-site .ask-main .ask-starters {padding:14px!important}
+ html body.fc-site .ask-main .ask-starter-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ html body.fc-site .ask-main .ask-starter {padding:8px!important;min-height:52px;font-size:.86rem!important;overflow-wrap:anywhere}
+ html body.fc-site .ask-main .ask-continue-grid {grid-template-columns:1fr}
+}
+@media(max-width:350px){
+ html body.fc-site .ask-main .ask-starter-grid {grid-template-columns:minmax(0,1fr)!important}
+}
