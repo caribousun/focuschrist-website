@@ -1,0 +1,111 @@
+/* Art landing only: preserve approved opening, exhibit artwork and all existing visitor routes. */
+@media screen {
+html body.fc-site:has(main.fc-art-curation) {
+ --art-gold:rgba(210,176,109,.56);
+ --art-inset:clamp(16px,2.3vw,30px);
+ --art-scrim:linear-gradient(105deg,rgba(10,36,35,.86),rgba(14,42,49,.76) 55%,rgba(12,36,50,.55));
+}
+html body.fc-site .fc-art-curation .fc-art-exhibit{--art-scene:url('/assets/page-art/atonement/flagship/bg-closing.webp')}
+html body.fc-site .fc-art-curation .fc-art-collection--comfort{--art-scene:url('/assets/page-art/atonement/flagship/bg-remember-02.webp')}
+html body.fc-site .fc-art-curation .fc-art-collection--life{--art-scene:url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp')}
+html body.fc-site .fc-art-curation .fc-art-collection--faith{--art-scene:url('/assets/page-art/home/bg/home-bg-mission-road-dawn-960.webp')}
+html body.fc-site:has(main.fc-art-curation) #sacred-stories{--art-scene:url('/assets/page-art/church-history/bg/source-first-vision-bg.webp')}
+html body.fc-site:has(main.fc-art-curation) .fc-resource-section{--art-scene:url('/assets/page-art/atonement/flagship/bg-resurrection-02.webp')}
+html body.fc-site:has(main.fc-art-curation) #connected-study{--art-scene:url('/assets/page-art/atonement/flagship/bg-grace-01.webp')}
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge]{--art-scene:url('/assets/page-art/home/bg/home-bg-watch-wooded-hills-960.webp')}
+html body.fc-site .fc-art-curation :is(.fc-art-exhibit,.fc-art-collection),
+html body.fc-site:has(main.fc-art-curation) :is(#sacred-stories,.fc-resource-section,#connected-study,[data-focuschrist-continuation-bridge]){
+ border:1px solid var(--art-gold)!important;border-radius:18px!important;
+ background:var(--art-scrim),var(--art-scene) center/cover no-repeat,#153442!important;
+ box-shadow:none!important;
+ padding:var(--art-inset)!important;box-sizing:border-box!important;
+}
+html body.fc-site .fc-art-curation :is(.fc-art-exhibit,.fc-art-collection) h2,
+html body.fc-site:has(main.fc-art-curation) :is(#sacred-stories,.fc-resource-section,#connected-study)>h2{
+ color:#f5d28a!important;font-family:Georgia,'Times New Roman',serif!important;
+}
+html body.fc-site .fc-art-curation .gallery-item .caption{background:transparent!important}
+html body.fc-site .fc-art-curation :is(.fc-art-exhibit,.fc-art-collection) .gallery-item{
+ background:linear-gradient(145deg,rgba(13,37,43,.98),rgba(20,48,57,.96))!important;
+ border-color:var(--art-gold)!important;
+}
+html body.fc-site:has(main.fc-art-curation) :is(.fc-gallery-entry,section[data-focuschrist-featured-art-study],#sacred-stories,[data-focuschrist-continuation-bridge],#connected-study){
+ max-width:var(--fc-standard,1040px)!important;width:calc(100% - 2 * var(--fc-body-gutter,16px))!important;margin-inline:auto!important;
+}
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge]>.fc-container--standard{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid{gap:16px!important;margin-top:20px!important}
+html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card{border-color:var(--art-gold)!important;padding:20px!important}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > h2{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:.04em!important;line-height:1.16!important}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div>a{display:flex!important;flex-direction:column;border-color:var(--art-gold)!important}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div>a>img{height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div>a>span{flex:1;display:flex!important;align-items:center;min-height:44px;background:rgba(14,41,48,.86);color:#f5d28a!important;font-weight:600;box-sizing:border-box}
+html body.fc-site:has(main.fc-art-curation) #sacred-stories .fc-sacred-grid{gap:14px!important}
+html body.fc-site:has(main.fc-art-curation) #sacred-stories .fc-sacred-card{border-color:var(--art-gold)!important}
+html body.fc-site:has(main.fc-art-curation) #sacred-stories .fc-sacred-card img{height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
+html body.fc-site:has(main.fc-art-curation) .fc-resource-section .fc-resource-grid{margin:0!important;max-width:none!important;width:100%!important;min-width:0}
+html body.fc-site:has(main.fc-art-curation) .fc-resource-section .fc-resource-card{max-width:none!important;width:100%!important;margin:0!important;border-color:var(--art-gold)!important}
+html body.fc-site:has(main.fc-art-curation) .fc-resource-card__image{height:auto!important;aspect-ratio:auto!important}
+html body.fc-site:has(main.fc-art-curation) .fc-resource-card__image img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
+html body.fc-site:has(main.fc-art-curation) .fc-resource-card__body{background:linear-gradient(105deg,rgba(10,36,35,.94),rgba(14,42,49,.77)),url('/assets/page-art/bom-evidences/bg/bom-bg-forest-clearing.webp') center/cover no-repeat,#153442!important}
+html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid{gap:14px!important}
+html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article{border-color:var(--art-gold)!important}
+html body.fc-site:has(main.fc-art-curation) #connected-study .fc-choice-media img{aspect-ratio:auto!important;object-fit:contain!important;width:100%!important;height:auto!important;max-height:none!important}
+html body.fc-site:has(main.fc-art-curation) #connected-study article h3 {color:#fff2dc!important}
+@media(min-width:801px){
+ html body.fc-site .fc-art-curation :is(.fc-art-feature-pair,.fc-art-collection-grid){grid-auto-rows:auto!important;gap:clamp(14px,2vw,22px);align-items:stretch!important}
+ html body.fc-site .fc-art-curation :is(.fc-art-feature-pair,.fc-art-collection-grid)>.gallery-item {display:grid!important;grid-row:span 2;grid-template-rows:subgrid;row-gap:0!important;align-items:stretch!important;min-height:0!important}
+ html body.fc-site .fc-art-curation :is(.fc-art-feature-pair,.fc-art-collection-grid)>.gallery-item>img {grid-row:1;align-self:stretch;height:100%!important;max-height:none!important;object-fit:contain!important}
+ html body.fc-site .fc-art-curation :is(.fc-art-feature-pair,.fc-art-collection-grid)>.gallery-item>.caption {grid-row:2;align-self:start}
+ html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid {grid-auto-rows:auto!important;grid-template-rows:none!important;align-items:stretch!important}
+ html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card{display:grid!important;grid-template-rows:subgrid;grid-row:span 2;gap:8px!important;align-items:start!important}
+ html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card>h3{grid-row:1;margin:0!important}
+ html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge] .fc-grid>a.fc-card>p{grid-row:2;margin:0!important}
+ html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div{grid-auto-rows:auto!important}
+ html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div>a{display:grid!important;grid-template-rows:subgrid;grid-row:span 2;row-gap:0!important}
+ html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div>a>img{height:100%!important;align-self:stretch;background:#152e38}
+ html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div>a>span{align-self:stretch}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section{
+  display:grid!important;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(18px,3vw,36px);row-gap:10px;align-items:start;
+ }
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section>.fc-eyebrow{grid-column:1;grid-row:1;margin:0!important;align-self:end}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section>h2{grid-column:1;grid-row:2;margin:0!important}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section>.fc-resource-intro{grid-column:1;grid-row:3;margin:0!important}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section>.fc-resource-grid{grid-column:2;grid-row:1/span 5;align-self:center}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section>.fc-resource-next{grid-column:1;grid-row:4;margin:4px 0 0!important}
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid{grid-auto-rows:auto!important;grid-template-rows:none!important}
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article{display:grid!important;grid-template-rows:subgrid;grid-row:span 2;align-items:start;row-gap:4px!important}
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article>h3{grid-row:1;margin:0!important}
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article>p{grid-row:2;margin:0!important}
+}
+@media(max-width:800px){
+ html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:460px){
+ html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > div{grid-template-columns:1fr!important}
+}
+}
+@media screen {
+ html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridge]{width:100%!important}
+ html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study]>div>a>span{align-items:flex-start!important}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section .art-resource-copy{min-width:0;max-width:58ch}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section .art-resource-copy>h2{color:#f5d28a!important;font:normal clamp(1.75rem,3.2vw,2.5rem)/1.15 Georgia,'Times New Roman',serif!important;margin:0 0 14px}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section .art-resource-copy>.fc-resource-intro{margin:0 0 18px!important}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section .art-resource-copy>.fc-resource-next{margin:0!important}
+ html body.fc-site:has(main.fc-art-curation) #connected-study>h2{font-size:clamp(1.8rem,3vw,2.45rem)!important}
+ @media(min-width:801px){
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr)!important;grid-template-rows:auto!important;align-items:center!important;column-gap:clamp(18px,3vw,38px)}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section>.art-resource-copy{grid-area:1/1;align-self:center}
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section>.fc-resource-grid{grid-area:1/2!important}
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:subgrid!important;align-content:start!important;row-gap:8px!important}
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article>h3{grid-area:1/1!important;position:static!important;align-self:start!important}
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article>p{grid-area:2/1!important;position:static!important;align-self:start!important}
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article>.fc-choice-media {position:absolute!important;inset:0!important;grid-area:auto!important}
+ }
+ @media(max-width:800px){
+ html body.fc-site:has(main.fc-art-curation) .fc-resource-section>.art-resource-copy{margin-bottom:16px}
+ }
+}
+@media screen and (min-width:801px){
+ html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article{grid-row:span 2!important}
+}
