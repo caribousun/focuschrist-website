@@ -1,0 +1,164 @@
+/* Answers only: compact, illustrated journeys with existing artwork and all study controls preserved. */
+@media screen {
+html body.fc-site main.answers-journey {
+ --ans-gold:rgba(210,176,109,.56);
+ --ans-inset:clamp(16px,2.3vw,30px);
+ --ans-scrim:linear-gradient(105deg,rgba(10,36,35,.89),rgba(14,42,49,.77) 55%,rgba(12,36,50,.52));
+ --ans-gap:clamp(14px,2vw,24px);
+}
+html body.fc-site .answers-journey > section.fc-section{padding-block:0!important;margin-block:clamp(20px,3vw,36px)!important}
+html body.fc-site .answers-journey :is([data-focuschrist-atonement-entry],[data-focuschrist-evidences-entry]) article.fc-study-promotion,
+html body.fc-site .answers-journey :is(.fc-answers-art--portrait,.fc-answers-reflection,.fc-answers-topic,.fc-answers-family-art,.fc-conference-inner,.fc-resource-section,#connected-study,#guided-studies,#saved-studies,#study-companions),
+html body.fc-site .answers-journey .fc-section--warm .fc-grid > article {
+ background:var(--ans-scrim),var(--ans-art) center/cover no-repeat,#153442!important;
+ border:1px solid var(--ans-gold)!important;border-radius:18px!important;
+ box-shadow:none!important;
+ padding:var(--ans-inset)!important;box-sizing:border-box!important;
+}
+html body.fc-site .answers-journey [data-focuschrist-atonement-entry]{--ans-art:url('/assets/page-art/home/bg/home-bg-atonement-olive-garden-dawn-960.webp')}
+html body.fc-site .answers-journey [data-focuschrist-evidences-entry]{--ans-art:url('/assets/page-art/home/bg/home-bg-evidences-candle-manuscript-960.webp')}
+html body.fc-site .answers-journey .fc-answers-art--portrait{--ans-art:url('/assets/page-art/atonement/flagship/bg-remember-02.webp')}
+html body.fc-site .answers-journey [aria-labelledby="quiet-prayer-title"]{--ans-art:url('/assets/page-art/atonement/flagship/bg-healing-03.webp')}
+html body.fc-site .answers-journey [aria-labelledby="comfort-in-grief-title"]{--ans-art:url('/assets/page-art/home/bg/home-bg-peace-still-lake-960.webp')}
+html body.fc-site .answers-journey [aria-labelledby="loss-topic"]{--ans-art:url('/assets/page-art/atonement/flagship/bg-grace-01.webp')}
+html body.fc-site .answers-journey [aria-labelledby="divorce-topic"]{--ans-art:url('/assets/page-art/atonement/flagship/bg-closing.webp')}
+html body.fc-site .answers-journey .fc-answers-family-art{--ans-art:url('/assets/page-art/bom-evidences/bg/bom-bg-forest-clearing.webp')}
+html body.fc-site .answers-journey .fc-section--warm article:first-child{--ans-art:url('/assets/page-art/bom-evidences/bg/bom-bg-library-candles.webp')}
+html body.fc-site .answers-journey .fc-section--warm article:last-child{--ans-art:url('/assets/page-art/home/bg/home-bg-watch-wooded-hills-960.webp')}
+html body.fc-site .answers-journey .fc-conference-inner{--ans-art:url('/assets/page-art/home/bg/home-bg-conference-center-dusk-960.webp')}
+html body.fc-site .answers-journey .fc-resource-section{--ans-art:url('/assets/page-art/art-page/bg/art-bg-watch-theater.webp')}
+html body.fc-site .answers-journey #connected-study{--ans-art:url('/assets/page-art/church-history/bg/connected-study-bg.webp')}
+html body.fc-site .answers-journey #guided-studies{--ans-art:url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp')}
+html body.fc-site .answers-journey #saved-studies{--ans-art:url('/assets/page-art/atonement/flagship/bg-remember-03.webp')}
+html body.fc-site .answers-journey #study-companions{--ans-art:url('/assets/page-art/church-history/bg/reflection-friendship-bg.webp')}
+html body.fc-site .answers-journey .fc-resource-card:nth-child(1){--ans-tile:url('/assets/page-art/church-history/bg/reflection-prayer-bg.webp')}
+html body.fc-site .answers-journey .fc-resource-card:nth-child(2){--ans-tile:url('/assets/page-art/art-page/bg/art-bg-related-scrolls.webp')}
+html body.fc-site .answers-journey .fc-resource-card__body{background:var(--ans-scrim),var(--ans-tile) center/cover no-repeat,#153442!important}
+html body.fc-site .answers-journey :is(.fc-c-study-body,.fc-answers-reflection-copy,.fc-answers-art-copy){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body.fc-site .answers-journey :is([data-focuschrist-atonement-entry],[data-focuschrist-evidences-entry]) article.fc-study-promotion,
+html body.fc-site .answers-journey :is(.fc-answers-art--portrait,.fc-answers-reflection,.fc-answers-family-art) {
+ display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;gap:var(--ans-gap)!important;align-items:center!important;
+ margin-block:clamp(18px,3vw,32px)!important;min-height:0!important;
+}
+html body.fc-site .answers-journey .fc-c-study-art{position:relative!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;background:none!important;border:1px solid var(--ans-gold)!important;border-radius:13px;overflow:hidden}
+html body.fc-site .answers-journey :is(.fc-c-study-art,.fc-answers-reflection,.fc-answers-art--portrait,.fc-answers-family-art,.fc-answers-pair,.gc-intro-visual) img{
+ position:static!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;
+}
+html body.fc-site .answers-journey .fc-answers-art--portrait .fc-answers-art-image{max-width:100%!important;min-height:0!important;height:auto!important;display:block}
+html body.fc-site .answers-journey .fc-answers-reflection figure{margin:0!important;min-width:0;max-width:none!important}
+html body.fc-site .answers-journey .fc-answers-family-art figcaption{grid-column:1;grid-row:1;text-align:left!important;font:normal clamp(1.3rem,2.5vw,1.9rem)/1.35 Georgia,serif!important;color:#f5d28a!important;padding:0!important}
+html body.fc-site .answers-journey .fc-answers-family-art .fc-art-link{grid-column:2;grid-row:1}
+html body.fc-site .answers-journey :is(.fc-c-study-body,.fc-answers-art-copy,.fc-answers-reflection-copy) :is(h2,p){max-width:none!important}
+html body.fc-site .answers-journey :is(.fc-c-study-body,.fc-answers-art-copy,.fc-answers-reflection-copy) h2{text-align:left!important;color:#f5d28a!important;line-height:1.15!important;margin:0 0 12px!important}
+html body.fc-site .answers-journey :is(.fc-c-study-body,.fc-answers-art-copy,.fc-answers-reflection-copy) p{margin:0 0 12px!important}
+html body.fc-site .answers-journey .fc-c-study-body{align-items:flex-start!important;text-align:left!important}
+html body.fc-site .answers-journey .fc-c-study-body .fc-actions{margin:0;justify-content:flex-start!important}
+html body.fc-site .answers-journey .fc-answers-reflection-copy details{margin-block:10px!important}
+html body.fc-site .answers-journey .fc-answers-jump-panel{padding:var(--ans-inset)!important}
+html body.fc-site .answers-journey .fc-settle-directory-intro{margin-block:16px!important}
+html body.fc-site .answers-journey .fc-answers-featured-pair{margin:0!important;gap:9px!important}
+html body.fc-site .answers-journey .answers-topic-directory{margin-top:16px;border:1px solid var(--ans-gold);border-radius:12px;background:rgba(12,36,43,.68);padding:0 14px}
+html body.fc-site .answers-journey .answers-topic-directory summary{font-weight:700;color:#f5d28a;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body.fc-site .answers-journey .answers-topic-directory summary::after{content:"+";font-size:1.4em}
+html body.fc-site .answers-journey .answers-topic-directory[open] summary::after{content:"−"}
+html body.fc-site .answers-journey .answers-topic-directory[open] .fc-answers-jump-links{padding-block:12px 16px!important}
+html body.fc-site .answers-journey .fc-resource-next{margin-top:16px!important;padding-top:12px!important}
+html body.fc-site .answers-journey .fc-answers-pair{gap:var(--ans-gap)!important}
+html body.fc-site .answers-journey #connected-study,html body.fc-site .answers-journey #study-companions{padding-top:var(--ans-inset)!important}
+html body.fc-site .answers-journey :is(#connected-study,#study-companions) .fc-answers-unique-art--banner{position:relative!important;inset:auto!important;height:auto!important;margin:0 0 20px!important;border-radius:12px!important;overflow:hidden}
+html body.fc-site .answers-journey :is(#connected-study,#study-companions) .fc-answers-unique-art--banner img{height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
+html body.fc-site .answers-journey :is(#connected-study,#study-companions) .fc-answers-unique-art--banner::after{display:none!important}
+html body.fc-site .answers-journey #saved-studies{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:var(--ans-gap);align-content:start;min-height:0}
+html body.fc-site .answers-journey #saved-studies > :not(figure){grid-column:1;min-width:0}
+html body.fc-site .answers-journey #saved-studies > figure{grid-column:2;grid-row:1/span 8;align-self:center;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;border-radius:12px!important;overflow:hidden}
+html body.fc-site .answers-journey #saved-studies img{height:auto!important;object-fit:contain!important;aspect-ratio:auto!important}
+html body.fc-site .answers-journey #saved-studies figure::after{display:none!important}
+html body.fc-site .answers-journey #saved-studies button{justify-self:start}
+html body.fc-site .answers-journey #guided-studies .fc-guided-grid {margin-top:16px!important;gap:14px!important}
+html body.fc-site .answers-journey #guided-studies .fc-guided-path{padding:16px!important}
+html body.fc-site .answers-journey #guided-studies .fc-guided-path li+li{margin-top:12px!important}
+html body.fc-site .answers-journey #study-companions .fc-companion{padding:0 14px!important;margin-block:8px!important;background:rgba(8,29,39,.74)!important}
+html body.fc-site .answers-journey .fc-guided-path h3,html body.fc-site .answers-journey .fc-resource-section>h2{color:#f5d28a!important}
+@media(min-width:801px){
+ html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important}
+ html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive)>a.fc-card--interactive{display:grid!important;grid-template-rows:subgrid;grid-row:span 3;row-gap:5px!important;min-height:0!important;padding:20px!important;align-content:start}
+ html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>h2{margin:0!important;align-self:start}
+ html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>p{margin:0!important;align-self:start}
+ html body.fc-site .answers-journey .fc-resource-section .fc-resource-grid{grid-template-rows:repeat(5,auto);row-gap:0!important;align-items:stretch}
+ html body.fc-site .answers-journey .fc-resource-section .fc-resource-grid>.fc-resource-card{display:grid!important;grid-template-rows:subgrid;grid-row:span 5;gap:0!important}
+ html body.fc-site .answers-journey .fc-resource-card__image{grid-row:1;aspect-ratio:40/21!important;display:block;overflow:hidden;background:#142e36!important}
+ html body.fc-site .answers-journey .fc-resource-card__image>img{width:100%!important;height:100%!important;object-fit:contain!important}
+ html body.fc-site .answers-journey .fc-resource-card__body{display:grid!important;grid-template-rows:subgrid;grid-row:span 4;gap:0!important;align-items:start}
+ html body.fc-site .answers-journey .fc-resource-card__kind{grid-row:1;margin:0 0 .25rem!important}
+ html body.fc-site .answers-journey .fc-resource-card__body>h3{grid-row:2;margin:0 0 .5rem!important}
+ html body.fc-site .answers-journey .fc-resource-card__body>p:not(.fc-resource-card__kind,.fc-resource-card__source){grid-row:3;margin:0 0 .8rem!important}
+ html body.fc-site .answers-journey .fc-resource-card__source{grid-row:4;align-self:end;margin:0!important}
+}
+@media(max-width:800px){
+ html body.fc-site .answers-journey :is([data-focuschrist-atonement-entry],[data-focuschrist-evidences-entry]) article.fc-study-promotion,
+ html body.fc-site .answers-journey :is(.fc-answers-art--portrait,.fc-answers-reflection,.fc-answers-family-art,#saved-studies){grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ html body.fc-site .answers-journey .fc-answers-family-art figcaption{grid-column:1;grid-row:1}
+ html body.fc-site .answers-journey .fc-answers-family-art .fc-art-link{grid-column:1;grid-row:2}
+ html body.fc-site .answers-journey #saved-studies>figure{grid-column:1;grid-row:auto;order:10;margin-top:8px!important}
+ html body.fc-site .answers-journey #saved-studies > :not(figure){grid-column:1}
+ html body.fc-site .answers-journey .fc-c-study-body .fc-actions a{width:100%!important}
+ html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive{min-height:0!important}
+}
+}
+@media screen {
+ html body.fc-site .answers-journey .fc-answers-jump-panel{gap:12px!important}
+ html body.fc-site .answers-journey .fc-settle-directory-intro{margin:0!important}
+ html body.fc-site .answers-journey .fc-answers-jump-intro{margin:0 0 12px!important}
+ html body.fc-site .answers-journey .answers-topic-directory{margin-top:0!important}
+ html body.fc-site .answers-journey .fc-resource-next{margin-top:0!important}
+ html body.fc-site .answers-journey #guided-studies .fc-guided-grid{background:none!important;border:0!important;padding:0!important}
+ html body.fc-site .answers-journey #guided-studies .fc-guided-path{background:rgba(10,28,36,.74)!important}
+ html body.fc-site .answers-journey :is(#saved-studies,#guided-studies,#study-companions,#connected-study)>h2{color:#f5d28a!important;font:normal clamp(1.7rem,3vw,2.4rem)/1.2 Georgia,serif!important;margin:0 0 12px!important}
+ html body.fc-site .answers-journey #saved-studies > :not(figure){margin-block:0 10px!important}
+ html body.fc-site .answers-journey #saved-studies > :not(figure):is([hidden],noscript){display:none!important}
+ html body.fc-site .answers-journey .fc-answers-art--portrait .fc-answers-art-image{border:1px solid var(--ans-gold)!important;border-radius:14px;overflow:hidden}
+ html body.fc-site .answers-journey .fc-answers-art--portrait img{min-width:0!important}
+ @media(min-width:801px){
+  html body.fc-site .answers-journey .fc-answers-art--portrait{grid-template-columns:minmax(0,1fr) minmax(0,300px)!important}
+  html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive)>a.fc-card--interactive{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:subgrid!important;grid-row:span 3!important;align-items:start!important;min-height:170px!important;isolation:isolate}
+  html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive::before{position:absolute!important;inset:0!important;grid-area:auto!important}
+  html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>h2{grid-area:1/1!important;position:relative!important;inset:auto!important;z-index:1}
+  html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>p{grid-area:2/1!important;position:relative!important;inset:auto!important;z-index:1}
+  html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive::after{grid-area:3/1!important;position:relative!important;inset:auto!important;justify-self:start!important;align-self:end!important;z-index:1}
+  html body.fc-site .answers-journey #connected-study .fc-study-grid {grid-auto-rows:auto}
+  html body.fc-site .answers-journey #connected-study .fc-study-grid>article{display:grid!important;grid-template-rows:subgrid!important;grid-row:span 3!important;row-gap:0!important;align-content:start}
+  html body.fc-site .answers-journey #connected-study .fc-study-grid>article>figure{grid-row:1;margin-bottom:16px!important}
+  html body.fc-site .answers-journey #connected-study .fc-study-grid>article>h3{grid-row:2;margin-bottom:10px!important}
+  html body.fc-site .answers-journey #connected-study .fc-study-grid>article>p{grid-row:3}
+ }
+ @media(max-width:800px){
+  html body.fc-site .answers-journey .fc-answers-art--portrait .fc-answers-art-image{width:min(100%,300px)!important;justify-self:center}
+ }
+}
+@media screen {
+ html body.fc-site .answers-journey .fc-answers-art--portrait .fc-answers-art-image{max-height:none!important;aspect-ratio:auto!important}
+ html body.fc-site .answers-journey .fc-answers-art--portrait .fc-answers-art-image img{width:100%!important;max-height:none!important;height:auto!important;aspect-ratio:auto!important}
+ html body.fc-site .answers-journey #saved-studies :is(.fc-saved-list,p):empty{display:none!important}
+ html body.fc-site .answers-journey #saved-studies{row-gap:8px!important}
+ @media(min-width:801px){
+  html body.fc-site .answers-journey .fc-grid[data-fc-choice-layout]>a.fc-card--interactive{min-block-size:0!important;min-height:0!important;height:auto!important;padding:64px 20px 16px!important;row-gap:8px!important}
+  html body.fc-site .answers-journey .fc-grid[data-fc-choice-layout]>a.fc-card--interactive::before{background:linear-gradient(180deg,rgba(10,31,39,.08),rgba(10,31,39,.65) 24%,rgba(13,35,45,.91) 68%,#102730)!important;z-index:-1!important}
+  html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>.fc-choice-pill{position:relative!important;grid-area:3/1!important;inset:auto!important;justify-self:start;align-self:end}
+  html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive::after{display:none!important}
+ }
+}
+@media screen {
+ html body.fc-site .answers-journey .fc-c-study-art>a {display:block;cursor:zoom-in}
+ html body.fc-site .answers-journey .fc-c-study-art>a:focus-visible{outline:3px solid #f5d28a;outline-offset:-4px}
+ @media(min-width:801px){
+  html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive)>a.fc-card--interactive{min-block-size:0!important;min-height:0!important;height:auto!important;padding:58px 20px 16px!important;row-gap:8px!important}
+  html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive)>a.fc-card--interactive::before{background:linear-gradient(180deg,rgba(10,31,39,.08),rgba(10,31,39,.68) 27%,rgba(13,35,45,.91) 68%,#102730)!important;z-index:-1!important}
+  html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>.fc-choice-pill{position:relative!important;grid-area:3/1!important;inset:auto!important;justify-self:start;align-self:end}
+ }
+}
+@media screen and (min-width:801px){
+ html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive){grid-auto-rows:auto!important;grid-template-rows:none!important;align-content:start!important;row-gap:12px!important}
+ html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive)>a.fc-card--interactive{padding:52px 20px 16px!important}
+ html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive)>a.fc-card--interactive::before{background:linear-gradient(180deg,rgba(10,31,39,.08),rgba(10,31,39,.76) 24%,rgba(13,35,45,.90) 75%,#102730)!important}
+ html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>h2{color:#fff0d8!important;text-shadow:0 1px 3px #0a2029}
+}
