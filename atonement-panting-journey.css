@@ -1,0 +1,726 @@
+/* Atonement flagship, private R2. Uses approved Elizabeth Crook Panting's
+   shared Be Still / life-story template. Scoped exclusively to this page.
+   No fixed per-device hero dimensions, image stretching, duplicate backgrounds,
+   or new globally shared style overrides. */
+body.fc-atonement-study {
+  --atonement-space:clamp(20px,2.5vw,28px);
+  --atn-border:rgba(217,178,107,.53);
+  --atn-gold:#f3cf83;
+  --atn-text:#efe4cc;
+}
+html body.fc-site.fc-atonement-study #picture-atonement-hero > picture {
+  position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden;
+}
+html body.fc-site.fc-atonement-study #picture-atonement-hero > picture img {
+  width:100%;height:100%;object-fit:contain;
+}
+html body.fc-site.fc-atonement-study #picture-atonement-hero::before {
+  background-size:cover!important;background-position:center center!important;
+}
+html body.fc-site.fc-atonement-study #picture-atonement-hero[data-fc-wide-composition]::before {
+  background-image:var(--topic-hero-desktop)!important;background-size:cover!important;background-position:center center!important;
+}
+/* Same content-sized section separation as Panting. The nested panels form
+   distinct coherent scenes, not equal-height or fixed-height cards. */
+html body.fc-site.fc-atonement-study #main-content .fc-atn-chapter {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,2.2vw,1.65rem);
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-panel {
+  width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden;
+}
+html body.fc-site.fc-atonement-study .fc-atn-panel .bsk-feature-panel-inner {
+  min-width:0;max-width:100%;box-sizing:border-box;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-compact {
+  background:linear-gradient(112deg,#18423f,#15313c 55%,#1a3348)!important;
+  border:1px solid var(--atn-border);padding:clamp(14px,2.2vw,26px);
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-story {
+  display:flex;flex-direction:column;gap:clamp(1rem,2vw,1.5rem);min-width:0;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-copy {
+  width:100%;max-width:88ch;min-width:0;align-self:center;text-align:left;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-welcome-grid {
+  display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.82fr);align-items:start;
+  gap:clamp(18px,3vw,42px);
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-welcome-grid > * {min-width:0}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-opening-aside {
+  display:flex;flex-direction:column;gap:clamp(14px,2vw,22px);min-width:0;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-directory-host {
+  margin:0;scroll-margin-top:var(--fc-anchor-offset,92px);
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-directory {
+  width:100%;min-width:0;align-self:start;padding:0;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-directory-summary {
+  display:flex;align-items:center;gap:.75rem;justify-content:space-between;
+  min-height:52px;padding:.75rem 1rem;cursor:pointer;list-style:none;
+  color:#f3cf83;font-size:1rem;font-weight:650;border-radius:inherit;
+}
+html body.fc-site.fc-atonement-study .fc-atn-directory-summary::-webkit-details-marker{display:none}
+html body.fc-site.fc-atonement-study .fc-atn-directory-summary:focus-visible{outline:2px solid #f3cf83;outline-offset:2px}
+html body.fc-site.fc-atonement-study .fc-atn-directory-summary>span{font-size:1.35rem;line-height:1}
+html body.fc-site.fc-atonement-study .fc-atn-directory[open] .fc-atn-directory-summary>span{transform:rotate(45deg)}
+html body.fc-site.fc-atonement-study .fc-atn-directory[open]>h2{margin:.25rem 1rem .65rem;font-size:1.35rem}
+html body.fc-site.fc-atonement-study .atonement-path--journey {
+  display:grid;gap:.75rem;padding:.75rem;min-width:0;
+}
+html body.fc-site.fc-atonement-study .atonement-path__movement {
+  border:1px solid var(--atn-border);border-radius:14px;padding:.75rem;
+  background:linear-gradient(140deg,#143b40,#162b3b);min-width:0;
+}
+html body.fc-site.fc-atonement-study .atonement-path__movement>h3 {
+  color:#f3cf83;font-size:1rem;margin:0 0 .65rem;
+}
+html body.fc-site.fc-atonement-study .atonement-path__links {display:grid;gap:.55rem;grid-template-columns:minmax(0,1fr)}
+html body.fc-site.fc-atonement-study .atonement-path__links a {
+  min-height:44px;min-width:0;width:100%;white-space:normal;text-align:left;justify-content:flex-start;
+}
+html body.fc-site.fc-atonement-study #main-content .atonement-chapter-heading {
+  margin:0 0 .65rem;padding:0;text-align:left;width:auto;max-width:none;
+  background:none;border:0;box-shadow:none;
+}
+html body.fc-site.fc-atonement-study #main-content .atonement-chapter-heading .atonement-movement {
+  display:inline-flex;margin:0 0 .6rem;padding:.4rem .75rem;border-radius:999px;
+  color:#f2d18a;background:#173741;border:1px solid #b48b48;
+  font-size:.8rem;font-weight:700;letter-spacing:.06em;line-height:1.4;max-width:100%;
+}
+html body.fc-site.fc-atonement-study #main-content .atonement-reading {min-width:0;max-width:100%;margin:0;padding:0}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-copy p:not([class]),
+html body.fc-site.fc-atonement-study #main-content .atonement-reading p:not([class]) {
+  font-size:clamp(1.03rem,1.3vw,1.13rem);line-height:1.65;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-source-row,
+html body.fc-site.fc-atonement-study .fc-study-visual-sources {
+  display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;max-width:100%;
+}
+html body.fc-site.fc-atonement-study .fc-atn-source-row a,
+html body.fc-site.fc-atonement-study .fc-study-visual-sources a {
+  min-height:44px;max-width:100%;white-space:normal;text-decoration:none;
+}
+html body.fc-site.fc-atonement-study #main-content .atonement-story-bridge {
+  margin:1rem 0 .75rem;padding:.55rem 0 .55rem .9rem;border-left:3px solid #d9b26b;
+  font-style:italic;color:#efe4cc;font-size:.95rem;line-height:1.5;max-width:72ch;
+}
+html body.fc-site.fc-atonement-study #main-content .atonement-chapter-actions {
+  display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.65rem;max-width:100%;margin-top:.75rem;
+}
+html body.fc-site.fc-atonement-study :is(.fc-button,summary) {
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;
+  min-width:0;box-sizing:border-box;
+}
+/* Exact Panting text-first flow with original full images; no aspect-ratio crop.
+   Frame the actual image bounds. Desktop scales down only when the full art
+   would exceed the available display height, not by stretching a container. */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-study-visual.fc-life-figure.fc-atn-figure {
+  display:flex;flex-direction:column;gap:.85rem;width:100%;max-width:none;min-width:0;
+  margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  overflow:visible;align-items:stretch;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-atn-figure > figcaption {
+  display:block;min-width:0;width:100%;max-width:88ch;align-self:center;
+  margin:0;padding:0;background:none;color:var(--atn-text);text-align:left;
+}
+html body.fc-site.fc-atonement-study figure.fc-atn-figure figcaption h3 {margin:.25rem 0;color:#f3cf83}
+html body.fc-site.fc-atonement-study figure.fc-atn-figure figcaption p {margin:.45rem 0 .75rem;max-width:78ch}
+html body.fc-site.fc-atonement-study figure.fc-atn-figure figcaption > :first-child {margin-top:0}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-atn-figure > a {
+  margin:0 auto;display:block;width:fit-content;max-width:100%;min-width:0;
+  border:1px solid rgba(217,178,107,.6);border-radius:14px;overflow:hidden;line-height:0;
+  box-shadow:0 12px 28px rgba(4,14,19,.38);background:none;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-atn-figure > a > img {
+  display:block;max-width:100%;width:auto;height:auto;max-height:min(76svh,740px);
+  aspect-ratio:auto;object-fit:contain;object-position:center;border:0;border-radius:0;
+}
+/* Keep official resources and companion studies within their own image/text
+   cells; words read first on phones without changing the original links. */
+html body.fc-site.fc-atonement-study .fc-atn-resource {
+  display:flex;flex-direction:column-reverse;gap:.75rem;min-width:0;max-width:100%;
+  margin:0;padding:clamp(12px,2vw,22px);
+  border:1px solid var(--atn-border);border-radius:15px;
+  background:linear-gradient(135deg,rgba(23,63,53,.92),rgba(17,47,59,.92) 60%,rgba(20,43,66,.94));
+}
+html body.fc-site.fc-atonement-study .fc-atn-resource > :is(a,.fc-resource-card__image) {
+  display:block;width:100%;max-width:100%;min-width:0;aspect-ratio:auto;
+  border:1px solid var(--atn-border);border-radius:10px;overflow:hidden;
+}
+html body.fc-site.fc-atonement-study .fc-atn-resource > :is(a,.fc-resource-card__image) img {
+  display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;
+}
+html body.fc-site.fc-atonement-study .fc-atn-resource > :is(div,.fc-resource-card__body) {
+  flex:1 1 auto!important;min-width:0;max-width:100%;padding:0;
+}
+html body.fc-site.fc-atonement-study .fc-atn-resource h3 {margin:0 0 .45rem}
+html body.fc-site.fc-atonement-study .atonement-resources {display:grid;gap:.8rem;margin:.85rem 0 0;min-width:0}
+html body.fc-site.fc-atonement-study .atonement-next {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.75rem;margin-top:1rem;
+}
+html body.fc-site.fc-atonement-study .atonement-next > a {
+  display:flex;flex-direction:column;gap:.35rem;min-width:0;padding:1rem;
+  border:1px solid var(--atn-border);border-radius:14px;color:var(--atn-text);
+  background:linear-gradient(120deg,#245346,#173e50,#183349);text-decoration:none;
+}
+html body.fc-site.fc-atonement-study .atonement-next strong {color:#f3cf83}
+html body.fc-site.fc-atonement-study .fc-atn-related-rail {
+  width:min(calc(100% - 2*var(--fc-body-gutter,16px)),var(--fc-standard,1300px));margin-inline:auto;
+  margin-block-start:var(--fc-body-section-gap,30px);box-sizing:border-box;display:grid;gap:1rem;
+}
+html body.fc-site.fc-atonement-study .fc-atn-related-rail > :is(h2,h3,p) {margin:0}
+html body.fc-site.fc-atonement-study .fc-atn-related-rail > h3 {font-size:1rem;color:#f3cf83}
+/* Optional reflections and sensitive scene controls retain original explicit
+   opt-in behavior. The blurred preview is deliberately not a full art display. */
+html body.fc-site.fc-atonement-study :is(.atonement-reading .reflection,.atonement-help,.atonement-optional-art) {
+  padding:clamp(12px,2vw,20px);margin:.9rem 0;border:1px solid var(--atn-border);
+  border-radius:14px;background:rgba(11,35,45,.88);
+}
+html body.fc-site.fc-atonement-study :is(.reflection,.atonement-optional-art)>summary {
+  color:#f3cf83;cursor:pointer;font-weight:650;min-height:44px;align-content:center;
+}
+html body.fc-site.fc-atonement-study .atonement-sensitive{margin:1rem 0;scroll-margin-top:var(--fc-anchor-offset,92px);}
+html body.fc-site.fc-atonement-study .atonement-sensitive>summary{position:relative;display:grid;place-items:center;min-height:180px;padding:22px;overflow:hidden;isolation:isolate;cursor:pointer;list-style:none;text-align:center;border:1px solid var(--atn-border);border-radius:14px;background:#102d38;}
+html body.fc-site.fc-atonement-study .atonement-sensitive>summary::-webkit-details-marker{display:none}
+html body.fc-site.fc-atonement-study .atonement-sensitive-preview{position:absolute;inset:-40px;z-index:-1;pointer-events:none;}
+html body.fc-site.fc-atonement-study .atonement-sensitive-preview img{width:100%;height:100%;object-fit:cover;filter:blur(24px) brightness(.24);}
+html body.fc-site.fc-atonement-study .atonement-sensitive-message{display:grid;justify-items:center;gap:12px;max-width:540px;color:#efe4cc;line-height:1.55;}
+html body.fc-site.fc-atonement-study .atonement-sensitive-message strong{color:#f3cf83;font-size:1.1rem}
+html body.fc-site.fc-atonement-study :is(.atonement-sensitive-show,.atonement-sensitive-hide){padding:10px 22px;border:1px solid #f3cf83;border-radius:999px;color:#f3cf83;min-height:44px;display:inline-grid;align-items:center;}
+html body.fc-site.fc-atonement-study .atonement-sensitive-hide{display:none}
+html body.fc-site.fc-atonement-study .atonement-sensitive[open]>summary{min-height:0;padding:12px}
+html body.fc-site.fc-atonement-study .atonement-sensitive[open] .atonement-sensitive-preview,
+html body.fc-site.fc-atonement-study .atonement-sensitive[open] .atonement-sensitive-message>:not(.atonement-sensitive-hide){display:none}
+html body.fc-site.fc-atonement-study .atonement-sensitive[open] .atonement-sensitive-hide{display:inline-grid}
+html body.fc-site.fc-atonement-study .atonement-sensitive figure.fc-atn-figure{margin-top:1rem!important}
+@media(min-width:840px) {
+  html body.fc-site.fc-atonement-study .fc-atn-resource:not(.fc-atn-opening-aside .fc-atn-resource) {
+    display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;
+  }
+  html body.fc-site.fc-atonement-study .fc-atn-resource:not(.fc-atn-opening-aside .fc-atn-resource) > :is(a,.fc-resource-card__image){grid-column:2;grid-row:1}
+  html body.fc-site.fc-atonement-study .fc-atn-resource:not(.fc-atn-opening-aside .fc-atn-resource) > :is(div,.fc-resource-card__body){grid-column:1;grid-row:1}
+}
+@media(max-width:700px) {
+  html body.fc-site.fc-atonement-study #main-content .fc-atn-welcome-grid{grid-template-columns:minmax(0,1fr)}
+  html body.fc-site.fc-atonement-study #main-content figure.fc-atn-figure > a{width:100%}
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-atn-figure > a > img{width:100%;height:auto;max-height:none;object-fit:contain}
+  html body.fc-site.fc-atonement-study #main-content .atonement-chapter-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  html body.fc-site.fc-atonement-study #main-content .atonement-chapter-actions>a{width:100%}
+}
+/* The artwork viewer still reads its label; the page is not cluttered by
+   repeating the same callout at every picture. */
+html body.fc-site.fc-atonement-study #main-content .fc-atn-figure .fc-study-visual-label {display:none}
+html body.fc-site.fc-atonement-study #main-content .fc-atn-panel[id] {scroll-margin-top:var(--fc-anchor-offset,92px)}
+
+/* R3: Panting's content-sized text-first story rhythm.
+   Root cause of R2's huge blank areas: topic-art.css assigns flex-basis:280px
+   to figcaption and 320px to its artwork anchor. R2 changed that inherited
+   row to a flex column, turning those WIDTH bases into vertical allocations.
+   Use the actual Panting block figure model instead. No vertical flex bases,
+   no artificial minimum heights, no fixed image box or crop.
+*/
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-bsk-flow {
+  margin-block:clamp(1rem,2vw,1.65rem);
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-bsk-flow:first-child {margin-top:0}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-chapter {
+  gap:clamp(.8rem,1.6vw,1.15rem);
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-panel {
+  min-height:0!important;height:auto!important;
+  padding:clamp(16px,2vw,26px)!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-panel .bsk-feature-panel-inner {
+  display:block;min-height:0;height:auto;margin:0;padding:0;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-story {
+  display:block;min-height:0;gap:0;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-copy {
+  width:100%;max-width:none;margin:0;align-self:auto;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-copy .atonement-reading {
+  margin:0;min-height:0;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-copy .atonement-reading>p {
+  margin:.3rem 0 .55rem;max-width:none;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-copy .atonement-reading h3 {
+  margin:.4rem 0 .3rem;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-copy .atonement-reading>:last-child {
+  margin-bottom:.4rem;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-study-visual.fc-life-figure.fc-atn-figure {
+  display:block!important;gap:0!important;min-height:0!important;
+  height:auto!important;max-height:none!important;margin:clamp(.5rem,1vw,.85rem) 0 0!important;
+  padding:0!important;align-items:initial;justify-content:initial;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-atn-figure > figcaption {
+  display:block!important;flex:none!important;min-height:0!important;
+  height:auto!important;max-height:none!important;width:100%;max-width:none;
+  margin:0 0 .65rem!important;padding:0!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-atn-figure > figcaption h3 {
+  margin:0 0 .25rem!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-atn-figure > figcaption p {
+  margin:.2rem 0 .45rem!important;max-width:none;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-study-visual.fc-life-figure.fc-atn-figure > a {
+  display:block!important;flex:none!important;min-height:0!important;
+  width:fit-content!important;max-width:100%!important;height:auto!important;
+  aspect-ratio:auto!important;margin:0 auto!important;padding:0!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-study-visual.fc-life-figure.fc-atn-figure > a > img {
+  display:block!important;width:auto!important;max-width:100%!important;height:auto!important;
+  min-height:0!important;max-height:clamp(250px,43vh,420px)!important;
+  aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;
+  margin:0!important;padding:0!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-resource > :is(a,.fc-resource-card__image,div,.fc-resource-card__body) {
+  flex:none!important;min-height:0!important;height:auto!important;align-self:initial;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-resource > :is(a,.fc-resource-card__image) img {
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+  max-height:320px!important;aspect-ratio:auto!important;object-fit:contain!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-related-rail {gap:.75rem;margin-block-start:1rem}
+@media(max-width:700px){
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-panel {padding:16px!important}
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-study-visual.fc-life-figure.fc-atn-figure > a {
+    width:100%!important;
+  }
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-study-visual.fc-life-figure.fc-atn-figure > a > img {
+    width:100%!important;max-height:none!important;height:auto!important;
+  }
+  html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-atn-resource > :is(a,.fc-resource-card__image) img {
+    max-height:none!important;
+  }
+}
+
+/* R4 centerpiece: a welcoming, three-part journey with six Christ scenes.
+   Panting's shared first frame, enamel, pill styles, sources, image viewers
+   and native responsive block rhythm; the longer 11-chapter study is opt-in. */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content :is(.fc-center-welcome,.fc-center-movement,.fc-center-library) {
+  margin-block:clamp(.9rem,1.8vw,1.55rem); min-width:0;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-center-welcome{margin-top:0}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content :is(.fc-center-invitation,.fc-center-stage,.fc-center-library-panel) {
+  padding:clamp(17px,2.4vw,34px)!important;min-height:0!important;height:auto!important;box-sizing:border-box;
+  border:1px solid rgba(217,178,107,.55);border-radius:18px;overflow:hidden;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-invitation {
+  text-align:center;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-invitation > h2 {
+  max-width:none!important;margin:.3rem 0 .55rem;color:#f5d28a;
+  font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.15;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-invitation > p {margin-inline:auto!important;max-width:76ch;}
+html body.fc-site.fc-atonement-study #main-content .fc-center-intro-lead {font-size:clamp(1.05rem,1.4vw,1.22rem);line-height:1.55}
+html body.fc-site.fc-atonement-study #main-content .fc-center-intro-small {font-size:.98rem;line-height:1.55}
+html body.fc-site.fc-atonement-study #main-content .fc-center-jump {
+  display:flex;justify-content:center;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:1rem;min-width:0
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-jump a{min-height:44px;white-space:normal;text-align:center}
+html body.fc-site.fc-atonement-study #main-content .fc-center-stage-heading {
+  text-align:center;margin:0 auto clamp(13px,2vw,24px);max-width:74ch;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-stage-heading h2{
+  color:#f5d28a;font-size:clamp(1.65rem,2.7vw,2.35rem);line-height:1.16;max-width:none!important;margin:.3rem 0 .45rem;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-stage-heading p{
+  margin:.35rem auto .3rem;line-height:1.5;max-width:75ch;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-story-grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2.8vw,34px);align-items:start;min-width:0;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-scene {
+  min-width:0;display:block;padding:0;min-height:0;border:0;background:none;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-scene-number{
+  color:#f4d18a;letter-spacing:.13em;font-size:.8rem!important;font-weight:700;margin:0 0 .2rem!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-scene-title{
+  font-family:var(--fc-font-display,Georgia,serif);color:#f6dfad;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.25;margin:0 0 .35rem!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-scene-copy {
+  color:#f1eadb;font-size:clamp(1rem,1.15vw,1.08rem);line-height:1.5;margin:.35rem 0 .55rem!important;max-width:none;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-sources{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 .55rem;min-width:0;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-sources a {
+  min-height:44px;white-space:normal;max-width:100%;font-size:.88rem;padding:.42rem .85rem;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-atn-figure.fc-center-figure{
+  display:block!important;margin:0!important;width:100%!important;min-height:0!important;max-width:100%!important;overflow:hidden;border:1px solid rgba(217,178,107,.62);border-radius:14px;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-center-figure > figcaption{
+  display:none!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-center-figure > a{
+  width:100%!important;max-width:100%!important;border:0!important;margin:0!important;box-shadow:none;overflow:visible;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content figure.fc-center-figure > a > img{
+  width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;object-fit:contain!important;display:block;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-library-panel {
+  background:linear-gradient(125deg,#173d3b,#142f3e 64%,#203953);min-height:0;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-library-panel > h2 {
+  color:#f5d28a;font-size:clamp(1.45rem,2.1vw,2rem);margin:.25rem 0 .5rem;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-center-library-panel > p{
+  margin:.3rem 0 .6rem;max-width:none;
+}
+html body.fc-site.fc-atonement-study :is(.fc-center-depth,.fc-center-deep-chapter,.fc-center-related){
+  min-width:0;margin:.65rem 0;padding:0;border:0;background:none;box-shadow:none;
+}
+html body.fc-site.fc-atonement-study :is(.fc-center-disclosure,.fc-center-chapter-summary) {
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;cursor:pointer;list-style:none;
+  min-height:48px;padding:.65rem 1.1rem;border:1px solid rgba(217,178,107,.62);border-radius:13px;
+  background:linear-gradient(130deg,#23564d,#19374b 73%,#152f40);color:#f9e7c0;font-weight:650;font-size:1rem;
+}
+html body.fc-site.fc-atonement-study :is(.fc-center-disclosure,.fc-center-chapter-summary)::-webkit-details-marker{display:none}
+html body.fc-site.fc-atonement-study :is(.fc-center-disclosure,.fc-center-chapter-summary):focus-visible{outline:2px solid #f2cf83;outline-offset:3px}
+html body.fc-site.fc-atonement-study .fc-center-depth[open]>.fc-center-disclosure .fc-center-plus{transform:rotate(45deg)}
+html body.fc-site.fc-atonement-study .fc-center-deep-chapter>.fc-center-chapter-summary::after{content:'+';color:#edc785;font-size:1.25rem;line-height:1}
+html body.fc-site.fc-atonement-study .fc-center-deep-chapter[open]>.fc-center-chapter-summary::after{content:'−'}
+html body.fc-site.fc-atonement-study #main-content .fc-center-depth .fc-bsk-flow{
+  margin:.8rem 0 1.4rem!important;min-width:0;
+}
+html body.fc-site.fc-atonement-study .fc-center-related{
+  width:min(calc(100% - 2*var(--fc-body-gutter,16px)), var(--fc-standard,1300px));
+  margin:0 auto clamp(1rem,2vw,1.5rem);
+}
+html body.fc-site.fc-atonement-study .fc-center-related .fc-atn-related-rail{width:100%;margin:1rem 0 0}
+html body.fc-site.fc-atonement-study #main-content .fc-center-library-panel details:not([open]) > :not(summary) {display:none}
+@media(min-width:901px){
+  html body.fc-site.fc-atonement-study #main-content .fc-center-story-grid {align-items:stretch;}
+  html body.fc-site.fc-atonement-study #main-content .fc-center-scene {display:grid;grid-template-rows:auto auto 1fr auto auto;}
+}
+@media(max-width:700px){
+  html body.fc-site.fc-atonement-study #main-content :is(.fc-center-invitation,.fc-center-stage,.fc-center-library-panel){padding:16px!important}
+  html body.fc-site.fc-atonement-study #main-content .fc-center-story-grid{grid-template-columns:minmax(0,1fr);gap:1.1rem}
+  html body.fc-site.fc-atonement-study #main-content .fc-center-scene:not(:first-child){padding-top:1rem;border-top:1px solid rgba(217,178,107,.27)}
+  html body.fc-site.fc-atonement-study #main-content .fc-center-jump{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem}
+  html body.fc-site.fc-atonement-study #main-content .fc-center-jump a{width:100%}
+  html body.fc-site.fc-atonement-study #main-content .fc-center-stage-heading{text-align:left}
+}
+
+/* R7: independent QA-directed rebuild, not another restyling of nested R6.
+   All deeper cards use the actual approved upper story component typography,
+   block layout and compact image frames. The stage carries recognizable
+   scenery and media cards pair only when there really are two. */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-stage {
+  background:linear-gradient(104deg,rgba(10,36,35,.88) 0%,rgba(14,42,49,.74) 52%,rgba(12,36,50,.55) 80%,rgba(11,30,44,.43)),var(--bsk-panel-art) center/cover no-repeat,#153442!important;
+  padding:clamp(17px,2.4vw,34px)!important;min-height:0!important;height:auto!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-grid {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2vw,24px);align-items:start!important;min-width:0;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-scene {
+  display:block!important;min-width:0;max-width:100%;min-height:0!important;height:auto!important;
+  margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;align-self:start;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-scene.fc-r7-scenic{
+  /* A distinct scene-specific painting is visible around the text; the
+     gradient matches the proven Panting treatment instead of 94/88% opacity. */
+  background:linear-gradient(104deg,rgba(10,36,35,.9),rgba(14,42,49,.72) 57%,rgba(12,36,50,.50)),var(--bsk-panel-art) center/cover no-repeat!important;
+  border-radius:13px;padding:clamp(12px,1.4vw,18px)!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-grid > :is(.fc-r7-text,.fc-r7-single){
+  grid-column:1/-1;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-center-stage-heading{margin:0 auto clamp(12px,1.8vw,22px)!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage :is(.fc-center-scene-title,h3){
+  font-family:var(--fc-font-display,Georgia,serif)!important;
+  color:#f6dfad!important;font-weight:400!important;
+  font-size:clamp(1.15rem,1.7vw,1.6rem)!important;line-height:1.25!important;
+  margin:.55rem 0 .35rem!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-center-scene>:first-child{margin-top:0!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage :is(.fc-center-scene-copy,.fc-r7-scene>p:not(.fc-center-sources)){
+  color:#f1eadb!important;font-family:var(--fc-font-body,'Segoe UI',sans-serif)!important;
+  font-size:clamp(1rem,1.15vw,1.08rem)!important;line-height:1.5!important;
+  margin:.35rem 0 .55rem!important;max-width:none!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-text .fc-center-scene-copy{
+  max-width:96ch!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-center-sources{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;
+  margin:.35rem 0 .6rem!important;min-width:0;max-width:100%;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-center-sources a {
+  min-height:44px;max-width:100%;white-space:normal;font-size:.88rem;padding:.42rem .85rem;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-stage figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure{
+  display:block!important;min-height:0!important;height:auto!important;max-height:none!important;
+  width:100%!important;max-width:100%!important;margin:.55rem 0 0!important;padding:0!important;
+  border:1px solid rgba(217,178,107,.62)!important;border-radius:14px;overflow:hidden;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-stage figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure > a {
+  display:block!important;min-height:0!important;width:100%!important;max-width:100%!important;
+  height:auto!important;aspect-ratio:auto!important;flex:none!important;margin:0!important;border:0!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-stage figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure > a > img {
+  display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;margin:0!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-stage .fc-r7-single figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure {
+  width:min(100%,760px)!important;margin:.55rem auto 0!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage figure.fc-center-figure>figcaption{display:none!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-r7-optional{
+  margin:.35rem 0 .5rem!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;width:fit-content;max-width:100%;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-r7-optional>summary {
+  display:inline-flex;min-height:44px;align-items:center;cursor:pointer;list-style:none;
+  padding:.4rem .9rem;border:1px solid rgba(217,178,107,.55);border-radius:999px;
+  background:linear-gradient(145deg,#2a6280,#16354f);color:#fff2d4;font-size:.88rem;font-weight:650;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-r7-optional>summary::-webkit-details-marker{display:none}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-r7-optional[open]{width:100%}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-r7-bridge{font-style:italic;color:#eadbc0!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-r7-next{margin-top:.6rem!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .atonement-sensitive{margin:.6rem 0}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .atonement-sensitive>summary{min-height:125px;padding:12px}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .atonement-sensitive[open]>summary{min-height:0}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-resources {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:start;gap:.65rem;margin:.8rem 0 0;min-width:0;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-card {
+  display:block!important;min-width:0;min-height:0;margin:0;padding:12px!important;border:1px solid rgba(217,178,107,.42);border-radius:12px;background:rgba(13,37,46,.8);
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-copy{display:block;min-width:0;height:auto;flex:none!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-credit {
+  font-family:var(--fc-font-body,'Segoe UI',sans-serif)!important;color:#ebc982;font-size:.77rem!important;line-height:1.4;margin:.25rem 0!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-art{display:block;width:100%;margin:.55rem auto 0;border-radius:9px;overflow:hidden}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-art>img{
+  display:block;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-resources:has(>:only-child)>.fc-r7-resource-card{max-width:560px}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-study-intro{
+  margin:.65rem 0 1rem;padding:.7rem 0 1rem;border-bottom:1px solid rgba(217,178,107,.3);min-width:0;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-study-intro-grid{
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-study-intro-grid > *{min-width:0}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-study-intro-copy .fc-actions{margin:.6rem 0 0}
+html body.fc-site.fc-atonement-study #main-content .fc-center-extra-resources{margin:1rem 0 0;padding-top:.8rem;border-top:1px solid rgba(217,178,107,.3)}
+html body.fc-site.fc-atonement-study #main-content .fc-center-extra-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+html body.fc-site.fc-atonement-study #main-content .fc-center-extra-studies>:not(article){grid-column:1/-1;margin:0}
+@media(max-width:850px){
+ html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-grid,
+ html body.fc-site.fc-atonement-study #main-content .fc-r7-study-intro-grid,
+ html body.fc-site.fc-atonement-study #main-content .fc-center-extra-studies{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-stage{
+   background:linear-gradient(155deg,rgba(10,36,35,.9),rgba(14,42,49,.77) 55%,rgba(11,33,47,.62)),var(--bsk-panel-art) center/cover no-repeat,#153442!important;
+ }
+ html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-scene.fc-r7-scenic{
+   background:linear-gradient(155deg,rgba(10,36,35,.92),rgba(14,42,49,.79) 55%,rgba(11,33,47,.65)),var(--bsk-panel-art) center/cover no-repeat!important;
+ }
+}
+/* Independent visual reviewer caught the earlier R3 important selector's
+   higher specificity. Hide only the original viewer metadata; the visible
+   card words and unique source pills are immediately above the image. */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r7-stage figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure > figcaption{
+  display:none!important;
+}
+/* Existing gallery anchor/art retained as a compact scene-specific bridge,
+   not an extra full-width row with repetitive wording. */
+html body.fc-site.fc-atonement-study #main-content .fc-r7-inline-reference{
+  background:linear-gradient(105deg,rgba(10,36,35,.9),rgba(14,42,49,.68)),var(--bsk-panel-art) center/cover no-repeat;
+  padding:10px 12px;margin:.7rem 0 0;border-radius:10px;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-inline-reference .fc-r7-reference-title{
+  font-size:1rem!important;margin:.1rem 0 .2rem!important;color:#f6dfad!important;font-weight:650;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-inline-reference .fc-center-scene-copy{
+  margin:.2rem 0 .35rem!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-r7-art-caption{
+  color:#efe4cf!important;font-size:clamp(.96rem,1.08vw,1.04rem)!important;
+  margin:.5rem 0 .4rem!important;line-height:1.5!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-r7-art-caption strong{
+  font-weight:650;color:#f5d28a;
+}
+
+/* R8: one consistent story component, no legacy nested scenic panels. */
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r8-stage{
+  padding:clamp(18px,2.4vw,34px)!important; min-height:0!important; height:auto!important;
+  background:linear-gradient(105deg,rgba(10,36,35,.90),rgba(14,42,49,.76) 55%,rgba(12,36,50,.52)),var(--bsk-panel-art) center/cover no-repeat,#153442!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-stage .fc-center-stage-heading{
+  margin:0 0 .9rem!important;max-width:100%!important;text-align:left!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-stage .fc-center-stage-lead{
+  max-width:82ch!important;margin:.5rem 0 0!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-sources{
+  display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-start!important;margin:.75rem 0 1rem!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-sources a{
+  font-size:.9rem!important;min-height:44px;white-space:normal;max-width:100%;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,1.8vw,22px)!important;align-items:stretch!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-scene{
+  display:grid!important;grid-template-rows:auto 1fr auto;min-width:0;min-height:0!important;
+  background:rgba(11,34,42,.42)!important;border:1px solid rgba(217,178,107,.4)!important;
+  border-radius:14px;padding:clamp(12px,1.2vw,18px)!important;margin:0!important;box-shadow:none!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-scene .fc-center-scene-title{
+  font-family:var(--fc-font-display,Georgia,serif)!important;color:#f6dfad!important;font-size:clamp(1.15rem,1.65vw,1.6rem)!important;line-height:1.2!important;margin:0 0 .35rem!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-scene .fc-center-scene-copy{
+  font-family:var(--fc-font-body,'Segoe UI',sans-serif)!important;line-height:1.5!important;font-size:clamp(1rem,1.1vw,1.08rem)!important;margin:0 0 .65rem!important;max-width:none!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r8-scene figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure{
+  margin:0!important;min-height:0!important;height:auto!important;max-width:100%!important;width:100%!important;overflow:hidden;border:1px solid rgba(217,178,107,.52)!important;border-radius:10px;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r8-scene figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure>a{
+  display:block!important;margin:0!important;aspect-ratio:3/2!important;width:100%!important;min-height:0!important;height:auto!important;background:#0d222a!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r8-scene figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure>a>img{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;margin:0!important;
+}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r8-scene figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure>figcaption{display:none!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto 1fr;column-gap:1rem;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>h3{grid-column:1;grid-row:1}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>p{grid-column:1;grid-row:2}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>figure{grid-column:2;grid-row:1/3}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resources{margin-top:1.15rem!important;}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resources>h3{margin:0 0 .55rem!important;}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:stretch;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-grid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resource{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px;min-width:0;padding:12px!important;border:1px solid rgba(217,178,107,.48)!important;border-radius:12px;
+  background:linear-gradient(125deg,#21504f,#17364a)!important;color:#f5e7c9!important;text-decoration:none!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-title{
+  font:600 1rem/1.35 var(--fc-font-body,'Segoe UI',sans-serif)!important;color:#f4d18a!important;margin:0 0 .35rem!important;text-wrap:pretty;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-label{font-size:.84rem!important;color:#f2e9d8!important;line-height:1.4}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resource>img{
+  width:100%!important;height:78px!important;object-fit:contain!important;object-position:center;background:#0d242e;border-radius:7px;max-width:100%!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-stage .fc-r7-optional{margin:1rem 0 0!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-stage .fc-r8-next{margin:.65rem 0 0!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-anchor{display:block;height:0;overflow:hidden;scroll-margin-top:100px}
+@media(max-width:850px){
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork,
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="3"],
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene,
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-grid,
+html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-grid[data-count="3"]{grid-template-columns:minmax(0,1fr)!important;}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>*{grid-column:auto!important;grid-row:auto!important}
+}
+/* Supplemental source references are optional; the story is always visible. */
+html body.fc-site.fc-atonement-study #main-content .fc-r8-source-detail{
+  margin:0!important; padding:0!important;background:none!important;border:none!important;box-shadow:none!important;max-width:100%;min-height:44px;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-source-detail>summary{
+  display:flex;align-items:center;list-style:none;cursor:pointer;min-height:44px;padding:.42rem .85rem;border-radius:999px;border:1px solid rgba(217,178,107,.65);background:linear-gradient(140deg,#286080,#163653);color:#fff0d1;font-size:.9rem;font-weight:650;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-source-detail[open]{width:100%}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-more-sources{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0 0}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-companion{
+  width:100%!important;margin:0!important;min-height:0!important;border-radius:10px;overflow:hidden;border:1px solid rgba(217,178,107,.52);background:#0d222a;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-companion-link{display:block;width:100%;aspect-ratio:3/2!important;margin:0!important;}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-companion-link>img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>.fc-r8-companion{grid-column:2;grid-row:1/3}
+@media(max-width:850px){
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>.fc-r8-companion{grid-column:auto!important;grid-row:auto!important}
+}
+
+/* R8.1: use the same flat scene surfaces and alignment as the accepted
+   top three movements. Avoid nested boxes and empty sensitive card heights. */
+html body.fc-site.fc-atonement-study #main-content .fc-r8-stage .fc-center-stage-heading{
+ text-align:center!important;max-width:74ch!important;margin:0 auto clamp(13px,2vw,24px)!important
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-stage .fc-center-stage-lead{margin:.35rem auto .3rem!important;max-width:75ch!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-sources{justify-content:center!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-scene{
+ background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-sensitive-row{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,22px);margin-top:1rem;align-items:start
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-sensitive-card{
+ padding:0!important;margin:0!important;min-width:0;background:none!important;border:0!important
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-sensitive-card .fc-center-scene-title{margin:0 0 .35rem!important;}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-sensitive-card .fc-center-scene-copy{margin:.35rem 0 .6rem!important;max-width:none!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-sensitive-card .atonement-sensitive{width:100%!important;margin:0!important}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-sensitive-card .atonement-sensitive>summary{min-height:0!important;padding:.7rem 1rem!important}
+html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r8-sensitive-card figure.fc-center-figure{width:100%!important;margin:.65rem 0 0!important}
+@media(max-width:700px){
+ html body.fc-site.fc-atonement-study #main-content .fc-r8-stage .fc-center-stage-heading{text-align:left!important}
+ html body.fc-site.fc-atonement-study #main-content .fc-r8-sources{justify-content:flex-start!important}
+ html body.fc-site.fc-atonement-study #main-content .fc-r8-sensitive-row{grid-template-columns:minmax(0,1fr)}
+}
+
+/* R8.2 rendered visual correction: single-scene chapters use a centered
+   title/caption over the intact artwork, not a mostly empty side column. */
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  width:min(100%,620px)!important;margin-inline:auto!important;gap:0!important;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>h3{
+  grid-column:1!important;grid-row:1!important;text-align:center;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>p{
+  grid-column:1!important;grid-row:2!important;text-align:center;
+}
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>figure,
+html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>.fc-r8-companion{
+  grid-column:1!important;grid-row:3!important;
+}
+@media(max-width:700px){
+  html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>h3,
+  html body.fc-site.fc-atonement-study #main-content .fc-r8-artwork[data-count="1"] .fc-r8-scene>p{text-align:left}
+}
+
+/* R8.3: actual 320px and 390px contact sheets exposed cramped resource
+   text beside fixed 112px thumbnails. Retain the picture, give the text
+   sufficient width, and use compact normal line spacing on narrow phones. */
+@media(max-width:420px){
+  html body.fc-site.fc-atonement-study #main-content .fc-r8-resource{
+    grid-template-columns:minmax(0,1fr) minmax(72px,26%)!important;
+    align-items:center!important;gap:9px!important;padding:11px!important;
+  }
+  html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-text{
+    min-width:0!important;
+  }
+  html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-title{
+    overflow-wrap:normal!important;word-break:normal!important;
+    line-height:1.3!important;
+  }
+  html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-label{
+    display:block!important;line-height:1.38!important;overflow-wrap:normal!important;
+    word-break:normal!important;
+  }
+  html body.fc-site.fc-atonement-study #main-content .fc-r8-resource>img{
+    height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;
+  }
+}
