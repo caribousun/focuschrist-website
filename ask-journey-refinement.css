@@ -88,3 +88,10 @@ html body.fc-site .ask-main .fc-resource-card__body > p {color:#f1eadb}
 @media(max-width:350px){
  html body.fc-site .ask-main .ask-starter-grid {grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Owner-approved consistent inter-panel rhythm; no changes to inner layouts. */
+html body.fc-site:has(main.ask-main){--fc-ask-section-gap:32px}
+html body.fc-site main.ask-main > section:not(#ask-question){margin-block-start:var(--fc-ask-section-gap)!important}
+html body.fc-site main.ask-main > :is(.fc-resource-section,#connected-study){margin-block-end:0!important}
+html body.fc-site:has(main.ask-main) #related-studies{margin-block-start:var(--fc-ask-section-gap)!important}
+@media(max-width:800px){html body.fc-site:has(main.ask-main){--fc-ask-section-gap:20px}}

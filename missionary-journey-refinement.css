@@ -203,3 +203,15 @@ html body.fc-site.fc-missionary-page .fc-mission-journey-guide .fc-mission-guide
  text-align:center!important;
 }
 }
+
+/* Owner-approved consistent outer panel gaps, preserving the exact opening and all card interiors. */
+html body.fc-site.fc-missionary-page{--fc-mission-section-gap:32px}
+html body.fc-site.fc-missionary-page main > section[data-mission-journey-panel]{margin-block:var(--fc-mission-section-gap)!important}
+html body.fc-site.fc-missionary-page main > .fc-mission-journey-guide{margin-block-start:8px!important;margin-block-end:var(--fc-mission-section-gap)!important}
+html body.fc-site.fc-missionary-page main > :is(.fc-missionary-visit,.fc-missionary-close){padding-block:0!important}
+html body.fc-site.fc-missionary-page main > .fc-mission-contextual-ask{margin-block-start:var(--fc-mission-section-gap)!important}
+html body.fc-site.fc-missionary-page #related-studies{margin-block-start:var(--fc-mission-section-gap)!important}
+@media(max-width:800px){
+ html body.fc-site.fc-missionary-page{--fc-mission-section-gap:20px}
+ html body.fc-site.fc-missionary-page main > .fc-mission-journey-guide{margin-block-start:0!important}
+}

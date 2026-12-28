@@ -151,3 +151,12 @@ html body.fc-site:has(main.fc-art-curation) [data-focuschrist-continuation-bridg
  html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article{padding-block-start:106px!important}
 }
 }
+
+/* Owner-approved outer section spacing; do not modify exhibit art or viewing behavior. */
+html body.fc-site:has(main.fc-art-curation){--fc-art-section-gap:32px}
+html body.fc-site main.fc-art-curation{padding-block-end:var(--fc-art-section-gap)!important}
+html body.fc-site main.fc-art-curation > :is(.fc-art-collection,[data-focuschrist-continuation-bridge]){margin-block-start:var(--fc-art-section-gap)!important;margin-block-end:0!important}
+html body.fc-site:has(main.fc-art-curation) .fc-gallery-entry{margin-block:0!important}
+html body.fc-site:has(main.fc-art-curation) :is(section[data-focuschrist-featured-art-study],#sacred-stories,.fc-resource-section,#connected-study){margin-block-start:var(--fc-art-section-gap)!important;margin-block-end:0!important}
+html body.fc-site:has(main.fc-art-curation) #related-studies{margin-block-start:var(--fc-art-section-gap)!important}
+@media(max-width:800px){html body.fc-site:has(main.fc-art-curation){--fc-art-section-gap:20px}}

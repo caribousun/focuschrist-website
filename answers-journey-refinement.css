@@ -162,3 +162,13 @@ html body.fc-site .answers-journey .fc-guided-path h3,html body.fc-site .answers
  html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive)>a.fc-card--interactive::before{background:linear-gradient(180deg,rgba(10,31,39,.08),rgba(10,31,39,.76) 24%,rgba(13,35,45,.90) 75%,#102730)!important}
  html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>h2{color:#fff0d8!important;text-shadow:0 1px 3px #0a2029}
 }
+
+/* Owner-approved outer section rhythm: retain the established section/card artwork and interior spacing. */
+html body.fc-site:has(main.answers-journey){--fc-ans-section-gap:32px}
+html body.fc-site main.answers-journey > section.fc-section{margin-block:var(--fc-ans-section-gap)!important}
+html body.fc-site main.answers-journey > nav.fc-answers-jumps{padding-block-start:0!important}
+html body.fc-site main.answers-journey > div.fc-container--standard > p:only-child{margin-block-end:0!important}
+html body.fc-site main.answers-journey > #general-conference{padding-block:0!important;margin-block:var(--fc-ans-section-gap)!important}
+html body.fc-site main.answers-journey > :is(.fc-resource-section,#connected-study,#guided-studies,#saved-studies,#study-companions){margin-block:var(--fc-ans-section-gap)!important}
+html body.fc-site:has(main.answers-journey) #related-studies{margin-block-start:var(--fc-ans-section-gap)!important}
+@media(max-width:800px){html body.fc-site:has(main.answers-journey){--fc-ans-section-gap:20px}}
