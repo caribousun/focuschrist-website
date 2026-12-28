@@ -39,29 +39,29 @@ html body.fc-site:has(main[data-look-refinement]) #related-studies{margin-block-
  html body.fc-site main[data-look-refinement] > #seven-days > ol > li{grid-column:1/-1!important;min-height:0;padding:16px!important}
  html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(5){grid-column:1/-1!important}
 }
-html body.fc-site main[data-look-refinement] > #setting{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/missionary/journey/new-york-lane.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #passage{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/ancient-wooded-hill.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #every-thought{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/quiet-lake-evening.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #stand-forever{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/quiet-foothills.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #guided-study{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/morning-scripture-desk.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #rejoice{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/clearing-clouds.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #cross-references{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/paired-books.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #watch{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/auditorium-garden.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #seven-days{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/family-home.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #sources{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/study-library.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #continue-study{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/dusk-stone-path.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site:has(main[data-look-refinement]) #related-studies{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/page-art/home/bg/home-bg-peace-still-lake-960.webp') center center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(1){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-lamplit-window.webp') center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(2){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-open-scriptures.webp') center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(3){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/galilee-shore.webp') center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(4){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-road-to-village.webp') center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(5){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-sunrise-mountains.webp') center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(6){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/open-bible-table.webp') center/cover no-repeat,#15333e!important}
-html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(7){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-garden-path.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #setting{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/missionary/journey/new-york-lane.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #passage{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/ancient-wooded-hill.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #every-thought{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/quiet-lake-evening.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #stand-forever{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/quiet-foothills.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #guided-study{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/morning-scripture-desk.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #rejoice{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/clearing-clouds.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #cross-references{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/paired-books.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #watch{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/auditorium-garden.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/family-home.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #sources{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/study-library.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #continue-study{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/watch/journey/dusk-stone-path.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site:has(main[data-look-refinement]) #related-studies{background:linear-gradient(150deg,rgba(10,33,36,.65),rgba(17,44,53,.72) 62%,rgba(10,29,38,.80)),url('/assets/page-art/home/bg/home-bg-peace-still-lake-960.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(1){background:linear-gradient(150deg,rgba(8,28,33,.59),rgba(12,36,44,.76) 80%),url('/assets/missionary/journey/card-lamplit-window.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(2){background:linear-gradient(150deg,rgba(8,28,33,.59),rgba(12,36,44,.76) 80%),url('/assets/missionary/journey/card-open-scriptures.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(3){background:linear-gradient(150deg,rgba(8,28,33,.59),rgba(12,36,44,.76) 80%),url('/assets/missionary/journey/galilee-shore.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(4){background:linear-gradient(150deg,rgba(8,28,33,.59),rgba(12,36,44,.76) 80%),url('/assets/missionary/journey/card-road-to-village.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(5){background:linear-gradient(150deg,rgba(8,28,33,.59),rgba(12,36,44,.76) 80%),url('/assets/missionary/journey/card-sunrise-mountains.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(6){background:linear-gradient(150deg,rgba(8,28,33,.59),rgba(12,36,44,.76) 80%),url('/assets/missionary/journey/open-bible-table.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(7){background:linear-gradient(150deg,rgba(8,28,33,.59),rgba(12,36,44,.76) 80%),url('/assets/missionary/journey/card-garden-path.webp') center/cover no-repeat,#15333e!important}
 
 /* Native sapphire scripture pills on dedicated artwork controls. */
-html body.fc-site.fc-answer-depth main#main-content[data-look-refinement] .fc-study-visual p.fc-study-visual-sources > a:not(.fc-button--primary):not([hidden]),
-html body.fc-site.fc-answer-depth main#main-content[data-look-refinement] figure[data-linked-picture-reference] figcaption > p > a.fc-inline-scripture{
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] .fc-study-visual p.fc-study-visual-sources > a:not(.fc-button--primary):not([hidden]),
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] figure[data-linked-picture-reference] figcaption > p > a.fc-inline-scripture{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;width:fit-content!important;max-width:100%!important;min-height:44px!important;
  padding:9px 15px!important;border:1px solid #bc9f68!important;border-radius:999px!important;background:linear-gradient(135deg,#34769a,#183a59)!important;
  color:#fff0d5!important;font-size:.93rem!important;line-height:1.25!important;text-decoration:none!important;white-space:normal!important;
@@ -95,13 +95,13 @@ html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-c
 }
 /* Keep the approved atmospheric continuation-card backdrops behind their aligned captions. */
 html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-copy > h3{line-height:1.35!important}
-html body.fc-site main#main-content[data-look-refinement] .fc-look-destination:nth-child(1) .fc-look-destination-copy{background:linear-gradient(145deg,rgba(10,31,39,.77),rgba(11,35,45,.91)),url('/assets/page-art/look-unto-me/bg-c-lamp-book.webp') center/cover no-repeat}
-html body.fc-site main#main-content[data-look-refinement] .fc-look-destination:nth-child(2) .fc-look-destination-copy{background:linear-gradient(145deg,rgba(10,31,39,.77),rgba(11,35,45,.91)),url('/assets/page-art/look-unto-me/bg-c-rainbow.webp') center/cover no-repeat}
-html body.fc-site main#main-content[data-look-refinement] .fc-look-destination:nth-child(3) .fc-look-destination-copy{background:linear-gradient(145deg,rgba(10,31,39,.77),rgba(11,35,45,.91)),url('/assets/page-art/look-unto-me/bg-c-still-lake.webp') center/cover no-repeat}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination:nth-child(1) .fc-look-destination-copy{background:linear-gradient(145deg,rgba(10,31,39,.64),rgba(11,35,45,.80)),url('/assets/page-art/look-unto-me/bg-c-lamp-book.webp') center/cover no-repeat}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination:nth-child(2) .fc-look-destination-copy{background:linear-gradient(145deg,rgba(10,31,39,.64),rgba(11,35,45,.80)),url('/assets/page-art/look-unto-me/bg-c-rainbow.webp') center/cover no-repeat}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination:nth-child(3) .fc-look-destination-copy{background:linear-gradient(145deg,rgba(10,31,39,.64),rgba(11,35,45,.80)),url('/assets/page-art/look-unto-me/bg-c-still-lake.webp') center/cover no-repeat}
 @media(min-width:801px){html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-copy > h3{min-height:2.7em!important}}
 /* Frame the remaining short meaning-and-action section and the existing chapter guide. */
 html body.fc-site main#main-content[data-look-refinement] > #look-meaning{
- background:linear-gradient(150deg,rgba(10,33,36,.72),rgba(17,44,53,.8) 62%,rgba(10,29,38,.88)),url('/assets/watch/journey/garden-tomb-dawn.webp') center/cover no-repeat,#15333e!important;
+ background:linear-gradient(150deg,rgba(10,33,36,.62),rgba(17,44,53,.70) 62%,rgba(10,29,38,.79)),url('/assets/watch/journey/garden-tomb-dawn.webp') center/cover no-repeat,#15333e!important;
  text-align:center
 }
 html body.fc-site main#main-content[data-look-refinement] > #look-meaning > p{max-width:810px;margin:16px auto!important;text-align:center}
@@ -110,7 +110,7 @@ html body.fc-site main#main-content[data-look-refinement] > #look-meaning .cta-r
 html body.fc-site main#main-content[data-look-refinement] > #look-meaning .cta-row > a.primary{background:linear-gradient(125deg,#2f888e,#1b4e65)!important}
 html body.fc-site main#main-content[data-look-refinement] > nav.fc-study-nav{
  margin-block:var(--fc-look-gap)!important;padding:clamp(18px,2vw,28px)!important;border:1px solid rgba(228,194,122,.42)!important;border-radius:18px!important;
- background:linear-gradient(150deg,rgba(10,33,36,.72),rgba(10,35,44,.88)),url('/assets/missionary/journey/guide-orchard.webp') center/cover no-repeat,#15333e!important;
+ background:linear-gradient(150deg,rgba(10,33,36,.62),rgba(10,35,44,.77)),url('/assets/missionary/journey/guide-orchard.webp') center/cover no-repeat,#15333e!important;
 }
 html body.fc-site main#main-content[data-look-refinement] > nav.fc-study-nav > a{min-height:44px;border:1px solid #bc9f68!important;border-radius:999px!important;background:linear-gradient(125deg,#377d63,#17453b)!important;color:#fff0d5!important;text-align:center}
 @media(max-width:800px){
@@ -118,3 +118,86 @@ html body.fc-site main#main-content[data-look-refinement] > nav.fc-study-nav > a
  html body.fc-site main#main-content[data-look-refinement] > nav.fc-study-nav > a{white-space:normal!important;display:flex!important;align-items:center;justify-content:center;padding:9px!important;line-height:1.2}
 }
 html body.fc-site main#main-content[data-look-refinement] > #continue-study > .fc-look-destinations > article.fc-look-destination{gap:0!important}
+
+/* Second visual pass: photographic backgrounds remain distinct from the cards and preserve legibility. */
+html body.fc-site main#main-content[data-look-refinement] > .fc-opening-continuation{
+ margin-block:var(--fc-look-gap)!important;background:linear-gradient(150deg,rgba(10,33,36,.64),rgba(15,37,45,.78)),url('/assets/page-art/look-unto-me/bg-opening-dawn.webp') center 38%/cover no-repeat,#15333e!important
+}
+html body.fc-site main#main-content[data-look-refinement] > .fc-opening-continuation > p.lede{font-size:1rem!important;line-height:1.7!important;max-width:850px;margin:18px auto!important;text-align:center;color:#f4e8d0}
+html body.fc-site main#main-content[data-look-refinement] > :is(#setting,#passage,#every-thought) > h2{margin:6px 0 24px!important}
+html body.fc-site main#main-content[data-look-refinement] > #passage .fc-look-verse-row:has(>div:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body.fc-site main#main-content[data-look-refinement] > #passage .fc-look-verse[data-look-verse="36"]{grid-column:1/-1!important;border:1px solid rgba(242,198,118,.64);text-align:center}
+html body.fc-site main#main-content[data-look-refinement] > #passage .fc-look-verse[data-look-verse="36"] > h3{font-size:clamp(1.4rem,2.1vw,1.9rem)!important;color:#f7d28b!important}
+html body.fc-site main#main-content[data-look-refinement] > #passage .fc-look-verse[data-look-verse="36"] > p{max-width:760px;margin:auto!important}
+html body.fc-site main#main-content[data-look-refinement] > #stand-forever{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}
+html body.fc-site main#main-content[data-look-refinement] > #stand-forever .fc-look-stand-picture img{aspect-ratio:3/2;width:100%;height:auto;object-fit:contain}
+html body.fc-site main#main-content[data-look-refinement] .fc-resource-card{
+ display:flex!important;flex-direction:column!important;overflow:hidden!important;gap:0!important
+}
+html body.fc-site main#main-content[data-look-refinement] .fc-resource-card > .fc-resource-card__image{
+ display:block!important;flex:0 0 auto!important;aspect-ratio:16/9!important;overflow:hidden!important;height:auto!important;min-height:0!important;margin:0!important
+}
+html body.fc-site main#main-content[data-look-refinement] .fc-resource-card > .fc-resource-card__image > img{
+ width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;max-height:none!important;display:block!important
+}
+html body.fc-site main#main-content[data-look-refinement] .fc-resource-card[data-resource-key="nephi-visual"] > .fc-resource-card__image{background:#f8f7f5!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-resource-card[data-resource-key="nephi-visual"] > .fc-resource-card__image > img{object-fit:contain!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-resource-card[data-resource-key="rejoice"] > .fc-resource-card__image{background:#2c6967!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-resource-card[data-resource-key="rejoice"] > .fc-resource-card__image > img{object-fit:contain!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-resource-card > .fc-resource-card__body{display:flex!important;flex:1!important;flex-direction:column!important;padding:20px!important;min-width:0!important;text-align:left}
+html body.fc-site main#main-content[data-look-refinement] .fc-resource-card > .fc-resource-card__body > .fc-resource-card__source{margin-top:14px!important}
+html body.fc-site main#main-content[data-look-refinement] #every-thought .fc-resource-grid:has(figure[data-exclusive-artwork="look-peter-rescue"]) > :is(figure,article){min-width:0!important}
+html body.fc-site main#main-content[data-look-refinement] #every-thought figure[data-exclusive-artwork="look-peter-rescue"] > a,
+html body.fc-site main#main-content[data-look-refinement] #every-thought article[data-resource-key="look-wilcox-noble-birthright"] > .fc-resource-card__image{aspect-ratio:3/2!important;height:auto!important;min-height:0!important;display:block!important}
+html body.fc-site main#main-content[data-look-refinement] #every-thought figure[data-exclusive-artwork="look-peter-rescue"] > a > img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important}
+html body.fc-site main#main-content[data-look-refinement] #every-thought figure[data-exclusive-artwork="look-peter-rescue"] > figcaption{padding:20px!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-study-visual[data-linked-picture-reference]{border:1px solid rgba(225,195,130,.52)!important;border-radius:14px!important;overflow:hidden}
+html body.fc-site main#main-content[data-look-refinement] .fc-study-visual[data-linked-picture-reference] > figcaption{padding:clamp(16px,2vw,24px)!important;min-width:0!important}
+html body.fc-site main#main-content[data-look-refinement] :is(#passage,#guided-study,#rejoice) > details{border:1px solid rgba(225,195,130,.46);border-radius:13px;overflow:hidden}
+html body.fc-site main#main-content[data-look-refinement] :is(#passage,#guided-study,#rejoice) > details > summary{background:transparent!important;min-height:44px;line-height:1.45}
+html body.fc-site main#main-content[data-look-refinement] > #sources .source-list > li{background:rgba(14,40,52,.74)!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-study-visual figcaption :is(h3,p){color:#f9ead3}
+html body.fc-site main#main-content[data-look-refinement] .fc-study-visual figcaption .fc-inline-scripture{color:#fff0d5}
+@media(max-width:800px){
+ html body.fc-site main#main-content[data-look-refinement] > #stand-forever{grid-template-columns:1fr!important}
+ html body.fc-site main#main-content[data-look-refinement] > #passage .fc-look-verse-row:has(>div:nth-child(3)){grid-template-columns:minmax(0,1fr)!important}
+ html body.fc-site main#main-content[data-look-refinement] > .fc-opening-continuation{padding:20px!important}
+ html body.fc-site main#main-content[data-look-refinement] > .fc-opening-continuation > p.lede{text-align:left}
+ html body.fc-site main#main-content[data-look-refinement] .fc-resource-card > .fc-resource-card__body{padding:16px!important}
+}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] .fc-look-verse[data-look-verse="32"]{background:linear-gradient(150deg,rgba(9,30,37,0.66),rgba(14,39,47,0.8) 82%),url('/assets/missionary/journey/gathering-hillside.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] .fc-look-verse[data-look-verse="33"]{background:linear-gradient(150deg,rgba(9,30,37,0.66),rgba(14,39,47,0.8) 82%),url('/assets/missionary/journey/community-garden.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] .fc-look-verse[data-look-verse="34"]{background:linear-gradient(150deg,rgba(9,30,37,0.66),rgba(14,39,47,0.8) 82%),url('/assets/page-art/atonement/flagship/bg-grace-01.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] .fc-look-verse[data-look-verse="35"]{background:linear-gradient(150deg,rgba(9,30,37,0.66),rgba(14,39,47,0.8) 82%),url('/assets/missionary/journey/ancient-doorway.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] .fc-look-verse[data-look-verse="36"]{background:linear-gradient(150deg,rgba(9,30,37,0.66),rgba(14,39,47,0.8) 82%),url('/assets/watch/journey/jerusalem-path.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] .fc-look-verse[data-look-verse="37"]{background:linear-gradient(150deg,rgba(9,30,37,0.66),rgba(14,39,47,0.8) 82%),url('/assets/page-art/home/bg/home-bg-atonement-olive-garden-dawn-960.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] figure[data-linked-picture-reference="modern-neighbor"]{background:linear-gradient(150deg,rgba(9,30,37,0.61),rgba(14,39,47,0.77) 82%),url('/assets/missionary/journey/card-welcome-door.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] figure[data-linked-picture-reference="come-and-see"]{background:linear-gradient(150deg,rgba(9,30,37,0.61),rgba(14,39,47,0.77) 82%),url('/assets/missionary/journey/galilean-village.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] figure[data-linked-picture-reference="rr-simon-cross"]{background:linear-gradient(150deg,rgba(9,30,37,0.61),rgba(14,39,47,0.77) 82%),url('/assets/page-art/atonement/flagship/bg-remember-02.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] figure[data-linked-picture-reference="modern-prayer"]{background:linear-gradient(150deg,rgba(9,30,37,0.61),rgba(14,39,47,0.77) 82%),url('/assets/page-art/church-history/bg/reflection-prayer-bg.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] figure[data-linked-picture-reference="rt-sung-testimony"]{background:linear-gradient(150deg,rgba(9,30,37,0.61),rgba(14,39,47,0.77) 82%),url('/assets/missionary/journey/home-entry.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="dc636-faith-mountains"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/page-art/home/bg/home-bg-watch-wooded-hills-960.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="seminary"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/missionary/journey/card-lesson-study.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="doubt"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/missionary/journey/card-lakeshore.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="unique-flagship-love"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/page-art/atonement/flagship/bg-healing-03.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="look-wilcox-noble-birthright"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/page-art/home/bg/home-bg-conference-center-dusk-960.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="cfm-rejoice"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/watch/journey/conversation-window.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="cfm-philippians"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/watch/journey/sunlit-scriptures.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="nephi-visual"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/bom-journey/nephi-teaching.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="rejoice"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/watch/journey/service-garden.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="strength"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/missionary/journey/modern-park.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="unique-flagship-look"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/page-art/bom-evidences/bg/bom-bg-forest-clearing.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="youth"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/missionary/journey/modern-street.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] article[data-resource-key="look-christ"] > .fc-resource-card__body{background:linear-gradient(150deg,rgba(9,30,37,0.65),rgba(14,39,47,0.8) 82%),url('/assets/page-art/art-page/bg/art-bg-watch-theater.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] > #passage > details{background:linear-gradient(150deg,rgba(9,30,37,0.67),rgba(14,39,47,0.82) 82%),url('/assets/page-art/atonement/flagship/bg-remember-03.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] > #guided-study > details{background:linear-gradient(150deg,rgba(9,30,37,0.67),rgba(14,39,47,0.82) 82%),url('/assets/missionary/journey/quiet-study-table.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] > #rejoice > details{background:linear-gradient(150deg,rgba(9,30,37,0.67),rgba(14,39,47,0.82) 82%),url('/assets/page-art/church-history/bg/reflection-friendship-bg.webp') center/cover no-repeat,#15333e!important}
+
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] figure[data-linked-picture-reference] > figcaption{background:transparent!important}
+/* Preserve readable text over two bright Rejoice scenes, adjusted from actual contrast sampling. */
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] > #rejoice > .fc-grid > .fc-card:nth-child(1){
+ background:linear-gradient(150deg,rgba(13,34,43,.73),rgba(14,38,46,.79) 52%,rgba(16,42,50,.74)),url('/assets/page-art/look-unto-me/bg-rejoice-sunrise.webp') center 40%/cover no-repeat,#1d3b38!important
+}
+html body.fc-site.fc-signature-study main#main-content[data-look-refinement] > #rejoice > .fc-grid > .fc-card:nth-child(3){
+ background:linear-gradient(150deg,rgba(13,34,43,.73),rgba(14,38,46,.79) 52%,rgba(16,42,50,.74)),url('/assets/page-art/look-unto-me/bg-rejoice-olive.webp') center/cover no-repeat,#1d3b38!important
+}
