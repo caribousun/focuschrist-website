@@ -41,3 +41,45 @@ html body.fc-home-presentation .fc-home-card-action > span[aria-hidden] {display
  html body.fc-home-presentation .fc-home-compact-split .fc-actions {display:grid;grid-template-columns:minmax(0,1fr);width:100%}
  html body.fc-home-presentation .fc-home-compact-split .fc-actions > a {white-space:normal}
 }
+
+/* Owner review: the Sacred Stories grove is a separate scenic painting,
+   never a repeat of the First Vision foreground. */
+html body.fc-home-presentation #home-sacred-stories .fc-home-sacred-split {
+ background:linear-gradient(100deg,rgba(10,36,35,.91),rgba(15,43,47,.75) 54%,rgba(12,35,43,.52)),
+ url('/assets/page-art/church-history/bg/source-first-vision-bg.webp') center 48%/cover no-repeat,#153442!important;
+}
+html body.fc-home-presentation #home-sacred-stories .fc-hsd-copy {text-shadow:0 1px 4px rgba(5,16,22,.85)}
+/* Match corresponding rows across a desktop pair without distorting or cropping,
+   including cards which lack a kicker. Phone keeps each artwork's natural aspect. */
+@media(min-width:801px){
+ html body.fc-home-presentation :is(.fc-home-reading-paths,.fc-home-study-paths) {row-gap:0!important;align-items:stretch!important;grid-template-rows:repeat(5,auto)}
+ html body.fc-home-presentation :is(.fc-home-reading-paths,.fc-home-study-paths) > .fc-home-illustrated-card {
+  display:grid!important;grid-template-rows:subgrid;grid-row:span 5;gap:0!important;min-height:0
+ }
+ html body.fc-home-presentation :is(.fc-home-reading-paths,.fc-home-study-paths) > .fc-home-illustrated-card > img {
+  grid-row:1;display:block!important;width:100%;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;background:#142e36!important;align-self:start
+ }
+ html body.fc-home-presentation :is(.fc-home-reading-paths,.fc-home-study-paths) .fc-home-card-copy {display:grid!important;grid-template-rows:subgrid;grid-row:span 4;gap:0!important;align-items:start}
+ html body.fc-home-presentation :is(.fc-home-reading-paths,.fc-home-study-paths) .fc-home-card-copy > .fc-eyebrow {grid-row:1;margin:0 0 .25rem}
+ html body.fc-home-presentation :is(.fc-home-reading-paths,.fc-home-study-paths) .fc-home-card-copy > .fc-card-title {grid-row:2;margin:0 0 .5rem!important}
+ html body.fc-home-presentation :is(.fc-home-reading-paths,.fc-home-study-paths) .fc-home-card-copy > p:not(.fc-eyebrow) {grid-row:3;margin:0 0 .8rem!important}
+ html body.fc-home-presentation :is(.fc-home-reading-paths,.fc-home-study-paths) .fc-home-card-copy > .fc-home-card-action {grid-row:4;justify-self:start;align-self:end;margin:0!important}
+ html body.fc-home-presentation .fc-resource-section .fc-resource-grid {grid-template-rows:repeat(5,auto);row-gap:0!important;align-items:stretch}
+ html body.fc-home-presentation .fc-resource-section .fc-resource-grid > .fc-resource-card {display:grid!important;grid-template-rows:subgrid;grid-row:span 5;gap:0!important}
+ html body.fc-home-presentation .fc-resource-section .fc-resource-card__image {grid-row:1;aspect-ratio:16/9!important;display:block;overflow:hidden;background:#142e36!important}
+ html body.fc-home-presentation .fc-resource-section .fc-resource-card__image > img {width:100%!important;height:100%!important;object-fit:contain!important}
+ html body.fc-home-presentation .fc-resource-section .fc-resource-card__body {display:grid!important;grid-template-rows:subgrid;grid-row:span 4;gap:0!important;align-items:start}
+ html body.fc-home-presentation .fc-resource-section .fc-resource-card__kind {grid-row:1;margin:0 0 .25rem!important}
+ html body.fc-home-presentation .fc-resource-section .fc-resource-card__body > h3 {grid-row:2;margin:0 0 .5rem!important}
+ html body.fc-home-presentation .fc-resource-section .fc-resource-card__body > p:not(.fc-resource-card__kind,.fc-resource-card__source) {grid-row:3;margin:0 0 .8rem!important}
+ html body.fc-home-presentation .fc-resource-section .fc-resource-card__source {grid-row:4;align-self:end;margin:0!important}
+}
+@media(min-width:801px){
+ html body.fc-home-presentation .fc-home-reading-paths > .fc-home-illustrated-card > img {aspect-ratio:3/2!important}
+ html body.fc-home-presentation .fc-home-study-paths > .fc-home-illustrated-card[data-home-reference="pioneer"] > img {
+ background:linear-gradient(110deg,rgba(14,38,45,.65),rgba(14,38,45,.65)),url('/assets/page-art/home/bg/home-bg-pioneer-prairie-handcart-640.webp') center/cover no-repeat!important
+ }
+ html body.fc-home-presentation .fc-home-study-paths > .fc-home-illustrated-card[data-home-reference="history"] > img {
+ background:linear-gradient(110deg,rgba(14,38,45,.65),rgba(14,38,45,.65)),url('/assets/page-art/home/bg/home-bg-emma-quilts-sewing-640.webp') center/cover no-repeat!important
+ }
+}
