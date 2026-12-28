@@ -1,0 +1,120 @@
+/* Look Unto Me: page-local visual rhythm; preserve the existing hero and artwork behavior. */
+html body.fc-site:has(main[data-look-refinement]){--fc-look-gap:32px}
+html body.fc-site main[data-look-refinement] > section:not(.fc-page-intro){
+ margin-block:var(--fc-look-gap)!important;border-radius:18px!important;
+ border:1px solid rgba(228,194,122,.42)!important;
+ padding:clamp(22px,3.2vw,42px)!important;
+ background-position:center!important;
+}
+html body.fc-site main[data-look-refinement] > #passage .fc-look-verse-row{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;
+}
+html body.fc-site main[data-look-refinement] > #passage .fc-look-verse-row:has(>div:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.fc-site main[data-look-refinement] > #passage .fc-look-verse-row:has(>div:only-child){grid-template-columns:1fr}
+html body.fc-site main[data-look-refinement] > #passage .fc-look-verse{
+ min-width:0;background:linear-gradient(155deg,rgba(15,41,48,.87),rgba(15,38,48,.92));
+ padding:clamp(16px,2vw,24px);border:1px solid rgba(225,195,130,.38);border-radius:14px
+}
+html body.fc-site main[data-look-refinement] > #passage .fc-look-verse > h3{margin:0 0 10px!important;font-size:clamp(1.1rem,1.55vw,1.45rem)!important;line-height:1.25!important}
+html body.fc-site main[data-look-refinement] > #passage .fc-look-verse > p{margin:0!important}
+html body.fc-site main[data-look-refinement] > #stand-forever{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px}
+html body.fc-site main[data-look-refinement] .fc-look-stand-picture img{width:100%;height:auto;display:block;border:1px solid rgba(225,195,130,.52);border-radius:13px}
+html body.fc-site main[data-look-refinement] .fc-look-stand-copy h2{margin-block-start:.3rem}
+html body.fc-site main[data-look-refinement] .fc-look-stand-copy > p:last-child{margin-bottom:0}
+html body.fc-site main[data-look-refinement] > #guided-study > .fc-grid > article:nth-child(3){grid-column:1/-1!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:14px!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li{grid-column:span 2!important;min-height:150px;padding:18px!important;line-height:1.55!important;border-radius:14px}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(5){grid-column:2/span 2!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li > strong{color:#ffe3ae!important;letter-spacing:.06em;margin-block-end:8px!important}
+html body.fc-site main[data-look-refinement] > #continue-study .fc-study-grid > article{min-width:0!important}
+html body.fc-site main[data-look-refinement] > #continue-study .fc-study-grid > article > .fc-choice-media img{object-position:center top!important}
+html body.fc-site:has(main[data-look-refinement]) #related-studies{margin-block-start:var(--fc-look-gap)!important}
+@media(max-width:800px){
+ html body.fc-site:has(main[data-look-refinement]){--fc-look-gap:20px}
+ html body.fc-site main[data-look-refinement] > section:not(.fc-page-intro){padding:18px!important}
+ html body.fc-site main[data-look-refinement] > #passage .fc-look-verse-row,
+ html body.fc-site main[data-look-refinement] > #passage .fc-look-verse-row:has(>div:nth-child(3)){grid-template-columns:1fr}
+ html body.fc-site main[data-look-refinement] > #stand-forever{grid-template-columns:1fr;gap:18px}
+ html body.fc-site main[data-look-refinement] > #seven-days > ol{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:10px!important}
+ html body.fc-site main[data-look-refinement] > #seven-days > ol > li{grid-column:1/-1!important;min-height:0;padding:16px!important}
+ html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(5){grid-column:1/-1!important}
+}
+html body.fc-site main[data-look-refinement] > #setting{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/missionary/journey/new-york-lane.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #passage{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/ancient-wooded-hill.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #every-thought{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/quiet-lake-evening.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #stand-forever{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/quiet-foothills.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #guided-study{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/morning-scripture-desk.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #rejoice{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/clearing-clouds.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #cross-references{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/paired-books.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #watch{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/auditorium-garden.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/family-home.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #sources{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/study-library.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #continue-study{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/watch/journey/dusk-stone-path.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site:has(main[data-look-refinement]) #related-studies{background:linear-gradient(150deg,rgba(10,33,36,.78),rgba(17,44,53,.84) 62%,rgba(10,29,38,.89)),url('/assets/page-art/home/bg/home-bg-peace-still-lake-960.webp') center center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(1){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-lamplit-window.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(2){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-open-scriptures.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(3){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/galilee-shore.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(4){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-road-to-village.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(5){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-sunrise-mountains.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(6){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/open-bible-table.webp') center/cover no-repeat,#15333e!important}
+html body.fc-site main[data-look-refinement] > #seven-days > ol > li:nth-child(7){background:linear-gradient(150deg,rgba(8,28,33,.65),rgba(12,36,44,.86) 80%),url('/assets/missionary/journey/card-garden-path.webp') center/cover no-repeat,#15333e!important}
+
+/* Native sapphire scripture pills on dedicated artwork controls. */
+html body.fc-site.fc-answer-depth main#main-content[data-look-refinement] .fc-study-visual p.fc-study-visual-sources > a:not(.fc-button--primary):not([hidden]),
+html body.fc-site.fc-answer-depth main#main-content[data-look-refinement] figure[data-linked-picture-reference] figcaption > p > a.fc-inline-scripture{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;width:fit-content!important;max-width:100%!important;min-height:44px!important;
+ padding:9px 15px!important;border:1px solid #bc9f68!important;border-radius:999px!important;background:linear-gradient(135deg,#34769a,#183a59)!important;
+ color:#fff0d5!important;font-size:.93rem!important;line-height:1.25!important;text-decoration:none!important;white-space:normal!important;
+}
+html body.fc-site main#main-content[data-look-refinement] figure[data-linked-picture-reference] figcaption > a.fc-button{width:fit-content;max-width:100%;min-height:44px;white-space:normal;line-height:1.25;text-wrap:balance}
+html body.fc-site main#main-content[data-look-refinement] > #continue-study > .fc-look-destinations{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important
+}
+html body.fc-site main#main-content[data-look-refinement] > #continue-study > .fc-look-destinations > article.fc-look-destination{
+ display:flex!important;flex-direction:column!important;grid-column:auto!important;grid-row:auto!important;min-width:0!important;padding:0!important;
+ background:linear-gradient(140deg,rgba(18,45,52,.96),rgba(11,33,45,.98))!important;overflow:hidden!important;isolation:isolate;
+ border-radius:14px!important;min-height:0!important;height:auto!important
+}
+html body.fc-site main#main-content[data-look-refinement] > #continue-study > .fc-look-destinations > article.fc-look-destination::before,
+html body.fc-site main#main-content[data-look-refinement] > #continue-study > .fc-look-destinations > article.fc-look-destination::after,
+html body.fc-site main#main-content[data-look-refinement] > #continue-study > .fc-look-destinations > article.fc-look-destination > .fc-choice-media{display:none!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-art{width:100%;aspect-ratio:3/2;overflow:hidden;border-bottom:1px solid rgba(228,194,122,.4)}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-art > img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;max-height:none!important;margin:0!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-copy{display:flex;flex:1;flex-direction:column;gap:12px;padding:18px;text-align:left}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-copy > :is(h3,p){margin:0!important;text-align:left!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-copy .fc-look-destination-cta{
+ margin-top:auto;align-self:flex-start;display:inline-flex!important;padding:10px 18px!important;border-radius:999px!important;min-height:44px;
+ background:linear-gradient(125deg,#377d63,#17453b)!important;border:1px solid #bc9f68!important;color:#fff0d5!important;
+}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-copy .fc-choice-pill{display:none!important}
+@media(min-width:801px){
+ html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-copy > h3{min-height:2.6em}
+}
+@media(max-width:800px){
+ html body.fc-site main#main-content[data-look-refinement] > #continue-study > .fc-look-destinations{grid-template-columns:minmax(0,1fr)!important}
+}
+/* Keep the approved atmospheric continuation-card backdrops behind their aligned captions. */
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-copy > h3{line-height:1.35!important}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination:nth-child(1) .fc-look-destination-copy{background:linear-gradient(145deg,rgba(10,31,39,.77),rgba(11,35,45,.91)),url('/assets/page-art/look-unto-me/bg-c-lamp-book.webp') center/cover no-repeat}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination:nth-child(2) .fc-look-destination-copy{background:linear-gradient(145deg,rgba(10,31,39,.77),rgba(11,35,45,.91)),url('/assets/page-art/look-unto-me/bg-c-rainbow.webp') center/cover no-repeat}
+html body.fc-site main#main-content[data-look-refinement] .fc-look-destination:nth-child(3) .fc-look-destination-copy{background:linear-gradient(145deg,rgba(10,31,39,.77),rgba(11,35,45,.91)),url('/assets/page-art/look-unto-me/bg-c-still-lake.webp') center/cover no-repeat}
+@media(min-width:801px){html body.fc-site main#main-content[data-look-refinement] .fc-look-destination-copy > h3{min-height:2.7em!important}}
+/* Frame the remaining short meaning-and-action section and the existing chapter guide. */
+html body.fc-site main#main-content[data-look-refinement] > #look-meaning{
+ background:linear-gradient(150deg,rgba(10,33,36,.72),rgba(17,44,53,.8) 62%,rgba(10,29,38,.88)),url('/assets/watch/journey/garden-tomb-dawn.webp') center/cover no-repeat,#15333e!important;
+ text-align:center
+}
+html body.fc-site main#main-content[data-look-refinement] > #look-meaning > p{max-width:810px;margin:16px auto!important;text-align:center}
+html body.fc-site main#main-content[data-look-refinement] > #look-meaning .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px auto 0!important}
+html body.fc-site main#main-content[data-look-refinement] > #look-meaning .cta-row > a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px!important;border:1px solid #bc9f68!important;border-radius:999px!important;color:#fff0d5!important;background:linear-gradient(125deg,#377d63,#17453b)!important}
+html body.fc-site main#main-content[data-look-refinement] > #look-meaning .cta-row > a.primary{background:linear-gradient(125deg,#2f888e,#1b4e65)!important}
+html body.fc-site main#main-content[data-look-refinement] > nav.fc-study-nav{
+ margin-block:var(--fc-look-gap)!important;padding:clamp(18px,2vw,28px)!important;border:1px solid rgba(228,194,122,.42)!important;border-radius:18px!important;
+ background:linear-gradient(150deg,rgba(10,33,36,.72),rgba(10,35,44,.88)),url('/assets/missionary/journey/guide-orchard.webp') center/cover no-repeat,#15333e!important;
+}
+html body.fc-site main#main-content[data-look-refinement] > nav.fc-study-nav > a{min-height:44px;border:1px solid #bc9f68!important;border-radius:999px!important;background:linear-gradient(125deg,#377d63,#17453b)!important;color:#fff0d5!important;text-align:center}
+@media(max-width:800px){
+ html body.fc-site main#main-content[data-look-refinement] > nav.fc-study-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:14px!important}
+ html body.fc-site main#main-content[data-look-refinement] > nav.fc-study-nav > a{white-space:normal!important;display:flex!important;align-items:center;justify-content:center;padding:9px!important;line-height:1.2}
+}
+html body.fc-site main#main-content[data-look-refinement] > #continue-study > .fc-look-destinations > article.fc-look-destination{gap:0!important}
