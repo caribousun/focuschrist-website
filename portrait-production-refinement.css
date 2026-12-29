@@ -1,0 +1,54 @@
+/* Portrait research only: preserve evidence crops, historical records, and navigation. */
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research :is(.research-part,.research-study-onward){
+  border:1px solid rgba(205,174,112,.64)!important;
+  background:linear-gradient(115deg,rgba(11,31,39,.76),rgba(13,40,48,.64)),var(--finish-scene) center top/cover no-repeat,#142f3a!important;
+}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research #portrait-section-1{border:1px solid rgba(205,174,112,.64)!important}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-study-onward{
+ --finish-scene:url("/assets/page-art/church-history/bg/journey-archive-letters.webp")
+}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research :is(.research-reading-copy,.research-painted-copy,.research-painted-source-heading){
+  border:1px solid rgba(218,178,104,.57)!important;
+  background:linear-gradient(110deg,rgba(10,34,34,.79),rgba(13,41,44,.72) 50%,rgba(12,33,46,.57)),var(--research-panel-art) 70% 48%/cover no-repeat,#173746!important;
+  box-shadow:none!important;
+}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research :is(.research-reading-copy,.research-painted-copy,.research-painted-source-heading,.research-study-onward,.research-chapters,.research-source-index,.research-visual,.research-section-nav) :is(p,li,a,h2,h3,h4,dt,dd,summary,span){text-shadow:none!important;-webkit-text-stroke:0!important}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research :is(.research-painted-copy,.research-reading-copy) h3{
+ font-family:var(--fc-font-display,Georgia,serif)!important;font-weight:400!important;color:#f3cf83!important
+}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research :is(.research-chapters,.research-evidence-stages)>.fc-study-panel,
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-reading-copy>.fc-study-panel{
+ border:1px solid rgba(205,174,112,.58)!important;border-radius:14px!important;
+ box-shadow:none!important;background:linear-gradient(125deg,rgba(10,34,34,.78),rgba(13,40,48,.68)),var(--research-card-scene,var(--research-panel-art,var(--finish-scene))) center/cover no-repeat,#142f3a!important;
+}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-chapters>.fc-study-panel:nth-child(1){--research-card-scene:url("/assets/page-art/church-history/bg/journey-archive-letters.webp")}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-chapters>.fc-study-panel:nth-child(2){--research-card-scene:url("/assets/page-art/church-history/bg/journey-kirtland-ledger.webp")}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-chapters>.fc-study-panel:nth-child(3){--research-card-scene:url("/assets/page-art/church-history/bg/timeline-moments-bg.webp")}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-chapters>.fc-study-panel:nth-child(4){--research-card-scene:url("/assets/page-art/church-history/bg/journey-frontier-doorway.webp")}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-chapters>.fc-study-panel:nth-child(5){--research-card-scene:url("/assets/page-art/church-history/bg/journey-grove-clearing.webp")}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-evidence-stages>.fc-study-panel:nth-child(1){--research-card-scene:url("/assets/page-art/church-history/bg/source-saints-library-bg.webp")}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-evidence-stages>.fc-study-panel:nth-child(2){--research-card-scene:url("/assets/page-art/church-history/bg/journey-kirtland-hills.webp")}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-evidence-stages>.fc-study-panel:nth-child(3){--research-card-scene:url("/assets/page-art/church-history/bg/journey-nauvoo-riverbank.webp")}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-source-index{
+ box-sizing:border-box;border:1px solid rgba(205,174,112,.52)!important;border-radius:14px!important;
+ padding:clamp(14px,2vw,24px)!important;
+ background:linear-gradient(120deg,rgba(11,31,39,.84),rgba(13,40,48,.73)),var(--finish-scene) center/cover no-repeat,#142f3a!important;
+}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-section-nav{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:24px 0 0!important;border:0!important;padding:0!important;background:none!important
+}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-section-nav>a{
+ box-sizing:border-box;display:flex!important;align-items:center!important;justify-content:center!important;min-height:46px;padding:12px 16px!important;
+ border:1px solid #cda96a!important;border-radius:999px!important;background:linear-gradient(120deg,#286a56,#174237)!important;color:#fff2dc!important;line-height:1.35!important;text-align:center!important;text-decoration:none!important;font-weight:700!important;white-space:normal!important
+}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-section-nav>a:last-child{
+ background:linear-gradient(120deg,#fff0b9,#c99d4d)!important;color:#2c251c!important
+}
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research figure.research-visual>figcaption{
+ background:linear-gradient(120deg,rgba(12,34,42,.82),rgba(12,34,42,.66)),var(--finish-scene) center/cover no-repeat,#142f3a!important;
+}
+@media(max-width:700px){
+ html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research :is(.research-reading-copy,.research-painted-copy,.research-painted-source-heading){
+ background:linear-gradient(150deg,rgba(10,34,34,.77),rgba(13,41,44,.70) 58%,rgba(12,33,46,.64)),var(--research-panel-art) center/cover no-repeat,#173746!important}
+ html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-section-nav{grid-template-columns:minmax(0,1fr)}
+}
