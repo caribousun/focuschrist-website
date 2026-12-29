@@ -110,3 +110,10 @@ body.fc-site[data-fc-presentation] main#main-content #official-sources>ul>li>.fc
   background:linear-gradient(90deg,rgba(12,32,42,.86),rgba(12,32,42,.64))!important
  }
 }
+/* Keep text comfortably inside decorative card borders at every viewport. */
+body.fc-site[data-fc-presentation] main#main-content .fc-study-grid>article:not(.fc-resource-card):has(>h3,>h4,>p){
+ padding:clamp(18px,2.15vw,25px)!important
+}
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation] main#main-content .fc-study-grid>article:not(.fc-resource-card):has(>h3,>h4,>p){padding:15px!important}
+}
