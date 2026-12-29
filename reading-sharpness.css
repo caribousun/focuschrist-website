@@ -1,0 +1,6 @@
+/* Sharp reading copy: suppress inherited glows and drop shadows only, not artwork or hero treatments. */
+html body.fc-site[data-reading-sharpness] main :is(h2,h3,h4,h5,p,li,summary,a,button,figcaption,.fc-eyebrow){
+ text-shadow:none!important;
+ -webkit-text-stroke:0!important;
+}
+html body.fc-site[data-reading-sharpness] main#art-gallery#art-gallery section[data-focuschrist-continuation-bridge] :is(h3,p,a,span){text-shadow:none!important}
