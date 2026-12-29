@@ -345,3 +345,33 @@ html body.fc-site[data-jc-refinement] #related-studies .fc-study-feature-kicker{
  display:inline-block!important;width:fit-content!important;padding:4px 8px!important;border-radius:5px!important;
  color:#fff7e3!important;background:#193541!important;text-shadow:none!important;font-size:12px!important;font-weight:700!important;line-height:1.35!important
 }
+
+/* Keep chapter navigation labels centered as a complete balanced block;
+   compress only the owner's identified numbered study sequence. */
+html body.fc-site[data-jc-refinement] main#main-content .jj-chapter-steps > button{
+ display:grid!important;place-items:center!important;text-align:center!important;
+ text-wrap:balance!important;white-space:normal!important;line-height:1.35!important;
+ padding:12px 18px!important;min-height:46px!important
+}
+html body.fc-site[data-jc-refinement] main#main-content #foundational-question .fc-foundation-steps{
+ row-gap:10px!important;gap:10px!important;margin:16px 0!important
+}
+html body.fc-site[data-jc-refinement] main#main-content #foundational-question .fc-foundation-steps > li{
+ margin-block:0!important;padding-block:0!important;line-height:1.6!important
+}
+html body.fc-site[data-jc-refinement] main#main-content #christ-compassion .fc-study-media-row,
+html body.fc-site[data-jc-refinement] main#main-content #watch-study .fc-study-feature{
+ display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;
+ align-items:center!important;gap:24px!important
+}
+html body.fc-site[data-jc-refinement] main#main-content :is(#christ-compassion,#watch-study) .fc-study-panel .fc-study-reading{
+ margin-top:22px!important;padding-top:18px!important
+}
+html body.fc-site[data-jc-refinement] main#main-content :is(#christ-compassion .fc-study-discussion,#watch-study .fc-study-lead) > p:last-child{margin-bottom:0!important}
+@media(max-width:700px){
+ html body.fc-site[data-jc-refinement] main#main-content #christ-compassion .fc-study-media-row,
+ html body.fc-site[data-jc-refinement] main#main-content #watch-study .fc-study-feature{
+ grid-template-columns:minmax(0,1fr)!important;gap:16px!important
+ }
+}
+html body.fc-site[data-jc-refinement] main#main-content #foundational-question .fc-foundation-steps > li+li{margin-top:8px!important}
