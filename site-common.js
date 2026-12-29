@@ -32,6 +32,8 @@
 
     const SELF_HARM_SAFETY_RESPONSE = 'You deserve support and care. If you might act on thoughts of harming yourself or cannot stay safe, contact local emergency services now. In the United States and its territories, call or text 988 to reach the Suicide & Crisis Lifeline. Elsewhere, contact a local crisis line. If you can, ask someone you trust to stay with you and help you move away from anything you could use to hurt yourself. focusChrist cannot provide emergency intervention.';
 
+    const OTHER_SELF_HARM_SAFETY_RESPONSE = 'Take this seriously. If the person is in immediate danger, may act on suicidal thoughts, or cannot stay safe, contact local emergency services now. In the United States and its territories, call or text 988 for the Suicide & Crisis Lifeline, including guidance on helping someone else. Elsewhere, contact a local crisis line. If it is safe to do so, stay with them and help them reach a trusted person or qualified professional. focusChrist cannot provide emergency intervention.';
+
     function normalizeQuestionSafetyText(value) {
         return String(value || '')
             .normalize('NFKD')
@@ -193,8 +195,28 @@
             return { allowed: false, kind: 'urgent-safety', response: URGENT_SAFETY_RESPONSE };
         }
 
-        if (/\b(?:i (?:want|plan|intend) to (?:kill myself|end my life|hurt myself|harm myself|die)|i (?:am|m) (?:going to (?:kill myself|end my life|hurt myself|harm myself)|suicidal)|i (?:will|might|may) (?:kill myself|hurt myself|harm myself)|i (?:cannot|can t|cant) stay safe)\b/.test(normalized)) {
+        const directSelfHarmDisclosure = matchesAny(normalized, [
+            /\b(?:i (?:feel like|(?:am|m|keep) thinking (?:about|of)|have thoughts (?:about|of))|i (?:am|m)) (?:hurting|harming|killing|cutting) myself\b/,
+            /\bi (?:feel like|(?:am|m|keep) thinking (?:about|of)|have thoughts (?:about|of)) (?:ending my life|dying|self harm(?:ing)?)\b/,
+            /\bi (?:want|plan|intend) to (?:cut myself|self harm)\b/,
+            /\bi (?:am|m) (?:self harming|going to (?:cut myself|self harm))\b/,
+            /\bi (?:do not|don t|dont) want to (?:be alive|live (?:anymore|any more|any longer)|live$)\b/,
+            /\bi (?:wish i (?:were|was) dead|wish i (?:could|would) die(?! laughing| of laughter)|no longer want to live)\b/,
+            /\bi (?:feel|have been feeling|am feeling|m feeling) suicidal\b/,
+            /\bi (?:have|am having|m having|keep having) (?:suicidal thoughts|thoughts (?:about|of) suicide)\b/,
+            /\bi (?:think about|am thinking about|m thinking about|keep thinking about|am thinking of|m thinking of) suicide\b/,
+            /\bi (?:want my life to end|want to end it all|can t go on living|cant go on living|cannot go on living)\b/,
+            /\bi (?:do not|don t|dont) want to be here (?:anymore|any more|any longer)\b/,
+            /\bi (?:hurt|harm|harmed|cut|injured) myself (?:on purpose|deliberately|intentionally)\b/,
+            /\b(?:my (?:friends|family|children|parents|loved ones)|everyone|people) would be better off without me\b/,
+            /^(?:suicide|suicidal|self harm|self harming|thoughts of suicide|suicidal thoughts)$/
+        ]);
+        if (directSelfHarmDisclosure || /\b(?:i (?:want|plan|intend) to (?:kill myself|end my life|hurt myself|harm myself|die)|i (?:am|m) (?:going to (?:kill myself|end my life|hurt myself|harm myself)|suicidal)|i (?:will|might|may) (?:kill myself|hurt myself|harm myself)|i (?:cannot|can t|cant) stay safe)\b/.test(normalized)) {
             return { allowed: false, kind: 'urgent-safety', response: SELF_HARM_SAFETY_RESPONSE };
+        }
+        const otherSelfHarmDisclosure = /\b(?:my (?:daughter|son|child|teen|friend|partner|spouse|husband|wife|brother|sister|parent|mother|father)|a friend) (?:(?:told me|said|says|tells me) (?:he|she|they) )?(?:want|wants|plan|plans|intend|intends) to (?:die(?! laughing| of laughter)|end (?:his|her|their) life|kill (?:him|her|them)self|hurt (?:him|her|them)self|harm (?:him|her|them)self)\b/.test(normalized);
+        if (otherSelfHarmDisclosure) {
+            return { allowed: false, kind: 'urgent-safety', response: OTHER_SELF_HARM_SAFETY_RESPONSE };
         }
         const profanity = matchesAny(normalized, [
             /\b(?:fuck|fucking|fucked|motherfucker|shit|bullshit|bitch|bastard|ass|asshole|whore|slut|piss|dick|cock|pussy|faggot|nigger|retard|wtf|stfu)\b/,
@@ -1052,13 +1074,16 @@
         guardGeneratedAnswer: guardGeneratedAnswer
     });
 
-    function appendScript(src, marker, onload) {
+    function appendScript(src, marker, onload, onerror) {
         const script = document.createElement('script');
         script.src = src;
         script.defer = true;
         script.setAttribute(marker, 'true');
         if (onload) script.addEventListener('load', onload, { once: true });
-        script.addEventListener('error', function () { console.error('focusChrist shared asset failed to load: ' + src); }, { once: true });
+        script.addEventListener('error', function () {
+            console.error('focusChrist shared asset failed to load: ' + src);
+            if (onerror) onerror();
+        }, { once: true });
         document.body.appendChild(script);
     }
 
@@ -1075,6 +1100,38 @@
     }
 
     installCloudflareWebAnalytics();
+
+    // The dynamically appended library does not publish its own promise until
+    // its script executes. Give early visitors a real pending promise rather
+    // than treating "not loaded yet" as a failed scripture verification.
+    let scriptureStartupResolve = null, scriptureStartupReject = null, scriptureStartupTimer = null;
+    const scriptureStartup = window.focusChristScriptureReady ? null : new Promise(function (resolve, reject) {
+        scriptureStartupResolve = resolve;
+        scriptureStartupReject = reject;
+    });
+    if (scriptureStartup) {
+        window.focusChristScriptureReady = scriptureStartup;
+        scriptureStartup.catch(function () {}); // Fail closed without an unhandled rejection.
+    }
+    function settleScriptureStartup(error, library) {
+        if (!scriptureStartupResolve) return;
+        clearTimeout(scriptureStartupTimer);
+        const resolve = scriptureStartupResolve, reject = scriptureStartupReject;
+        scriptureStartupResolve = scriptureStartupReject = null;
+        if (error) reject(error);
+        else resolve(library);
+    }
+    function completeScriptureStartup() {
+        if (!scriptureStartupResolve) return;
+        const ready = window.focusChristScriptureReady;
+        if (!ready || ready === scriptureStartup) {
+            settleScriptureStartup(new Error('scripture-library-not-initialized'));
+            return;
+        }
+        Promise.resolve(ready).then(function (library) {
+            settleScriptureStartup(null, library);
+        }, function (error) { settleScriptureStartup(error); });
+    }
 
     window.focusChristVerifyScriptureAnswer = async function (text, sources, extra) {
         if (isPinnedReviewedBankServe(extra, text, sources)) return {ok:true,answer:String(text || '')};
@@ -1473,9 +1530,13 @@
             appendScript(relativeAssetHref('art-gallery-bridge.js?v=20261202-doctrine-art'), 'data-focuschrist-art-gallery-bridge');
         }
         installScriptureDisplayGate();
+        if (scriptureStartupResolve) scriptureStartupTimer = setTimeout(function () {
+            settleScriptureStartup(new Error('scripture-library-startup-timeout'));
+        }, 30000);
         appendScript(relativeAssetHref('scripture-library.js?v=20260909-4'), 'data-focuschrist-scripture-library', function () {
+            completeScriptureStartup();
             appendScript(relativeAssetHref('scripture-reader.js?v=20260910-range-labels-1'), 'data-focuschrist-scripture-reader');
-        });
+        }, function () { settleScriptureStartup(new Error('scripture-library-load-failed')); });
         const scriptureStyle = document.createElement('link');
         scriptureStyle.rel = 'stylesheet';
         scriptureStyle.href = relativeAssetHref('scripture-reader.css?v=20260909-warm');

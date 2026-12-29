@@ -100,7 +100,7 @@ document.getElementById('audit').onclick=async()=>{
 window.addEventListener('resize',fit);
 fetch('../sitemap.xml').then(r=>r.text()).then(xml=>{
  const sitemap=new DOMParser().parseFromString(xml,'text/xml');
- for(const loc of sitemap.querySelectorAll('loc')){
+ for(const loc of sitemap.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9','loc')){
   const path=new URL(loc.textContent).pathname.slice(1)||'index.html';
   const option=document.createElement('option');option.value=path;option.textContent=path;page.append(option);
  }

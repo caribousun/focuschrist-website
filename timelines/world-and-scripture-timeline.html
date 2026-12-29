@@ -2850,7 +2850,7 @@ L.Icon.Default.imagePath = ""; // Versioned absolute default icon URLs.
     <button class="chk on" data-ocat="bom"><span class="box">✓</span><span class="dot" style="background:#e08a63"></span>Book of Mormon</button>
     <button class="fbtn" id="fitBtn">Fit all</button>
     <button class="fbtn" id="zoomOut" aria-label="Zoom out">-</button>
-    <input type="range" id="zoomRange" min="0" max="100" value="0">
+    <input type="range" id="zoomRange" aria-label="Timeline zoom" min="0" max="100" value="0">
     <button class="fbtn" id="zoomIn" aria-label="Zoom in">+</button>
     <span class="ghint">Everything at once, one row per entry like the spreadsheet. Zoom in to read names inside the bars; scroll sideways to travel through time.</span>
   </div>
@@ -2860,10 +2860,10 @@ L.Icon.Default.imagePath = ""; // Versioned absolute default icon URLs.
 <div id="mapview" style="display:none"><div class="maptoolband"><button class="fbtn mobile-timeline-toggle" id="mobilePlaybackToggle" type="button" aria-controls="mobilePlaybackControls" aria-expanded="true" hidden>Playback</button><div class="maptools mapplayback" id="mobilePlaybackControls">
     <button class="fbtn" id="playBtn">▶ Play</button>
     <div class="slidercol">
-      <input type="range" id="yearSlider" min="0" max="2000" value="1886">
+      <input type="range" id="yearSlider" aria-label="Select timeline year" min="0" max="2000" value="1886">
       <div class="bomribbon" id="bomRibbon"><div class="rb-now" id="rbNow"></div></div>
     </div>
-    <input type="number" id="yearInput" value="-600" step="1">
+    <input type="number" id="yearInput" aria-label="Enter timeline year" value="-600" step="1">
     <span class="yearlabel" id="yearLabel">600 BC</span>
     <div class="seg" id="timeSeg" role="group" aria-label="Time mode" style="flex:1 1 100%">
       <button data-tmode="year" class="on" aria-pressed="true">Through selected year</button><button data-tmode="all" aria-pressed="false">Show all years</button>
