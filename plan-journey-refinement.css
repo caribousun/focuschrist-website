@@ -184,3 +184,5 @@ html body.fc-site[data-plan-refinement] main#main-content :is(a,button,summary):
  html body.fc-site[data-plan-refinement] #today .fc-resource-card__body{padding:16px!important}
  html body.fc-site[data-plan-refinement] #related-studies .fc-study-featured .fc-study-continuation-card::before{background:linear-gradient(90deg,rgba(10,28,37,.62),rgba(10,28,37,.49) 40%,rgba(10,28,37,.10) 60%,transparent 85%),linear-gradient(180deg,rgba(10,28,37,.05),rgba(10,28,37,.23) 30%,rgba(10,28,37,.60) 52%,rgba(10,28,37,.93) 94%)!important}
 }
+/* Preserve sunrise brightness while making the small feature label legible. */
+html body.fc-site[data-plan-refinement] #related-studies .fc-study-feature-kicker{color:#fff7e3!important;text-shadow:0 1px 3px #10242c!important}
