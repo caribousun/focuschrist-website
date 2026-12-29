@@ -160,3 +160,26 @@ html body.fc-site:has(main.fc-art-curation) .fc-gallery-entry{margin-block:0!imp
 html body.fc-site:has(main.fc-art-curation) :is(section[data-focuschrist-featured-art-study],#sacred-stories,.fc-resource-section,#connected-study){margin-block-start:var(--fc-art-section-gap)!important;margin-block-end:0!important}
 html body.fc-site:has(main.fc-art-curation) #related-studies{margin-block-start:var(--fc-art-section-gap)!important}
 @media(max-width:800px){html body.fc-site:has(main.fc-art-curation){--fc-art-section-gap:20px}}
+/* Featured Art & Study: a quiet, sharp scenic backdrop, not an enlarged blurry palette. */
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study]{
+ position:relative;isolation:isolate;box-sizing:border-box!important;border:1px solid var(--art-gold)!important;border-radius:20px!important;
+ padding:clamp(17px,2.3vw,34px)!important;
+ background:linear-gradient(110deg,rgba(10,30,37,.87),rgba(13,39,48,.75)),url('/assets/watch/journey/study-library.webp') center/cover no-repeat,#142f3a!important
+}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study]::before{
+ content:"";position:absolute;inset:0 0 auto;height:min(100%,clamp(300px,42vw,580px));z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,rgba(10,30,37,.78),rgba(13,39,48,.67)),url('/assets/watch/journey/study-library.webp') center/cover no-repeat;mask-image:linear-gradient(to bottom,#000,#000 50%,transparent)
+}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study] > :is(h2,p){
+ text-shadow:none!important;filter:none!important;opacity:1!important;text-rendering:auto!important;
+}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study]>h2{
+ font:400 clamp(1.65rem,3.4vw,2.7rem)/1.2 Georgia,serif!important;letter-spacing:.02em!important;color:#f5d28a!important;margin:0 0 14px!important
+}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study]>p{color:#f1eee2!important;line-height:1.62!important;margin:0 auto 22px!important}
+html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study]>div>a>span{
+ padding:16px!important;text-shadow:none!important;line-height:1.3!important;font-weight:500!important;font-size:clamp(1.05rem,1.5vw,1.3rem)!important;
+ background:linear-gradient(110deg,#102b36,#183641)!important
+}
+@media(min-width:961px){
+ html body.fc-site:has(main.fc-art-curation) section[data-focuschrist-featured-art-study]>div>a>img{object-fit:cover!important;object-position:center!important}
+}
