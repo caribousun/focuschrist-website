@@ -1004,10 +1004,11 @@
         return kept;
     }
 
-    function appendPioneerFollowUpChips(message, served) {
+    async function appendPioneerFollowUpChips(message, served) {
         const lane = window.FocusChristAnswerBankLane;
         if (!message || !served || typeof served.bankRecordId !== 'string' || !served.bankRecordId ||
-            !lane || typeof lane.followUpChips !== 'function' || message.querySelector('.pioneer-followup-options')) return;
+            !lane || typeof lane.followUpChips !== 'function' || message.querySelector('.pioneer-followup-options') ||
+            message.hasAttribute('data-pioneer-followups-pending')) return;
         if (message.hasAttribute('data-scripture-pending')) {
             message.addEventListener('focuschrist:answer-ready', function () {
                 appendPioneerFollowUpChips(message, served);
@@ -1018,27 +1019,40 @@
         if (!message.querySelector('.sources .source-link')) return;
         const related = lane.followUpChips(served.bankRecordId);
         if (!Array.isArray(related) || !related.length) return;
+        // Reuse the Pioneer fallback's source-display preflight. A pinned target must also be
+        // displayable under the existing scripture verifier, or it is not offered.
+        const candidates = [];
+        related.forEach(function (chip) {
+            if (!chip || typeof chip.question !== 'string' || !chip.question ||
+                typeof chip.record_id !== 'string' || !chip.record_id) return;
+            const verified = approvedPioneerBankAnswer(chip.question, chip.record_id);
+            if (verified) candidates.push({ question: chip.question, recordId: chip.record_id, served: verified });
+        });
+        if (!candidates.length || typeof window.focusChristVerifyScriptureAnswer !== 'function') return;
+        message.setAttribute('data-pioneer-followups-pending', 'true');
+        let options;
+        try { options = await displayablePioneerOptions(candidates, 5); }
+        catch (_error) { return; }
+        finally { message.removeAttribute('data-pioneer-followups-pending'); }
+        if (!message.isConnected || !message.querySelector('.sources .source-link') || message.querySelector('.pioneer-followup-options')) return;
         const group = document.createElement('div');
         group.className = 'pioneer-choice-list pioneer-followup-options';
         group.setAttribute('role', 'group');
         group.setAttribute('aria-label', 'Follow-up questions');
         group.setAttribute('data-followup-for', served.bankRecordId);
-        related.forEach(function (chip) {
-            if (!chip || typeof chip.question !== 'string' || !chip.question ||
-                typeof chip.record_id !== 'string' || !chip.record_id ||
-                !approvedPioneerBankAnswer(chip.question, chip.record_id)) return;
+        options.forEach(function (chip) {
             const choice = document.createElement('button');
             choice.type = 'button';
             choice.className = 'pioneer-choice pioneer-followup-button';
             choice.textContent = chip.question;
-            choice.setAttribute('data-followup-target', chip.record_id);
+            choice.setAttribute('data-followup-target', chip.recordId);
             choice.addEventListener('click', function () {
                 const input = userInput();
                 const button = sendButton();
                 if (!input || !button || input.disabled || button.disabled) return;
                 // Submit the reviewed canonical question through the existing safety, pin, and display checks.
                 input.value = chip.question;
-                window.sendMessage(chip.record_id);
+                window.sendMessage(chip.recordId);
             });
             group.appendChild(choice);
         });
