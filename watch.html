@@ -187,6 +187,56 @@ section.fc-section:has(> .fc-container--standard > #fc-watch-media-paths) {
 </style>
 <link rel="stylesheet" href="watch-journey-refinement.css?v=20261228-1">
 <link rel="stylesheet" href="/deep-audit-refinement.css?v=20261229-r1">
+<style id="fc-watch-continuous-scenes-dec29">
+/* Watch's already-unique chapter landscapes previously sat behind opaque nested cards.
+   Preserve one continuous scene per chapter; remove opaque paint that hid it.
+   No changes to videos, sources, media controls, or the geometry of the reading pairs. */
+@media screen {
+html body.fc-site.fc-watch-shorts main > section[data-watch-journey-panel]:is(#latest-shorts,#featured-study,#life-of-christ,#book-of-mormon,#prayer-and-revelation,#hope-in-trials,#restoration-and-history,#temples-and-family,#love-and-service,[data-watch-journey-panel="resources"]){
+  background:linear-gradient(115deg,rgba(9,34,37,.72),rgba(17,40,52,.65)),var(--watch-journey-scene) center/cover no-repeat,#152e3a!important;
+}
+html body.fc-site.fc-watch-shorts main .watch-video-card {
+  background:linear-gradient(145deg,rgba(9,30,40,.19),rgba(12,38,47,.27))!important;
+}
+html body.fc-site.fc-watch-shorts main .watch-video-card > .watch-video-body{
+  background:transparent!important;color:#fff1df!important;
+}
+html body.fc-site.fc-watch-shorts main .watch-reading-pair{
+  background:linear-gradient(115deg,rgba(12,42,46,.16),rgba(14,36,49,.25))!important;
+}
+html body.fc-site.fc-watch-shorts main .watch-feature-study{
+  background:rgba(12,37,45,.20)!important;
+}
+html body.fc-site.fc-watch-shorts main .watch-shorts .watch-short{
+  background:rgba(12,37,45,.16)!important;
+}
+html body.fc-site.fc-watch-shorts main .watch-shorts .watch-short-copy{
+  background:linear-gradient(140deg,rgba(12,37,45,.14),rgba(12,37,45,.24))!important;
+}
+html body.fc-site.fc-watch-shorts main section[data-watch-journey-panel="resources"] .fc-resource-card{
+  background:rgba(12,37,45,.22)!important;
+  border:1px solid rgba(205,174,112,.64)!important;
+}
+html body.fc-site.fc-watch-shorts main section[data-watch-journey-panel="resources"] .fc-resource-card__body{
+  background:transparent!important;
+}
+}
+</style>
+<style id="fc-watch-direct-body-scenes">
+@media screen {
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-compassion > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.67),rgba(13,37,46,.67)),url("/assets/page-art/atonement/bg/atonement-bg-book-of-mormon.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-hear > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.67),rgba(13,37,46,.67)),url("/assets/page-art/atonement/flagship/bg-resurrection-03.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-pillars > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.67),rgba(13,37,46,.67)),url("/assets/page-art/atonement/flagship/bg-grace-01.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-light > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.59),rgba(13,37,46,.59)),url("/assets/page-art/grief-and-faith/bg-03-dawn-of-hope.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-good > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.67),rgba(13,37,46,.67)),url("/assets/page-art/atonement/flagship/bg-closing.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-refiner > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.59),rgba(13,37,46,.59)),url("/assets/page-art/life-story-backgrounds/miller-02-hearth-bg-1280.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-forgiveness > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.67),rgba(13,37,46,.67)),url("/assets/page-art/atonement/flagship/bg-healing-02.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-restoration > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.59),rgba(13,37,46,.59)),url("/assets/page-art/church-history/bg/saints-v1-period-bg.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-vision > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.67),rgba(13,37,46,.67)),url("/assets/page-art/church-history/bg/caption-first-vision-grove-1280.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-temple > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.67),rgba(13,37,46,.67)),url("/assets/page-art/home/bg/home-bg-rejoice-salt-lake-temple-960.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+html body.fc-site.fc-watch-shorts main .watch-video-card#video-sharing > .watch-video-body{background:linear-gradient(112deg,rgba(11,31,40,.67),rgba(13,37,46,.67)),url("/assets/page-art/home/bg/home-bg-mission-road-dawn-960.webp") center/cover no-repeat,#142f3a!important;color:#fff1df!important;}
+}
+</style>
 </head>
 <body class="fc-main-opening fc-site fc-watch-shorts">
 <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation"><a href="index.html" class="nav-logo">focusChrist</a><div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="index.html">Home</a><a href="ask.html">Ask (Chat)</a><a href="answers.html">Answers Library</a><a href="art.html">Art</a><a href="missionary.html" data-focuschrist-primary-missionary="true">Mission</a></span><a class="fc-nav-atonement" href="atonement.html" aria-label="Christ’s Atonement">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a href="church-history.html" data-focuschrist-primary-history="true">History</a><a href="pioneers.html">Pioneers</a><a href="watch.html" data-focuschrist-primary-watch="true" class="active" aria-current="page">Watch</a><a href="timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="about.html">About</a></span></div><div class="hamburger-wrap"><a class="fc-search-trigger" data-site-search-trigger href="search.html" aria-label="Search focusChrist"><span class="fc-search-icon" aria-hidden="true"></span><span class="fc-search-trigger-label">Search</span></a><span class="hamburger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="hamburgerMenu"></span><div class="hamburger-menu" id="hamburgerMenu"><a href="index.html">Home</a><a href="ask.html">Ask (Chat)</a><a href="answers.html">Answers Library</a><a href="art.html">Art</a><a href="church-history.html" data-focuschrist-primary-history="true">History</a><a href="pioneers.html">Pioneers</a><a href="watch.html" data-focuschrist-primary-watch="true" class="active" aria-current="page">Watch</a><a href="timeline.html" data-focuschrist-primary-timeline="true">Timeline</a><a href="about.html">About</a><hr><a href="https://www.churchofjesuschrist.org/?lang=eng" target="_blank" rel="noopener noreferrer">Church Website</a><a href="https://www.churchofjesuschrist.org/study?lang=eng&amp;platform=web" target="_blank" rel="noopener noreferrer">Gospel Library</a><a href="https://www.churchofjesuschrist.org/learn/come-follow-me?lang=eng" target="_blank" rel="noopener noreferrer">Come Follow Me</a><a href="https://www.churchofjesuschrist.org/temples?lang=eng" target="_blank" rel="noopener noreferrer">Temples</a><a href="https://www.churchofjesuschrist.org/welcome/our-history?lang=eng" target="_blank" rel="noopener noreferrer">Church History</a><a href="https://scriptures.byu.edu/" target="_blank" rel="noopener noreferrer">Citation Index</a><a href="https://www.churchofjesuschrist.org/tools?lang=eng&amp;activeTab=all" target="_blank" rel="noopener noreferrer">All Resources</a><hr><div class="menu-label">YouTube</div><a href="https://www.youtube.com/@theRisen636" target="_blank" rel="noopener noreferrer">@theRisen636</a></div></div></nav>
