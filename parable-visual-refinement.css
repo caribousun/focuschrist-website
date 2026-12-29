@@ -1,0 +1,13 @@
+/* All parable studies inherit the verified companion rhythm; only this collection receives these small adjustments. */
+body.fc-jesus-journey[data-parable-refinement] main#main-content .fc-resource-card{background:linear-gradient(112deg,rgba(10,30,37,.82),rgba(13,39,48,.72)),var(--jc-card-scene,none) center/cover no-repeat,#142f3a!important;border:1px solid rgba(205,174,112,.6)!important;border-radius:14px!important;overflow:hidden!important}
+body.fc-jesus-journey[data-parable-refinement] main#main-content .fc-resource-card__body{background:none!important;padding:18px!important}
+body.fc-jesus-journey[data-parable-refinement] main#main-content .jj-card>img{object-fit:cover!important;opacity:1!important;filter:none!important}
+body.fc-jesus-journey[data-parable-refinement] main#main-content .jj-reflection,body.fc-jesus-journey[data-parable-refinement] main#main-content .jj-card{overflow-wrap:anywhere!important}
+body.fc-jesus-journey[data-parable-refinement] main#main-content #sources a{line-height:1.55!important;overflow-wrap:anywhere!important}
+body.fc-jesus-journey[data-parable-refinement] main#main-content .jj-reading a{color:#ffdda2!important;text-shadow:none!important}
+@media(min-width:801px){
+ body.fc-jesus-journey[data-parable-refinement] main#main-content .fc-resource-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important}
+}
+body.fc-jesus-journey[data-parable-refinement] main#main-content div.jj-card>a:first-child{display:block!important;min-width:0!important;width:100%!important;text-decoration:none!important}
+body.fc-jesus-journey[data-parable-refinement] main#main-content div.jj-card>a:first-child>img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:3/2!important;object-fit:contain!important;margin:0!important;border-radius:0!important}
+body.fc-jesus-journey[data-parable-refinement] main#main-content div.jj-card>a:first-child>h3{font:400 clamp(1.2rem,1.8vw,1.55rem)/1.3 Georgia,serif!important;color:#f3cf83!important;margin:0!important;padding:16px 18px 8px!important;min-height:0!important}
