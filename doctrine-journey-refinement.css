@@ -125,7 +125,7 @@ html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main .dc-n
 html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main .dc-next > a:first-child{border:1px solid #c7a765!important;border-radius:999px!important;padding:10px 19px!important;background:linear-gradient(112deg,#327c60,#164639)!important;color:#fff3df!important;text-decoration:none!important;min-height:44px!important}
 html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main .dc-close{text-align:center}
 html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main .dc-close > p{max-width:74ch!important;margin-inline:auto!important}
-html body.fc-site.fc-doctrine-study[data-doctrine-refinement] #related-studies .fc-study-featured .fc-study-continuation-card::before{background:linear-gradient(180deg,rgba(10,28,37,.12),rgba(10,28,37,.72) 24%,rgba(10,28,37,.86) 48%,rgba(10,28,37,.96) 94%)!important}
+html body.fc-site.fc-doctrine-study[data-doctrine-refinement] #related-studies .fc-study-featured .fc-study-continuation-card::before{background:linear-gradient(180deg,rgba(10,28,37,.02) 0%,rgba(10,28,37,.09) 30%,rgba(10,28,37,.24) 44%,rgba(10,28,37,.74) 62%,rgba(10,28,37,.95) 94%)!important}
 html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main :is(a,summary):focus-visible{outline:3px solid #f3cf83!important;outline-offset:3px!important}
 @media(max-width:800px){
  html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main :is(.dc-scene,.dc-return,.dc-canon-illustrated){grid-template-columns:minmax(0,1fr)!important}
@@ -149,3 +149,8 @@ html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main :is(a
  html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main .dc-next>a{justify-content:center!important;width:100%!important;box-sizing:border-box!important}
 }
 html body.fc-site.fc-doctrine-study[data-doctrine-refinement] #related-studies .fc-study-secondary .fc-study-card-copy{background:linear-gradient(115deg,rgba(11,32,42,.84),rgba(11,32,42,.72)),var(--dc-card-scene,none) center/cover no-repeat!important}
+/* Smaller cards place the kicker higher: preserve the brighter face while
+   maintaining readable gold text over the left foreground. */
+@media(max-width:700px){
+html body.fc-site.fc-doctrine-study[data-doctrine-refinement] #related-studies .fc-study-featured .fc-study-continuation-card::before{background:linear-gradient(90deg,rgba(10,28,37,.64),rgba(10,28,37,.57) 40%,rgba(10,28,37,.08) 56%,transparent 70%),linear-gradient(180deg,rgba(10,28,37,.02) 0%,rgba(10,28,37,.09) 30%,rgba(10,28,37,.24) 44%,rgba(10,28,37,.74) 62%,rgba(10,28,37,.95) 94%)!important}
+}
