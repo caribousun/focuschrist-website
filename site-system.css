@@ -5020,3 +5020,51 @@ body.fc-site figure:is([data-exclusive-artwork="history-joseph-baptizes-oliver"]
     background: linear-gradient(160deg, rgba(46, 125, 98, 0.46), rgba(31, 107, 104, 0.36) 55%, rgba(36, 84, 120, 0.40)) !important;
 }
 /* END EXPLORE AND STUDY DEPTH, BATCH 4 */
+
+/* Featured continuation artwork: keep the subject visible and the caption independently readable.
+   This is limited to the shared related-study component; all galleries, heroes, and other cards are untouched. */
+html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-continuation-card::before{
+ background:linear-gradient(180deg,rgba(10,28,37,.02) 0%,rgba(10,28,37,.06) 32%,rgba(10,28,37,.27) 54%,rgba(10,28,37,.79) 83%,rgba(10,28,37,.92) 100%)!important
+}
+html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-card-copy{
+ background:linear-gradient(180deg,rgba(10,28,37,.12),rgba(10,28,37,.80) 28%,rgba(10,28,37,.92))!important;
+ color:#fff0da!important;text-shadow:none!important;filter:none!important
+}
+html body.fc-site #related-studies#related-studies .fc-study-feature-kicker{
+ display:block!important;width:max-content!important;max-width:100%!important;padding:4px 7px!important;border-radius:4px!important;background:#173542!important;color:#fff3d6!important;text-shadow:none!important;font-weight:700!important;line-height:1.3!important
+}
+@media(max-width:700px){
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-continuation-card{
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;min-height:0!important;height:auto!important;padding:0!important;overflow:hidden!important
+ }
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-continuation-card::before,
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-continuation-card::after{content:none!important;display:none!important}
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-art{
+  position:relative!important;inset:auto!important;display:block!important;width:100%!important;min-height:0!important;height:auto!important;aspect-ratio:3/2!important;overflow:hidden!important;opacity:1!important;filter:none!important;flex:0 0 auto!important
+ }
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-art>img{
+  position:static!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;opacity:1!important;filter:none!important;mask-image:none!important
+ }
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-card-copy{
+  position:relative!important;z-index:1!important;width:100%!important;box-sizing:border-box!important;min-height:0!important;margin:0!important;padding:18px!important;
+  background:linear-gradient(110deg,#122c37,#1b3942)!important;border-radius:0!important;text-shadow:none!important
+ }
+}
+/* On wide screens, keep a bright side-by-side feature rather than obscuring faces beneath text. */
+@media(min-width:1101px){
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-continuation-card{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;min-height:0!important;padding:0!important
+ }
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-continuation-card::before,
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-continuation-card::after{content:none!important;display:none!important}
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-art{
+  position:relative!important;inset:auto!important;display:block!important;overflow:hidden!important;min-width:0!important;width:100%!important;height:100%!important;opacity:1!important;filter:none!important
+ }
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-art>img{
+  position:static!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;opacity:1!important;filter:none!important;mask-image:none!important
+ }
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-card-copy{
+  position:relative!important;min-width:0!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-height:0!important;justify-content:center!important;padding:clamp(16px,1.6vw,24px)!important;margin:0!important;
+  background:linear-gradient(110deg,rgba(11,33,43,.92),rgba(14,42,49,.84)),url('/assets/watch/journey/quiet-foothills.webp') center/cover no-repeat!important
+ }
+}
