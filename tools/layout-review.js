@@ -33,9 +33,9 @@ function openPage() {
 function measureReadingSurfaces(frame,pagePath) {
  const d=frame.contentDocument,w=frame.contentWindow;
  const main=d.querySelector('main,[role="main"]')||d.body;
- const elements=[...main.querySelectorAll('section,article,figure,figcaption,div,aside,form,nav')];
+ const elements=[...main.querySelectorAll('section,article,figure,figcaption,div,aside,form,nav,a')];
  const continuation=d.querySelector('#related-studies');
- if(continuation&&!main.contains(continuation))elements.push(continuation,...continuation.querySelectorAll('article,section,div'));
+ if(continuation&&!main.contains(continuation))elements.push(continuation,...continuation.querySelectorAll('article,section,div,a'));
  const styles=new WeakMap(),bounds=new WeakMap();
  const st=e=>{if(!styles.has(e))styles.set(e,w.getComputedStyle(e));return styles.get(e)};
  const box=e=>{if(!bounds.has(e))bounds.set(e,e.getBoundingClientRect());return bounds.get(e)};
@@ -46,10 +46,12 @@ function measureReadingSurfaces(frame,pagePath) {
    return m?Number(m[1]):color.startsWith('rgb(')?1:0;
  };
  const solidOpacity=s=>{
-   if(alpha(s.backgroundColor)>=.9)return 1;
-   if(!s.backgroundImage.includes('gradient')||hasURL(s.backgroundImage))return 0;
+   const base=alpha(s.backgroundColor);
+   if(hasURL(s.backgroundImage))return 0;
+   if(!s.backgroundImage.includes('gradient'))return base;
    const a=[...s.backgroundImage.matchAll(/rgba?\([^\)]+\)/g)].map(v=>alpha(v[0]));
-   return a.length?Math.min(...a):0;
+   const gradient=a.length?Math.min(...a):0;
+   return 1-(1-base)*(1-gradient);
  };
  const paintInfo=e=>{
    const s=st(e),before=w.getComputedStyle(e,'::before'),after=w.getComputedStyle(e,'::after');
@@ -81,8 +83,12 @@ function measureReadingSurfaces(frame,pagePath) {
    if(closed&&e!==closed&&!e.closest('summary'))continue;
    let heading=e.querySelector(':scope > h2,:scope > h3,:scope > h4,:scope > div > h2,:scope > div > h3,:scope > div > h4,:scope > header > h2,:scope > header > h3');
    if(!heading&&e.matches('section,aside,figure,figcaption,article,form'))heading=e.querySelector('h2,h3,h4');
+   if(!heading&&e.matches('figcaption'))heading=e.querySelector(':scope > strong,:scope > b,:scope > div > strong');
    if(!heading&&e.matches('form'))heading=e.querySelector('label');
-   if(!heading||(e.innerText||e.textContent||'').trim().length<70)continue;
+   // Long reading links are cards; ordinary pills and navigation links have no block heading.
+   if(e.matches('a')&&!heading)continue;
+   const minText=e.matches('a,figcaption')?42:70;
+   if(!heading||(e.innerText||e.textContent||'').trim().length<minText)continue;
    const own=paint(e),title=(heading.innerText||heading.textContent||'').trim().slice(0,100);
    let obscured=own.solidOpacity>=.90,transmission=1-own.solidOpacity,nearestScene=null;
    for(let p=e.parentElement,depth=0;p&&p!==main&&p!==d.body&&depth<9;p=p.parentElement,depth++){
