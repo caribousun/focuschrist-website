@@ -157,6 +157,68 @@ body.fc-site .history-study-feature .history-study-disclosure > summary {
 <link rel="stylesheet" href="church-history-journey-refinement.css?v=20261228-1">
 <link rel="stylesheet" href="/reading-sharpness.css?v=20261229-r1">
 <link rel="stylesheet" href="/production-panel-refinement.css?v=20261229-r1">
+<style id="fc-history-caption-repair-dec29">
+/* Church History: seven distinct legacy caption surfaces and the full Ask panel.
+   Each scene is independent from the existing foreground artwork. */
+@media screen {
+html body.fc-site.fc-history-page .fc-history-art-panel:has(>a[data-artwork-detail="history-first-vision"]){--fc-history-caption-scene:url("/assets/page-art/church-history/bg/caption-first-vision-grove-1280.webp")}
+html body.fc-site.fc-history-page .fc-history-art-panel:has(>a[data-artwork-detail="history-harmony"]){--fc-history-caption-scene:url("/assets/page-art/church-history/bg/caption-harmony-homestead-1280.webp")}
+html body.fc-site.fc-history-page .fc-history-art-panel:has(>a[data-artwork-detail="history-three-witnesses"]){--fc-history-caption-scene:url("/assets/page-art/church-history/bg/caption-three-witnesses-susquehanna-1280.webp")}
+html body.fc-site.fc-history-page .fc-history-art-panel:has(>a[data-artwork-detail="history-print-shop"]){--fc-history-caption-scene:url("/assets/page-art/church-history/bg/caption-restoration-print-shop-1280.webp")}
+html body.fc-site.fc-history-page .fc-history-art-panel:has(>a[data-artwork-detail="history-preserving-record"]){--fc-history-caption-scene:url("/assets/page-art/church-history/bg/caption-preserving-record-1280.webp")}
+html body.fc-site.fc-history-page .fc-history-art-panel:has(>a[data-artwork-detail="history-museum-record"]){--fc-history-caption-scene:url("/assets/page-art/church-history/bg/caption-future-generations-archive-1280.webp")}
+html body.fc-site.fc-history-page .fc-history-art-panel:has(>a[data-artwork-detail="history-through-eras"]){--fc-history-caption-scene:url("/assets/page-art/church-history/bg/caption-christ-across-generations-1280.webp")}
+html body.fc-site.fc-history-page main .fc-history-art-panel {
+  border:1px solid rgba(205,174,112,.64)!important;
+  box-shadow:none;
+}
+html body.fc-site.fc-history-page main .fc-history-art-panel > figcaption {
+  background:linear-gradient(112deg,rgba(11,31,40,.76),rgba(13,37,46,.65)),var(--fc-history-caption-scene) center/cover no-repeat,#142f3a!important;
+  border-top:1px solid rgba(205,174,112,.38);
+  min-width:0;box-sizing:border-box;
+}
+html body.fc-site.fc-history-page main .fc-history-art-panel > figcaption h2,
+html body.fc-site.fc-history-page main .fc-history-art-panel > figcaption h3 {color:#ffe1a4!important}
+html body.fc-site.fc-history-page main .fc-history-art-panel > figcaption .fc-history-art-kicker {color:#f3d498!important}
+html body.fc-site.fc-history-page main .fc-history-art-panel > figcaption p {color:#fff1df!important}
+html body.fc-site.fc-history-page main #ask-history > .fc-container--standard {
+  box-sizing:border-box;
+  padding:clamp(18px,2.6vw,36px);
+  border:1px solid rgba(205,174,112,.64);
+  border-radius:20px;
+  background:linear-gradient(112deg,rgba(11,31,40,.73),rgba(13,37,46,.65)),url("/assets/page-art/church-history/bg/caption-history-ask-reading-1280.webp") 65% center/cover no-repeat,#142f3a!important;
+}
+html body.fc-site.fc-history-page main #ask-history :is(.fc-history-ask-heading,.fc-history-predictions) {min-width:0}
+html body.fc-site.fc-history-page main #ask-history .fc-section-intro {color:#fff1df!important}
+html body.fc-site.fc-history-page main #ask-history .fc-eyebrow {color:#f3d498!important}
+html body.fc-site.fc-history-page main #ask-history #historyConversation {
+  background:rgba(9,28,36,.12)!important;
+  border:1px solid rgba(205,174,112,.60)!important;
+  box-shadow:none;
+}
+html body.fc-site.fc-history-page main #ask-history #historyAskForm {
+  background:linear-gradient(180deg,rgba(9,28,36,.14),rgba(9,28,36,.20))!important;
+}
+html body.fc-site.fc-history-page main #ask-history #historyStatus {color:#fff1df!important}
+html body.fc-site.fc-history-page main #ask-history .fc-history-helper {color:#fff1df!important}
+html body.fc-site.fc-history-page main [data-visual-resources] [data-resource-key="harmony"] {--fc-history-video-scene:url("/assets/page-art/church-history/bg/caption-history-video-harmony-1280.webp")}
+html body.fc-site.fc-history-page main [data-visual-resources] [data-resource-key="history-sacred-grove"] {--fc-history-video-scene:url("/assets/page-art/church-history/bg/caption-history-video-grove-1280.webp")}
+html body.fc-site.fc-history-page main [data-visual-resources] .fc-resource-card > .fc-resource-card__body{
+  background:linear-gradient(112deg,rgba(11,31,40,.76),rgba(13,37,46,.65)),var(--fc-history-video-scene) center/cover no-repeat,#142f3a!important;
+  color:#fff1df!important;
+}
+html body.fc-site.fc-history-page main [data-visual-resources] .fc-resource-card {border:1px solid rgba(205,174,112,.64)!important}
+@media(max-width:700px){
+html body.fc-site.fc-history-page main #ask-history .fc-history-predictions{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+html body.fc-site.fc-history-page main #ask-history .fc-history-predictions > button{
+ width:100%;min-width:0;min-height:48px;overflow-wrap:anywhere;
+}
+html body.fc-site.fc-history-page main #ask-history .fc-history-predictions > button:last-child:nth-child(odd){grid-column:1/-1}
+}
+}
+</style>
 </head>
 <body data-production-panels="church-history.html" data-reading-sharpness class="fc-main-opening fc-site fc-history-page">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
