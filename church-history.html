@@ -219,6 +219,21 @@ html body.fc-site.fc-history-page main #ask-history .fc-history-predictions > bu
 }
 }
 </style>
+<style id="fc-history-open-reading-scenes">
+@media screen {
+html body.fc-site.fc-history-page main .history-study-preview:has(.history-study-disclosure[open]) {
+ background:linear-gradient(110deg,rgba(9,34,37,.72),rgba(20,43,52,.62)),var(--history-scene) center/cover no-repeat,#152e3a!important;
+}
+html body.fc-site.fc-history-page main .history-study-preview > .history-study-disclosure[open] {
+ background:rgba(18,41,54,.10)!important;
+ border:1px solid rgba(205,174,112,.62)!important;
+}
+html body.fc-site.fc-history-page main .history-study-disclosure[open] > .history-study-expanded {
+ background:transparent!important;color:#fff1df!important;
+}
+html body.fc-site.fc-history-page main .history-study-disclosure[open] > .history-study-expanded p {color:#fff1df!important}
+}
+</style>
 </head>
 <body data-production-panels="church-history.html" data-reading-sharpness class="fc-main-opening fc-site fc-history-page">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
