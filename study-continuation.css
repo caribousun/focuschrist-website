@@ -4,10 +4,10 @@
     inline-size:min(calc(100% - 2 * var(--fc-body-gutter,16px)),var(--fc-standard,1040px));
     margin:clamp(26px,4vw,52px) auto clamp(22px,3.5vw,40px);
     padding:clamp(16px,2.15vw,26px);
-    border:1px solid #ceb28854;
+    border:1px solid #c9ab70bd;
     border-radius:clamp(17px,2vw,24px);
     color:#fff3e1;
-    background:radial-gradient(ellipse at 8% 0%,#2f4650,#182e3b 72%);
+    background:linear-gradient(115deg,rgba(10,30,37,.82),rgba(13,39,48,.70)),var(--fc-continue-scene,url("/assets/watch/journey/quiet-foothills.webp")) center/cover no-repeat,#142f3a;
     text-align:start;
 }
 .fc-study-continuation > h2{
@@ -28,7 +28,7 @@
 .fc-study-continuation .fc-study-continuation-card{
     position:relative;display:flex;flex:1;isolation:isolate;align-items:stretch;
     min-inline-size:0;min-block-size:94px;overflow:hidden;
-    border:1px solid #bc9e6c75;border-radius:13px;background:#233b47;
+    border:1px solid #c9ab70a6;border-radius:13px;background:linear-gradient(112deg,rgba(11,31,39,.88),rgba(13,40,48,.77)),var(--fc-continue-card,url("/assets/watch/journey/morning-scripture-desk.webp")) center/cover no-repeat,#142f3a;
     color:#fff3e1;text-decoration:none;
 }
 .fc-study-continuation .fc-study-continuation-card:is(:hover,:focus-visible) {border-color:#f3d6a3;text-decoration:none;}
@@ -80,4 +80,18 @@ body.fc-site:is(.fc-topic-page,.fc-jesus-journey) > main:is(.content-wrap.articl
 }
 body.fc-site:is(.fc-topic-page,.fc-jesus-journey) > main:is(.content-wrap.article,.jj-main.jj-chapter-reader):has(~ #related-studies.fc-study-continuation[data-fc-verified-spacing="compact"]) > :is(.fc-deep-study,.jj-chapter-steps,.jj-actions):nth-last-child(1 of :not(script,style,template,[hidden],dialog)) {
     margin-block-end: 0;
+}
+
+/* Theme-aware quiet scene defaults. Existing page-specific images retain their more specific rules. */
+:where(html:has(head link[rel="canonical"][href*="/history/"]),html:has(head link[rel="canonical"][href*="church-history.html"])) {--fc-continue-scene:url("/assets/page-art/church-history/bg/journey-grove-clearing.webp");--fc-continue-card:url("/assets/page-art/church-history/bg/journey-archive-letters.webp")}
+:where(html:has(head link[rel="canonical"][href*="pioneers.html"]),html:has(head link[rel="canonical"][href*="handcart-map"])) {--fc-continue-scene:url("/assets/page-art/church-history/bg/journey-prairie-trail.webp");--fc-continue-card:url("/assets/page-art/church-history/bg/journey-relief-supplies.webp")}
+:where(html:has(head link[rel="canonical"][href*="/art-study/"]),html:has(head link[rel="canonical"][href*="art.html"]),html:has(head link[rel="canonical"][href*="art-gallery.html"])) {--fc-continue-scene:url("/assets/missionary/journey/gathering-hillside.webp");--fc-continue-card:url("/assets/watch/journey/quiet-lake-evening.webp")}
+:where(html:has(head link[rel="canonical"][href*="come-follow-me"]),html:has(head link[rel="canonical"][href*="general-conference"])) {--fc-continue-scene:url("/assets/watch/journey/morning-scripture-desk.webp");--fc-continue-card:url("/assets/watch/journey/study-library.webp")}
+:where(html:has(head link[rel="canonical"][href*="grief-and-faith"]),html:has(head link[rel="canonical"][href*="spiritual-whirlwinds"]),html:has(head link[rel="canonical"][href*="be-still-and-know"])) {--fc-continue-scene:url("/assets/watch/journey/quiet-lake-evening.webp");--fc-continue-card:url("/assets/missionary/journey/card-lamplit-window.webp")}
+:where(html:has(head link[rel="canonical"][href*="/timelines/"]),html:has(head link[rel="canonical"][href*="timeline.html"])) {--fc-continue-scene:url("/assets/page-art/church-history/bg/timeline-moments-bg.webp");--fc-continue-card:url("/assets/page-art/church-history/bg/journey-archive-letters.webp")}
+/* The bright mobile image remains separate; quiet scenery continues behind its copy. */
+@media(max-width:700px){
+ html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-card-copy{
+  background:linear-gradient(115deg,rgba(11,31,39,.86),rgba(13,40,48,.75)),var(--fc-continue-card,url('/assets/watch/journey/morning-scripture-desk.webp')) center/cover no-repeat,#142f3a!important;
+ }
 }

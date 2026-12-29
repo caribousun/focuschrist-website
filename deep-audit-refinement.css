@@ -1,0 +1,109 @@
+/* Final scoped corrections: legacy ID-level rules may not override the approved panel treatment. */
+html body.fc-site[data-page-finish="about"] main>section:is([style*="--finish-scene"],#connected-study#connected-study),
+html body.fc-site[data-page-finish="timeline"] main #choose-timeline#choose-timeline{
+ box-sizing:border-box!important;width:min(var(--fc-standard,1040px),calc(100% - 2 * var(--fc-body-gutter,16px)))!important;max-width:var(--fc-standard,1040px)!important;min-width:0!important;
+ margin:28px auto!important;padding:clamp(20px,2.7vw,32px)!important;
+ border:1px solid rgba(205,174,112,.76)!important;border-radius:22px!important;
+ background:linear-gradient(115deg,rgba(11,31,39,.82),rgba(13,40,48,.74)),var(--finish-scene) center/cover no-repeat,#142f3a!important;
+ color:#f3eee2!important;box-shadow:none!important;
+}
+html body.fc-site[data-page-finish="about"] main>section:is([style*="--finish-scene"],#connected-study#connected-study)>:is(.fc-container,.fc-container--standard,.fc-container--reading,.fc-container--wide),
+html body.fc-site[data-page-finish="timeline"] main #choose-timeline#choose-timeline>:is(.fc-container,.fc-container--standard,.fc-container--reading,.fc-container--wide){width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;box-sizing:border-box!important}
+html body.fc-site[data-page-finish="about"] main :is(article.fc-card,article.fc-resource-card,section#connected-study#connected-study article){
+ border:1px solid rgba(205,174,112,.72)!important;border-radius:15px!important;
+ background:linear-gradient(115deg,rgba(11,31,39,.82),rgba(13,40,48,.75)),var(--finish-card,url('/assets/watch/journey/morning-scripture-desk.webp')) center/cover no-repeat,#142f3a!important;
+ box-shadow:none!important;
+}
+html body.fc-site[data-page-finish="about"] main :is(article.fc-card,section#connected-study#connected-study article)::before,
+html body.fc-site[data-page-finish="about"] main :is(article.fc-card,section#connected-study#connected-study article)::after{content:none!important;display:none!important}
+html body.fc-site[data-page-finish="about"] main section[data-focuschrist-independence="about"].fc-about-close .fc-notice{
+ border:1px solid rgba(205,174,112,.72)!important;border-radius:15px!important;padding:clamp(16px,2.1vw,22px)!important;
+ background:linear-gradient(115deg,rgba(11,31,39,.87),rgba(13,40,48,.78)),url('/assets/missionary/journey/quiet-study-table.webp') center/cover no-repeat,#142f3a!important;color:#f3eee2!important;box-shadow:none!important
+}
+html body.fc-site[data-page-finish="about"] main #connected-study#connected-study article>.finish-destination-image{
+ position:static!important;display:block!important;flex:0 0 auto!important;width:100%!important;inline-size:100%!important;height:auto!important;block-size:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important
+}
+html body.fc-site[data-page-finish="about"] main #connected-study#connected-study article:has(>.finish-destination-image){padding:0!important}
+html body.fc-site[data-page-finish="about"] main #connected-study#connected-study article:has(>.finish-destination-image)>h3{padding:16px 18px 8px!important;margin:0!important;color:#f3cf83!important}
+html body.fc-site[data-page-finish="about"] main #connected-study#connected-study article:has(>.finish-destination-image)>p{padding:0 18px 16px!important;margin:0!important}
+html body.fc-site[data-history-audit="emma-hale-smith"] #emma-study-companion#emma-study-companion{
+ border:1px solid rgba(205,174,112,.76)!important;border-radius:20px!important;padding:clamp(18px,2.5vw,32px)!important;
+ background:linear-gradient(115deg,rgba(11,31,39,.85),rgba(13,40,48,.76)),var(--ha-section) center/cover no-repeat,#142f3a!important;color:#f3eee2!important;box-shadow:none!important
+}
+html body.fc-site.fc-life-story-template #story-opening#story-opening,
+html body.fc-site.fc-be-still-rebuild #official-sources#official-sources,
+html body.fc-site.fc-be-still-rebuild #final-invitation#final-invitation,
+html body.fc-site.fc-grief-enriched :is(#jesus-wept#jesus-wept,#continue-study#continue-study,#official-sources#official-sources){
+ box-sizing:border-box!important;border:1px solid rgba(205,174,112,.72)!important;border-radius:20px!important;padding:clamp(18px,2.6vw,32px)!important;
+ background:linear-gradient(115deg,rgba(11,31,39,.86),rgba(13,40,48,.75)),var(--audit-reading-scene,url('/assets/watch/journey/quiet-foothills.webp')) center/cover no-repeat,#142f3a!important;color:#f3eee2!important;box-shadow:none!important
+}
+html body.fc-site.fc-be-still-rebuild #official-sources#official-sources{--audit-reading-scene:url('/assets/page-art/church-history/bg/source-saints-library-bg.webp')}
+html body.fc-site.fc-be-still-rebuild #final-invitation#final-invitation{--audit-reading-scene:url('/assets/watch/journey/quiet-lake-evening.webp')}
+html body.fc-site.fc-grief-enriched #jesus-wept#jesus-wept{--audit-reading-scene:url('/assets/watch/journey/quiet-lake-evening.webp')}
+html body.fc-site.fc-grief-enriched #continue-study#continue-study{--audit-reading-scene:url('/assets/watch/journey/quiet-foothills.webp')}
+html body.fc-site.fc-grief-enriched #official-sources#official-sources{--audit-reading-scene:url('/assets/watch/journey/study-library.webp')}
+:where(html:has(head link[rel="canonical"][href*="elizabeth-crook-panting"]),html:has(head link[rel="canonical"][href*="john-rowe-moyle"])) #story-opening{--audit-reading-scene:url('/assets/page-art/church-history/bg/journey-prairie-trail.webp')}
+:where(html:has(head link[rel="canonical"][href*="eleazer-miller"])) #story-opening{--audit-reading-scene:url('/assets/page-art/church-history/bg/journey-frontier-doorway.webp')}
+:where(html:has(head link[rel="canonical"][href*="john-tanner"])) #story-opening{--audit-reading-scene:url('/assets/page-art/church-history/bg/journey-kirtland-hills.webp')}
+:where(html:has(head link[rel="canonical"][href*="joseph-millett"])) #story-opening{--audit-reading-scene:url('/assets/page-art/church-history/bg/journey-relief-supplies.webp')}
+/* GC legacy transforms were clipping half the image, leaving a false empty area. */
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ position:relative!important;min-height:0!important;min-block-size:0!important;height:auto!important;block-size:auto!important;
+ padding:0!important;overflow:hidden!important;box-sizing:border-box!important;border:1px solid rgba(205,174,112,.76)!important;border-radius:15px!important;
+ background:linear-gradient(115deg,rgba(11,31,39,.84),rgba(13,40,48,.74)),var(--gc-presentation-card) center/cover no-repeat,#142f3a!important;
+}
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway::before,
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway::after{content:none!important;display:none!important}
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway>img{
+ position:static!important;inset:auto!important;display:block!important;transform:none!important;translate:none!important;
+ flex:0 0 auto!important;inline-size:100%!important;block-size:auto!important;width:100%!important;height:auto!important;min-height:0!important;min-block-size:0!important;
+ max-width:100%!important;max-inline-size:100%!important;max-height:none!important;max-block-size:none!important;aspect-ratio:auto!important;
+ object-fit:contain!important;object-position:center!important;opacity:1!important;filter:none!important;z-index:auto!important;
+}
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway>.gc-pathway-body{
+ position:static!important;width:100%!important;inline-size:100%!important;max-width:none!important;max-inline-size:none!important;
+ min-height:0!important;min-block-size:0!important;height:auto!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;
+ justify-content:flex-start!important;align-items:flex-start!important;padding:16px!important;box-sizing:border-box!important;background:none!important;
+}
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway>.gc-pathway-body>*{max-width:100%!important;max-inline-size:100%!important}
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway>.gc-pathway-body>span{margin-top:auto!important}
+html body.gc-page[data-gc-presentation] #general-conference .fc-conference-inner>:is(.gc-jumps,.gc-block,.fc-next-conference,.fc-conference-note){
+ border:1px solid rgba(205,174,112,.76)!important;
+ background:linear-gradient(115deg,rgba(11,31,39,.82),rgba(13,40,48,.72)),var(--gc-presentation-scene) center/cover no-repeat,#142f3a!important
+}
+html body.gc-page[data-gc-presentation] #general-conference .fc-conference-sessions .gc-talk-body{
+ background:linear-gradient(115deg,rgba(11,31,39,.88),rgba(13,40,48,.78)),var(--gc-talk-scene,url('/assets/watch/journey/morning-scripture-desk.webp')) center/cover no-repeat,#142f3a!important
+}
+html body.gc-page[data-gc-presentation] #general-conference .gc-talk:nth-child(3n+2){--gc-talk-scene:url('/assets/watch/journey/quiet-foothills.webp')}
+html body.gc-page[data-gc-presentation] #general-conference .gc-talk:nth-child(3n){--gc-talk-scene:url('/assets/watch/journey/study-library.webp')}
+@media(max-width:700px){
+ html body.fc-site[data-page-finish="about"] main>section:is([style*="--finish-scene"],#connected-study#connected-study),
+ html body.fc-site[data-page-finish="timeline"] main #choose-timeline#choose-timeline{margin:20px auto!important;padding:16px!important;border-radius:17px!important}
+ html body.fc-site.fc-life-story-template #story-opening#story-opening,html body.fc-site.fc-be-still-rebuild #official-sources#official-sources,html body.fc-site.fc-be-still-rebuild #final-invitation#final-invitation,html body.fc-site.fc-grief-enriched :is(#jesus-wept#jesus-wept,#continue-study#continue-study,#official-sources#official-sources),html body.fc-site[data-history-audit="emma-hale-smith"] #emma-study-companion#emma-study-companion{padding:16px!important;border-radius:17px!important}
+}
+@media(min-width:1101px){
+ html body.fc-site[data-page-finish="about"] #connected-study#connected-study article[data-balanced-study-row="last"]:has(>.finish-destination-image){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-content:center!important;align-items:center!important}
+ html body.fc-site[data-page-finish="about"] #connected-study#connected-study article[data-balanced-study-row="last"]>.finish-destination-image{grid-column:1;grid-row:1/span 2!important;align-self:center!important}
+ html body.fc-site[data-page-finish="about"] #connected-study#connected-study article[data-balanced-study-row="last"]>h3{grid-column:2;grid-row:1;align-self:end;padding:16px 22px 8px!important}
+ html body.fc-site[data-page-finish="about"] #connected-study#connected-study article[data-balanced-study-row="last"]>p{grid-column:2;grid-row:2;align-self:start;padding:0 22px 16px!important}
+}
+/* Align the Art page's final navigation panel with its parent, not a double gutter. */
+html:has(head link[rel="canonical"][href$="/art.html"]) body.fc-site main>section.fc-section--warm{
+ width:100%!important;max-width:none!important;margin-inline:0!important;box-sizing:border-box!important
+}
+html:has(head link[rel="canonical"][href$="/art.html"]) body.fc-site main>section.fc-section--warm>.fc-container--standard{width:100%!important;max-width:none!important;padding-inline:0!important;margin-inline:0!important}
+/* Watch's official media collection is a reading panel, not a full-bleed backdrop. */
+html body.fc-site.fc-watch-shorts main>section.fc-section:has(#fc-watch-media-paths){
+ box-sizing:border-box!important;width:min(var(--fc-standard,1040px),calc(100% - 2 * var(--fc-body-gutter,16px)))!important;max-width:var(--fc-standard,1040px)!important;margin:28px auto!important;padding:clamp(20px,2.7vw,32px)!important;
+ border:1px solid rgba(205,174,112,.76)!important;border-radius:22px!important;
+ background:linear-gradient(115deg,rgba(11,31,39,.84),rgba(13,40,48,.74)),url('/assets/page-art/topics/paired-scripture-study-800.webp') center/cover no-repeat,#142f3a!important
+}
+html body.fc-site.fc-watch-shorts main>section.fc-section:has(#fc-watch-media-paths)>.fc-container--standard{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
+@media(max-width:700px){html body.fc-site.fc-watch-shorts main>section.fc-section:has(#fc-watch-media-paths){margin:20px auto!important;padding:16px!important;border-radius:17px!important}}
+html body.fc-site main#art-gallery#art-gallery.fc-art-curation>section[data-focuschrist-continuation-bridge]{
+ width:100%!important;inline-size:100%!important;max-width:none!important;max-inline-size:none!important;margin-inline:0!important;box-sizing:border-box!important
+}
+html body.fc-site main#art-gallery#art-gallery.fc-art-curation>section[data-focuschrist-continuation-bridge]>.fc-container--standard{
+ width:100%!important;inline-size:100%!important;max-width:none!important;max-inline-size:none!important;margin-inline:0!important;padding-inline:0!important;
+}
