@@ -124,6 +124,61 @@ function measureReadingSurfaces(frame,pagePath) {
    caveat:'A URL, inherited scene, or geometric PASS does not prove visual quality. Review flagged components, ancestors, foreground media and actual paint at each tested width; do not count hidden chapters as checked.'};
 }
 
+// Actual pill-to-prose clearance, not margins alone. Record rounded controls
+// only; intentional ordinary inline links, punctuation, and pill-to-pill gaps
+// are not flagged. Closed/hidden content requires opening and measuring again.
+function measurePillClearance(frame) {
+ const d=frame.contentDocument,w=frame.contentWindow,root=d.querySelector('main,[role="main"]')||d.body;
+ const scope=[root];const related=d.querySelector('#related-studies');if(related&&!root.contains(related))scope.push(related);
+ const rows=[],flags=[];let excludedInlineLinks=0;
+ const cache=new WeakMap();
+ function textRects(e,directOnly=false){
+   if(!e)return [];
+   if(!directOnly&&cache.has(e))return cache.get(e);
+   const nodes=directOnly?[...e.childNodes].filter(n=>n.nodeType===3):(()=>{const walk=d.createTreeWalker(e,4),all=[];for(let n=walk.nextNode();n;n=walk.nextNode())all.push(n);return all;})();
+   const result=[];
+   for(const n of nodes){
+     if(n.parentElement?.closest('a,button,script,style,[hidden],[aria-hidden="true"]'))continue;
+     const text=n.nodeValue||'',first=text.search(/[\p{L}\p{N}]/u);
+     if(first<0)continue;
+     const last=[...text.matchAll(/[\p{L}\p{N}]/gu)].at(-1);if(!last)continue;
+     const range=d.createRange();range.setStart(n,first);range.setEnd(n,last.index+last[0].length);
+     for(const r of range.getClientRects())if(r.width>0&&r.height>0)result.push({r,text:text.trim().slice(0,90)});
+   }
+   if(!directOnly)cache.set(e,result);return result;
+ }
+ for(const e of scope.flatMap(s=>[...s.querySelectorAll('a,button')])) {
+   const s=w.getComputedStyle(e),r=e.getBoundingClientRect();
+   if(r.width<12||r.height<24||s.visibility==='hidden'||e.querySelector('img,picture,svg')||s.display==='none'||e.closest('[hidden],[aria-hidden="true"],dialog:not([open])'))continue;
+   const radius=parseFloat(s.borderTopLeftRadius)||0;
+   const sourceRow=e.closest('.fc-study-visual-sources,.bsk-pill-row,.grief-story-source,.dc-sources,.pioneer-source-links,.hf-standalone-source,.jc-standalone-source');
+   if(s.display==='inline'||radius<18&&!sourceRow){excludedInlineLinks++;continue;}
+   const p=e.parentElement;
+   const direct=textRects(p,true);
+   // A pill beside (or line-wrapped next to) direct prose is a distinct case.
+   // For an action/source row, measure preceding/following adjacent paragraphs.
+   const neighbors=direct.map(v=>({...v,type:'embedded-prose'}));
+   if(!direct.length){
+     for(const container of [p, e])for(const sibling of [container.previousElementSibling,container.nextElementSibling]){
+       if(sibling?.matches('p,blockquote,li')&&!sibling.contains(e))neighbors.push(...textRects(sibling).map(v=>({...v,type:'adjacent-prose'})));
+     }
+   }
+   if(!neighbors.length)continue;
+   let nearest=null;
+   for(const v of neighbors){
+     const b=v.r,dx=Math.max(0,r.left-b.right,b.left-r.right),dy=Math.max(0,r.top-b.bottom,b.top-r.bottom);
+     const distance=Math.hypot(dx,dy);
+     if(distance>48)continue;
+     if(!nearest||distance<nearest.distance)nearest={distance,dx,dy,text:v.text,type:v.type};
+   }
+   if(!nearest)continue;
+   const row={label:e.textContent.trim().slice(0,90),element:e.tagName.toLowerCase(),className:String(e.className||''),parent:p.tagName.toLowerCase()+'.'+String(p.className||''),section:e.closest('section[id],figure[id],article[id]')?.id||'',kind:nearest.type,gap:Math.round(nearest.distance*10)/10,dx:Math.round(nearest.dx*10)/10,dy:Math.round(nearest.dy*10)/10,nearText:nearest.text};
+   rows.push(row);if(nearest.distance<8)flags.push(row);
+ }
+ const countByKind={};for(const x of rows)countByKind[x.kind]=(countByKind[x.kind]||0)+1;
+ return {scope:'currently rendered study controls, rounded pills and labeled source rows; compact gaps are review candidates, not automatic defects',measured:rows.length,excludedInlineLinks,countByKind,reviewCandidateCount:flags.length,reviewCandidates:flags};
+}
+
 function measure(frame=preview,pagePath=page.value) {
  const d=frame.contentDocument,w=frame.contentWindow;
  const nav=d.querySelector('.nav'),hero=d.querySelector('.fc-visual-hero');
@@ -163,7 +218,7 @@ function measure(frame=preview,pagePath=page.value) {
  const mobileMaxInterChildGap=mobileInterChildGaps.length?Math.max(...mobileInterChildGaps):0;
  const compactMobileSpace=!mobileFlow||(mobileBottomSpace<=40&&mobileMaxInterChildGap<=40);
  const contentContained=children.every(r=>r.x>=-1&&r.right<=d.documentElement.clientWidth+1&&r.bottom<=introBottom+1)&&textBounds.every(r=>!r.clipped);
- return {readingSurfaces:measureReadingSurfaces(frame,pagePath),container:container?rect(container):null,children,pills,heroSnapshot,textBounds,contentContained,mobileBottomSpace,mobileMaxInterChildGap,compactMobileSpace,heroHeight:h?.height,stylesheet:d.querySelector('link[href*="site-system.css"]')?.getAttribute('href'),page:pagePath,viewport:[w.innerWidth,w.innerHeight],overflow:d.documentElement.scrollWidth>d.documentElement.clientWidth+1,introBottom,nextTop,openingVisible,openingAligned,nextSectionHidden,actionsVisible,heroRatioFit,headerHeightFit,approvedHeroFit,approvedRatioFit,approvedHeroExpectedSize,approvedHeroBackgroundSize:approvedHeroStyle?.backgroundSize,approvedHeroBackgroundPosition:approvedHeroStyle?.backgroundPosition,heroTop:h?.top,headerBottom:n?.bottom,heroClear:!h||!n||h.top>=n.bottom-1,rows};
+ return {pillClearance:measurePillClearance(frame),readingSurfaces:measureReadingSurfaces(frame,pagePath),container:container?rect(container):null,children,pills,heroSnapshot,textBounds,contentContained,mobileBottomSpace,mobileMaxInterChildGap,compactMobileSpace,heroHeight:h?.height,stylesheet:d.querySelector('link[href*="site-system.css"]')?.getAttribute('href'),page:pagePath,viewport:[w.innerWidth,w.innerHeight],overflow:d.documentElement.scrollWidth>d.documentElement.clientWidth+1,introBottom,nextTop,openingVisible,openingAligned,nextSectionHidden,actionsVisible,heroRatioFit,headerHeightFit,approvedHeroFit,approvedRatioFit,approvedHeroExpectedSize,approvedHeroBackgroundSize:approvedHeroStyle?.backgroundSize,approvedHeroBackgroundPosition:approvedHeroStyle?.backgroundPosition,heroTop:h?.top,headerBottom:n?.bottom,heroClear:!h||!n||h.top>=n.bottom-1,rows};
 }
 document.getElementById('open').onclick=()=>openPage().then(()=>report.textContent=JSON.stringify(measure(),null,2));
 document.getElementById('top').onclick=()=>{preview.contentWindow.scrollTo(0,0);mediaIndex=-1;};
@@ -193,7 +248,9 @@ document.getElementById('audit').onclick=async()=>{
  const failures=results.filter(result=>!result.contentContained||!result.compactMobileSpace||result.overflow||!result.heroClear||!result.openingVisible||!result.openingAligned||!result.nextSectionHidden||!result.actionsVisible||!result.heroRatioFit||!result.headerHeightFit||!result.approvedHeroFit);
  const surfaceCandidateTotal=results.reduce((n,r)=>n+r.readingSurfaces.candidateCount,0);
  const surfaceFlagTotal=results.reduce((n,r)=>n+r.readingSurfaces.reviewCandidateCount,0);
- report.textContent=JSON.stringify({complete:true,pass:!auditError&&results.length===expected&&failures.length===0,geometryPass:!auditError&&results.length===expected&&failures.length===0,visualCoverage:{surfaceCandidateTotal,surfaceFlagTotal,reviewStatus:surfaceFlagTotal?'review-candidates-not-visual-pass':'no-candidates-flagged',note:'Geometry PASS is not a visual-design certification.'},error:auditError,expected,checked:results.length,failures,results},null,2);
+ const pillClearanceTotal=results.reduce((n,r)=>n+r.pillClearance.measured,0);
+ const pillClearanceReviewTotal=results.reduce((n,r)=>n+r.pillClearance.reviewCandidateCount,0);
+ report.textContent=JSON.stringify({complete:true,pass:!auditError&&results.length===expected&&failures.length===0,geometryPass:!auditError&&results.length===expected&&failures.length===0,visualCoverage:{surfaceCandidateTotal,surfaceFlagTotal,pillClearanceTotal,pillClearanceReviewTotal,reviewStatus:(surfaceFlagTotal||pillClearanceReviewTotal)?'review-candidates-not-visual-pass':'no-candidates-flagged',note:'Geometry PASS is not a visual-design certification.'},error:auditError,expected,checked:results.length,failures,results},null,2);
  report.dataset.complete='true';report.dataset.pass=String(!auditError&&results.length===expected&&failures.length===0);
 };
 window.addEventListener('resize',fit);

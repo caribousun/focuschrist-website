@@ -28,7 +28,7 @@
     function tell(action, extra) { if (embedded) parent.postMessage(Object.assign({ channel: 'focuschrist-art-gallery', action }, extra || {}), location.origin); }
     try {
         const index = location.pathname === '/art-study/sacred-stories.html'
-            ? '/sacred-stories-gallery.json?v=20261206-140' : '/art-gallery.json?v=20261227-native-study-reconciliation-5';
+            ? '/sacred-stories-gallery.json?v=20261229-elijah' : '/art-gallery.json?v=20261227-native-study-reconciliation-5';
         const response = await fetch(index);
         if (!response.ok) throw new Error('Gallery index unavailable');
         const catalog = await response.json();

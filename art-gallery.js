@@ -269,7 +269,7 @@
             return response.json();
         });
     }
-    const stories = loadCatalog('sacred-stories-gallery.json?v=20261206-140').catch(() => null);
+    const stories = loadCatalog('sacred-stories-gallery.json?v=20261229-elijah').catch(() => null);
     const bookCatalog = loadCatalog('art-gallery-books.json?v=20261227-native-study-reconciliation-5');
     Promise.all([loadCatalog('art-gallery.json?v=20261227-native-study-reconciliation-5'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
         if (!storyCatalog && entry.get('collection') === 'sacred-stories') throw new Error('Sacred Stories unavailable');

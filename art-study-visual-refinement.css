@@ -55,3 +55,13 @@ body.fc-site[data-art-study-refinement] #related-studies{margin-block-start:0!im
  body.fc-site[data-art-study-refinement] main.fc-art-study-page .fc-resource-grid>.fc-resource-card:only-child .fc-resource-card__image{width:100%!important;max-width:none!important}
  body.fc-site[data-art-study-refinement] main.fc-art-study-page .fc-resource-grid>.fc-resource-card:only-child .fc-resource-card__body{padding:24px!important}
 }
+
+/* Keep rounded scripture controls readable in running artwork captions.
+   Ordinary inline scripture words outside artwork captions retain their text-link styling. */
+body.fc-site[data-art-study-refinement] main.fc-art-study-page figure.fc-art-story figcaption > a.fc-inline-scripture,
+body.fc-site[data-art-study-refinement] main.fc-art-study-page figure.fc-art-story figcaption > p:not(.fc-study-visual-sources) > a.fc-inline-scripture {
+ margin:10px 8px!important;vertical-align:middle!important;box-sizing:border-box!important;max-width:calc(100% - 16px)!important;
+}
+body.fc-site[data-art-study-refinement] main.fc-art-study-page .fc-resource-card__body > p + .fc-actions {
+ margin-block-start:14px!important;
+}
