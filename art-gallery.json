@@ -7920,6 +7920,29 @@
       ]
     },
     {
+      "title": "Beginning again - Study background",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/answers-study/guided-beginning-again-bg-1280.webp",
+      "fullImage": "/assets/page-art/answers-study/guided-beginning-again-bg-1280.webp",
+      "alt": "Beginning again study background",
+      "id": "art-571febbaedc9",
+      "occurrences": [
+        {
+          "id": "source-cea3f346f7c5",
+          "page": "/answers.html",
+          "pageTitle": "Answers Library",
+          "category": "Gospel Studies",
+          "kind": "gallery-only",
+          "title": "Beginning again - Study background",
+          "sourceHref": "/answers.html#beginning-again"
+        }
+      ],
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ]
+    },
+    {
       "title": "Beginning with self-examination",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/jesus-journey/collection-hearing-08-960.webp",
@@ -13756,6 +13779,29 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Finding peace - Study background",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/answers-study/guided-finding-peace-bg-1280.webp",
+      "fullImage": "/assets/page-art/answers-study/guided-finding-peace-bg-1280.webp",
+      "alt": "Finding peace study background",
+      "id": "art-6fee07269129",
+      "occurrences": [
+        {
+          "id": "source-61ca692aa863",
+          "page": "/answers.html",
+          "pageTitle": "Answers Library",
+          "category": "Gospel Studies",
+          "kind": "gallery-only",
+          "title": "Finding peace - Study background",
+          "sourceHref": "/answers.html#finding-peace"
+        }
+      ],
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
       ]
     },
     {
@@ -26364,6 +26410,29 @@
       ]
     },
     {
+      "title": "Recognizing guidance - Study background",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/answers-study/guided-recognizing-guidance-bg-1280.webp",
+      "fullImage": "/assets/page-art/answers-study/guided-recognizing-guidance-bg-1280.webp",
+      "alt": "Recognizing guidance study background",
+      "id": "art-6deb3c49ab4d",
+      "occurrences": [
+        {
+          "id": "source-9cb426265c89",
+          "page": "/answers.html",
+          "pageTitle": "Answers Library",
+          "category": "Gospel Studies",
+          "kind": "gallery-only",
+          "title": "Recognizing guidance - Study background",
+          "sourceHref": "/answers.html#recognizing-guidance"
+        }
+      ],
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ]
+    },
+    {
       "title": "Records within a record - Study background",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/bom-evidences/bg/bom-bg-method-pattern.webp",
@@ -37620,11 +37689,11 @@
     }
   ],
   "stats": {
-    "artworks": 1643,
-    "occurrences": 1734,
+    "artworks": 1646,
+    "occurrences": 1737,
     "byKind": {
       "artwork": 65,
-      "gallery-only": 422,
+      "gallery-only": 425,
       "hero": 130,
       "legacy": 27,
       "missionary": 13,
