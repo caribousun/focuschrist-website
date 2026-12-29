@@ -1,0 +1,20 @@
+/* Phone hero artworks are deliberately composed, standard-size variants.
+   Full image study links and desktop assets are unchanged. */
+@media(max-width:700px){
+ body.fc-site[data-jc-companion="risen-savior-in-the-book-of-mormon"] .fc-visual-hero,
+ body.fc-site[data-jc-companion="risen-savior-in-the-book-of-mormon"] .fc-visual-hero::before{background-position:center 88%!important}
+ body.fc-site[data-fc-presentation="faith-in-jesus-christ-during-trials"] .fc-visual-hero,
+ body.fc-site[data-fc-presentation="faith-in-jesus-christ-during-trials"] .fc-visual-hero::before{background-position:center center!important}
+}
+@media(min-width:701px){
+ body.fc-site[data-fc-presentation="what-happens-after-death"] main#main-content .fc-study-media-pair .fc-resource-card__image{aspect-ratio:auto!important;height:auto!important;min-height:0!important}
+ body.fc-site[data-fc-presentation="what-happens-after-death"] main#main-content .fc-study-media-pair .fc-resource-card__image img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
+}
+@media(min-width:701px){
+ html body.fc-site[data-fc-presentation="what-happens-after-death"] main#main-content .fc-study-media-pair>article.fc-resource-card>a.fc-resource-card__image{aspect-ratio:auto!important;height:auto!important;min-height:0!important;max-height:none!important}
+ html body.fc-site[data-fc-presentation="what-happens-after-death"] main#main-content .fc-study-media-pair>article.fc-resource-card>a.fc-resource-card__image>img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;max-height:none!important}
+}
+@media(min-width:701px){
+ html body.fc-site[data-fc-presentation="what-happens-after-death"] main#main-content .fc-study-media-pair>article.fc-resource-card{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ html body.fc-site[data-fc-presentation="what-happens-after-death"] main#main-content .fc-study-media-pair>article.fc-resource-card>.fc-resource-card__body{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-height:0!important}
+}
