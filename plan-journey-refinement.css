@@ -186,3 +186,48 @@ html body.fc-site[data-plan-refinement] main#main-content :is(a,button,summary):
 }
 /* Preserve sunrise brightness while making the small feature label legible. */
 html body.fc-site[data-plan-refinement] #related-studies .fc-study-feature-kicker{color:#fff7e3!important;text-shadow:0 1px 3px #10242c!important}
+/* Navigation state polish: one pill outline, legible unavailable states and balanced chapter grid. */
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-picker{
+ border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;box-shadow:none!important;
+}
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-picker>summary{
+ width:100%!important;min-height:44px!important;box-sizing:border-box!important;
+}
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-picker[open] .jj-local-nav{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+ padding:12px 0 0!important;margin:0!important;background:none!important;border:0!important;
+}
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-picker[open] .jj-local-nav a{
+ width:100%!important;min-width:0!important;min-height:54px!important;box-sizing:border-box!important;
+}
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-picker[open] .jj-local-nav .jj-chapter-number{
+ flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:32px!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;border-radius:50%!important;font-weight:700!important;color:#fff3dc!important;
+}
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-picker[open] .jj-local-nav a[aria-current="step"] .jj-chapter-number{
+ color:#102c36!important;
+}
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-controls:has(.jj-chapter-picker[open]) .jj-mode{
+ grid-column:1/-1!important;width:100%!important;
+}
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-steps>button:disabled{
+ opacity:1!important;color:#f8efdc!important;background:linear-gradient(110deg,#28444c,#1d333e)!important;
+ border-color:#a38b60!important;cursor:default!important;
+}
+html body.fc-site[data-plan-refinement] main#main-content .jj-reading-guide{color:#f8efdc!important}
+@media(max-width:700px){
+ html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-picker[open] .jj-local-nav{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+}
+@media(max-width:700px){
+ html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-controls{grid-template-columns:minmax(0,1fr)!important}
+ html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-steps{flex-direction:column!important;gap:10px!important}
+ html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-steps>button{flex:0 0 auto!important;width:100%!important;min-height:46px!important;box-sizing:border-box!important}
+}
+/* Keep cream text readable even at the lightest gradient stop. */
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-picker>summary,
+html body.fc-site[data-plan-refinement] main#main-content .jj-mode,
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-steps>button:not(:disabled):first-child,
+html body.fc-site[data-plan-refinement] main#main-content .jj-chapter-picker[open] .jj-local-nav a[aria-current="step"]{
+ background:linear-gradient(110deg,#2e7459,#164639)!important
+}
