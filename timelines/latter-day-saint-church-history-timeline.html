@@ -145,7 +145,7 @@ footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--hairline);col
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js" defer></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js" defer></script>
 <script src="../timeline-terrain.js?v=20261004-english-terrain-1" defer></script>
-<script src="../timeline-history-locations.js?v=20261004-narrative-1" defer></script>
+<script src="../timeline-history-locations.js?v=20261229-title-sync-1" defer></script>
 <script src="../timeline-history-map.js?v=20261004-reduced-center-1" defer></script>
 <script src="../timeline-workspace.js?v=20261021-continue-motion-1" defer></script>
 <link rel="stylesheet" href="../timeline-mobile-study.css?v=20261004-terrain-recovery-1">
@@ -177,6 +177,7 @@ body ul.fc-appendix-records > li a:focus-visible {outline:2px solid #f0cf92;outl
 @media(max-width:650px){body ul.fc-study-list-cards {grid-template-columns:minmax(0,1fr);} body ul.fc-appendix-records > li {padding:.58rem .73rem;}}
 @media print{body ul.fc-study-list-cards {display:block;} body ul.fc-study-list-cards > li {background:transparent!important;color:#111!important;border:0;break-inside:avoid;list-style:disc;margin:.3rem 0;padding:0;} body ul.fc-appendix-records > li > b,body ul.fc-study-list-cards > li a {color:#111!important;}}
 </style>
+<link rel="stylesheet" href="/timeline-presentation-refinement.css?v=20261229-r1">
 </head>
 <body class="fc-site fc-timeline-experience">
 <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation"><a href="../index.html" class="nav-logo">focusChrist</a><div class="nav-links"><span class="fc-nav-side fc-nav-side--before"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html">Answers Library</a><a href="../art.html">Art</a><a href="../missionary.html" data-focuschrist-primary-missionary="true">Mission</a></span><a class="fc-nav-atonement" href="../atonement.html" aria-label="Christ’s Atonement">Christ’s Atonement</a><span class="fc-nav-side fc-nav-side--after"><a href="../church-history.html" data-focuschrist-primary-history="true">History</a><a href="../pioneers.html">Pioneers</a><a href="../watch.html" data-focuschrist-primary-watch="true">Watch</a><a href="../timeline.html" data-focuschrist-primary-timeline="true" aria-current="page" class="active">Timeline</a><a href="../about.html">About</a></span></div><div class="hamburger-wrap"><a class="fc-search-trigger" data-site-search-trigger href="../search.html" aria-label="Search focusChrist"><span class="fc-search-icon" aria-hidden="true"></span><span class="fc-search-trigger-label">Search</span></a><span class="hamburger" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="hamburgerMenu"></span><div class="hamburger-menu" id="hamburgerMenu"><a href="../index.html">Home</a><a href="../ask.html">Ask (Chat)</a><a href="../answers.html">Answers Library</a><a href="../art.html">Art</a><a href="../pioneers.html">Pioneers</a><a href="../timeline.html" data-focuschrist-primary-timeline="true" aria-current="page" class="active">Timeline</a><a href="../about.html">About</a><hr><a href="https://www.churchofjesuschrist.org/?lang=eng" target="_blank" rel="noopener noreferrer">Church Website</a><a href="https://www.churchofjesuschrist.org/study?lang=eng&amp;platform=web" target="_blank" rel="noopener noreferrer">Gospel Library</a><a href="https://www.churchofjesuschrist.org/learn/come-follow-me?lang=eng" target="_blank" rel="noopener noreferrer">Come Follow Me</a><a href="https://www.churchofjesuschrist.org/temples?lang=eng" target="_blank" rel="noopener noreferrer">Temples</a><a href="https://www.churchofjesuschrist.org/welcome/our-history?lang=eng" target="_blank" rel="noopener noreferrer">Church History</a><a href="https://scriptures.byu.edu/" target="_blank" rel="noopener noreferrer">Citation Index</a><a href="https://www.churchofjesuschrist.org/tools?lang=eng&amp;activeTab=all" target="_blank" rel="noopener noreferrer">All Resources</a><hr><div class="menu-label">YouTube</div><a href="https://www.youtube.com/@theRisen636" target="_blank" rel="noopener noreferrer">@theRisen636</a></div></div></nav>
@@ -193,7 +194,7 @@ body ul.fc-appendix-records > li a:focus-visible {outline:2px solid #f0cf92;outl
 
   <a class="fc-scroll-cue timeline-opening-continue" href="#history-journey-overview">Continue <span aria-hidden="true">&#8595;</span></a>
 </header>
-<section id="history-journey-overview" class="timeline-life-overview" aria-label="About this history">
+<section id="history-journey-overview" class="timeline-life-overview" aria-label="About this history" data-timeline-reading style="--timeline-reading-scene:url('/assets/page-art/church-history/bg/journey-grove-clearing.webp')">
 <p class="lede">The history of The Church of Jesus Christ of Latter-day Saints, from Joseph Smith’s First Vision in 1820 through the pioneer exodus, the Utah years, and the growth of a global church of more than 17 million members. Tap any event to read its story right where you are.</p>
     <nav class="timeline-navigation" aria-label="Timeline navigation"><a class="timeline-return" href="../timeline.html">All timelines</a><a class="timeline-return" href="#historyWorkspace">Explore timeline</a></nav>
 <div class="stats">
@@ -206,12 +207,11 @@ body ul.fc-appendix-records > li a:focus-visible {outline:2px solid #f0cf92;outl
 </div>
 
 <div class="wrap">
-  <div class="intro">
+  <div class="intro" data-timeline-reading style="--timeline-reading-scene:url('/assets/page-art/church-history/bg/timeline-moments-bg.webp')">
     <h2>How to read this timeline</h2>
     <p>Events are grouped into eight eras. Use the era buttons or search to find what you are studying, then select an event from the list or map to read its full story and sources. Previous and Next follow the same event order from either starting point, within your active filters. Back to this pin’s events returns to the choices at the place you selected.</p>
+    <p class="timeline-reading-action"><a class="timeline-return" href="#historyWorkspace">Explore the timeline</a></p>
   </div>
-
-  <p><a class="timeline-return" href="#historyWorkspace">Explore the timeline</a></p>
   <section id="historyWorkspace" class="history-workspace" data-timeline-workspace data-mobile-breakpoint="1099" aria-label="Explore Church history">
     <aside class="history-browser" aria-label="Find an event">
       <div class="controls history-controls">
@@ -239,13 +239,13 @@ body ul.fc-appendix-records > li a:focus-visible {outline:2px solid #f0cf92;outl
     </div>
   </section>
 
-  <section class="presidents">
+  <section class="presidents" data-timeline-reading style="--timeline-reading-scene:url('/assets/page-art/church-history/bg/journey-meetinghouse.webp')">
     <h2>Presidents of the Church</h2>
     <p>Eighteen prophets have led the Church since 1830. The First Presidency is reorganized after each president’s death, with the senior apostle called as his successor.</p>
     <div class="prophet-grid" id="prophetGrid"></div>
   </section>
 
-  <section class="sources timeline-history-sources">
+  <section class="sources timeline-history-sources" data-timeline-reading style="--timeline-reading-scene:url('/assets/page-art/church-history/bg/source-saints-library-bg.webp')">
     <h2>Sources and further study</h2>
     <p>This timeline follows the Church’s own published histories. Dates, places, and quotations were checked against these records.</p>
     <ul role="list" class="fc-study-list-cards fc-study-source-tiles">

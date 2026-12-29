@@ -730,7 +730,7 @@ window.HISTORY_LOCATIONS = {
     },
     {
       "index": 45,
-      "expectedTitle": "A New Prophet and a Course Correction",
+      "expectedTitle": "A New Prophet Sustained",
       "kind": "places",
       "places": [
         "salt_lake"

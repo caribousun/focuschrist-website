@@ -1,0 +1,29 @@
+/* Reading panels around the map workspace; keep all live map geometry intact. */
+html body.fc-timeline-experience [data-timeline-reading]{
+ box-sizing:border-box!important;
+ border:1px solid rgba(205,174,112,.64)!important;
+ border-radius:22px!important;
+ padding:clamp(18px,2.7vw,34px)!important;
+ margin-block:28px!important;
+ background:linear-gradient(115deg,rgba(11,31,39,.84),rgba(13,40,48,.73)),var(--timeline-reading-scene) center / cover no-repeat,#142f3a!important;
+ color:#f4eee2!important;
+ min-width:0!important;
+}
+html body.fc-timeline-experience [data-timeline-reading] :is(h2,h3,p,li,a,strong){text-shadow:none!important}
+html body.fc-timeline-experience [data-timeline-reading] :is(h2,h3){color:#f3cf83!important}
+html body.fc-timeline-experience [data-timeline-reading].intro{max-width:none!important}
+html body.fc-timeline-experience [data-timeline-reading] > :first-child{margin-top:0!important}
+html body.fc-timeline-experience [data-timeline-reading] > :last-child{margin-bottom:0!important}
+html body.fc-timeline-experience [data-timeline-reading] .fc-adams-overview-image{max-width:100%;height:auto;object-fit:contain}
+@media(max-width:700px){
+ html body.fc-timeline-experience [data-timeline-reading]{padding:16px!important;margin-block:20px!important;border-radius:17px!important;}
+}
+/* Remove stacked wrapper spacing and give all four history facts equal room. */
+html body.fc-timeline-experience .wrap:has(>#history-journey-overview){padding-bottom:0!important}
+html body.fc-timeline-experience .wrap:has(>#history-journey-overview)+.wrap>.intro[data-timeline-reading]{margin-top:0!important}
+#history-journey-overview .stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important}
+#history-journey-overview .stat{min-width:0!important;width:auto!important;max-width:none!important}
+.timeline-reading-action{text-align:center;margin-top:18px!important}
+@media(max-width:860px){#history-journey-overview .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){#history-journey-overview .stat{padding:12px!important;overflow-wrap:anywhere}}
+html body.fc-timeline-experience [data-timeline-reading] .timeline-reading-action{display:flex!important;justify-content:center!important;align-items:center!important}
