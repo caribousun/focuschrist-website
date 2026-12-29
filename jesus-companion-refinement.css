@@ -1,0 +1,139 @@
+/* FocusChrist companion studies: site-approved reading rhythm, native text, complete artwork, accessible controls. */
+body.fc-jesus-journey[data-jc-companion] main#main-content{padding-block:0 32px!important;-webkit-font-smoothing:auto!important;text-rendering:auto!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content > :is(.jj-chapter,.fc-deep-study,.jj-chapter-controls,.jj-return){
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0 0 32px!important;padding:clamp(22px,2.7vw,35px)!important;
+ border:1px solid rgba(205,174,112,.60)!important;border-radius:22px!important;position:relative;isolation:isolate;
+ background:linear-gradient(112deg,rgba(10,30,37,.88),rgba(13,39,48,.76)),var(--jc-scene,none) center/cover no-repeat,#142f3a!important
+}
+body.fc-jesus-journey[data-jc-companion] main#main-content > [hidden]{display:none!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content > :is(.jj-chapter,.fc-deep-study)::before{
+ content:"";display:block;position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:min(100%,clamp(320px,42vw,580px));border-radius:inherit;
+ background:linear-gradient(112deg,rgba(10,30,37,.76),rgba(13,39,48,.65)),var(--jc-scene,none) center/cover no-repeat!important;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 53%,transparent 100%)
+}
+body.fc-jesus-journey[data-jc-companion] main#main-content > section > h2{font:400 clamp(1.9rem,3.3vw,2.65rem)/1.23 Georgia,serif!important;color:#f3cf83!important;text-align:center;margin:0 auto 24px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content > section > .jj-kicker{text-align:center;color:#f4d6a0!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em;line-height:1.4;margin:0 0 12px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-reading{max-width:none!important;width:100%!important;margin:0!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-reading p{margin:0 0 15px!important;line-height:1.68!important;color:#f1eee2!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:0!important;min-width:0!important;
+ width:100%!important;max-width:none!important;margin:18px 0!important;padding:0!important;overflow:hidden!important;border:1px solid rgba(205,174,112,.65)!important;border-radius:15px!important;
+ background:linear-gradient(112deg,rgba(10,30,37,.80),rgba(13,39,48,.70)),var(--jc-card-scene,none) center/cover no-repeat,#142f3a!important
+}
+body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual::before,body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual::after{display:none!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual > a{display:block!important;min-width:0!important;width:100%!important;align-self:center!important;background:transparent!important;border:0!important;border-radius:13px!important;overflow:hidden!important;box-shadow:none!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual > a > img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0!important;border-radius:13px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual > figcaption{min-width:0!important;max-width:none!important;box-sizing:border-box!important;width:100%!important;background:none!important;padding:clamp(18px,2.3vw,26px)!important;color:#f3eee0!important;line-height:1.65!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual figcaption h3{font:400 clamp(1.2rem,1.8vw,1.55rem)/1.28 Georgia,serif!important;color:#f3cf83!important;margin:6px 0 12px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .fc-study-visual-label{color:#f3d29a!important;font-size:12px!important;font-weight:700!important;letter-spacing:.12em!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .fc-study-visual-sources{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px!important;margin:12px 0 0!important;line-height:1.35!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-reflection{
+ padding:18px 22px!important;margin:18px 0!important;border:1px solid rgba(205,174,112,.58)!important;border-radius:14px!important;
+ background:linear-gradient(112deg,rgba(10,30,37,.80),rgba(13,39,48,.72)),var(--jc-reflection-scene,none) center/cover no-repeat,#142f3a!important;box-shadow:none!important
+}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-reflection h3{color:#f3cf83!important;font:400 22px/1.3 Georgia,serif!important;margin:0 0 10px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-reflection ul{padding-inline-start:22px!important;margin:0!important;line-height:1.6!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-reflection li+li{margin-top:8px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-directory{gap:16px!important;margin:18px 0!important;align-items:stretch!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-card{
+ display:grid!important;grid-template-rows:auto auto 1fr auto!important;gap:0!important;align-items:stretch!important;
+ min-width:0!important;min-height:0!important;padding:0!important;overflow:hidden!important;border:1px solid rgba(205,174,112,.65)!important;border-radius:15px!important;
+ background:linear-gradient(112deg,rgba(10,30,37,.79),rgba(13,39,48,.66)),var(--jc-card-scene,none) center/cover no-repeat,#142f3a!important;
+ box-shadow:none!important;text-decoration:none!important;transform:none!important
+}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-card > img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:3/2!important;object-fit:cover!important;margin:0!important;border-radius:0!important;max-height:none!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-card > h3{font:400 clamp(1.2rem,1.8vw,1.55rem)/1.3 Georgia,serif!important;color:#f3cf83!important;margin:0!important;padding:16px 18px 8px!important;min-height:0!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-card > p{color:#f1eee2!important;margin:0!important;padding:0 18px 14px!important;line-height:1.55!important;align-self:start!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-card-action{
+ display:inline-flex!important;width:max-content!important;max-width:calc(100% - 36px)!important;min-height:44px!important;align-items:center!important;justify-content:center!important;
+ margin:0 18px 18px!important;padding:9px 16px!important;text-align:center!important;white-space:normal!important;text-decoration:none!important;text-shadow:none!important;
+ border:1px solid #c8ab72!important;border-radius:999px!important;color:#fff4dd!important;background:linear-gradient(110deg,#2e7459,#164639)!important;font-size:15px!important;font-weight:700!important;line-height:1.35!important
+}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-directory > .jj-card:only-child{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto 1fr auto!important
+}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-directory > .jj-card:only-child > img{grid-column:1;grid-row:1/4;align-self:center;object-fit:contain!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-directory > .jj-card:only-child > :is(h3,p,.jj-card-action){grid-column:2}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:12px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content :is(.jj-chapter-position,.jj-reading-guide){grid-column:1/-1;text-align:center!important;color:#f8efdc!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-position{font:400 20px/1.4 Georgia,serif!important;color:#f3cf83!important;margin:0 0 8px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-reading-guide{font-size:16px!important;line-height:1.6!important;margin:0 0 12px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker{border:0!important;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important;min-width:0!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content :is(.jj-chapter-picker>summary,.jj-mode,.jj-chapter-steps>button){
+ min-height:46px!important;box-sizing:border-box!important;border:1px solid #c8ab72!important;border-radius:999px!important;font-size:16px!important;font-weight:700!important;
+ color:#fff4dd!important;background:linear-gradient(110deg,#2e7459,#164639)!important;text-shadow:none!important;box-shadow:none!important;transform:none!important;
+ text-align:center!important;text-wrap:balance!important;white-space:normal!important;line-height:1.35!important
+}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-steps>button{display:grid!important;place-items:center!important;padding:12px 18px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker > summary{width:100%!important;height:100%!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker[open]{grid-column:1/-1!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker[open] .jj-local-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:12px 0 0!important;margin:0!important;background:none!important;border:0!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker[open] .jj-local-nav a{width:100%!important;min-width:0!important;min-height:54px!important;border:1px solid rgba(205,174,112,.62)!important;border-radius:12px!important;background:#17333e!important;color:#fff3dc!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker[open] .jj-local-nav a[aria-current="step"]{background:linear-gradient(110deg,#2e7459,#164639)!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-number{flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:32px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-controls:has(.jj-chapter-picker[open]) .jj-mode{grid-column:1/-1!important;width:100%!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-steps{margin:0 0 32px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-steps>button:not(:disabled):last-child{color:#271b11!important;background:linear-gradient(115deg,#ffebae,#c89b4b)!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-steps>button:disabled{opacity:1!important;color:#f8efdc!important;background:linear-gradient(110deg,#28444c,#1d333e)!important;border-color:#a38b60!important;cursor:default!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-actions{margin:16px 0 0!important;justify-content:center!important;gap:10px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content :is(.jj-actions,.fc-study-visual-sources,.jj-source-list)>a,
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-source-list>li>a{
+ display:inline-flex!important;min-height:44px!important;max-width:100%!important;box-sizing:border-box!important;width:auto!important;align-items:center!important;justify-content:center!important;padding:10px 16px!important;
+ border:1px solid #c7a76a!important;border-radius:999px!important;background:linear-gradient(115deg,#2d688a,#183a59)!important;color:#fff4dd!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important;font-size:15px!important;font-weight:700!important;text-decoration:none!important;text-shadow:none!important;transform:none!important
+}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-actions>a:not([href*="churchofjesuschrist.org"]){background:linear-gradient(110deg,#2e7459,#164639)!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-source-list{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important;gap:14px!important;margin:0!important;padding:0!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-source-list>li{list-style:none!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;min-width:0!important;margin:0!important;padding:16px!important;border:1px solid rgba(205,174,112,.62)!important;border-radius:14px!important;background:rgba(11,34,44,.88)!important}
+body.fc-jesus-journey[data-jc-companion] .jc-source-heading{font-size:16px;font-weight:700;color:#fff1dc;line-height:1.4}
+body.fc-jesus-journey[data-jc-companion] main#main-content #next-study > p{text-align:center!important;margin:0 0 12px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content #related-studies{margin-bottom:32px!important}
+@media(max-width:700px){
+ body.fc-jesus-journey[data-jc-companion] main#main-content > :is(.jj-chapter,.fc-deep-study,.jj-chapter-controls,.jj-return){padding:18px!important;margin-bottom:20px!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content > section > h2{font-size:25px!important;margin-bottom:18px!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual{grid-template-columns:minmax(0,1fr)!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual > a{border-radius:13px 13px 0 0!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content figure.fc-study-visual > figcaption{padding:15px!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content .jj-directory{grid-template-columns:minmax(0,1fr)!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content .jj-directory > .jj-card:only-child{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content .jj-directory > .jj-card:only-child > img{grid-column:1!important;grid-row:auto!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content .jj-directory > .jj-card:only-child > :is(h3,p,.jj-card-action){grid-column:1!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content :is(.jj-chapter-controls,.jj-chapter-picker[open] .jj-local-nav){grid-template-columns:minmax(0,1fr)!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-steps{flex-direction:column!important;gap:10px!important;margin-bottom:20px!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-steps > button{flex:0 0 auto!important;width:100%!important}
+ body.fc-jesus-journey[data-jc-companion] main#main-content .jj-reflection{padding:15px!important}
+}
+@media print{body.fc-jesus-journey[data-jc-companion] main#main-content > .jj-chapter[hidden]{display:block!important}body.fc-jesus-journey[data-jc-companion] main#main-content :is(.jj-chapter-controls,.jj-chapter-steps){display:none!important}}
+/* Final walk caught the unframed dynamically inserted related study area. */
+body.fc-jesus-journey[data-jc-companion] #related-studies{
+ box-sizing:border-box!important;width:min(var(--fc-standard,1040px),calc(100% - 2 * var(--fc-body-gutter,24px)))!important;
+ margin:0 auto 32px!important;padding:clamp(18px,2.6vw,32px)!important;border:1px solid rgba(205,174,112,.6)!important;border-radius:22px!important;
+ background:linear-gradient(112deg,rgba(10,30,37,.80),rgba(13,39,48,.64)),url('/assets/watch/journey/quiet-foothills.webp') center/cover no-repeat,#142f3a!important
+}
+body.fc-jesus-journey[data-jc-companion] #related-studies .fc-study-feature-kicker{color:#fff7e3!important;background:#193541!important;text-shadow:none!important;font-size:12px!important;font-weight:700!important;line-height:1.35!important}
+body.fc-jesus-journey[data-jc-companion] #related-studies .fc-study-feature-card{background-color:#102c36!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-card::before,
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-card::after{display:none!important}
+@media(max-width:700px){body.fc-jesus-journey[data-jc-companion] #related-studies{margin-bottom:20px!important}}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker{align-self:stretch!important;margin:0!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker:not([open])>summary,
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-mode{width:100%!important;height:100%!important;min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;line-height:1.45!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker:not([open])>summary{padding:12px 38px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-chapter-picker[open]>summary{height:auto!important;min-height:48px!important;padding:12px 38px!important}
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-mode{padding:12px 20px!important}
+/* Keep the scene visible while protecting headline and inline reference legibility. */
+body.fc-jesus-journey[data-jc-companion] main#main-content .jj-reading a{color:#ffdda2!important;text-shadow:none!important}
+body.fc-jesus-journey[data-jc-companion] #related-studies .fc-study-featured .fc-study-continuation-card::before{
+ background:linear-gradient(180deg,rgba(10,28,37,.12),rgba(10,28,37,.24) 28%,rgba(10,28,37,.67) 47%,rgba(10,28,37,.88) 72%,rgba(10,28,37,.95) 95%)!important
+}
+@media(max-width:700px){
+ body.fc-jesus-journey[data-jc-companion] #related-studies .fc-study-featured .fc-study-continuation-card::before{
+  background:linear-gradient(90deg,rgba(10,28,37,.72),rgba(10,28,37,.62) 46%,rgba(10,28,37,.26) 72%,rgba(10,28,37,.14)),linear-gradient(180deg,rgba(10,28,37,.03),rgba(10,28,37,.16) 25%,rgba(10,28,37,.57) 45%,rgba(10,28,37,.91) 94%)!important
+ }
+}
+body.fc-jesus-journey[data-jc-companion] #related-studies .fc-study-secondary:nth-child(2) .fc-study-card-copy{
+ background:linear-gradient(115deg,rgba(11,32,42,.88),rgba(11,32,42,.78)),url('/assets/watch/journey/paired-books.webp') center/cover no-repeat!important
+}
+body.fc-jesus-journey[data-jc-companion] #related-studies .fc-study-secondary:nth-child(3) .fc-study-card-copy{
+ background:linear-gradient(115deg,rgba(11,32,42,.88),rgba(11,32,42,.78)),url('/assets/missionary/journey/card-lamplit-window.webp') center/cover no-repeat!important
+}
+body.fc-jesus-journey[data-jc-companion] #related-studies .fc-study-feature-kicker{width:max-content!important;max-width:100%!important}
