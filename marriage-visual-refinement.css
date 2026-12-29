@@ -1,0 +1,227 @@
+/* FocusChrist presentation audit: page-local study refinement, not shared site reset. */
+body.fc-site[data-fc-presentation] main#main-content{
+ padding-top:32px!important;-webkit-font-smoothing:auto!important;text-rendering:auto!important
+}
+body.fc-site[data-fc-presentation] main#main-content > :is(.fc-deep-study,.fc-study-nav,p.lede,.notice,.fc-presentation-reading){
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0 0 32px!important;padding:clamp(22px,2.7vw,35px)!important;
+ border:1px solid rgba(205,174,112,.60)!important;border-radius:22px!important;position:relative;isolation:isolate;
+ background:linear-gradient(112deg,rgba(10,30,37,.88),rgba(13,39,48,.76)),var(--presentation-scene,none) center/cover no-repeat,#142f3a!important
+}
+body.fc-site[data-fc-presentation] main#main-content > :is(.fc-deep-study,.fc-presentation-reading)::before{
+ content:"";display:block;position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:min(100%,clamp(320px,42vw,580px));border-radius:inherit;
+ background:linear-gradient(112deg,rgba(10,30,37,.78),rgba(13,39,48,.68)),var(--presentation-scene,none) center/cover no-repeat!important;mask-image:linear-gradient(to bottom,#000 0%,#000 53%,transparent 100%)
+}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-deep-study,.fc-presentation-reading)>h2,
+body.fc-site[data-fc-presentation] main#main-content .fc-study-heading>h2{
+ font:400 clamp(1.9rem,3.3vw,2.65rem)/1.23 Georgia,serif!important;color:#f3cf83!important;text-align:center;margin:0 auto 24px!important
+}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-heading .fc-eyebrow{text-align:center}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-deep-study,.fc-presentation-reading)>p{margin:0 0 15px!important;line-height:1.68!important;color:#f1eee2!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-deep-study,.fc-presentation-reading)>p:last-child{margin-bottom:0!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-deep-study,.fc-presentation-reading) p>a:not(.fc-button):not(.fc-pill):not(.fc-inline-scripture){color:#ffdda2;text-shadow:none}
+body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:0!important;min-width:0!important;
+ width:100%!important;max-width:none!important;margin:18px 0!important;padding:0!important;overflow:hidden!important;border:1px solid rgba(205,174,112,.65)!important;border-radius:15px!important;
+ background:linear-gradient(112deg,rgba(10,30,37,.80),rgba(13,39,48,.70)),var(--presentation-card,none) center/cover no-repeat,#142f3a!important
+}
+body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual::before,body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual::after{display:none!important}
+body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual > a{display:block!important;min-width:0!important;width:100%!important;align-self:center!important;background:transparent!important;border:0!important;border-radius:13px!important;overflow:hidden!important;box-shadow:none!important}
+body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual > a > img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0!important;border-radius:13px!important}
+body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual > figcaption{min-width:0!important;max-width:none!important;box-sizing:border-box!important;width:100%!important;background:none!important;padding:clamp(18px,2.3vw,26px)!important;color:#f3eee0!important;line-height:1.65!important}
+body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual figcaption h3{font:400 clamp(1.2rem,1.8vw,1.55rem)/1.28 Georgia,serif!important;color:#f3cf83!important;margin:6px 0 12px!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-visual-label{color:#f3d29a!important;font-size:12px!important;font-weight:700!important;letter-spacing:.12em!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-visual-sources{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px!important;margin:12px 0 0!important;line-height:1.35!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-priesthood-pair,.fc-restored-art-pair){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;align-items:stretch!important;margin:18px 0!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-priesthood-pair,.fc-restored-art-pair)>figure.fc-study-visual{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;align-items:start!important;margin:0!important
+}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-priesthood-pair,.fc-restored-art-pair)>figure.fc-study-visual>a{border-radius:13px 13px 0 0!important;grid-column:1!important;grid-row:1!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-priesthood-pair,.fc-restored-art-pair)>figure.fc-study-visual>figcaption{grid-column:1!important;grid-row:2!important}
+body.fc-site[data-fc-presentation] main#main-content details{margin:14px 0!important;padding:8px 16px!important;border:1px solid rgba(205,174,112,.60)!important;border-radius:13px!important;background:linear-gradient(112deg,rgba(10,30,37,.80),rgba(13,39,48,.72)),var(--presentation-card,none) center/cover no-repeat,#142f3a!important}
+body.fc-site[data-fc-presentation] main#main-content details>summary{min-height:44px!important;align-content:center!important;color:#f4d69c!important;font-weight:700!important;line-height:1.4!important;padding:8px 0!important}
+body.fc-site[data-fc-presentation] main#main-content details p{line-height:1.65!important;margin:8px 0 12px!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-resource-grid,.fc-study-grid){gap:16px!important;align-items:stretch!important;margin:18px 0!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-study-grid,.fc-resource-grid)>:not(figure){min-width:0!important;box-sizing:border-box!important;border:1px solid rgba(205,174,112,.62)!important;border-radius:14px!important;overflow:hidden!important;background:linear-gradient(112deg,rgba(10,30,37,.83),rgba(13,39,48,.73)),var(--presentation-card,none) center/cover no-repeat,#142f3a!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-resource-card{border:1px solid rgba(205,174,112,.62)!important;border-radius:14px!important;overflow:hidden!important;background:linear-gradient(112deg,rgba(10,30,37,.83),rgba(13,39,48,.73)),var(--presentation-card,none) center/cover no-repeat,#142f3a!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-resource-card__body{background:none!important;padding:16px!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-resource-card__image img{display:block;width:100%!important;height:auto!important;object-fit:contain!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-study-nav,.fc-actions,.cta-row,.fc-study-visual-sources){gap:10px!important;justify-content:center!important;flex-wrap:wrap!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-study-nav,.fc-actions,.cta-row) > a,
+body.fc-site[data-fc-presentation] main#main-content figure[data-presentation-linked] .fc-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:44px!important;padding:10px 16px!important;max-width:100%!important;box-sizing:border-box!important;border:1px solid #c7a76a!important;border-radius:999px!important;background:linear-gradient(110deg,#2e7459,#164639)!important;color:#fff4dd!important;font-size:15px!important;font-weight:700!important;line-height:1.35!important;white-space:normal!important;text-wrap:balance!important;text-decoration:none!important;transform:none!important;text-shadow:none!important
+}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-study-visual-sources,.fc-actions,.cta-row) > a[href*="churchofjesuschrist.org"],
+body.fc-site[data-fc-presentation] main#main-content figure .fc-inline-scripture,
+body.fc-site[data-fc-presentation] main#main-content .fc-presentation-source > a{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:44px!important;padding:10px 16px!important;max-width:100%!important;box-sizing:border-box!important;border:1px solid #c7a76a!important;border-radius:999px!important;background:linear-gradient(115deg,#2d688a,#183a59)!important;color:#fff4dd!important;font-size:15px!important;font-weight:700!important;line-height:1.35!important;white-space:normal!important;text-wrap:balance!important;text-decoration:none!important;transform:none!important;text-shadow:none!important
+}
+body.fc-site[data-fc-presentation] main#main-content .fc-presentation-source{margin:16px 0 0!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-presentation-source-heading{display:block;margin:0 0 8px;color:#fff1dc;font-weight:700}
+body.fc-site[data-fc-presentation] main#main-content :is(a,button,summary):focus-visible{outline:3px solid #f4cb7a!important;outline-offset:3px!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-nav>a{flex:1 1 190px}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-nav{padding:22px!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-panel{border:0!important;box-shadow:none!important;background:none!important;padding:0!important}
+body.fc-site[data-fc-presentation] #related-studies{box-sizing:border-box!important;width:min(var(--fc-standard,1040px),calc(100% - 2 * var(--fc-body-gutter,24px)))!important;margin:0 auto 32px!important;padding:clamp(18px,2.6vw,32px)!important;border:1px solid rgba(205,174,112,.60)!important;border-radius:22px!important;background:linear-gradient(112deg,rgba(10,30,37,.80),rgba(13,39,48,.67)),url('/assets/watch/journey/quiet-foothills.webp') center/cover no-repeat,#142f3a!important}
+body.fc-site[data-fc-presentation] #related-studies .fc-study-featured .fc-study-continuation-card::before{background:linear-gradient(180deg,rgba(10,28,37,.12),rgba(10,28,37,.24) 28%,rgba(10,28,37,.67) 47%,rgba(10,28,37,.88) 72%,rgba(10,28,37,.95) 95%)!important}
+body.fc-site[data-fc-presentation] #related-studies .fc-study-feature-kicker{width:max-content!important;max-width:100%!important;color:#fff7e3!important;background:#193541!important;text-shadow:none!important;font-size:12px!important;font-weight:700!important;line-height:1.35!important}
+body.fc-site[data-fc-presentation] #related-studies .fc-study-secondary:nth-child(2) .fc-study-card-copy{background:linear-gradient(115deg,rgba(11,32,42,.88),rgba(11,32,42,.78)),url('/assets/watch/journey/paired-books.webp') center/cover no-repeat!important}
+body.fc-site[data-fc-presentation] #related-studies .fc-study-secondary:nth-child(3) .fc-study-card-copy{background:linear-gradient(115deg,rgba(11,32,42,.88),rgba(11,32,42,.78)),url('/assets/missionary/journey/card-lamplit-window.webp') center/cover no-repeat!important}
+@media(max-width:800px){
+ body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual{grid-template-columns:minmax(0,1fr)!important}
+ body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual>:is(a,figcaption){grid-row:auto!important;grid-column:1!important}
+ body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual>a{border-radius:13px 13px 0 0!important}
+}
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation] main#main-content{padding-top:20px!important}
+ body.fc-site[data-fc-presentation] main#main-content > :is(.fc-deep-study,.fc-study-nav,p.lede,.notice,.fc-presentation-reading){padding:18px 13px!important;margin-bottom:20px!important;border-radius:17px!important}
+ body.fc-site[data-fc-presentation] main#main-content :is(.fc-deep-study,.fc-presentation-reading)>h2{font-size:25px!important;margin-bottom:18px!important}
+ body.fc-site[data-fc-presentation] main#main-content :is(.fc-priesthood-pair,.fc-restored-art-pair,.fc-resource-grid,.fc-study-grid){grid-template-columns:minmax(0,1fr)!important}
+ body.fc-site[data-fc-presentation] main#main-content figure.fc-study-visual > figcaption{padding:15px!important}
+ body.fc-site[data-fc-presentation] #related-studies{margin-bottom:20px!important}
+ body.fc-site[data-fc-presentation] #related-studies .fc-study-featured .fc-study-continuation-card::before{background:linear-gradient(90deg,rgba(10,28,37,.72),rgba(10,28,37,.62) 46%,rgba(10,28,37,.26) 72%,rgba(10,28,37,.14)),linear-gradient(180deg,rgba(10,28,37,.03),rgba(10,28,37,.16) 25%,rgba(10,28,37,.57) 45%,rgba(10,28,37,.91) 94%)!important}
+}
+body.fc-site[data-fc-presentation] main#main-content .fc-resource-grid:has(>.fc-resource-card:only-child){display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-resource-grid>.fc-resource-card:only-child{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;max-width:none!important;width:100%!important
+}
+body.fc-site[data-fc-presentation] main#main-content .fc-resource-grid>.fc-resource-card:only-child .fc-resource-card__image{width:100%!important;align-self:center!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-resource-grid>.fc-resource-card:only-child .fc-resource-card__body{padding:clamp(16px,2.3vw,26px)!important}
+body.fc-site[data-fc-presentation] main#main-content #official-sources>ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:0!important;margin:18px 0!important}
+body.fc-site[data-fc-presentation] main#main-content #official-sources>ul>li{list-style:none!important;border:1px solid rgba(205,174,112,.62)!important;border-radius:14px!important;background:rgba(11,34,44,.87)!important;margin:0!important;padding:16px!important}
+body.fc-site[data-fc-presentation] main#main-content #official-sources>ul>li>.fc-presentation-source-heading{margin-bottom:10px}
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation] main#main-content .fc-resource-grid>.fc-resource-card:only-child,
+ body.fc-site[data-fc-presentation] main#main-content #official-sources>ul{grid-template-columns:minmax(0,1fr)!important}
+}
+/* Protect text on bright destination artwork without darkening the whole picture. */
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation] main#main-content .fc-study-grid [data-fc-choice-card] h3{
+  background:linear-gradient(90deg,rgba(12,32,42,.90),rgba(12,32,42,.77))!important;border-radius:8px!important
+ }
+ body.fc-site[data-fc-presentation] #related-studies .fc-study-featured .fc-study-card-copy{
+  background:linear-gradient(90deg,rgba(10,28,37,.82),rgba(10,28,37,.66))!important;border-radius:8px!important
+ }
+}
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation] #related-studies .fc-study-featured .fc-study-card-copy{
+  background:linear-gradient(180deg,rgba(10,28,37,.22) 0%,rgba(10,28,37,.65) 18%,rgba(10,28,37,.78) 45%,rgba(10,28,37,.84) 100%)!important
+ }
+ body.fc-site[data-fc-presentation] main#main-content .fc-study-grid [data-fc-choice-card] h3{
+  background:linear-gradient(90deg,rgba(12,32,42,.86),rgba(12,32,42,.64))!important
+ }
+}
+body.fc-site[data-fc-presentation] main#main-content > .fc-resource-section{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0 0 32px!important;padding:clamp(22px,2.7vw,35px)!important;border:1px solid rgba(205,174,112,.60)!important;border-radius:22px!important;position:relative;isolation:isolate;
+ background:linear-gradient(112deg,rgba(10,30,37,.88),rgba(13,39,48,.76)),var(--presentation-scene,none) center/cover no-repeat,#142f3a!important
+}
+body.fc-site[data-fc-presentation] main#main-content > .fc-resource-section::before{content:"";display:block;position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:min(100%,clamp(320px,42vw,580px));border-radius:inherit;background:linear-gradient(112deg,rgba(10,30,37,.78),rgba(13,39,48,.68)),var(--presentation-scene,none) center/cover no-repeat!important;mask-image:linear-gradient(to bottom,#000,#000 53%,transparent)}
+body.fc-site[data-fc-presentation] main#main-content .fc-resource-section > h2{font:400 clamp(1.9rem,3.3vw,2.65rem)/1.23 Georgia,serif!important;color:#f3cf83!important;text-align:center;margin:0 auto 24px!important}
+body.fc-site[data-fc-presentation] main#main-content .joseph-life-scene{
+ box-sizing:border-box!important;position:relative;isolation:isolate;padding:clamp(18px,2.4vw,30px)!important;margin:22px 0!important;border:1px solid rgba(205,174,112,.60)!important;border-radius:17px!important;
+ background:linear-gradient(112deg,rgba(10,30,37,.86),rgba(13,39,48,.73)),var(--presentation-card,none) center/cover no-repeat,#142f3a!important
+}
+body.fc-site[data-fc-presentation] main#main-content .joseph-life-scene::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:min(100%,clamp(250px,33vw,410px));border-radius:inherit;background:linear-gradient(112deg,rgba(10,30,37,.79),rgba(13,39,48,.67)),var(--presentation-card,none) center/cover no-repeat!important;mask-image:linear-gradient(to bottom,#000,#000 48%,transparent);pointer-events:none}
+body.fc-site[data-fc-presentation] main#main-content .joseph-life-scene>h3{color:#f3cf83!important;font:400 clamp(1.5rem,2.2vw,2rem)/1.3 Georgia,serif!important;margin:0 0 14px!important;text-align:center}
+body.fc-site[data-fc-presentation] main#main-content .joseph-life-scene>p{line-height:1.68!important;margin:0 0 14px!important}
+body.fc-site[data-fc-presentation] main#main-content .joseph-life-scene>.fc-eyebrow{text-align:center}
+body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;align-items:stretch}
+body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives>figure.fc-study-visual{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;margin:0!important;align-items:start!important}
+body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives>figure.fc-study-visual>a{align-self:start!important;grid-column:1!important;grid-row:1!important;border-radius:13px 13px 0 0!important}
+body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives>figure.fc-study-visual>figcaption{grid-column:1!important;grid-row:2!important}
+body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives>figure.fc-study-visual img{max-height:430px!important;object-fit:contain!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-visual figcaption h4{font:400 22px/1.28 Georgia,serif!important;color:#f3cf83!important;margin:0 0 9px!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-visual figcaption h4[hidden]{display:none!important}
+body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives .fc-study-visual-sources>a{min-height:44px!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-visual-sources>a[href]:not([href*="focuschrist.com"]):not([href^="/"]):not([href^="#"]):not([href^="../"]){display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:10px 16px!important;border:1px solid #c7a76a!important;border-radius:999px!important;background:linear-gradient(115deg,#2d688a,#183a59)!important;color:#fff4dd!important;line-height:1.35!important;text-align:center!important;text-decoration:none!important;max-width:100%!important;overflow-wrap:anywhere!important}
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation] main#main-content > .fc-resource-section{padding:18px 13px!important;margin-bottom:20px!important;border-radius:17px!important}
+ body.fc-site[data-fc-presentation] main#main-content .joseph-life-scene{padding:15px!important;margin:16px 0!important}
+ body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives{grid-template-columns:minmax(0,1fr)!important}
+}
+/* Consistent top-level layout, including collapsible chapter navigation and standalone studies. */
+body.fc-site[data-fc-presentation] main#main-content > :is(details.joseph-page-menu,figure.fc-study-visual,aside.notice){
+ margin:0 0 32px!important;width:100%!important;max-width:none!important;box-sizing:border-box!important
+}
+body.fc-site[data-fc-presentation] main#main-content > details.joseph-page-menu{padding:16px 24px!important;background:linear-gradient(112deg,rgba(10,30,37,.80),rgba(13,39,48,.72)),var(--presentation-scene) center/cover no-repeat!important}
+body.fc-site[data-fc-presentation] main#main-content > details.joseph-page-menu .fc-study-nav{margin:8px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+body.fc-site[data-fc-presentation] main#main-content > figure.fc-study-visual{padding:0!important}
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation] main#main-content > :is(details.joseph-page-menu,figure.fc-study-visual,aside.notice){margin-bottom:20px!important}
+ body.fc-site[data-fc-presentation] main#main-content > details.joseph-page-menu{padding:12px 16px!important}
+}
+/* A lone archive should read as a deliberate picture-and-caption feature, not half an empty row. */
+@media(min-width:801px){
+ body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives>figure.fc-study-visual:only-child,
+ body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives>figure.fc-study-visual:last-child:nth-child(odd){
+ grid-column:1/-1!important;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)!important;grid-template-rows:auto!important;align-items:center!important
+ }
+ body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives>figure.fc-study-visual:is(:only-child,:last-child:nth-child(odd))>a{grid-column:1!important;grid-row:1!important;align-self:center!important;border-radius:13px!important}
+ body.fc-site[data-fc-presentation] main#main-content .joseph-family-archives>figure.fc-study-visual:is(:only-child,:last-child:nth-child(odd))>figcaption{grid-column:2!important;grid-row:1!important;align-self:center!important}
+}
+/* Keep reading and accompanying media comfortably centered, with no top-pinned copy. */
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-study-feature,.fc-study-media-row){align-items:center!important}
+body.fc-site[data-fc-presentation] main#main-content :is(.fc-study-discussion,.fc-study-lead){align-self:center!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-discussion>p:last-child{margin-bottom:0!important}
+/* Keep text comfortably inside decorative card borders at every viewport. */
+body.fc-site[data-fc-presentation] main#main-content .fc-study-grid>article:not(.fc-resource-card):has(>h3,>h4,>p){
+ padding:clamp(18px,2.15vw,25px)!important
+}
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation] main#main-content .fc-study-grid>article:not(.fc-resource-card):has(>h3,>h4,>p){padding:15px!important}
+}
+body.fc-site[data-fc-presentation] main#main-content .fc-temple-history__chapter{position:relative;isolation:isolate;margin:22px 0!important;padding:clamp(18px,2.4vw,30px)!important;border:1px solid rgba(205,174,112,.6)!important;border-radius:17px!important;background:linear-gradient(112deg,rgba(10,30,37,.86),rgba(13,39,48,.73)),var(--presentation-card) center/cover no-repeat,#142f3a!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-temple-history__chapter::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:min(100%,clamp(250px,33vw,410px));border-radius:inherit;background:linear-gradient(112deg,rgba(10,30,37,.79),rgba(13,39,48,.67)),var(--presentation-card) center/cover no-repeat!important;mask-image:linear-gradient(to bottom,#000,#000 48%,transparent);pointer-events:none}
+body.fc-site[data-fc-presentation] main#main-content .fc-temple-history__chapter>h3{color:#f3cf83!important;font:400 clamp(1.5rem,2.2vw,2rem)/1.3 Georgia,serif!important;margin:0 0 14px!important;text-align:center}
+@media(max-width:700px){body.fc-site[data-fc-presentation] main#main-content .fc-temple-history__chapter{padding:15px!important;margin:16px 0!important}}
+/* Destination imagery stays visible in an actual image band, with crisp, inset copy below. */
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid[data-fc-choice-layout] article[data-fc-choice-card]{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-height:0!important;padding:0!important;gap:0!important;overflow:hidden!important;
+ background:linear-gradient(112deg,rgba(10,30,37,.91),rgba(13,39,48,.83)),var(--presentation-card) center/cover no-repeat,#142f3a!important
+}
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid article[data-fc-choice-card]::before,
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid article[data-fc-choice-card]::after{content:none!important;display:none!important}
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid article[data-fc-choice-card]>.fc-choice-media{
+ position:relative!important;inset:auto!important;display:block!important;height:auto!important;width:100%!important;aspect-ratio:3/2!important;align-self:stretch!important;overflow:hidden!important;opacity:1!important;z-index:0!important
+}
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid article[data-fc-choice-card]>.fc-choice-media::after{content:none!important}
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid article[data-fc-choice-card]>.fc-choice-media>img{width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid article[data-fc-choice-card]>h3{
+ padding:18px 18px 8px!important;margin:0!important;min-height:0!important;background:none!important;text-shadow:none!important;line-height:1.25!important;position:static!important
+}
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid article[data-fc-choice-card]>h3>a{color:#f3cf83!important;text-shadow:none!important}
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid article[data-fc-choice-card]>p{padding:0 18px 60px!important;margin:0!important;color:#fff2dd!important;text-shadow:none!important;background:none!important;min-height:0!important;position:static!important}
+body.fc-site[data-fc-presentation] main#main-content #continue-study .fc-study-grid article[data-fc-choice-card] .fc-choice-pill{position:absolute!important;bottom:15px!important;left:18px!important;right:auto!important;transform:none!important}
+/* Two related media studies: portrait/caption avoids a squeezed image beside a narrow text column. */
+body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;align-items:stretch!important;margin:18px 0!important
+}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair>figure.fc-study-visual{display:flex!important;flex-direction:column!important;align-items:stretch!important;margin:0!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair>figure.fc-study-visual>a{align-self:stretch!important;border-radius:13px 13px 0 0!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair :is(figure.fc-study-visual>a>img,.fc-resource-card__image img){width:100%!important;height:auto!important;aspect-ratio:3/2!important;object-fit:cover!important;object-position:center!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair>figure.fc-study-visual>figcaption{flex:1!important}
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair{grid-template-columns:minmax(0,1fr)!important}
+ body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair :is(figure.fc-study-visual>a>img,.fc-resource-card__image img){aspect-ratio:auto!important;object-fit:contain!important}
+}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair>figure.fc-study-visual>a{min-height:0!important;height:auto!important;padding:0!important}
+body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair>figure.fc-study-visual>a{flex:0 0 auto!important}
+@media(min-width:701px){
+ body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair .fc-resource-card__image{display:block!important;aspect-ratio:3/2!important;height:auto!important;min-height:0!important;overflow:hidden!important;flex:0 0 auto!important}
+ body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair .fc-resource-card__image img{height:100%!important;object-fit:cover!important}
+}
+/* Preserve the established one-column numbered mobile reading journey and left alignment. */
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation="what-happens-after-death"] main#main-content .fc-life-after-death-journey>a{justify-content:flex-start!important;text-align:left!important}
+}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-timeline{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:0!important}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-timeline figure.fc-marriage-era{display:grid!important;grid-template-columns:minmax(0,1fr)!important;margin:0!important;align-items:stretch!important}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-era>a{border-radius:13px 13px 0 0!important;align-self:stretch!important}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-era>a picture,body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-era>a img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-era__copy{padding:20px!important;color:#f3eee0!important;background:none!important}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content :is(.fc-marriage-scriptures,.fc-marriage-practice)>*{box-sizing:border-box!important;padding:18px!important;border:1px solid rgba(205,174,112,.6)!important;border-radius:14px!important;background:linear-gradient(112deg,rgba(10,30,37,.86),rgba(13,39,48,.75)),var(--presentation-card) center/cover no-repeat,#142f3a!important;text-shadow:none!important}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-questions{gap:14px!important;align-items:start!important}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-questions>details{min-width:0!important;overflow-wrap:anywhere!important}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-questions>details>summary{overflow-wrap:anywhere!important}
+@media(max-width:700px){body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content :is(.fc-marriage-era__copy,.fc-marriage-scriptures>*,.fc-marriage-practice>*){padding:15px!important}}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-practice>li{position:relative!important;padding-left:clamp(56px,4vw,64px)!important}
+body.fc-site[data-fc-presentation="what-is-eternal-marriage"] main#main-content .fc-marriage-practice>li::before{left:15px!important;top:15px!important}
