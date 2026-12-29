@@ -209,3 +209,7 @@ body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair>figure
  body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair .fc-resource-card__image{display:block!important;aspect-ratio:3/2!important;height:auto!important;min-height:0!important;overflow:hidden!important;flex:0 0 auto!important}
  body.fc-site[data-fc-presentation] main#main-content .fc-study-media-pair .fc-resource-card__image img{height:100%!important;object-fit:cover!important}
 }
+/* Preserve the established one-column numbered mobile reading journey and left alignment. */
+@media(max-width:700px){
+ body.fc-site[data-fc-presentation="what-happens-after-death"] main#main-content .fc-life-after-death-journey>a{justify-content:flex-start!important;text-align:left!important}
+}
