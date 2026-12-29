@@ -1004,6 +1004,52 @@
         return kept;
     }
 
+    function appendPioneerFollowUpChips(message, served) {
+        const lane = window.FocusChristAnswerBankLane;
+        if (!message || !served || typeof served.bankRecordId !== 'string' || !served.bankRecordId ||
+            !lane || typeof lane.followUpChips !== 'function' || message.querySelector('.pioneer-followup-options')) return;
+        if (message.hasAttribute('data-scripture-pending')) {
+            message.addEventListener('focuschrist:answer-ready', function () {
+                appendPioneerFollowUpChips(message, served);
+            }, { once: true });
+            return;
+        }
+        // The display gate provides cited content only on a successful verification.
+        if (!message.querySelector('.sources .source-link')) return;
+        const related = lane.followUpChips(served.bankRecordId);
+        if (!Array.isArray(related) || !related.length) return;
+        const group = document.createElement('div');
+        group.className = 'pioneer-choice-list pioneer-followup-options';
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', 'Follow-up questions');
+        group.setAttribute('data-followup-for', served.bankRecordId);
+        related.forEach(function (chip) {
+            if (!chip || typeof chip.question !== 'string' || !chip.question ||
+                typeof chip.record_id !== 'string' || !chip.record_id ||
+                !approvedPioneerBankAnswer(chip.question, chip.record_id)) return;
+            const choice = document.createElement('button');
+            choice.type = 'button';
+            choice.className = 'pioneer-choice pioneer-followup-button';
+            choice.textContent = chip.question;
+            choice.setAttribute('data-followup-target', chip.record_id);
+            choice.addEventListener('click', function () {
+                const input = userInput();
+                const button = sendButton();
+                if (!input || !button || input.disabled || button.disabled) return;
+                // Submit the reviewed canonical question through the existing safety, pin, and display checks.
+                input.value = chip.question;
+                window.sendMessage(chip.record_id);
+            });
+            group.appendChild(choice);
+        });
+        if (!group.children.length) return;
+        const heading = document.createElement('div');
+        heading.className = 'sources-title pioneer-followup-title';
+        heading.textContent = 'Additional questions';
+        message.appendChild(heading);
+        message.appendChild(group);
+    }
+
     function appendPioneerFriendlyOptions(message, options) {
         // Friendly fallback, build p2 (Dec 15 2026): label plus tappable reviewed pioneer questions.
         // Each button is bound to one reviewed record ID. Tapping it opens exactly that record
@@ -1034,6 +1080,7 @@
                 window.addMessage(option.question, true);
                 const answer = window.addMessage(served.answer, false, served.sources || []);
                 if (answer) answer.dataset.focuschristReviewedBankRecord = option.recordId;
+                appendPioneerFollowUpChips(answer, served);
                 rememberExchange(option.question, served.answer, served);
                 setConversationMode(true);
                 positionAnswer(answer);
@@ -1046,7 +1093,7 @@
         }
     }
 
-    window.sendMessage = async function () {
+    window.sendMessage = async function (expectedFollowUpRecordId) {
         const input = userInput();
         const button = sendButton();
         if (!input || !button) return;
@@ -1083,8 +1130,17 @@
             const crossPageCandidate = approvedPioneerBankAnswer(question);
             const crossPageExact = crossPageCandidate && crossPageCandidate.bankLayer === 'exact' && crossPageRecords.indexOf(crossPageCandidate.bankRecordId) !== -1
                 ? crossPageCandidate : null;
-            let reviewed = handcartGearExact || crossPageExact || directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) ||
-                crossPageCandidate;
+            const exactFollowUp = typeof expectedFollowUpRecordId === 'string' && expectedFollowUpRecordId
+                ? approvedPioneerBankAnswer(question, expectedFollowUpRecordId) : null;
+            if (typeof expectedFollowUpRecordId === 'string' && expectedFollowUpRecordId && !exactFollowUp) {
+                const unavailable = window.addMessage('That reviewed follow-up is not available in this study right now. Please try another pioneer question.', false);
+                setConversationMode(true);
+                positionAnswer(unavailable);
+                return;
+            }
+            const exactReviewed = crossPageCandidate && crossPageCandidate.bankLayer === 'exact' ? crossPageCandidate : null;
+            let reviewed = exactFollowUp || handcartGearExact || crossPageExact || reviewedPioneerFamilyQuestion(question) ||
+                exactReviewed || directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) || crossPageCandidate;
             // A context-resolved follow-up must not replay the record the visitor just read
             // unless it actually addresses the follow-up's own words.
             if (reviewed && contextResolution && contextResolution.resolved === true && window.FocusAskRouter
@@ -1099,6 +1155,7 @@
             if (reviewed) {
                 const answer = window.addMessage(reviewed.answer, false, reviewed.sources || []);
                 if (answer && reviewed.bankRecordId) answer.dataset.focuschristReviewedBankRecord = reviewed.bankRecordId;
+                appendPioneerFollowUpChips(answer, reviewed);
                 rememberExchange(question, reviewed.answer, reviewed);
                 setConversationMode(true);
                 positionAnswer(answer);
@@ -1149,6 +1206,7 @@
                 }
                 const localAnswer = window.addMessage(local.answer, false, local.sources || []);
                 if (localAnswer && local.bankRecordId) localAnswer.dataset.focuschristReviewedBankRecord = local.bankRecordId;
+                appendPioneerFollowUpChips(localAnswer, local);
                 if (localAnswer && local.friendlyFallback && local.clarification && Array.isArray(local.clarificationOptions) && local.clarificationOptions.length) {
                     appendPioneerFriendlyOptions(localAnswer, local.clarificationOptions);
                 }
@@ -1210,9 +1268,12 @@
         const requestId = ++pioneerRequestSerial;
         box.innerHTML = '';
         window.addMessage(topic, true);
-        const reviewed = reviewedTopicAnswer(topic) || reviewedPioneerKnowledge(topic);
+        const pinnedTopic = approvedPioneerBankAnswer(topic);
+        const reviewed = (pinnedTopic && pinnedTopic.bankLayer === 'exact' ? pinnedTopic : null) || reviewedTopicAnswer(topic) || reviewedPioneerKnowledge(topic);
         if (reviewed) {
             const answer = window.addMessage(reviewed.answer, false, reviewed.sources || []);
+            if (answer && reviewed.bankRecordId) answer.dataset.focuschristReviewedBankRecord = reviewed.bankRecordId;
+            appendPioneerFollowUpChips(answer, reviewed);
             rememberExchange(topic, reviewed.answer, reviewed);
             setConversationMode(true);
             positionAnswer(answer);

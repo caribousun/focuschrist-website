@@ -1101,3 +1101,9 @@ body.fc-site .qa-container .pioneer-ai-notice {
     body.fc-site .qa-container .chat-box .sources-group--focuschrist { padding: 12px; }
     body.fc-site .qa-container .chat-box .source-link { width: 100%; min-width: 0; }
 }
+
+/* Reviewed-bank additional questions; match the main Ask gold pills without widening the Pioneer profile. */
+body.fc-site .qa-container .pioneer-followup-title {margin-top:18px;color:var(--fc-gold-light);}
+body.fc-site .pioneer-followup-options {grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:8px;}
+body.fc-site .pioneer-followup-options .pioneer-followup-button {min-width:0;max-width:100%;border-radius:999px;border-color:#c59b48;background:linear-gradient(120deg,#fff0bd,#c79b45);color:#17282d;text-align:center;line-height:1.35;overflow-wrap:anywhere;}
+body.fc-site .pioneer-followup-options .pioneer-followup-button:hover,body.fc-site .pioneer-followup-options .pioneer-followup-button:focus-visible {background:#f7d68e;color:#17282d;outline:2px solid var(--fc-gold-light);outline-offset:2px;}
