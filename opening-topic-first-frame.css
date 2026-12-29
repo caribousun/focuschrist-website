@@ -63,9 +63,8 @@ body.fc-site:has([data-fc-opening-prepared]) #main-content {scroll-margin-top:va
   }
 }
 .fc-prepared-retained-lead {display:none}
-@media(max-width:700px) and (max-height:37.5em) {
-  body.fc-site [data-fc-opening-prepared][data-fc-opening-prepared][data-fc-prepared-long-guide] .fc-prepared-opening-lead {display:none}
-  body.fc-site:has([data-fc-opening-prepared]) .fc-prepared-retained-lead {
+@media(max-width:700px) {
+  body.fc-site:has([data-fc-prepared-long-guide] .fc-prepared-opening-lead .fc-opening-compact-copy) .fc-prepared-retained-lead {
     display:block;max-width:38ch;margin:0 auto 16px;text-align:center;color:var(--fc-muted);
   }
 }
@@ -101,8 +100,13 @@ body.fc-site .fc-prepared-bible-note {scroll-margin-top:var(--fc-anchor-offset,6
   scroll-margin-top:var(--fc-anchor-offset,68px);
   text-align:center;
 }
-@media(max-width:700px) and (max-height:37.5em), (min-width:701px) and (max-height:calc(33.3984375vw + 245px)) {
+@media(max-width:700px) and (max-height:37.5em) {
+  body.fc-site [data-fc-prepared-optional-copy] .fc-page-intro-copy:where(:not(:has(.fc-opening-compact-copy))) {display:none}
+}
+@media(min-width:701px) and (max-height:calc(33.3984375vw + 245px)) {
   body.fc-site [data-fc-prepared-optional-copy] .fc-page-intro-copy {display:none}
+}
+@media(max-width:700px) and (max-height:37.5em), (min-width:701px) and (max-height:calc(33.3984375vw + 245px)) {
   .fc-prepared-authored-retained {display:block;max-width:850px;margin:0 auto 16px;color:var(--fc-muted)}
 }
 @media(min-width:701px) {

@@ -63,9 +63,8 @@ body.fc-site:has([data-fc-opening-prepared]) #main-content {scroll-margin-top:va
   }
 }
 .fc-prepared-retained-lead {display:none}
-@media(max-width:700px) and (max-height:37.5em) {
-  body.fc-site [data-fc-opening-prepared][data-fc-opening-prepared][data-fc-prepared-long-guide] .fc-prepared-opening-lead {display:none}
-  body.fc-site:has([data-fc-opening-prepared]) .fc-prepared-retained-lead {
+@media(max-width:700px) {
+  body.fc-site:has([data-fc-prepared-long-guide] .fc-prepared-opening-lead .fc-opening-compact-copy) .fc-prepared-retained-lead {
     display:block;max-width:38ch;margin:0 auto 16px;text-align:center;color:var(--fc-muted);
   }
 }

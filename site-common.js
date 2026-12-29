@@ -1246,7 +1246,7 @@
     }
 
     function initMobileOpening() {
-        const intro = document.querySelector('.fc-topic-opening, .fc-page-intro, .fc-gallery-intro, .cfm-hero, .gc-page-opening, .research-opening');
+        const intro = document.querySelector('.fc-topic-opening, .fc-page-intro, .fc-gallery-intro, .cfm-hero, .gc-page-opening, .research-opening, .joseph-bridge-intro');
         if (!intro) return;
         const mobile = window.matchMedia('(max-width: 700px)');
         // Owner-authorized wording repairs only; section images and geometry stay original.
@@ -1254,7 +1254,7 @@
             '/answers/what-is-eternal-marriage.html',
             '/answers/bible-and-book-of-mormon-together.html',
             '/answers/melchizedek-priesthood-restoration.html',
-            '/birth-of-christ.html', '/joseph-smith-likeness.html', '/joseph-smith-portrait-research.html',
+            '/birth-of-christ.html', '/joseph-smith-likeness.html', '/joseph-smith-portrait-research.html', '/history/lives-of-faith-and-service.html',
             '/art-study/the-living-christ.html', '/art-study/the-good-shepherd.html',
             '/art-study/suffer-the-little-children.html', '/art-study/be-still.html'
         ]);
@@ -1349,9 +1349,10 @@
                 shortText('.fc-topic-subtitle', 'Promises Fulfilled');
             }
             if (path === '/joseph-smith-likeness.html') {
-                shortText('.fc-eyebrow', 'Portraits and Memory');
-                shortText('h1', 'Joseph Smith');
-                shortText('.fc-page-intro-copy', 'Death masks and living portraits.', true);
+                shortText('.fc-page-intro-copy', 'Explore Joseph and Emma’s life, and the history behind his portrait.', true);
+            }
+            if (path === '/history/lives-of-faith-and-service.html') {
+                shortText('.fc-page-intro-copy', 'Meet five pioneers through pictures and historical records.', true);
             }
             if (path === '/joseph-smith-portrait-research.html') {
                 shortText('.fc-page-intro-copy', 'Explore portraits, death masks, and written accounts.', true);
@@ -1464,7 +1465,7 @@
             // Measure only after the opening stylesheet is ready. A failed stylesheet
             // leaves the established page opening intact instead of applying half a layout.
             openingStyle.addEventListener('load', function () {
-                appendScript(relativeAssetHref(window.location.pathname === '/joseph-smith-portrait-research.html' ? 'unified-opening.js?v=20261229-portrait-intro-1' : 'unified-opening.js?v=20261006-introductions-1'), 'data-focuschrist-unified-opening');
+                appendScript(relativeAssetHref(['/joseph-smith-portrait-research.html','/joseph-smith-likeness.html','/history/lives-of-faith-and-service.html'].includes(window.location.pathname) ? 'unified-opening.js?v=20261229-compact-openings-2' : 'unified-opening.js?v=20261006-introductions-1'), 'data-focuschrist-unified-opening');
             }, { once: true });
             document.head.appendChild(openingStyle);
         }

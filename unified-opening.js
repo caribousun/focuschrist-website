@@ -128,8 +128,8 @@
     const mobile = matchMedia('(max-width:700px)');
     function destination() {
       const old = previous.find(el => mobile.matches ? el.matches('.fc-mobile-scroll-cue') : !el.matches('.fc-mobile-scroll-cue')) || previous[0];
-      const josephStarts = {'/joseph-smith-likeness.html':'#joseph-study-entrance','/joseph-smith-portrait-research.html':'#portrait-section-1'};
-      const portraitNotes = location.pathname === '/joseph-smith-portrait-research.html' && mobile.matches && document.querySelector('.fc-mobile-opening-notes:not([hidden])');
+      const josephStarts = {'/joseph-smith-likeness.html':'#joseph-study-entrance','/joseph-smith-portrait-research.html':'#portrait-section-1','/history/lives-of-faith-and-service.html':'#life-stories'};
+      const portraitNotes = Object.prototype.hasOwnProperty.call(josephStarts, location.pathname) && mobile.matches && document.querySelector('.fc-mobile-opening-notes:not([hidden])');
       const explicitStart = portraitNotes && portraitNotes.id ? '#' + portraitNotes.id : josephStarts[location.pathname];
       let href = explicitStart && document.getElementById(explicitStart.slice(1)) ? explicitStart : old && old.getAttribute('href');
       if (!href) {
