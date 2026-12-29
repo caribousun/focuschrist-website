@@ -1246,7 +1246,7 @@
     }
 
     function initMobileOpening() {
-        const intro = document.querySelector('.fc-topic-opening, .fc-page-intro, .fc-gallery-intro, .cfm-hero, .gc-page-opening');
+        const intro = document.querySelector('.fc-topic-opening, .fc-page-intro, .fc-gallery-intro, .cfm-hero, .gc-page-opening, .research-opening');
         if (!intro) return;
         const mobile = window.matchMedia('(max-width: 700px)');
         // Owner-authorized wording repairs only; section images and geometry stay original.
@@ -1254,7 +1254,7 @@
             '/answers/what-is-eternal-marriage.html',
             '/answers/bible-and-book-of-mormon-together.html',
             '/answers/melchizedek-priesthood-restoration.html',
-            '/birth-of-christ.html', '/joseph-smith-likeness.html',
+            '/birth-of-christ.html', '/joseph-smith-likeness.html', '/joseph-smith-portrait-research.html',
             '/art-study/the-living-christ.html', '/art-study/the-good-shepherd.html',
             '/art-study/suffer-the-little-children.html', '/art-study/be-still.html'
         ]);
@@ -1352,6 +1352,9 @@
                 shortText('.fc-eyebrow', 'Portraits and Memory');
                 shortText('h1', 'Joseph Smith');
                 shortText('.fc-page-intro-copy', 'Death masks and living portraits.', true);
+            }
+            if (path === '/joseph-smith-portrait-research.html') {
+                shortText('.fc-page-intro-copy', 'Explore portraits, death masks, and written accounts.', true);
             }
             if (sectionCopyPages.has(path) && path.startsWith('/art-study/')) {
                 shortText('.fc-actions > a:first-child', 'Scripture Study');
@@ -1461,7 +1464,7 @@
             // Measure only after the opening stylesheet is ready. A failed stylesheet
             // leaves the established page opening intact instead of applying half a layout.
             openingStyle.addEventListener('load', function () {
-                appendScript(relativeAssetHref('unified-opening.js?v=20261006-introductions-1'), 'data-focuschrist-unified-opening');
+                appendScript(relativeAssetHref(window.location.pathname === '/joseph-smith-portrait-research.html' ? 'unified-opening.js?v=20261229-portrait-intro-1' : 'unified-opening.js?v=20261006-introductions-1'), 'data-focuschrist-unified-opening');
             }, { once: true });
             document.head.appendChild(openingStyle);
         }

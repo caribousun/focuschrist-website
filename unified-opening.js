@@ -129,7 +129,8 @@
     function destination() {
       const old = previous.find(el => mobile.matches ? el.matches('.fc-mobile-scroll-cue') : !el.matches('.fc-mobile-scroll-cue')) || previous[0];
       const josephStarts = {'/joseph-smith-likeness.html':'#joseph-study-entrance','/joseph-smith-portrait-research.html':'#portrait-section-1'};
-      const explicitStart = josephStarts[location.pathname];
+      const portraitNotes = location.pathname === '/joseph-smith-portrait-research.html' && mobile.matches && document.querySelector('.fc-mobile-opening-notes:not([hidden])');
+      const explicitStart = portraitNotes && portraitNotes.id ? '#' + portraitNotes.id : josephStarts[location.pathname];
       let href = explicitStart && document.getElementById(explicitStart.slice(1)) ? explicitStart : old && old.getAttribute('href');
       if (!href) {
         const action = opening.querySelector('a[href^="#"]:not(.fc-unified-continue)');
