@@ -7,7 +7,7 @@ html body.fc-site:has(main.fc-art-curation) {
 }
 html body.fc-site .fc-art-curation .fc-art-exhibit{--art-scene:url('/assets/page-art/atonement/flagship/bg-closing.webp')}
 html body.fc-site .fc-art-curation .fc-art-collection--comfort{--art-scene:url('/assets/page-art/atonement/flagship/bg-remember-02.webp')}
-html body.fc-site .fc-art-curation .fc-art-collection--life{--art-scene:url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp')}
+html body.fc-site .fc-art-curation .fc-art-collection--life{--art-scene:var(--fc-bg-mobile-b15f215700, url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp'))}
 html body.fc-site .fc-art-curation .fc-art-collection--faith{--art-scene:url('/assets/page-art/home/bg/home-bg-mission-road-dawn-960.webp')}
 html body.fc-site:has(main.fc-art-curation) #sacred-stories{--art-scene:url('/assets/page-art/church-history/bg/source-first-vision-bg.webp')}
 html body.fc-site:has(main.fc-art-curation) .fc-resource-section{--art-scene:url('/assets/page-art/atonement/flagship/bg-resurrection-02.webp')}
@@ -47,7 +47,7 @@ html body.fc-site:has(main.fc-art-curation) .fc-resource-section .fc-resource-gr
 html body.fc-site:has(main.fc-art-curation) .fc-resource-section .fc-resource-card{max-width:none!important;width:100%!important;margin:0!important;border-color:var(--art-gold)!important}
 html body.fc-site:has(main.fc-art-curation) .fc-resource-card__image{height:auto!important;aspect-ratio:auto!important}
 html body.fc-site:has(main.fc-art-curation) .fc-resource-card__image img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
-html body.fc-site:has(main.fc-art-curation) .fc-resource-card__body{background:linear-gradient(105deg,rgba(10,36,35,.94),rgba(14,42,49,.77)),url('/assets/page-art/bom-evidences/bg/bom-bg-forest-clearing.webp') center/cover no-repeat,#153442!important}
+html body.fc-site:has(main.fc-art-curation) .fc-resource-card__body{background:linear-gradient(105deg,rgba(10,36,35,.94),rgba(14,42,49,.77)),var(--fc-bg-mobile-6b4c61b372, url('/assets/page-art/bom-evidences/bg/bom-bg-forest-clearing.webp')) center/cover no-repeat,#153442!important}
 html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid{gap:14px!important}
 html body.fc-site:has(main.fc-art-curation) #connected-study .fc-study-grid>article{border-color:var(--art-gold)!important}
 html body.fc-site:has(main.fc-art-curation) #connected-study .fc-choice-media img{aspect-ratio:auto!important;object-fit:contain!important;width:100%!important;height:auto!important;max-height:none!important}

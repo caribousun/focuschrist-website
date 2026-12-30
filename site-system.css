@@ -2637,7 +2637,7 @@ html body.fc-site :is(a.gc-pathway, a.watch-official-card, a.watch-path-card, a.
 /* 1 answers.html: Search focusChrist and Find support by topic */
 html body.fc-site nav.fc-answers-jumps > .fc-answers-jump-panel {
     background: linear-gradient(180deg, rgba(18,42,54,0.8) 0%, rgba(18,42,54,0.86) 45%, rgba(18,42,54,0.9) 100%),
-        url("/assets/page-art/jesus-journey/bb-birds-over-waters-960.webp") center 38% / cover no-repeat,
+        var(--fc-bg-mobile-048bd946f3, url("/assets/page-art/jesus-journey/bb-birds-over-waters-960.webp")) center 38% / cover no-repeat,
         #122a36 !important;
 }
 /* 2 answers.html: guided studies paths */
@@ -5069,3 +5069,21 @@ html body.fc-site #related-studies#related-studies .fc-study-feature-kicker{
   background:linear-gradient(110deg,rgba(11,33,43,.92),rgba(14,42,49,.84)),url('/assets/watch/journey/quiet-foothills.webp') center/cover no-repeat!important
  }
 }
+
+/* Mobile decorative backgrounds: same scene, no deferred paint or layout changes. Desktop keeps originals. */
+@media(max-width:700px){:root{
+ --fc-bg-mobile-de000f1954:url("/assets/page-art/optimized-backgrounds/guided-beginning-again-bg-1280-de000f1954-960.webp");
+ --fc-bg-mobile-507a327db7:url("/assets/page-art/optimized-backgrounds/guided-finding-peace-bg-1280-507a327db7-960.webp");
+ --fc-bg-mobile-b6b0283e78:url("/assets/page-art/optimized-backgrounds/guided-recognizing-guidance-bg-1280-b6b0283e78-960.webp");
+ --fc-bg-mobile-6b4c61b372:url("/assets/page-art/optimized-backgrounds/bom-bg-forest-clearing-6b4c61b372-960.webp");
+ --fc-bg-mobile-b15f215700:url("/assets/page-art/optimized-backgrounds/bom-bg-hills-river-b15f215700-960.webp");
+ --fc-bg-mobile-f85abd03b8:url("/assets/page-art/optimized-backgrounds/bom-bg-library-candles-f85abd03b8-960.webp");
+ --fc-bg-mobile-9773e6d1ad:url("/assets/page-art/optimized-backgrounds/caption-christ-across-generations-1280-9773e6d1ad-960.webp");
+ --fc-bg-mobile-8b75476355:url("/assets/page-art/optimized-backgrounds/caption-history-video-grove-1280-8b75476355-960.webp");
+ --fc-bg-mobile-f9fabe8d74:url("/assets/page-art/optimized-backgrounds/caption-history-video-harmony-1280-f9fabe8d74-960.webp");
+ --fc-bg-mobile-92fa8bd844:url("/assets/page-art/optimized-backgrounds/caption-three-witnesses-susquehanna-1280-92fa8bd844-960.webp");
+ --fc-bg-mobile-ee545f4a94:url("/assets/page-art/optimized-backgrounds/saints-v1-period-bg-ee545f4a94-960.webp");
+ --fc-bg-mobile-97e84dabd0:url("/assets/page-art/optimized-backgrounds/saints-v2-period-bg-97e84dabd0-960.webp");
+ --fc-bg-mobile-3046507d3d:url("/assets/page-art/optimized-backgrounds/saints-v3-period-bg-3046507d3d-960.webp");
+ --fc-bg-mobile-048bd946f3:url("/assets/page-art/optimized-backgrounds/bb-birds-over-waters-960-048bd946f3-960.webp");
+}}

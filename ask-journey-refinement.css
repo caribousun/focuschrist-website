@@ -53,7 +53,7 @@ html body.fc-site .ask-main .ask-emmaus-art {display:grid!important;grid-templat
 html body.fc-site .ask-main .ask-emmaus-art .fc-art-link {grid-column:2;grid-row:1;border:1px solid var(--ask-panel-gold);border-radius:14px;overflow:hidden}
 html body.fc-site .ask-main .ask-emmaus-art img {height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block}
 html body.fc-site .ask-main .ask-emmaus-art figcaption {grid-column:1;grid-row:1;background:none!important;padding:0!important;color:#f5d28a!important;font:normal clamp(1.28rem,2vw,1.85rem)/1.35 Georgia,'Times New Roman',serif!important;text-align:left!important}
-html body.fc-site .ask-main .fc-resource-card[data-resource-key="ask-god-wants-prayer"] {--ask-resource-url:url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp')}
+html body.fc-site .ask-main .fc-resource-card[data-resource-key="ask-god-wants-prayer"] {--ask-resource-url:var(--fc-bg-mobile-b15f215700, url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp'))}
 html body.fc-site .ask-main .fc-resource-card[data-resource-key="ask-prayer-changed-life"] {--ask-resource-url:url('/assets/page-art/bom-evidences/bg/bom-bg-card-source-scripture.webp')}
 html body.fc-site .ask-main .fc-resource-card__body {background:linear-gradient(105deg,rgba(10,36,35,.94),rgba(14,42,49,.79) 55%,rgba(12,36,50,.54)),var(--ask-resource-url) center/cover no-repeat,#153442!important}
 html body.fc-site .ask-main .fc-resource-card__body > p {color:#f1eadb}

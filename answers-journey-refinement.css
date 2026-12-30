@@ -22,13 +22,13 @@ html body.fc-site .answers-journey [aria-labelledby="quiet-prayer-title"]{--ans-
 html body.fc-site .answers-journey [aria-labelledby="comfort-in-grief-title"]{--ans-art:url('/assets/page-art/home/bg/home-bg-peace-still-lake-960.webp')}
 html body.fc-site .answers-journey [aria-labelledby="loss-topic"]{--ans-art:url('/assets/page-art/atonement/flagship/bg-grace-01.webp')}
 html body.fc-site .answers-journey [aria-labelledby="divorce-topic"]{--ans-art:url('/assets/page-art/atonement/flagship/bg-closing.webp')}
-html body.fc-site .answers-journey .fc-answers-family-art{--ans-art:url('/assets/page-art/bom-evidences/bg/bom-bg-forest-clearing.webp')}
-html body.fc-site .answers-journey .fc-section--warm article:first-child{--ans-art:url('/assets/page-art/bom-evidences/bg/bom-bg-library-candles.webp')}
+html body.fc-site .answers-journey .fc-answers-family-art{--ans-art:var(--fc-bg-mobile-6b4c61b372, url('/assets/page-art/bom-evidences/bg/bom-bg-forest-clearing.webp'))}
+html body.fc-site .answers-journey .fc-section--warm article:first-child{--ans-art:var(--fc-bg-mobile-f85abd03b8, url('/assets/page-art/bom-evidences/bg/bom-bg-library-candles.webp'))}
 html body.fc-site .answers-journey .fc-section--warm article:last-child{--ans-art:url('/assets/page-art/home/bg/home-bg-watch-wooded-hills-960.webp')}
 html body.fc-site .answers-journey .fc-conference-inner{--ans-art:url('/assets/page-art/home/bg/home-bg-conference-center-dusk-960.webp')}
 html body.fc-site .answers-journey .fc-resource-section{--ans-art:url('/assets/page-art/art-page/bg/art-bg-watch-theater.webp')}
 html body.fc-site .answers-journey #connected-study{--ans-art:url('/assets/page-art/church-history/bg/connected-study-bg.webp')}
-html body.fc-site .answers-journey #guided-studies{--ans-art:url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp')}
+html body.fc-site .answers-journey #guided-studies{--ans-art:var(--fc-bg-mobile-b15f215700, url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp'))}
 html body.fc-site .answers-journey #saved-studies{--ans-art:url('/assets/page-art/atonement/flagship/bg-remember-03.webp')}
 html body.fc-site .answers-journey #study-companions{--ans-art:url('/assets/page-art/church-history/bg/reflection-friendship-bg.webp')}
 html body.fc-site .answers-journey .fc-resource-card:nth-child(1){--ans-tile:url('/assets/page-art/church-history/bg/reflection-prayer-bg.webp')}

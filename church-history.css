@@ -602,19 +602,19 @@ html body.fc-site.fc-history-page #melchizedek-priesthood-restoration article.fc
 html body.fc-site.fc-history-page a.fc-history-era[href*="saints-v1"] {
     background:
         linear-gradient(180deg, rgba(13, 33, 43, 0.52) 0%, rgba(13, 33, 43, 0.38) 24%, rgba(13, 33, 43, 0.40) 70%, rgba(13, 33, 43, 0.48) 100%),
-        url("assets/page-art/church-history/bg/saints-v1-period-bg.webp") right center / cover no-repeat,
+        var(--fc-bg-mobile-ee545f4a94, url("assets/page-art/church-history/bg/saints-v1-period-bg.webp")) right center / cover no-repeat,
         #102732 !important;
 }
 html body.fc-site.fc-history-page a.fc-history-era[href*="saints-v2"] {
     background:
         linear-gradient(180deg, rgba(13, 33, 43, 0.52) 0%, rgba(13, 33, 43, 0.38) 24%, rgba(13, 33, 43, 0.40) 70%, rgba(13, 33, 43, 0.48) 100%),
-        url("assets/page-art/church-history/bg/saints-v2-period-bg.webp") center / cover no-repeat,
+        var(--fc-bg-mobile-97e84dabd0, url("assets/page-art/church-history/bg/saints-v2-period-bg.webp")) center / cover no-repeat,
         #102732 !important;
 }
 html body.fc-site.fc-history-page a.fc-history-era[href*="saints-v3"] {
     background:
         linear-gradient(180deg, rgba(13, 33, 43, 0.52) 0%, rgba(13, 33, 43, 0.38) 24%, rgba(13, 33, 43, 0.40) 70%, rgba(13, 33, 43, 0.48) 100%),
-        url("assets/page-art/church-history/bg/saints-v3-period-bg.webp") right center / cover no-repeat,
+        var(--fc-bg-mobile-3046507d3d, url("assets/page-art/church-history/bg/saints-v3-period-bg.webp")) right center / cover no-repeat,
         #102732 !important;
 }
 html body.fc-site.fc-history-page a.fc-history-era[href*="saints-v4"] {

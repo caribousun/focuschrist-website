@@ -21,11 +21,14 @@
     const dialog = document.createElement('dialog');
     dialog.className = 'fc-full-image-viewer';
     dialog.setAttribute('aria-label', 'Full-size artwork');
-    dialog.innerHTML = '<button class="fc-full-image-corner-x" type="button" aria-label="Close full-size artwork (X)"><span aria-hidden="true">×</span></button><div class="fc-full-image-stage"><img alt=""></div><div class="fc-full-image-tools"><label class="fc-full-image-version" hidden>Image version <select aria-label="Image version"></select></label><a class="fc-full-image-download" download hidden>Download image</a></div><button class="fc-full-image-close" type="button" aria-label="Close full-size image">Close</button>';
+    dialog.innerHTML = '<button class="fc-full-image-corner-x" type="button" aria-label="Close full-size artwork (X)"><span aria-hidden="true">×</span></button><div class="fc-full-image-stage"><img alt="" hidden><div class="fc-full-image-feedback"><p class="fc-full-image-status" role="status" aria-live="polite"></p><button class="fc-full-image-retry" type="button" hidden>Try again</button></div></div><div class="fc-full-image-tools"><label class="fc-full-image-version" hidden>Image version <select aria-label="Image version"></select></label><a class="fc-full-image-download" download hidden>Download image</a></div><button class="fc-full-image-close" type="button" aria-label="Close full-size image">Close</button>';
     document.body.appendChild(dialog);
 
     const stage = dialog.querySelector('.fc-full-image-stage');
-    const image = dialog.querySelector('img');
+    let image = dialog.querySelector('img');
+    const feedback = dialog.querySelector('.fc-full-image-feedback');
+    const status = dialog.querySelector('.fc-full-image-status');
+    const retry = dialog.querySelector('.fc-full-image-retry');
     const closeButton = dialog.querySelector('.fc-full-image-close');
     const cornerClose = dialog.querySelector('.fc-full-image-corner-x');
     const versionLabel = dialog.querySelector('.fc-full-image-version');
@@ -35,6 +38,10 @@
     let versions = [];
     let currentTitle = 'Artwork';
     let artworkOffset = 0;
+    let currentAlt = '';
+    let selectedSrc = '';
+    let imageGeneration = 0;
+    let clearanceObserver = null;
 
     function clearCornerClearance() {
         artworkOffset = 0;
@@ -67,10 +74,9 @@
         }
     }
 
-    image.addEventListener('load', keepCornerClear);
     window.addEventListener('resize', keepCornerClear, { passive: true });
     if (typeof ResizeObserver !== 'undefined') {
-        const clearanceObserver = new ResizeObserver(keepCornerClear);
+        clearanceObserver = new ResizeObserver(keepCornerClear);
         clearanceObserver.observe(stage);
         clearanceObserver.observe(image);
     }
@@ -86,15 +92,65 @@
         } catch (_) { return null; }
     }
 
+    // A new image node identifies each exact selected request. Old load/error
+    // events cannot change the status of a new selection or reopened viewer.
     function selectImage(src) {
-        image.src = src;
-        const downloadable = localImage(src);
-        download.hidden = !downloadable;
-        if (downloadable) {
-            download.href = (window.fcBskAssetUrls && window.fcBskAssetUrls[src]) || downloadable;
-            download.setAttribute('download', window.fcArtworkDownloadFilename(currentTitle, ((window.fcBskAssetPaths || {})[src]) || downloadable));
-        } else download.removeAttribute('href');
+        const generation = ++imageGeneration;
+        selectedSrc = src;
+        clearCornerClearance();
+        download.hidden = true;
+        download.removeAttribute('href');
+        feedback.hidden = false;
+        retry.hidden = true;
+        status.textContent = 'Loading full-size artwork…';
+
+        const next = document.createElement('img');
+        next.alt = currentAlt;
+        next.hidden = true;
+        const previous = image;
+        if (clearanceObserver) clearanceObserver.unobserve(previous);
+        previous.replaceWith(next);
+        image = next;
+        if (clearanceObserver) clearanceObserver.observe(next);
+
+        function active() {
+            return dialog.open && generation === imageGeneration && image === next;
+        }
+        function failed() {
+            if (!active()) return;
+            next.hidden = true;
+            download.hidden = true;
+            download.removeAttribute('href');
+            feedback.hidden = false;
+            status.textContent = 'The full-size artwork could not load. Try again, or close to return to the study.';
+            retry.hidden = false;
+        }
+        next.addEventListener('error', failed, { once: true });
+        next.addEventListener('load', async function () {
+            try { if (typeof next.decode === 'function') await next.decode(); }
+            catch (_) { failed(); return; }
+            if (!active()) return;
+            if (!next.naturalWidth) { failed(); return; }
+            next.hidden = false;
+            status.textContent = 'Full-size artwork loaded.';
+            feedback.hidden = true;
+            const downloadable = localImage(src);
+            if (downloadable) {
+                download.href = (window.fcBskAssetUrls && window.fcBskAssetUrls[src]) || downloadable;
+                download.setAttribute('download', window.fcArtworkDownloadFilename(currentTitle, ((window.fcBskAssetPaths || {})[src]) || downloadable));
+                download.hidden = false;
+            }
+            keepCornerClear();
+        }, { once: true });
+        next.src = src;
     }
+
+    retry.addEventListener('click', function () {
+        if (!dialog.open || !selectedSrc) return;
+        // The focused retry control disappears while the image loads.
+        if (document.activeElement === retry) closeButton.focus({ preventScroll: true });
+        selectImage(selectedSrc);
+    });
 
     function imageVersions(trigger) {
         versionSelect.replaceChildren();
@@ -162,12 +218,11 @@
         returnFocus = trigger;
         imageVersions(trigger);
         currentTitle = imageTitle(trigger);
-        selectImage(trigger.href);
-        image.alt = imageAlt(trigger);
+        currentAlt = imageAlt(trigger);
         document.body.classList.add('fc-full-image-open');
         dialog.showModal();
         dialog.scrollTop = 0;
-        keepCornerClear();
+        selectImage(trigger.href);
         (dialog.classList.contains('fc-full-image-clearance-scroll') ? cornerClose : closeButton)
             .focus({ preventScroll: true });
     }
@@ -200,8 +255,14 @@
         if (dialog.open) return;
         document.body.classList.remove('fc-full-image-open');
         clearCornerClearance();
+        ++imageGeneration;
+        selectedSrc = '';
         image.removeAttribute('src');
         image.alt = '';
+        image.hidden = true;
+        feedback.hidden = true;
+        retry.hidden = true;
+        status.textContent = '';
         versions = [];
         versionSelect.replaceChildren();
         versionLabel.hidden = true;

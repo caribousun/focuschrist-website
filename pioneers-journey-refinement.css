@@ -34,10 +34,10 @@ body.fc-site[data-pioneers-refinement] #pioneer-story-15-rocky-ridge { --pioneer
 body.fc-site[data-pioneers-refinement] #pioneer-story-16-martin-river { --pioneer-card-scene: url("/assets/page-art/elizabeth-panting-study/bg-10.webp"); }
 body.fc-site[data-pioneers-refinement] #pioneer-story-17-hanks-meat { --pioneer-card-scene: url("/assets/page-art/elizabeth-panting-study/bg-12.webp"); }
 body.fc-site[data-pioneers-refinement] #pioneer-story-18-welcome { --pioneer-card-scene: url("/assets/page-art/elizabeth-panting-study/bg-14.webp"); }
-body.fc-site[data-pioneers-refinement] #pioneer-story-19-railroad { --pioneer-card-scene: url("/assets/page-art/church-history/bg/saints-v3-period-bg.webp"); }
+body.fc-site[data-pioneers-refinement] #pioneer-story-19-railroad { --pioneer-card-scene: var(--fc-bg-mobile-3046507d3d, url("/assets/page-art/church-history/bg/saints-v3-period-bg.webp")); }
 body.fc-site[data-pioneers-refinement] #pioneer-music-camp-song { --pioneer-card-scene: url("/assets/page-art/elizabeth-panting-study/bg-24.webp"); }
-body.fc-site[data-pioneers-refinement] #pioneer-music-hope-on-trail { --pioneer-card-scene: url("/assets/page-art/church-history/bg/saints-v1-period-bg.webp"); }
-body.fc-site[data-pioneers-refinement] #pioneer-music-redeemer-river { --pioneer-card-scene: url("/assets/page-art/church-history/bg/saints-v2-period-bg.webp"); }
+body.fc-site[data-pioneers-refinement] #pioneer-music-hope-on-trail { --pioneer-card-scene: var(--fc-bg-mobile-ee545f4a94, url("/assets/page-art/church-history/bg/saints-v1-period-bg.webp")); }
+body.fc-site[data-pioneers-refinement] #pioneer-music-redeemer-river { --pioneer-card-scene: var(--fc-bg-mobile-97e84dabd0, url("/assets/page-art/church-history/bg/saints-v2-period-bg.webp")); }
 body.fc-site[data-pioneers-refinement] .journal-grid > .journal-card:nth-child(1) { --pioneer-card-scene: url("/assets/page-art/church-history/bg/journey-kirtland-ledger.webp"); }
 body.fc-site[data-pioneers-refinement] .journal-grid > .journal-card:nth-child(2) { --pioneer-card-scene: url("/assets/page-art/home/bg/home-bg-evidences-candle-manuscript-960.webp"); }
 body.fc-site[data-pioneers-refinement] .journal-grid > .journal-card:nth-child(3) { --pioneer-card-scene: url("/assets/page-art/elizabeth-panting-study/bg-02.webp"); }

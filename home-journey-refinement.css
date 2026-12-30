@@ -101,7 +101,7 @@ html body.fc-home-presentation main > section.fc-section:has(.fc-home-study-path
 }
 html body.fc-home-presentation .fc-resource-section[data-visual-resources] {
  box-sizing:border-box;padding:clamp(16px,2.1vw,26px);border-radius:18px;border:1px solid rgba(209,176,108,.5);
- background:linear-gradient(155deg,rgba(10,36,35,.82),rgba(14,42,49,.87) 58%,rgba(12,36,50,.78)),url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp') center 46%/cover no-repeat,#153442!important;
+ background:linear-gradient(155deg,rgba(10,36,35,.82),rgba(14,42,49,.87) 58%,rgba(12,36,50,.78)),var(--fc-bg-mobile-b15f215700, url('/assets/page-art/bom-evidences/bg/bom-bg-hills-river.webp')) center 46%/cover no-repeat,#153442!important;
 }
 html body.fc-home-presentation #connected-study {
  background:linear-gradient(145deg,rgba(10,36,35,.75),rgba(14,42,49,.87) 65%,rgba(12,36,50,.78)),url('/assets/page-art/atonement/flagship/bg-grace-02.webp') center 55%/cover no-repeat,#153442!important;

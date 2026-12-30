@@ -276,3 +276,34 @@
     block-size: 1px;
     pointer-events: none;
 }
+
+/* Request status is contained in the viewer; no image or download is shown
+   until the selected full-size artwork has decoded successfully. */
+.fc-full-image-viewer > .fc-full-image-stage > img[hidden],
+.fc-full-image-viewer .fc-full-image-feedback[hidden],
+.fc-full-image-viewer .fc-full-image-retry[hidden] { display: none !important; }
+.fc-full-image-feedback {
+    grid-area: 1 / 1;
+    max-width: min(100%, 30rem);
+    padding: max(52px, env(safe-area-inset-top)) 16px 16px;
+    box-sizing: border-box;
+    text-align: center;
+    cursor: default;
+    font: 400 16px/1.6 InterVariable, Verdana, sans-serif;
+    color: #fff2dc;
+}
+.fc-full-image-feedback .fc-full-image-status { margin: 0 0 12px; }
+.fc-full-image-viewer .fc-full-image-retry {
+    min-height: 48px;
+    padding: 10px 24px;
+    border: 1px solid #b79a65;
+    border-radius: 999px;
+    background: #173946;
+    color: #fff2dc;
+    font: 700 16px/1.4 InterVariable, Verdana, sans-serif;
+    cursor: pointer;
+}
+.fc-full-image-viewer .fc-full-image-retry:focus-visible {
+    outline: 3px solid #f0c36a;
+    outline-offset: 3px;
+}

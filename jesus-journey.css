@@ -201,7 +201,7 @@ body.fc-site figure.jj-art.fc-study-visual[data-exclusive-artwork="hf-kirtland-r
     --fc-explore-art-pos: center 40%;
 }
 body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-birds-over-waters"] {
-    --fc-explore-art: url("/assets/page-art/jesus-journey/bb-birds-over-waters-960.webp");
+    --fc-explore-art: var(--fc-bg-mobile-048bd946f3, url("/assets/page-art/jesus-journey/bb-birds-over-waters-960.webp"));
     --fc-explore-art-pos: center 40%;
 }
 body.fc-site figure.jj-art.fc-study-visual[data-journey-art="bb-abram-stars"] {
