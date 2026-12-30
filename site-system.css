@@ -1,4 +1,4 @@
-@import url("/focuschrist-pills.css?v=20261205-reference-1");
+@import url("/focuschrist-pills.css?v=sha256-bb0dde6a4a8a2a9b30cf");
 /* focusChrist unified site design system
    Shared visual primitives beneath site-header.css.
    Public brand casing: focusChrist (lowercase f, uppercase C).
@@ -30,7 +30,7 @@
     --fc-line: rgba(210, 185, 121, .36);
     --fc-action: #d8bd89;
     --fc-font-display: Georgia, 'Times New Roman', serif;
-    --fc-font-body: 'Segoe UI', Tahoma, sans-serif;
+    --fc-font-body: Arial, Helvetica, sans-serif;
     --fc-parchment: #fff2dc;
     --fc-paper: #f3eddf;
     --fc-paper-light: #fffaf0;
@@ -70,12 +70,12 @@ html { scroll-behavior: auto; }
 body.fc-site {
     margin: 0;
     min-height: 100vh;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     /* One uninterrupted canvas: section wrappers never restart this color. */
     background: #17323f;
     color: var(--fc-cream);
     line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: auto;
 }
 
 body.fc-site *,
@@ -963,7 +963,7 @@ body.fc-site .fc-page-intro .fc-eyebrow {
     letter-spacing: clamp(2.5px, .24vw, 3.8px);
     line-height: .88;
     text-wrap: balance;
-    text-shadow: 0 1px 12px rgba(240,195,106,.24);
+    text-shadow: none;
 }
 body.fc-site .fc-page-intro .fc-eyebrow::before,
 body.fc-site .fc-page-intro .fc-eyebrow::after {
@@ -998,7 +998,7 @@ body.fc-site .fc-page-intro .fc-button--primary {
 body.fc-site .fc-page-intro-scripture,
 body.fc-site .fc-page-intro .art-scroll-cue {
     color: #f6c965;
-    text-shadow: 0 1px 10px rgba(240,195,106,.14);
+    text-shadow: none;
 }
 
 @media (max-width:700px) {
@@ -1264,7 +1264,7 @@ body.fc-site .fc-mobile-scroll-cue { display: none; }
         color: #e8b54d;
         white-space: normal;
         text-align: center;
-        font: 700 .73rem/1.3 'Segoe UI', sans-serif;
+        font: 700 .73rem/1.3 Arial, Helvetica, sans-serif;
         letter-spacing: .14em;
         text-transform: uppercase;
         text-decoration: none;

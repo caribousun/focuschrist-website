@@ -160,7 +160,7 @@ html body.fc-site .answers-journey .fc-guided-path h3,html body.fc-site .answers
  html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive){grid-auto-rows:auto!important;grid-template-rows:none!important;align-content:start!important;row-gap:12px!important}
  html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive)>a.fc-card--interactive{padding:52px 20px 16px!important}
  html body.fc-site .answers-journey .fc-grid:has(>a.fc-card--interactive)>a.fc-card--interactive::before{background:linear-gradient(180deg,rgba(10,31,39,.08),rgba(10,31,39,.76) 24%,rgba(13,35,45,.90) 75%,#102730)!important}
- html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>h2{color:#fff0d8!important;text-shadow:0 1px 3px #0a2029}
+ html body.fc-site .answers-journey .fc-grid>a.fc-card--interactive>h2{color:#fff0d8!important;text-shadow:none}
 }
 
 /* Owner-approved outer section rhythm: retain the established section/card artwork and interior spacing. */

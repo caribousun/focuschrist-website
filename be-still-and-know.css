@@ -165,7 +165,7 @@ body.fc-be-still-rebuild .fc-full-image-viewer .fc-full-image-stage img{
 }
 body.fc-be-still-rebuild #main-content .fc-bsk-reading.fc-bsk-illustrated-panel{position:relative}
 body.fc-be-still-rebuild #main-content {
- font-family:'Segoe UI',Tahoma,sans-serif;
+ font-family:Arial, Helvetica, sans-serif;
  color:var(--fc-cream,#fff2dc);
 }
 body.fc-be-still-rebuild #main-content :is(h2,h3,blockquote > p:first-child){

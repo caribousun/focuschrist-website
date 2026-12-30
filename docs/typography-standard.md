@@ -1,0 +1,3 @@
+# FocusChrist readable typography
+
+Owner direction, December 30, 2026: do not use the soft-looking Segoe UI or system-ui stack on FocusChrist. Use Arial, Helvetica, sans-serif for body, interface, controls and source pills; retain the established Georgia/Times serif display and scripture styles where appropriate. Escape no font names through inline styles, font shorthands, or dynamically authored controls. Render text natively with platform-default antialiasing. Avoid decorative text glows, outlines and inherited shadows on reading and control text; keep image-only effects and the existing layout, colors and contrast. On typography changes inspect the actual rendered pills and reading copy on phone and desktop, including enlarged text/125% where available.

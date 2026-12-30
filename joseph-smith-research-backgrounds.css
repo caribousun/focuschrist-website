@@ -17,8 +17,8 @@ html body.fc-site.fc-portrait-research-page .joseph-research :is(.research-readi
 }
 html body.fc-site.fc-portrait-research-page .joseph-research :is(.research-reading-copy,.research-painted-copy,.research-painted-source-heading) > :first-child { margin-top:0; }
 html body.fc-site.fc-portrait-research-page .joseph-research :is(.research-reading-copy,.research-painted-copy,.research-painted-source-heading) > :last-child { margin-bottom:0; }
-html body.fc-site.fc-portrait-research-page .joseph-research :is(.research-reading-copy,.research-painted-copy) :is(p,li) { color:#fff2dc; text-shadow:0 1px 2px rgba(4,17,22,.65); }
-html body.fc-site.fc-portrait-research-page .joseph-research :is(.research-reading-copy,.research-painted-copy) a:not(.fc-button) { color:#f3cf83; text-shadow:0 1px 2px #142833; }
+html body.fc-site.fc-portrait-research-page .joseph-research :is(.research-reading-copy,.research-painted-copy) :is(p,li) { color:#fff2dc; text-shadow:none; }
+html body.fc-site.fc-portrait-research-page .joseph-research :is(.research-reading-copy,.research-painted-copy) a:not(.fc-button) { color:#f3cf83; text-shadow:none; }
 html body.fc-site.fc-portrait-research-page .joseph-research .research-reading-copy > .fc-study-panel {
   background:linear-gradient(150deg,rgba(13,46,44,.64),rgba(13,34,48,.78)) !important;
   border:1px solid rgba(218,178,104,.35);

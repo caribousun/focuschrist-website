@@ -21,7 +21,7 @@
     --fcp-gold-ink: #302314;
     --fcp-keyline: linear-gradient(128deg,#e4c88c,#887049);
     --fcp-pressed-shadow: inset 0 1px 4px #07162161;
-    --fcp-face: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --fcp-face: Arial, Helvetica, sans-serif;
 }
 /* Fired Enamel functional color registry. All inference selectors are :where()
    so later roles win regardless of selector shape, text, DOM order, or width.

@@ -45,7 +45,7 @@
     color: #f0c36a !important;
     text-decoration: none !important;
     white-space: nowrap;
-    text-shadow: 0 2px 12px rgba(4,16,22,.34);
+    text-shadow: none;
 }
 
 .nav[data-focuschrist-header="standard"] .nav-links {
@@ -75,7 +75,7 @@
 .nav[data-focuschrist-header="standard"] .nav-links a.active,
 .nav[data-focuschrist-header="standard"] .nav-links a[aria-current="page"] {
     color: #f0c36a !important;
-    text-shadow: 0 0 18px rgba(240,195,106,.18);
+    text-shadow: none;
     outline: none;
 }
 
@@ -504,7 +504,7 @@ body.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu[data-fc-gro
 body.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu[data-fc-grouped] .fc-nav-menu-group-title {
     padding:3px 12px 5px;
     color:#fff2dc;
-    font:600 .74rem/1.4 'Segoe UI',sans-serif;
+    font:600 .74rem/1.4 Arial, Helvetica, sans-serif;
     text-transform:uppercase;
     letter-spacing:.11em;
     overflow-wrap:anywhere;
@@ -522,7 +522,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] {
  border:1px solid rgba(247,232,211,.26)!important;border-radius:22px!important;
  background:linear-gradient(180deg,rgba(28,38,54,.985),rgba(10,20,32,.99))!important;
  box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 30px rgba(4,11,19,.37)!important;
- color:#f7ede0!important;font-family:'Segoe UI',Tahoma,sans-serif;
+ color:#f7ede0!important;font-family:Arial, Helvetica, sans-serif;
  --fc-modern-label:#f1e7db;--fc-modern-center-width:max(220px,13.75rem);
 }
 html body.fc-site.fc-site:has(.nav[data-focuschrist-header="standard"]) {
@@ -541,7 +541,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a 
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="ask.html"],[href$="answers.html"],[href$="art.html"],[href$="missionary.html"],[href$="watch.html"]):not([data-focuschrist-generated-topic]) {
  display:inline-flex!important;align-items:center;justify-content:center;justify-self:center;align-self:center;
  min-height:40px;box-sizing:border-box;padding:0 9px!important;border:1px solid transparent;border-radius:10px;
- color:var(--fc-modern-label)!important;font:550 .875rem/1.2 'Segoe UI',Tahoma,sans-serif!important;
+ color:var(--fc-modern-label)!important;font:550 .875rem/1.2 Arial, Helvetica, sans-serif!important;
  letter-spacing:.016em!important;text-decoration:none!important;text-shadow:none!important;
  white-space:nowrap!important;grid-row:1;
 }
@@ -556,7 +556,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="missionary.html"] {grid-column:6;font-size:0!important}
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="watch.html"] {grid-column:7}
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href$="ask.html"],[href$="answers.html"],[href$="missionary.html"])::before {
-  font:550 .875rem/1.2 'Segoe UI',Tahoma,sans-serif;letter-spacing:.016em
+  font:550 .875rem/1.2 Arial, Helvetica, sans-serif;letter-spacing:.016em
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="ask.html"]::before {content:"Ask"}
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="answers.html"]::before {content:"Answers"}
@@ -573,7 +573,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.
  content:"The Atonement";font:600 1.31rem/1.05 Georgia,serif;letter-spacing:-.018em;
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::after {
- content:"of Jesus Christ";font:650 .565rem/1.2 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#39414e;
+ content:"of Jesus Christ";font:650 .565rem/1.2 Arial, Helvetica, sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#39414e;
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap {display:flex!important;align-items:center;gap:7px}
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > :is(.hamburger,.fc-search-trigger) {
@@ -581,7 +581,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-
  margin:0!important;gap:7px;height:40px!important;min-height:40px;width:auto;
  padding:0 10px!important;border:1px solid rgba(243,229,208,.18)!important;border-radius:11px;
  background:rgba(242,227,207,.035)!important;color:#f7ede0!important;
- font:500 .81rem/1.15 'Segoe UI',sans-serif!important;text-shadow:none!important;
+ font:500 .81rem/1.15 Arial, Helvetica, sans-serif!important;text-shadow:none!important;
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > .hamburger {
  background:rgba(242,227,207,.10)!important;border-color:rgba(243,229,208,.28)!important;

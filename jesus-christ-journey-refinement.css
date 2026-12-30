@@ -293,7 +293,7 @@ html body.fc-site[data-jc-refinement] main#main-content .fc-study-nav>a,html bod
 html body.fc-site[data-jc-refinement] main#main-content .fc-study-nav>a[href*="/ask.html"],html body.fc-site[data-jc-refinement] main#main-content .jj-actions>a[href*="/ask.html"]{background:linear-gradient(115deg,#286c80,#174759)!important}
 html body.fc-site[data-jc-refinement] main#main-content .jj-main > .jj-chapter-controls{margin-bottom:32px!important}
 html body.fc-site[data-jc-refinement] main#main-content .fc-deep-study .fc-study-grid{gap:16px!important}
-html body.fc-site[data-jc-refinement] #related-studies .fc-study-feature-kicker{color:#fff7e3!important;text-shadow:0 1px 3px #10242c!important}
+html body.fc-site[data-jc-refinement] #related-studies .fc-study-feature-kicker{color:#fff7e3!important;text-shadow:none!important}
 @media(max-width:800px){
  html body.fc-site[data-jc-refinement] main#main-content .jj-directory{grid-template-columns:minmax(0,1fr)!important}
  html body.fc-site[data-jc-refinement] main#main-content .jj-directory>.jj-card:only-child{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important}

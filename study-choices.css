@@ -57,7 +57,7 @@ a[data-fc-choice-card] {color:#fff0d8 !important;text-decoration:none !important
     position:absolute;inset-inline-start:clamp(14px,1.8vw,22px);bottom:12px;
     display:inline-block;padding:4px 10px;border:1px solid #ddbf91;
     border-radius:99px;background:#18323d;color:#fbe9ca;
-    font:650 .71rem/1.4 var(--fc-font-body,'Segoe UI',sans-serif);white-space:nowrap;
+    font:650 .71rem/1.4 var(--fc-font-body,Arial, Helvetica, sans-serif);white-space:nowrap;
 }
 [data-fc-choice-layout="feature"] > [data-fc-choice-card="lead"]{grid-row:span 2;}
 [data-fc-choice-layout="feature"] > [data-fc-choice-card="lead"]:only-child{grid-row:auto;min-block-size:192px;}

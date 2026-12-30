@@ -11,8 +11,8 @@
 <meta name="robots" content="index, follow"><link rel="canonical" href="https://focuschrist.com/timelines/life-of-christ-journey-map.html">
 <meta property="og:title" content="Life of Christ Journey Map"><meta property="og:description" content="Explore 38 stops in the life and ministry of Jesus Christ, with scripture references and stories.">
 <meta property="og:url" content="https://focuschrist.com/timelines/life-of-christ-journey-map.html"><meta property="og:image" content="https://focuschrist.com/assets/heroes/topics/jesus-desktop.webp"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../site-system.css?v=sha256-0625bcfe6a038dd6f961">
-<script src="../site-common.js?v=20261021-continue-motion-1" defer></script>
+<link rel="stylesheet" href="../site-system.css?v=sha256-707a09e7add65c9c73c8">
+<script src="../site-common.js?v=sha256-d0aaa1dcc78fc4feec7f" defer></script>
 <link rel="stylesheet" href="../site-search.css?v=20260929-result-hitbox-1"><script src="../site-search.js?v=20260919-focused-answers-1" defer></script>
 <style>
 :root{
@@ -29,7 +29,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;line-height:1.55}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial, Helvetica, sans-serif;line-height:1.55}
 a{color:var(--gold-light)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
 .hero{padding:40px 0 10px}
@@ -42,10 +42,10 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:52px;li
 .controls{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);padding:14px 0 12px;border-bottom:1px solid var(--line);margin-top:24px}
 .controls-inner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .filters{display:flex;flex-wrap:wrap;gap:6px}
-.pill{appearance:none;border:1px solid var(--line);background:var(--warm);color:var(--cream);padding:8px 12px;border-radius:999px;font:600 13px "Segoe UI",Tahoma,sans-serif;cursor:pointer}
+.pill{appearance:none;border:1px solid var(--line);background:var(--warm);color:var(--cream);padding:8px 12px;border-radius:999px;font:600 13px Arial, Helvetica, sans-serif;cursor:pointer}
 .pill[aria-pressed="true"]{background:var(--gold-fill);color:#24382b;border-color:var(--gold-deep)}
 .view-btns{display:flex;gap:6px}
-.view-btn{appearance:none;border:1px solid var(--line);background:var(--deep);color:var(--gold-light);padding:8px 11px;border-radius:999px;font:600 12.5px "Segoe UI",Tahoma,sans-serif;cursor:pointer}
+.view-btn{appearance:none;border:1px solid var(--line);background:var(--deep);color:var(--gold-light);padding:8px 11px;border-radius:999px;font:600 12.5px Arial, Helvetica, sans-serif;cursor:pointer}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;margin-top:18px;align-items:start}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
 .main-col{display:grid;gap:18px;min-width:0}
@@ -55,9 +55,9 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:52px;li
 .map-fallback{display:none;padding:22px;color:var(--muted);font-size:14px}
 .map-pin-note{margin:0;padding:10px 14px;color:var(--muted);font-size:12px;}
 .pin-icon{background:none;border:none}
-.pin{width:30px;height:30px;border-radius:50%;background:var(--gold-fill);color:#2e2305;display:grid;place-items:center;font:700 12px "Segoe UI",Tahoma,sans-serif;border:2px solid #fff6dd;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.pin{width:30px;height:30px;border-radius:50%;background:var(--gold-fill);color:#2e2305;display:grid;place-items:center;font:700 12px Arial, Helvetica, sans-serif;border:2px solid #fff6dd;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .pin--on{background:linear-gradient(155deg,#d98d5f,var(--ember) 60%,#9c5133);color:#fff6e8;transform:scale(1.14)}
-.leaflet-container{font-family:"Segoe UI",Tahoma,sans-serif}
+.leaflet-container{font-family:Arial, Helvetica, sans-serif}
 .leaflet-control-attribution{font-size:10px}
 .rail{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;display:grid;gap:18px;padding:2px 2px 6px;scrollbar-width:thin}
 @media(max-width:900px){.rail{position:static;max-height:none;overflow:visible}}
@@ -71,7 +71,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:52px;li
 .desc{color:var(--paper-muted);font-size:15px;margin:10px 0 0;max-width:820px}
 .detail a{color:var(--paper-link)}
 .journey-nav,#detail .timeline-event-navigation-slot>.timeline-event-navigation.journey-nav{display:flex;gap:12px;align-items:center;margin-top:12px}
-.journey-nav button{appearance:none;border:1px solid var(--paper-line);background:var(--paper-hi);padding:9px 12px;border-radius:999px;font:600 13px "Segoe UI",Tahoma,sans-serif;cursor:pointer;color:var(--paper-ink)}
+.journey-nav button{appearance:none;border:1px solid var(--paper-line);background:var(--paper-hi);padding:9px 12px;border-radius:999px;font:600 13px Arial, Helvetica, sans-serif;cursor:pointer;color:var(--paper-ink)}
 .timeline{display:grid;gap:10px}
 .card{appearance:none;text-align:left;width:100%;background:linear-gradient(155deg,var(--surf1),var(--surf2));border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:start;color:var(--cream);box-shadow:0 10px 26px rgba(5,17,23,.25)}
 .card:hover{border-color:var(--gold)}
@@ -110,20 +110,20 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:52px;li
 @media(max-width:900px){.sheet-head{padding-right:44px;}.sheet-head>div{min-width:0;}.sheet{overflow-wrap:anywhere;}}
 @media(max-width:700px){.wrap,.timeline-navigation{overflow-wrap:anywhere;}.controls{position:relative;top:auto;}.view-btns{flex-wrap:wrap;}.pill,.view-btn,.meta{min-width:0;max-width:100%;}.card{grid-template-columns:36px minmax(0,1fr);}.card .tag{grid-column:2;justify-self:start;white-space:normal;max-width:100%;}.panel{min-width:0;}}
 </style>
-<link rel="stylesheet" href="../site-header.css?v=20260926-toolbar-readability-1">
+<link rel="stylesheet" href="../site-header.css?v=sha256-d5a90cbdf00077f3415e">
 <link rel="stylesheet" href="../timeline-experiences.css?v=20261020-navigation-polish-1">
 <link rel="stylesheet" href="../timeline-workspace.css?v=20261010-all-bottom-1">
 <script src="../timeline-workspace.js?v=20261021-continue-motion-1" defer></script>
-<link rel="stylesheet" href="../timeline-mobile-study.css?v=20261004-terrain-recovery-1">
+<link rel="stylesheet" href="../timeline-mobile-study.css?v=sha256-0fbf1a8810a24bc06d33">
 <link rel="stylesheet" href="../timeline-reader.css?v=20261011-story-paragraphs-1">
 <link rel="stylesheet" href="../timeline-images.css?v=20261002-correction-1">
 <script src="../timeline-images.js?v=20261011-gabriel-approved-1" defer></script>
-<link rel="stylesheet" href="../artwork-details.css?v=20260909-warm">
+<link rel="stylesheet" href="../artwork-details.css?v=sha256-20266726a35d8b4d9cd5">
 <link rel="stylesheet" href="../hero-details.css?v=20260909-warm">
 <link rel="stylesheet" href="../artwork-actions.css?v=20261004-explicit-grid-1">
 <script src="../hero-image-source.js?v=20261007-timeline-panels-1" defer></script>
 <script src="../hero-details.js?v=20261007-timeline-panels-1" defer></script>
-<link rel="stylesheet" href="../full-image-viewer.css?v=20261007-viewer-controls-1">
+<link rel="stylesheet" href="../full-image-viewer.css?v=sha256-ce3a669b3acc5c4f094d">
 <script src="../full-image-viewer.js?v=20261009-titled-downloads-1" defer></script>
 <link rel="stylesheet" href="/timeline-presentation-refinement.css?v=20261229-r1">
 <meta name="twitter:image" content="https://focuschrist.com/assets/heroes/topics/jesus-desktop.webp">

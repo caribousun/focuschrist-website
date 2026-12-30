@@ -137,11 +137,11 @@ html body.fc-site.fc-bom-evidences .bom-panel > h3 { margin-top: .2rem; }
 html body.fc-site.fc-bom-evidences .bom-panel :is(p, li) { color: #e9ede2; }
 html body.fc-site.fc-bom-evidences section.fc-study-hub .bom-panel h3 {
     color: #ffedc9 !important;
-    text-shadow: 0 1px 3px rgba(8, 27, 37, .95);
+    text-shadow: none;
 }
 html body.fc-site.fc-bom-evidences .bom-reading > nav.fc-study-hub .bom-panel > p {
     color: #fff2dc !important;
-    text-shadow: 0 1px 3px rgba(8, 27, 37, .9);
+    text-shadow: none;
 }
 @media (max-width: 700px) {
     html body.fc-site.fc-bom-evidences .bom-panel { padding: 22px 16px 24px; border-radius: 12px; margin-bottom: 20px; }
@@ -245,7 +245,7 @@ html body.fc-site.fc-bom-evidences figure.fc-study-visual:not(.bom-visual-guide)
     border: 1px solid rgba(240, 195, 106, .38);
     border-radius: 12px;
     padding: 18px 20px 20px;
-    text-shadow: 0 1px 3px rgba(8, 27, 37, .85);
+    text-shadow: none;
 }
 @media (max-width: 700px) {
     html body.fc-site.fc-bom-evidences figure.fc-study-visual:not(.bom-visual-guide):not(.jj-art):not(.fc-priesthood-scene):not(.fc-study-visual--panel):not(.fc-stand-series-art)[data-exclusive-artwork] > figcaption {

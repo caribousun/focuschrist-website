@@ -457,7 +457,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	-moz-box-sizing: border-box;
 	     box-sizing: border-box;
 	background: rgba(255, 255, 255, 0.8);
-	text-shadow: 1px 1px #fff;
+	text-shadow: none;
 	}
 .leaflet-control-scale-line:not(:first-child) {
 	border-top: 2px solid #777;
@@ -540,7 +540,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	text-align: center;
 	width: 24px;
 	height: 24px;
-	font: 16px/24px Tahoma, Verdana, sans-serif;
+	font: 16px/24px Arial, Helvetica, sans-serif;
 	color: #757575;
 	text-decoration: none;
 	background: transparent;
@@ -705,10 +705,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --gold-fill:linear-gradient(155deg,#f7d77f 0%,#e9b846 58%,#dda334 100%);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',Tahoma,Geneva,sans-serif;font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial, Helvetica, sans-serif;font-size:15px;line-height:1.5}
 /* focusChrist standard header (mirrors site-header.css) */
 .sitenav{background:linear-gradient(180deg,#0a1c25 0%,#102b36 100%);min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px clamp(20px,2.5vw,48px);position:sticky;top:0;z-index:200}
-.sitenav .logo{font-family:'Times New Roman',Georgia,serif;font-size:24px;letter-spacing:4px;color:var(--gold-strong);text-decoration:none;white-space:nowrap;text-shadow:0 2px 12px rgba(4,16,22,.34)}
+.sitenav .logo{font-family:'Times New Roman',Georgia,serif;font-size:24px;letter-spacing:4px;color:var(--gold-strong);text-decoration:none;white-space:nowrap;text-shadow:none}
 .sitenav .links{display:flex;align-items:center;gap:clamp(14px,1.8vw,30px);flex-wrap:wrap;justify-content:center}
 .sitenav .links a{color:var(--cream);text-decoration:none;font-size:.875rem;font-weight:600;letter-spacing:.025em;white-space:nowrap}
 .sitenav .links a:hover{color:var(--gold-strong)}
@@ -718,7 +718,7 @@ html{scroll-behavior:auto}
 .topsec{display:flex;flex-direction:column;min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px)}
 .heroband{line-height:0;height:min(300px,38vh);overflow:hidden;border-radius:14px}
 .heroband img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.scrollcue{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;min-height:44px;padding:10px 20px;background:linear-gradient(180deg,#148f91,#10546c);border:1px solid #f7cc70;border-radius:999px;color:#fff;text-decoration:none;font:700 .85rem/1.25 'Segoe UI',Tahoma,Geneva,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:inset 0 1px 0 #8be0d538,0 3px 8px #0003;text-shadow:1px 0 0 #063c50,-1px 0 0 #063c50,0 1px 0 #063c50,0 -1px 0 #063c50,1px 1px 0 #063c50,-1px -1px 0 #063c50,1px -1px 0 #063c50,-1px 1px 0 #063c50}
+.scrollcue{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;min-height:44px;padding:10px 20px;background:linear-gradient(180deg,#148f91,#10546c);border:1px solid #f7cc70;border-radius:999px;color:#fff;text-decoration:none;font:700 .85rem/1.25 Arial, Helvetica, sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:inset 0 1px 0 #8be0d538,0 3px 8px #0003;text-shadow:none}
 .scrollcue span{font-size:1.1rem;line-height:.7;visibility:hidden}
 .scrollcue:focus-visible{outline:2px solid #f3cf83;outline-offset:2px}
 #viewer{scroll-margin-top:84px}
@@ -930,7 +930,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:42px;background-ima
 .bomribbon .rb-now{position:absolute;top:0;width:2px;height:10px;background:#f3cf83;border-radius:1px}
 .quietline{font-size:.78rem;line-height:1.35;color:var(--faint);border:1px dashed rgba(210,185,121,.3);border-radius:10px;padding:4px 8px;margin:2px 0 4px}
 .cluster-num{background:none;border:none}
-.cluster-num span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 10.5px 'Segoe UI',Tahoma,sans-serif;color:#0d222b}
+.cluster-num span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 10.5px Arial, Helvetica, sans-serif;color:#0d222b}
 .cluster-pop .leaflet-popup-content-wrapper{background:#0d222b;color:#f0e8d9;border:1px solid rgba(210,185,121,.36);border-radius:12px}
 .cluster-pop .leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.45}
 .cluster-pop .leaflet-popup-tip{background:#0d222b}
@@ -953,7 +953,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:42px;background-ima
 .pin-pulse.dual{border-color:#9eaa83}
 .pin-pulse.twin{border-color:#f3cf83}
 @keyframes pinpulse{0%{transform:scale(.3);opacity:.95}70%{opacity:.55}100%{transform:scale(1.25);opacity:0}}
-.yearbanner{position:absolute;top:10px;left:56px;z-index:800;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:.5px;color:#f3cf83;text-shadow:0 2px 10px rgba(4,16,22,.85);pointer-events:none}
+.yearbanner{position:absolute;top:10px;left:56px;z-index:800;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:.5px;color:#f3cf83;text-shadow:none;pointer-events:none}
 .yearbanner.tick{animation:ybtick .45s ease-out}
 @keyframes ybtick{0%{opacity:.35;transform:translateY(2px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){
@@ -1075,7 +1075,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     color: #f0c36a !important;
     text-decoration: none !important;
     white-space: nowrap;
-    text-shadow: 0 2px 12px rgba(4,16,22,.34);
+    text-shadow: none;
 }
 
 .nav[data-focuschrist-header="standard"] .nav-links {
@@ -1105,7 +1105,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .nav[data-focuschrist-header="standard"] .nav-links a.active,
 .nav[data-focuschrist-header="standard"] .nav-links a[aria-current="page"] {
     color: #f0c36a !important;
-    text-shadow: 0 0 18px rgba(240,195,106,.18);
+    text-shadow: none;
     outline: none;
 }
 
@@ -1573,7 +1573,7 @@ body.fc-site .fc-history-message--assistant {
     gap: 10px 20px;
     padding: 12px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     background: #061820;
-    font: 400 15px/1.4 system-ui, sans-serif;
+    font: 400 15px/1.4 Arial, Helvetica, sans-serif;
 }
 
 .fc-full-image-version {
@@ -1724,7 +1724,7 @@ body.fc-site .fc-history-message--assistant {
     --fc-line: rgba(210, 185, 121, .36);
     --fc-action: #d8bd89;
     --fc-font-display: Georgia, 'Times New Roman', serif;
-    --fc-font-body: 'Segoe UI', Tahoma, sans-serif;
+    --fc-font-body: Arial, Helvetica, sans-serif;
     --fc-parchment: #fff2dc;
     --fc-paper: #f3eddf;
     --fc-paper-light: #fffaf0;
@@ -1781,7 +1781,7 @@ footer[data-focuschrist-footer="standard"] a { color: var(--fc-gold-light); }
 
 
 body.fc-site {font-size:16px;background:#17323f;color:#f0e8d9}
-.scrollcue{width:149.0875px;height:44px;min-height:44px;gap:0;flex-shrink:0;font:700 13.6px/17px 'Segoe UI',Tahoma,sans-serif;letter-spacing:2.176px}
+.scrollcue{width:149.0875px;height:44px;min-height:44px;gap:0;flex-shrink:0;font:700 13.6px/17px Arial, Helvetica, sans-serif;letter-spacing:2.176px}
 .scrollcue .continue-label{visibility:visible;font:inherit;letter-spacing:inherit;line-height:inherit;color:#fff}
 .scrollcue:focus-visible{outline:3px solid #f3cf83;outline-offset:4px}
 .panel{background:linear-gradient(180deg,rgba(134,175,200,.72),rgba(232,181,77,.72)) left / 3px 100% no-repeat,radial-gradient(ellipse at 8% 0%,#d4b3651a,transparent 70%),linear-gradient(145deg,#315547,#1d3b38);box-shadow:inset 0 0 0 1px rgba(210,185,121,.36),inset 0 1px 0 #f4dba31a,0 14px 32px #05111740}
@@ -2698,7 +2698,7 @@ L.Icon.Default.imagePath = ""; // Versioned absolute default icon URLs.
 })();
 
 </script>
-<style>#englishMapStatus{position:absolute;left:65px;right:10px;top:52px;z-index:450;padding:8px 12px;border:1px solid #f7cc70;border-radius:8px;background:#17323f;color:#fff2dc;font:14px/1.4 "Segoe UI",sans-serif;pointer-events:none}#englishMapStatus[hidden]{display:none}.yearbanner{padding:4px 12px;border:1px solid #f7cc70;border-radius:999px;background:rgba(16,37,45,.94)}</style>
+<style>#englishMapStatus{position:absolute;left:65px;right:10px;top:52px;z-index:450;padding:8px 12px;border:1px solid #f7cc70;border-radius:8px;background:#17323f;color:#fff2dc;font:14px/1.4 Arial, Helvetica, sans-serif;pointer-events:none}#englishMapStatus[hidden]{display:none}.yearbanner{padding:4px 12px;border:1px solid #f7cc70;border-radius:999px;background:rgba(16,37,45,.94)}</style>
 <link rel="stylesheet" href="/site-search.css?v=20260929-result-hitbox-1">
 <link rel="stylesheet" href="/artwork-palette.css?v=20261204-harbor-rose-1">
 <script src="/site-search.js?v=20260919-focused-answers-1" defer></script>
@@ -2737,7 +2737,7 @@ L.Icon.Default.imagePath = ""; // Versioned absolute default icon URLs.
 #viewer .quietline{padding-right:12px}
 #viewer .detail-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 #viewer .detail-actions button{position:static;min-height:44px;min-width:44px;width:auto;padding:8px 14px;line-height:1.4}
-.fc-button[data-image-continue]{background:linear-gradient(180deg,#148f91,#10546c)!important;border-color:#f7cc70!important;color:#fff!important;box-shadow:inset 0 1px 0 #8be0d538,0 3px 8px #0003!important;text-align:center;text-shadow:-1px -1px 0 #063c50,0 -1px 0 #063c50,1px -1px 0 #063c50,-1px 0 0 #063c50,1px 0 0 #063c50,-1px 1px 0 #063c50,0 1px 0 #063c50,1px 1px 0 #063c50!important}
+.fc-button[data-image-continue]{background:linear-gradient(180deg,#148f91,#10546c)!important;border-color:#f7cc70!important;color:#fff!important;box-shadow:inset 0 1px 0 #8be0d538,0 3px 8px #0003!important;text-align:center;text-shadow:none!important}
 @media(max-width:900px){#viewer .mapsettings .disclosure-body{width:100%;max-height:none;padding:12px}#viewer .maprail{padding:12px}#viewer .maprail .momentlist{height:340px;max-height:380px}#viewer .maptoolband{padding:12px}}
 
 #viewer .mapplayback{padding:8px;box-sizing:border-box}
@@ -2767,7 +2767,7 @@ L.Icon.Default.imagePath = ""; // Versioned absolute default icon URLs.
 #viewer .cluster-pop .leaflet-popup-close-button{width:44px;height:44px;line-height:44px;color:var(--gold-light)}
 
 </style>
-<link rel="stylesheet" href="/focuschrist-pills.css?v=20261205-pill-system-2">
+<link rel="stylesheet" href="/focuschrist-pills.css?v=sha256-bb0dde6a4a8a2a9b30cf">
 <meta name="twitter:image" content="https://focuschrist.com/assets/world-scripture/11467c16130c032b79654dc22de4bf55abdafed6e546967b320b56c6f54444fe.webp">
 </head>
 <body class="fc-site">
@@ -4613,6 +4613,6 @@ context.addEventListener('close',()=>{
 <script id="timeline-layout-controller">(function(){const summary=document.getElementById('workspaceFilterState'),scenario=document.getElementById('workspaceScenarioState');function sync(){const records=Array.from(document.querySelectorAll('#catChips button[data-cat]')).filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.cat==='bom'?'Book of Mormon':b.dataset.cat==='bible'?'Bible':'World');const region=document.getElementById('regionSel');summary.textContent=(records.length===3?'All records':records.length?records.join(', '):'No records')+' · '+(region.options[region.selectedIndex]?.text||'All regions');const active=document.querySelector('#modelSeg button[aria-pressed="true"]');scenario.textContent='Book of Mormon geography: '+(active?active.textContent:'Both settings');}new MutationObserver(sync).observe(document.getElementById('catChips'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});new MutationObserver(sync).observe(document.getElementById('modelSeg'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});document.getElementById('regionSel').addEventListener('change',sync);sync();})();</script>
 <script src="/timeline-mobile-collapse.js?v=20261029-1"></script>
 <script src="/header-scroll.js?v=20261021-continue-motion-1"></script>
-<script src="/study-continuation.js?v=20261202-featured" defer></script>
+<script src="/study-continuation.js?v=sha256-1d92a7c478f1545dda6d" defer></script>
 </body>
 </html>

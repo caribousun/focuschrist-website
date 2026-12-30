@@ -98,7 +98,7 @@ html body.fc-home-presentation .fc-home-illustrated-card .fc-home-card-copy > *,
 html body.fc-home-presentation .fc-resource-card__body > *,
 html body.fc-home-presentation section[aria-labelledby="look-unto-me-home"] .fc-container--standard > :is(p, h2),
 html body.fc-home-presentation .fc-home-weekly-copy > :is(p, h2, div.fc-cfm-home__highlights) {
-    text-shadow: 0 1px 3px rgba(5, 16, 22, 0.85), 0 0 10px rgba(5, 16, 22, 0.55);
+    text-shadow: none;
 }
 
 /* 7. "Follow the Rejoice in Christ study" link: square study-control look replaced with the standard green Fired Enamel pill.

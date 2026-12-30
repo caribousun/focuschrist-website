@@ -333,7 +333,7 @@ figure.fc-history-art-panel--offset-right:has(a[href*="restoration-print-shop"])
     border-radius: 15px;
     background: rgba(10,36,46,.78);
     color: #f4c66f;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: .88rem;
     font-weight: 400;
     line-height: 1.2;
@@ -628,7 +628,7 @@ html body.fc-site.fc-history-page a.fc-history-era .fc-history-era-number,
 html body.fc-site.fc-history-page a.fc-history-era h3,
 html body.fc-site.fc-history-page a.fc-history-era p,
 html body.fc-site.fc-history-page a.fc-history-era .fc-history-era-link {
-    text-shadow: 0 1px 2px rgba(3, 10, 14, 0.98), 0 0 5px rgba(3, 10, 14, 0.95), 0 0 12px rgba(3, 10, 14, 0.8);
+    text-shadow: none;
 }
 html body.fc-site.fc-history-page a.fc-history-era p {
     color: #e6eef0;
@@ -718,7 +718,7 @@ html body.fc-site.fc-history-page #guided-reflections .fc-study-grid > article[d
 }
 html body.fc-site.fc-history-page #guided-reflections .fc-study-grid > article[data-guided-reflection] h3,
 html body.fc-site.fc-history-page #guided-reflections .fc-study-grid > article[data-guided-reflection] p {
-    text-shadow: 0 1px 3px rgba(5, 16, 22, 0.9), 0 0 10px rgba(5, 16, 22, 0.65);
+    text-shadow: none;
 }
 html body.fc-site.fc-history-page #guided-reflections .fc-study-grid > article[data-guided-reflection]:nth-of-type(1) {
     background:

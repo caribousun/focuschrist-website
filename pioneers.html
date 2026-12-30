@@ -29,7 +29,7 @@
 
  * { margin: 0; padding: 0; box-sizing: border-box; }
 
- body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0a0a0a; color: #fff; }
+ body { font-family: Arial, Helvetica, sans-serif; background: #0a0a0a; color: #fff; }
 
 
 
@@ -233,7 +233,7 @@
 
  color: #fff;
 
- text-shadow: 0 0 30px rgba(0,0,0,0.8);
+ text-shadow: none;
 
  }
 
@@ -1080,17 +1080,17 @@
 
 })();
 </script>
-    <script src="site-common.js?v=20261214-story-verify-1" defer></script>
+    <script src="site-common.js?v=sha256-d0aaa1dcc78fc4feec7f" defer></script>
     <script src="reviewed-ask-knowledge.js?v=20260927-history-choices-1" defer></script>
     <script src="answer-bank-data.js?v=1.0.121-20261224-branch-profile" defer></script>
     <script src="answer-bank-matcher.js?v=20261023-answer-bank-1" defer></script>
     <script src="answer-bank-guards.js?v=20261023-answer-bank-1" defer></script>
     <script src="answer-bank-lane.js?v=20261023-answer-bank-1" defer></script>
-    <link rel="stylesheet" href="site-header.css?v=20260926-toolbar-readability-1">
-    <link rel="stylesheet" href="site-system.css?v=sha256-0625bcfe6a038dd6f961">
+    <link rel="stylesheet" href="site-header.css?v=sha256-d5a90cbdf00077f3415e">
+    <link rel="stylesheet" href="site-system.css?v=sha256-707a09e7add65c9c73c8">
     <link rel="stylesheet" href="pioneer-experience.css?v=20261229-reviewed-followups-2">
-    <link rel="stylesheet" href="artwork-details.css?v=20260909-warm">
-    <link rel="stylesheet" href="full-image-viewer.css?v=20261007-viewer-controls-1">
+    <link rel="stylesheet" href="artwork-details.css?v=sha256-20266726a35d8b4d9cd5">
+    <link rel="stylesheet" href="full-image-viewer.css?v=sha256-ce3a669b3acc5c4f094d">
     <script src="artwork-details.js?v=20261021-continue-motion-1" defer></script>
     <script src="full-image-viewer.js?v=20261009-titled-downloads-1" defer></script>
 <link rel="stylesheet" href="artwork-actions.css?v=20261004-explicit-grid-1">
@@ -1104,7 +1104,7 @@
 <link rel="stylesheet" href="topic-art.css?v=20260909-warm">
 <link rel="stylesheet" href="topic-artwork-details.css?v=20260927-anchor-alignment-1">
 <script src="topic-artwork-details.js?v=20261021-continue-motion-1" defer></script>
-<link rel="stylesheet" href="/unified-opening.css?v=20261006-balanced-opening-1">
+<link rel="stylesheet" href="/unified-opening.css?v=sha256-953a24c290b116eb15a9">
 <link rel="stylesheet" href="/opening-main-first-frame.css?v=20261201-1">
 <style data-fc-visual-batch-two>
 
@@ -2102,7 +2102,7 @@ html body.fc-site #pioneer-rescue-story details.pioneer-source-notes > p:not([cl
             rawText = t.replace(/([.!?])\s+/g, '$1\n').replace(/,\s+/g, ', ');
         }
         let paragraphs = rawText.split('\n').filter(p => p.trim());
-    let h = i ? '<p style="color:#fff;font-family:Segoe UI,Tahoma,sans-serif;line-height:1.8;margin-bottom:12px;"><strong>You asked:</strong> ' + paragraphs[0] + '</p>' : paragraphs.map(p => '<p style="color:#ccc;font-family:Segoe UI,Tahoma,sans-serif;line-height:1.8;margin-bottom:15px;">' + p + '</p>').join('');if(!i&&s.length>0){h+='<div class="sources"><div class="sources-title">📜 SOURCES:</div>';s.forEach(x=>{h+='<a href="'+x.url+'" target="_blank" class="source-link" rel="noopener noreferrer">'+x.text+'</a>'});h+='</div>'}if(extraBtn){h+='<button onclick="'+extraBtn.action+'" style="margin-top:15px;padding:10px 20px;background:#c9a961;border:none;border-radius:25px;color:#0a0a0a;font-weight:bold;cursor:pointer;">'+extraBtn.text+'</button>'}d.innerHTML=h;c.appendChild(d);bringEntryIntoView(d)}
+    let h = i ? '<p style="color:#fff;font-family:Arial, Helvetica, sans-serif;line-height:1.8;margin-bottom:12px;"><strong>You asked:</strong> ' + paragraphs[0] + '</p>' : paragraphs.map(p => '<p style="color:#ccc;font-family:Arial, Helvetica, sans-serif;line-height:1.8;margin-bottom:15px;">' + p + '</p>').join('');if(!i&&s.length>0){h+='<div class="sources"><div class="sources-title">📜 SOURCES:</div>';s.forEach(x=>{h+='<a href="'+x.url+'" target="_blank" class="source-link" rel="noopener noreferrer">'+x.text+'</a>'});h+='</div>'}if(extraBtn){h+='<button onclick="'+extraBtn.action+'" style="margin-top:15px;padding:10px 20px;background:#c9a961;border:none;border-radius:25px;color:#0a0a0a;font-weight:bold;cursor:pointer;">'+extraBtn.text+'</button>'}d.innerHTML=h;c.appendChild(d);bringEntryIntoView(d)}
     async function sendMessage(){
         const i=document.getElementById('userInput'),b=document.getElementById('sendBtn'),q=i.value.trim();
         if(!q)return;

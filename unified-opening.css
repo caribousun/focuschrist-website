@@ -9,9 +9,7 @@ body.fc-site.fc-site.fc-site.fc-site :is([data-artwork-detail-continue], [data-t
   color: #fff !important;
   box-shadow: inset 0 2px 0 #8be0d580, 0 4px 10px #0005 !important;
   /* Opaque halo keeps the lettering readable across the luminous gradient. */
-  text-shadow: -1px -1px 0 #063c50, 0 -1px 0 #063c50, 1px -1px 0 #063c50,
-    -1px 0 0 #063c50, 1px 0 0 #063c50,
-    -1px 1px 0 #063c50, 0 1px 0 #063c50, 1px 1px 0 #063c50 !important;
+  text-shadow: none!important;
 }
 body.fc-site.fc-site.fc-site.fc-site :is(.fc-unified-continue, .fc-scroll-cue, .fc-mobile-scroll-cue, .fc-art-continue, .fc-covenant-continue) > [aria-hidden="true"] {
   color: #f7cc70 !important;
@@ -66,7 +64,7 @@ body.fc-site [data-unified-opening][data-unified-opening][data-unified-opening] 
   border: 1px solid #f0c36a;
   border-radius: 999px;
   color: #f0c36a;
-  font: 700 .85rem/1.25 'Segoe UI',sans-serif;
+  font: 700 .85rem/1.25 Arial, Helvetica, sans-serif;
   letter-spacing: .16em;
   text-transform: uppercase;
   text-decoration: none;

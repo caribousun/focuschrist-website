@@ -28,11 +28,11 @@ html.fc-art-bg-ready body.fc-site [data-focuschrist-continuation-bridge] .fc-gri
 }
 html body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card .fc-card-title {
     color: #fff2dc !important;
-    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.9), 0 0 10px rgba(3, 10, 14, 0.7);
+    text-shadow: none;
 }
 html body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card p {
     color: #f1e9da !important;
-    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.92), 0 0 10px rgba(3, 10, 14, 0.75);
+    text-shadow: none;
 }
 html body.fc-site [data-focuschrist-continuation-bridge] .fc-grid > a.fc-card:is(:hover, :focus-visible) {
     border-color: rgba(240, 205, 133, 0.75) !important;
@@ -56,7 +56,7 @@ html body.fc-site section.fc-gallery-entry {
 html body.fc-site section.fc-gallery-entry > p {
     margin: 0 auto 18px !important;
     color: #f3ebdd !important;
-    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.92), 0 0 10px rgba(3, 10, 14, 0.75);
+    text-shadow: none;
 }
 
 /* 3. Featured Art and Study: a quiet painted panel behind the heading, intro and cards. */
@@ -74,10 +74,10 @@ html body.fc-site section[data-focuschrist-featured-art-study="true"] {
 }
 html body.fc-site section[data-focuschrist-featured-art-study="true"] > p {
     color: #f1e9da !important;
-    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.9), 0 0 10px rgba(3, 10, 14, 0.7);
+    text-shadow: none;
 }
 html body.fc-site section[data-focuschrist-featured-art-study="true"] > h2 {
-    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.85);
+    text-shadow: none;
 }
 
 /* Narrow screens: keep the original full width and side padding so the study cards and pills keep their width. */
@@ -117,5 +117,5 @@ html body.fc-site #connected-study article[data-fc-choice-card="option"] .fc-cho
     aspect-ratio: 2.1 / 1;
 }
 html body.fc-site #connected-study article[data-fc-choice-card="option"] h3 {
-    text-shadow: 0 1px 3px rgba(3, 10, 14, 0.95), 0 0 12px rgba(3, 10, 14, 0.85);
+    text-shadow: none;
 }

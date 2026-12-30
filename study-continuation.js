@@ -46,7 +46,7 @@
         footer.before(region);
     }
     const style = el('link');style.rel = 'stylesheet';
-    style.href = '/study-continuation.css?v=20261229-final-panel-r1';
+    style.href = '/study-continuation.css?v=sha256-8cdd38c239f8fbf8e395';
     style.addEventListener('load',mount,{once:true});
     style.addEventListener('error',mount,{once:true});
     document.head.appendChild(style);

@@ -48,7 +48,7 @@ html body.fc-home-presentation #home-sacred-stories .fc-home-sacred-split {
  background:linear-gradient(100deg,rgba(10,36,35,.91),rgba(15,43,47,.75) 54%,rgba(12,35,43,.52)),
  url('/assets/page-art/church-history/bg/source-first-vision-bg.webp') center 48%/cover no-repeat,#153442!important;
 }
-html body.fc-home-presentation #home-sacred-stories .fc-hsd-copy {text-shadow:0 1px 4px rgba(5,16,22,.85)}
+html body.fc-home-presentation #home-sacred-stories .fc-hsd-copy {text-shadow:none}
 /* Match corresponding rows across a desktop pair without distorting or cropping,
    including cards which lack a kicker. Phone keeps each artwork's natural aspect. */
 @media(min-width:801px){

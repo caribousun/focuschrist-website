@@ -1518,7 +1518,7 @@
             initMobileOpening();
             const openingStyle = document.createElement('link');
             openingStyle.rel = 'stylesheet';
-            openingStyle.href = relativeAssetHref('unified-opening.css?v=20261006-balanced-opening-1');
+            openingStyle.href = relativeAssetHref('unified-opening.css?v=sha256-953a24c290b116eb15a9');
             // Measure only after the opening stylesheet is ready. A failed stylesheet
             // leaves the established page opening intact instead of applying half a layout.
             openingStyle.addEventListener('load', function () {
@@ -1539,14 +1539,14 @@
         }, function () { settleScriptureStartup(new Error('scripture-library-load-failed')); });
         const scriptureStyle = document.createElement('link');
         scriptureStyle.rel = 'stylesheet';
-        scriptureStyle.href = relativeAssetHref('scripture-reader.css?v=20260909-warm');
+        scriptureStyle.href = relativeAssetHref('scripture-reader.css?v=sha256-a81f0cdb481d8f6979fe');
         document.head.appendChild(scriptureStyle);
         appendScript(relativeAssetHref('header-scroll.js?v=20261202-single-continue'), 'data-focuschrist-header-scroll');
         ensureMainLandmark();
         normalizeFooterIdentity();
         if (!/[?&]gallery-embed=1(?:&|$)/.test(location.search)) {
-            appendScript(relativeAssetHref('study-continuation.js?v=20261216-answers-rail-gap-1'), 'data-focuschrist-study-continuation');
-            appendScript(relativeAssetHref('study-choices.js?v=20261203-painted-study-blend-2'), 'data-focuschrist-study-choices');
+            appendScript(relativeAssetHref('study-continuation.js?v=sha256-1d92a7c478f1545dda6d'), 'data-focuschrist-study-continuation');
+            appendScript(relativeAssetHref('study-choices.js?v=sha256-2a6b0a63c25b6905afef'), 'data-focuschrist-study-choices');
         }
         initFooterTop();
         ensurePrimaryStudyNavigation();

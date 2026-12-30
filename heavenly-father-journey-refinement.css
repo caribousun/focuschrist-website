@@ -244,7 +244,7 @@ html body.fc-site[data-hf-refinement] #main-content .fc-resource-card__body > a{
 html body.fc-site[data-hf-refinement] #main-content .fc-resource-card__image{position:relative;overflow:hidden!important;}
 html body.fc-site[data-hf-refinement] #main-content .fc-resource-card__image img{object-fit:contain!important;}
 html body.fc-site[data-hf-refinement] #main-content .fc-resource-card__body{color:#f3eee0!important}
-html body.fc-site[data-hf-refinement] #related-studies .fc-study-feature-kicker{color:#fff7e3!important;text-shadow:0 1px 3px #10242c!important}
+html body.fc-site[data-hf-refinement] #related-studies .fc-study-feature-kicker{color:#fff7e3!important;text-shadow:none!important}
 @media(max-width:700px){
  html body.fc-site[data-hf-refinement] #official-sources .fc-audit-links{grid-template-columns:minmax(0,1fr)!important}
  html body.fc-site[data-hf-refinement] #official-sources .fc-audit-links > li{padding:14px!important}
