@@ -131,11 +131,38 @@
             ? registry.resolveFollowup(question, { profile: 'pioneers', history: recentHistory() })
             : { query: question, resolved: false, entryId: null });
         if (resolution.genericContext === true) return null;
-        const reviewed = registry.match(resolution.query, {
-            profile: 'pioneers',
-            contextVariant: resolution.contextVariant
-        });
+        const normalizedOriginal = typeof registry.normalize === 'function' ? registry.normalize(question) : String(question || '').toLowerCase().trim();
+        const josephAgeIntent = /^how old was joseph smith when he (?:died|was killed|was martyred)$|^what was joseph smith s age (?:at (?:his )?death|when he (?:died|was killed|was martyred))$/.test(normalizedOriginal);
+        const reviewed = josephAgeIntent
+            ? registry.match('When did Joseph Smith die?', { profile: 'pioneers', contextVariant: 'age-at-death' })
+            : registry.match(resolution.query, { profile: 'pioneers', contextVariant: resolution.contextVariant });
         if (!reviewed) return null;
+        const overviewIds = ['pioneer-handcart-travel-1856', 'pioneer-nauvoo-exodus-1846', 'pioneer-winter-quarters-overview'];
+        if (overviewIds.indexOf(reviewed.id) !== -1) {
+            const normalize = typeof registry.normalize === 'function' ? registry.normalize : function (value) { return String(value || '').toLowerCase().trim(); };
+            const query = normalize(resolution.query);
+            const entry = (registry.entries || []).find(function (item) { return item.id === reviewed.id; });
+            const known = entry && (entry.match.exact || []).concat(entry.positiveTests || []).some(function (value) { return normalize(value) === query; });
+            // These legacy rules contain topic/date tokens. Require the whole
+            // question to request the reviewed overview or its actual timing.
+            let intent = false;
+            if (reviewed.id === 'pioneer-handcart-travel-1856') {
+                intent = /^(?:when|what year|what date|in what year) did (?:the )?(?:(?:latter day saint|lds|mormon|pioneer) )?hand ?carts?(?: (?:travel|migration|journeys?|companies|plan))? (?:begin|start|end|stop|first appear|come into use)$/.test(query) ||
+                    /^(?:when|what year|what date|in what year) (?:was|were) (?:the )?(?:(?:latter day saint|lds|mormon|pioneer) )?hand ?carts?(?: (?:travel|migration|journeys?|companies|plan))? (?:first )?(?:used|introduced)(?: by (?:the )?(?:(?:latter day saint|lds|mormon) )?pioneers)?$/.test(query) ||
+                    /^(?:when|what year|what date|in what year) did (?:the )?(?:(?:latter day saint|lds|mormon) )?pioneers (?:begin|start|stop) using hand ?carts?$/.test(query);
+            } else if (reviewed.id === 'pioneer-nauvoo-exodus-1846') {
+                intent = /^(?:when|why|how|what year|what date|in what year) did (?:the )?(?:saints|latter day saints|mormons|pioneers) (?:leave(?: from)?|depart(?: from)?|flee|escape|begin leaving|start leaving) nauvoo(?: and (?:head|travel|move|go) west)?(?: in 1846)?$/.test(query) ||
+                    /^(?:when|why|how|what year|in what year) did (?:the )?(?:nauvoo exodus|departure from nauvoo|pioneer exodus) (?:begin|start|happen|occur)$/.test(query) ||
+                    /^(?:(?:what (?:was|is)|tell me(?: more)? about|describe|explain) )?(?:the )?(?:nauvoo exodus|departure from nauvoo|pioneer exodus)$/.test(query);
+            } else {
+                intent = /^(?:(?:what (?:was|is)|tell me(?: more)? about|describe|explain) )?(?:the )?(?:temporary settlement (?:of|at) )?winter quarters$/.test(query) ||
+                    /^(?:what was life like|what was daily life like) (?:for (?:the )?(?:saints|pioneers) )?(?:at|in) winter quarters$/.test(query) ||
+                    /^(?:when|why|how|what year|in what year) did (?:the )?(?:saints|latter day saints|mormons|pioneers) (?:stop|pause|settle|camp|stay|gather)(?: at| in) winter quarters$/.test(query) ||
+                    /^(?:when|why|how|what year|in what year) (?:was winter quarters (?:established|founded|built)|did (?:the )?(?:saints|pioneers) (?:establish|found|build) winter quarters)$/.test(query);
+            }
+            const contextTiming = resolution.resolved === true && resolution.entryId === reviewed.id && /^(?:when|what year) did (?:they|it|that) (?:begin|start|end|stop)$/.test(normalize(question));
+            if (!known && !intent && !contextTiming) return null;
+        }
         return Object.assign({}, reviewed, {
             contextResolved: resolution.resolved === true,
             contextEntryId: resolution.entryId || null,
@@ -150,9 +177,30 @@
         const jane = /\bjane panting(?: bell)?\b|\bjane(?:'s)? (?:later |second )?witness\b/.test(text);
         const cave = /\bcave\b|\bdried (?:buffalo )?meat\b/.test(text);
         if (!elizabeth && !jane) return null;
-        const familyOverview = /\b(?:who|story|biography|life|journey|children|company|handcart|tell me about)\b/.test(text);
-        const janeBareName = /^jane panting(?: bell)?[?.!]*$/.test(text.trim());
-        if (jane && !janeBareName && !familyOverview && !cave && !/\bwitness\b|\bmeeting\b/.test(text)) return null;
+        // Family accounts support particular identities, events and known
+        // facts. An incidental mention of a handcart, child or journey is not
+        // a reviewed answer to a visitor's unrelated specific detail.
+        const q = text.replace(/[?.!]+$/, '').replace(/\s+/g, ' ').trim();
+        const name = '(?:elizabeth (?:crook(?: panting)?|panting(?: crook)?)|crook panting|jane panting(?: bell)?)';
+        const named = name + '(?: and (?:her )?children)?';
+        const familyOverview = new RegExp('^(?:(?:who (?:was|is)|tell me(?: more)? about|what about|describe|explain|what happened to) )?' + named + '$').test(q) ||
+            new RegExp('^(?:tell me(?: more)? about|tell me|describe|explain|what (?:was|is)) (?:the )?(?:story|life|(?:handcart )?journey|biography) of ' + named + '$').test(q) ||
+            new RegExp('^(?:tell me(?: more)? about|describe|explain|what (?:was|is)) ' + name + "'s (?:story|life|(?:handcart )?journey|biography)$").test(q);
+        const familyFact = new RegExp('^how old (?:was|were) ' + name + "(?:'s children)?(?: in 1856| on the (?:trail|journey)| during the (?:trail|journey)| when (?:she|they) (?:traveled west|crossed the plains|reached (?:the )?salt lake(?: city| valley)?))?$").test(q) ||
+            new RegExp('^(?:who were|what were the names of) ' + name + "'s children$").test(q) ||
+            new RegExp('^how many children did ' + name + ' (?:take|bring|travel with)(?: on the journey)?$').test(q) ||
+            new RegExp('^(?:what|which) (?:handcart )?company (?:was ' + name + ' in|did ' + name + ' (?:join|travel with))$').test(q) ||
+            new RegExp('^when did ' + name + ' (?:travel west|cross the plains|cross the atlantic|reach (?:the )?salt lake(?: city| valley)?|arrive in (?:the )?salt lake(?: city| valley)?)$').test(q);
+        const caveTopic = cave || /\bstranger\b|\bmiracle\b/.test(text);
+        const caveIntent = caveTopic && (/^(?:tell me(?: more)? about|describe|explain|what happened)\b/.test(q) ||
+            /^(?:how did|what did|where did|when did) .*\b(?:find|receive|bring|share|get|enter|discover|meet)\b/.test(q) ||
+            /^(?:where|when) (?:was|is) .*\b(?:cave|encounter|event|miracle)\b/.test(q) || /^(?:who was|who gave|who helped) .*\b(?:man|stranger|meat|cave)\b/.test(q) ||
+            /^what was .*\b(?:date|location|identity|story|account)\b/.test(q) || /^what (?:was|is) (?:the )?(?:name|identity) of .*\b(?:man|stranger)\b/.test(q) || /^(?:was|did) .*\b(?:christ|angel|stranger|miracle|meat|cave)\b/.test(q));
+        const witnessIntent = jane && /\b(?:witness|meeting|recollection|encounter)\b/.test(q) &&
+            (/^(?:tell me(?: more)? about|describe|explain|what happened)\b/.test(q) || /^what (?:was|is) .*\b(?:witness|account|story|recollection)\b/.test(q) || /^what (?:was|is) (?:the )?(?:name|identity) of .*\b(?:man|boy|witness)\b/.test(q) ||
+                /^(?:when|where|how) did .*\b(?:hear|meet|visit|tell|recount|happen|occur)\b/.test(q) || /^(?:when|where) (?:was|is) .*\b(?:witness|meeting|encounter)\b/.test(q) ||
+                /^(?:who was|who gave|who helped) .*\b(?:man|boy|witness)\b/.test(q) || /^did .*\b(?:see|witness|hear|meet)\b/.test(q));
+        if (!familyOverview && !familyFact && !caveIntent && !witnessIntent) return null;
         const sources = [
             { text: 'Elizabeth and her children — source-grounded family study', url: 'pioneers.html#elizabeth-crook-panting' },
             { text: 'Elizabeth in the Church History database', url: 'https://history.churchofjesuschrist.org/chd/individual/elizabeth-crook-1827?lang=eng' }
@@ -168,8 +216,7 @@
         } else {
             // This is an overview, not a claim to answer every conceivable family detail.
             // Specific questions beyond this reviewed account continue through research.
-            const bareName = /^(?:elizabeth (?:crook(?: panting)?|panting(?: crook)?)|crook panting)[?.!]*$/.test(text.trim());
-            if (!bareName && !familyOverview) return null;
+            if (!familyOverview && !familyFact) return null;
             answer = 'Elizabeth Crook Panting traveled in the Willie handcart company in 1856 with Christopher, five at the start of the overland journey, and Jane, one. Christopher turned six on the way west, and Elizabeth turned twenty-nine in October. The Church History database records all three in the company, which reached Salt Lake City on November 9.\n\nTheir journey began with an Atlantic crossing aboard the Thornton. Family recollections describe Elizabeth’s difficult departure from England, caring for her children during the trek, and receiving dried buffalo meat from an unidentified man in a cave and sharing it in camp. Those recollections are identified as family accounts; the cave’s exact location, date and the stranger’s identity are not established.\n\nYears later, Jane heard an elderly man in a Pocatello meeting recall receiving the shared meat as a boy. She identified the woman as her mother and later related the encounter to June Cranney Monson. Jane’s second witness is this later encounter, not a claim that she witnessed the cave herself. The full page study preserves the family narrative and distinguishes it from contemporary company records.';
         }
         return { id: 'pioneer-reviewed-elizabeth-family', answer, sources,
@@ -187,19 +234,24 @@
     function directPioneerQuestion(question) {
         const family = reviewedPioneerFamilyQuestion(question);
         if (family) return family;
-        const text = String(question || '').toLowerCase();
-        const topic = /\bjoseph smith\b(?!\s+barlow\b)/i.test(text) ? 'Joseph Smith'
-            : /winter quarters/i.test(text) ? 'Winter Quarters'
-            : /\bwillie\b.*\bhandcart|\bhandcart\b.*\bwillie\b/i.test(text) ? 'Willie Handcart Company'
-            : /\bmartin\b.*\bhandcart|\bhandcart\b.*\bmartin\b/i.test(text) ? 'Martin Handcart Company'
-            : /handcart(?!\s+racing)/i.test(text) ? 'Handcart Companies'
-            : /pioneer children|children.*trail|kids.*pioneer/i.test(text) ? 'Pioneer Children'
-            : /pioneer food|what did pioneers eat|pioneer meals/i.test(text) ? 'Pioneer Food'
-            : /women pioneers|women.*pioneer|pioneer.*women/i.test(text) ? 'Women Pioneers'
-            : /pioneer faith|faith.*pioneer|pioneer.*faith/i.test(text) ? 'Pioneer Faith'
-            : /daily life|life on the trail|ordinary day.*pioneer/i.test(text) ? 'Pioneer Daily Life'
-            : /\bbrigham young\b/i.test(text) ? 'Brigham Young'
-            : null;
+        // A reviewed topic overview is a match only when the visitor actually
+        // asks for that overview. Mentioning its name inside a specific question
+        // is not evidence that the overview answers the question.
+        const text = String(question || '').toLowerCase().replace(/[’‘]/g, "'")
+            .replace(/\s+/g, ' ').trim().replace(/[?.!]+$/, '').replace(/\s+please$/, '').replace(/^please\s+/, '').trim();
+        const subject = text.replace(/^(?:(?:who|what) (?:is|are|was|were)|tell me(?: more)? about|describe|explain|give me (?:an? )?(?:overview|summary) of|i (?:want|would like) to learn about|can you tell me about)\s+/, '')
+            .replace(/^the\s+/, '');
+        const aliases = {
+            'handcart': 'Handcart Companies', 'handcarts': 'Handcart Companies', 'handcart company': 'Handcart Companies',
+            'willie company': 'Willie Handcart Company', 'martin company': 'Martin Handcart Company',
+            'pioneer meals': 'Pioneer Food', 'daily life': 'Pioneer Daily Life', 'life on the trail': 'Pioneer Daily Life',
+            'women on the pioneer trail': 'Women Pioneers', 'pioneer women': 'Women Pioneers'
+        };
+        let topic = Object.keys(PIONEER_TOPIC_ANSWERS).find(function (name) { return name.toLowerCase() === subject; }) ||
+            (Object.prototype.hasOwnProperty.call(aliases, subject) ? aliases[subject] : null);
+        if (!topic && /^what did (?:the )?pioneers eat(?: on the trail)?$/.test(text)) topic = 'Pioneer Food';
+        if (!topic && /^what was (?:daily )?life like(?: for (?:the )?pioneers| on the trail)$/.test(text)) topic = 'Pioneer Daily Life';
+        if (!topic && /^what was life like for (?:the )?pioneer children(?: on the trail)?$/.test(text)) topic = 'Pioneer Children';
         return topic ? reviewedTopicAnswer(topic) : null;
     }
 
