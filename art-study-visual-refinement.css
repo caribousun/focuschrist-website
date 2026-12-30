@@ -65,3 +65,11 @@ body.fc-site[data-art-study-refinement] main.fc-art-study-page figure.fc-art-sto
 body.fc-site[data-art-study-refinement] main.fc-art-study-page .fc-resource-card__body > p + .fc-actions {
  margin-block-start:14px!important;
 }
+
+/* Long Night: complete image above its original caption, no empty side column. */
+@media(min-width:801px){
+ html body.fc-site[data-art-study-refinement] main.fc-art-study-page #christ-caregiver-night > figure.fc-art-story{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;align-items:start!important;gap:0!important;overflow:hidden!important}
+ html body.fc-site[data-art-study-refinement] main.fc-art-study-page #christ-caregiver-night > figure.fc-art-story > a{grid-column:1/-1!important;grid-row:1!important;justify-self:stretch!important;width:100%!important;max-width:none!important;margin:0!important;float:none!important;overflow:hidden!important}
+ html body.fc-site[data-art-study-refinement] main.fc-art-study-page #christ-caregiver-night > figure.fc-art-story > a > img{width:100%!important;height:auto!important;object-fit:contain!important;aspect-ratio:auto 1586/992!important;display:block!important;}
+ html body.fc-site[data-art-study-refinement] main.fc-art-study-page #christ-caregiver-night > figure.fc-art-story > figcaption{display:block!important;grid-column:1/-1!important;grid-row:2!important;justify-self:stretch!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:24px!important;}
+}

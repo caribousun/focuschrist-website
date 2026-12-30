@@ -532,3 +532,7 @@ html body.fc-site.fc-be-still-rebuild.fc-life-story-template #main-content #refl
     box-shadow: inset 0 0 0 1px rgba(210, 185, 121, .36), inset 0 1px 0 rgba(244, 219, 163, .1), 0 14px 32px rgba(5, 17, 23, .25) !important;
   }
 }
+
+@media(max-width:700px){
+ html body.fc-be-still-rebuild.fc-life-story-template #main-content .fc-life-split figure.fc-study-visual.fc-life-figure > a > img {aspect-ratio:auto 3 / 2!important;object-fit:contain!important;}
+}
