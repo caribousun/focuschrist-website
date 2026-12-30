@@ -879,15 +879,13 @@
         if (!footer.querySelector('[data-focuschrist-artwork-disclosure]')) {
             const disclosure = document.createElement('p');
             disclosure.setAttribute('data-focuschrist-artwork-disclosure', 'footer');
-            disclosure.textContent = 'Artwork on focusChrist includes AI-generated artistic interpretations. Illustrative and reconstructed details are not photographs or eyewitness records of the people or events shown.';
-            const independence = footer.querySelector('[data-focuschrist-independence="footer"]') || Array.from(footer.children).find(function (child) {
-                return child.tagName === 'P' && child.textContent.startsWith('focusChrist is an independent faith-based website');
-            });
+            disclosure.textContent = 'AI-generated artwork is interpretive, not a photograph or eyewitness record.';
+            const independence = footer.querySelector('[data-focuschrist-independence="footer"]');
             if (independence) independence.after(disclosure); else footer.appendChild(disclosure);
         }
         const standardText = '© ' + new Date().getFullYear() + ' focusChrist. All are welcome here.';
-        let identity = Array.from(footer.children).find(function (child) {
-            return child.tagName === 'P' && !child.hasAttribute('data-focuschrist-independence') && !child.hasAttribute('data-focuschrist-artwork-disclosure');
+        let identity = footer.querySelector('[data-focuschrist-footer-identity]') || Array.from(footer.children).find(function (child) {
+            return child.tagName === 'P' && child.textContent.trim().startsWith('©');
         });
         if (!identity) {
             identity = document.createElement('p');
@@ -895,27 +893,6 @@
         }
         identity.textContent = standardText;
         identity.setAttribute('data-focuschrist-footer-identity', 'true');
-        if (!footer.querySelector('[data-focuschrist-art-gallery]')) {
-            const gallery = document.createElement('p');
-            const link = document.createElement('a');
-            link.href = relativeAssetHref('art.html');
-            link.textContent = 'Art Gallery';
-            link.setAttribute('data-focuschrist-art-gallery', '');
-            gallery.appendChild(link);
-            identity.after(gallery);
-        }
-        // Keep saved and older footer entries aligned with the menu's Art destination.
-        footer.querySelector('[data-focuschrist-art-gallery]').href = relativeAssetHref('art.html');
-        if (!footer.querySelector('[data-focuschrist-evidences]')) {
-            const entry = document.createElement('p');
-            const link = document.createElement('a');
-            link.href = relativeAssetHref('book-of-mormon-evidences.html');
-            link.textContent = 'Book of Mormon Evidences';
-            link.setAttribute('data-focuschrist-evidences', '');
-            entry.appendChild(link);
-            const galleryLink = footer.querySelector('[data-focuschrist-art-gallery]');
-            if (galleryLink) galleryLink.parentElement.after(entry); else identity.after(entry);
-        }
     }
 
     function initFooterTop() {
