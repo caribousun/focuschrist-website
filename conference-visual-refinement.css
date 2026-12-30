@@ -39,3 +39,14 @@ body.gc-page[data-gc-presentation] .fc-conference-inner .gc-pathway>.gc-pathway-
  body.gc-page[data-gc-presentation] .fc-conference-sessions .fc-talk-list:not(:has(>li[hidden]))>li:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2!important}
  body.gc-page[data-gc-presentation] .fc-conference-sessions .fc-talk-list:not(:has(>li[hidden]))>li:last-child:nth-child(3n+2){grid-column:4/span 2!important}
 }
+
+/* Make the six logical tracks a true three-card row even after search/filter visibility changes. */
+@media(min-width:1001px){
+ html body.gc-page[data-gc-presentation] #general-conference .fc-conference-sessions .fc-talk-list {grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:stretch!important;}
+ html body.gc-page[data-gc-presentation] #general-conference .fc-conference-sessions .fc-talk-list > li:not([hidden]){grid-column:span 2!important;min-width:0!important;}
+ html body.gc-page[data-gc-presentation] #general-conference .fc-conference-sessions .fc-talk-list > li:nth-last-child(1 of :not([hidden])):nth-child(3n+1 of :not([hidden])){grid-column:3/span 2!important;}
+ html body.gc-page[data-gc-presentation] #general-conference .fc-conference-sessions .fc-talk-list > li:nth-last-child(2 of :not([hidden])):nth-child(3n+1 of :not([hidden])){grid-column:2/span 2!important;}
+ html body.gc-page[data-gc-presentation] #general-conference .fc-conference-sessions .fc-talk-list > li:nth-last-child(1 of :not([hidden])):nth-child(3n+2 of :not([hidden])){grid-column:4/span 2!important;}
+ html body.gc-page[data-gc-presentation] #general-conference .fc-conference-sessions .fc-talk-list > li:not([hidden]) > a{display:flex!important;flex-direction:column!important;min-width:0!important;height:100%!important;}
+}
+html body.gc-page[data-gc-presentation] #general-conference .gc-talk > a .gc-talk-body :is(h3,.fc-talk-speaker,.gc-talk-action){min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;}

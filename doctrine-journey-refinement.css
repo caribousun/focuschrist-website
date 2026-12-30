@@ -154,3 +154,10 @@ html body.fc-site.fc-doctrine-study[data-doctrine-refinement] #related-studies .
 @media(max-width:700px){
 html body.fc-site.fc-doctrine-study[data-doctrine-refinement] #related-studies .fc-study-featured .fc-study-continuation-card::before{background:linear-gradient(90deg,rgba(10,28,37,.64),rgba(10,28,37,.57) 40%,rgba(10,28,37,.08) 56%,transparent 70%),linear-gradient(180deg,rgba(10,28,37,.02) 0%,rgba(10,28,37,.09) 30%,rgba(10,28,37,.24) 44%,rgba(10,28,37,.74) 62%,rgba(10,28,37,.95) 94%)!important}
 }
+
+/* Each desktop pair has a common uncropped artwork stage and aligned caption start.
+   A naturally wider painting is contained, never cropped. The stacked phone flow stays natural. */
+@media(min-width:801px){
+ html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main .dc-art-pair > figure > a{display:grid!important;place-items:center!important;aspect-ratio:3/2!important;min-width:0!important;overflow:hidden!important}
+ html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main .dc-art-pair > figure > a > img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important}
+}

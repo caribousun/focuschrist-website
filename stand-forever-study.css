@@ -9,7 +9,7 @@
 @media(max-width:900px){.fc-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-dc-grid,.fc-stand-resources{grid-template-columns:1fr}.fc-scripture-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.fc-primary-grid,.fc-learning-grid,.fc-scripture-paths{grid-template-columns:1fr}.fc-inquiry-practice ol{grid-template-columns:1fr}.fc-primary-grid article,.fc-learning-grid article,.fc-dc-grid article,.fc-inquiry-practice{padding:1rem}.fc-stand-heading{margin-top:2rem}.fc-stand-lead{font-size:1rem}.fc-scripture-paths a{min-height:0}}
 .fc-stand-series{box-sizing:border-box;padding:clamp(22px,4vw,42px);border:1px solid rgba(240,195,106,.28);border-radius:12px;background:#102b36}
-.fc-stand-series-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,36px);align-items:start}
+.fc-stand-series-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,36px);align-items:start}
 .fc-stand-series-grid>*{min-width:0}.fc-stand-series-grid h3{margin-top:0}
 .fc-stand-series-preview{display:block;overflow:hidden;border:1px solid #49616b;border-radius:12px;text-decoration:none!important;background:#081e28}
 .fc-stand-series-preview img{display:block;width:100%;height:auto;margin:0;aspect-ratio:4/3;object-fit:contain}
@@ -22,3 +22,12 @@
 .fc-stand-series-art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
 .fc-stand-series-art figcaption{padding:18px 0 0;min-width:0}
 .fc-stand-series-art figcaption h3{margin-top:0}
+
+/* One shared row for the two illustrated studies, independent of trailer/copy height. */
+html body.fc-site #video-series .fc-stand-series-grid > figure.fc-study-visual {box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;align-self:stretch!important;}
+/* Paired studies use the complete artwork frame, not a small half-card inset. */
+html body.fc-site #video-series .fc-stand-series-grid > figure.fc-study-visual {display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;align-items:start!important;gap:0!important;overflow:hidden!important;}
+html body.fc-site #video-series .fc-stand-series-grid > figure.fc-study-visual > a {display:block!important;grid-row:1!important;width:100%!important;max-width:none!important;align-self:start!important;border-radius:0!important;overflow:hidden!important;}
+html body.fc-site #video-series .fc-stand-series-grid > figure.fc-study-visual > a > img {display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto 3/2!important;object-fit:contain!important;border-radius:0!important;}
+html body.fc-site #video-series .fc-stand-series-grid > figure.fc-study-visual > figcaption {grid-row:2!important;width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;align-self:stretch!important;padding:clamp(16px,2vw,24px)!important;}
+html body.fc-site #video-series .fc-stand-series-grid > figure.fc-study-visual > :is(a,figcaption) {grid-column:1/-1!important;justify-self:stretch!important;}
