@@ -154,7 +154,7 @@ html body.fc-home-presentation .fc-home-weekly > .fc-home-preview > img{
     display:block;width:100%!important;height:auto!important;object-fit:contain!important;
 }
 html body.fc-home-presentation .fc-home-weekly > .fc-home-weekly-copy{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,calc(10px - .6vw),6px);
     border:1px solid rgba(205,174,112,.62)!important;border-radius:16px!important;
     padding:14px 16px!important;box-sizing:border-box;
 }
