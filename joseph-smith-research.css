@@ -253,3 +253,14 @@ body.fc-site.fc-portrait-research-page .joseph-research .research-visual .fc-stu
  .joseph-research .research-feature-study > .research-visual,
  .joseph-research #research-feature-15 .research-feature-images > figure { grid-template-columns:minmax(0,1fr); gap:16px; }
 }
+
+/* Compact native chapter directory; the complete manuscript remains on screen. */
+.joseph-research .research-jump{width:100%;max-width:100%;box-sizing:border-box;margin:20px 0;border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;text-align:center}
+.joseph-research .research-jump>summary{display:flex;align-items:center;justify-content:center;margin:0 auto;box-sizing:border-box;width:min(100%,28rem);min-height:48px;padding:12px 38px;list-style:none;position:relative;cursor:pointer;font-family:InterVariable,Verdana,sans-serif;font-weight:700;line-height:1.5;text-align:center;color:#fff3dc;background:linear-gradient(110deg,#347e64,#174639);border:1px solid #c7a66a;border-radius:999px;text-shadow:none;filter:none;transform:none}
+.joseph-research .research-jump>summary::-webkit-details-marker{display:none}
+.joseph-research .research-jump>summary:before{content:'';position:absolute;left:18px;top:50%;border:6px solid transparent;border-left-color:currentColor;transform:translateY(-50%)}
+.joseph-research .research-jump[open]>summary:before{transform:translateY(-50%) rotate(90deg)}
+.joseph-research .research-jump:not([open])>.research-chapters{display:none!important}
+.joseph-research .research-jump>.research-chapters{text-align:left}
+.joseph-research .research-jump>summary:focus-visible{outline:3px solid #f0c36a;outline-offset:4px}
+@media print{.joseph-research .research-jump{display:none!important}}

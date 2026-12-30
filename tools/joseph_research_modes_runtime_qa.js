@@ -14,74 +14,48 @@ function setup(suffix='',run=true){
 function signature(doc){return [...doc.querySelectorAll('.research-part')].map(s=>({id:s.id,text:s.textContent.replace(/\s+/g,' ').trim(),images:[...s.querySelectorAll('img')].map(x=>x.getAttribute('src')),links:[...s.querySelectorAll('a[href]')].map(x=>x.getAttribute('href'))}));}
 const fallback=setup('',false),fd=fallback.window.document;
 assert.equal(fd.querySelectorAll('.research-part').length,15);
-assert([...fd.querySelectorAll('.research-part')].every(s=>!s.hidden),'No-JS must expose the complete study');
-assert(fd.querySelector('.research-mode-switch').hidden,'Nonfunctional mode controls hidden without JS');
-const baseline=signature(fd);
-fallback.window.close();
+assert([...fd.querySelectorAll('.research-part')].every(s=>!s.hidden),'No-JS full study');
+assert.equal(fd.querySelectorAll('.research-jump').length,1);
+assert(!fd.querySelector('.research-mode-switch'));
+const baseline=signature(fd);fallback.window.close();
 for(const invalid of ['not-json','[1,1]','[]']){
  const broken=setup('',false),bd=broken.window.document;
- bd.querySelector('.research-chapters > a').dataset.researchSections=invalid;
- broken.window.eval(script);
- assert([...bd.querySelectorAll('.research-part')].every(s=>!s.hidden),'Invalid chapter metadata must retain all content');
- assert(bd.querySelector('.research-mode-switch').hidden,'Invalid metadata must not expose nonfunctional controls');
- broken.window.close();
+ bd.querySelector('.research-chapters > a').dataset.researchSections=invalid;broken.window.eval(script);
+ assert([...bd.querySelectorAll('.research-part')].every(s=>!s.hidden),'Invalid metadata remains readable');broken.window.close();
 }
 const dom=setup(),w=dom.window,d=w.document,r=d.getElementById('portrait-research');
-assert.equal(r.dataset.readingMode,'chapters');
+assert.equal(r.dataset.readingMode,'all');
 const chapterLinks=[...d.querySelectorAll('.research-chapters > a')];
-assert.equal(chapterLinks.length,5);
 const expectedGroups=[[1,2],[4,5],[6,7,8,9],[11,12],[3,10,13,14,15]];
-assert.deepEqual(chapterLinks.map(a=>JSON.parse(a.dataset.researchSections)),expectedGroups,'Reviewed reader-journey chapter coverage');
-assert.deepEqual([...d.querySelectorAll('.research-part')].map(s=>Number(s.id.replace('portrait-section-',''))),expectedGroups.flat(),'Reader order must follow the evidence before synthesis');
+assert.equal(chapterLinks.length,5);
+assert.deepEqual(chapterLinks.map(a=>JSON.parse(a.dataset.researchSections)),expectedGroups);
+assert.deepEqual([...d.querySelectorAll('.research-part')].map(s=>Number(s.id.replace('portrait-section-',''))),expectedGroups.flat());
 for(const [i,a] of chapterLinks.entries()){
  assert.equal(a.getAttribute('href'),'#portrait-section-'+expectedGroups[i][0]);
- assert(a.querySelector('strong').textContent.trim(),'Chapter label belongs to canonical card');
-}
-
-for(const a of chapterLinks){
- a.click();const section=d.querySelector(a.getAttribute('href'));
- assert(!section.hidden,'Selected chapter must be visible');
- assert.equal(a.getAttribute('aria-current'),'step');
- const group=expectedGroups[chapterLinks.indexOf(a)];
- assert.deepEqual([...d.querySelectorAll('.research-part')].filter(s=>!s.hidden).map(s=>Number(s.id.replace('portrait-section-',''))),group);
- assert(d.querySelector('.research-mode-status').textContent.endsWith(a.querySelector('strong').textContent.trim()+'.'),'Status label must follow manuscript card');
- assert.deepEqual(signature(d),baseline,'Chapter mode must preserve all text/images/source paths in one DOM');
+ assert(a.querySelector('strong').textContent.trim());
+ const picker=d.querySelector('.research-jump');picker.open=true;a.click();const section=d.querySelector(a.getAttribute('href'));
+ assert(!picker.open && w.location.hash===a.hash);assert.equal(a.getAttribute('aria-current'),'step');
+ assert(section===d.activeElement);assert([...d.querySelectorAll('.research-part')].every(s=>!s.hidden));
+ assert.deepEqual(signature(d),baseline,'All text, images and source paths retained');
 }
 for(const target of d.querySelectorAll('.research-part[id],.research-feature-study[id],.research-source[id]')){
  w.history.replaceState(null,'','#'+target.id);w.dispatchEvent(new w.HashChangeEvent('hashchange'));
- assert(!target.closest('.research-part').hidden,'Every feature/source/section deep link must reveal its actual group');
+ assert(!target.closest('.research-part').hidden);
 }
-const source=d.querySelector('.research-source[id]');
-assert(source,'Actual source deep-link target required');
+const source=d.querySelector('.research-source[id]');assert(source);
 w.history.pushState(null,'','#'+source.id);w.dispatchEvent(new w.PopStateEvent('popstate'));
-assert(!source.closest('.research-part').hidden,'Back/forward source hash must reveal its chapter');
-if(source.closest('details'))assert(source.closest('details').open,'Source disclosure must open for hash target');
-const anchor=d.querySelector('[data-research-reading-block]');
-assert(anchor && anchor.id,'Reading position needs a stable anchor');
-w.history.replaceState(null,'','#'+anchor.id);w.dispatchEvent(new w.HashChangeEvent('hashchange'));
-anchor.getClientRects=()=>[{top:120}];anchor.getBoundingClientRect=()=>({top:120});
-d.querySelector('[data-research-mode="all"]').click();
-assert.equal(r.dataset.readingMode,'all');
-assert.equal(w.location.hash,'#'+anchor.id,'Mode switch should retain reading position');
-assert([...d.querySelectorAll('.research-part')].every(s=>!s.hidden));
-assert.equal(d.querySelector('[data-research-mode="all"]').getAttribute('aria-pressed'),'true');
-assert.deepEqual(signature(d),baseline,'Read All must not omit/duplicate text, images or links');
-d.querySelector('[data-research-mode="chapters"]').click();
-assert.equal(r.dataset.readingMode,'chapters');assert(!anchor.closest('.research-part').hidden);
-assert.equal(w.location.hash,'#'+anchor.id);
-w.history.replaceState(null,'','?view=all#'+source.id);w.dispatchEvent(new w.PopStateEvent('popstate'));
-assert.equal(r.dataset.readingMode,'all');assert([...d.querySelectorAll('.research-part')].every(s=>!s.hidden));
+assert(!source.closest('.research-part').hidden);
+if(source.closest('details'))assert(source.closest('details').open,'Source disclosure opens on deep link');
+for(const suffix of ['', '?view=all', '?view=chapters']){
+ const reload=setup(suffix+'#'+source.id);assert.equal(reload.window.document.getElementById('portrait-research').dataset.readingMode,'all');assert([...reload.window.document.querySelectorAll('.research-part')].every(s=>!s.hidden));reload.window.close();
+}
 dom.window.close();
-const reload=setup('?view=all#'+source.id);
-assert.equal(reload.window.document.getElementById('portrait-research').dataset.readingMode,'all');
-assert([...reload.window.document.querySelectorAll('.research-part')].every(s=>!s.hidden));
-reload.window.close();
-console.log('PASS actual chapter/Read All behavior, one-DOM content/image/link parity, source hashes, history events, position anchor and no-JS full study. Pixel geometry and complete artwork interactions remain separate browser gates.');
+console.log('PASS full study by default, chapter jumps, no-JS, legacy bookmarks, source and content parity.');
 
 // Exercise every actual reference through the shared study and full-size panels.
 // This is DOM interaction evidence only; real viewport/focus rendering is separate.
 let picturePaths=0;
-for(const mode of ['chapters','all']){
+for(const mode of ['default','all']){
  const app=setup(mode==='all'?'?view=all':'');
  const win=app.window,doc=win.document;
  win.TextEncoder=TextEncoder; let qaReturnTarget, qaScroll; const qaStyle=win.getComputedStyle.bind(win); win.getComputedStyle = el => el===qaReturnTarget ? {scrollMarginTop:'200px'} : qaStyle(el); Object.defineProperty(win.document.documentElement,'scrollHeight',{value:10000}); win.scrollTo = options => { qaScroll=options; }; const prepareReturn = target => { qaReturnTarget=target; qaScroll=null; target.getBoundingClientRect=()=>({top:2000}); }; const frames=new Map(); let frameId=0; win.requestAnimationFrame=fn=>{frames.set(++frameId,fn);return frameId;}; win.cancelAnimationFrame=id=>frames.delete(id); const tickFrames=()=>{const batch=[...frames.values()];frames.clear();batch.forEach(fn=>fn());};
@@ -128,7 +102,7 @@ for(const mode of ['chapters','all']){
  }
  app.window.close();
 }
-console.log(`PASS ${picturePaths} actual research picture paths across both modes: titles, sources, full originals, nested close, focus and lesson return.`);
+console.log(`PASS ${picturePaths} actual research picture paths across default and legacy full-study URL: titles, sources, full originals, nested close, focus and lesson return.`);
 
 // Only the exact reviewed Hyrum biography belongs to this research route.
 const biography='https://www.gutenberg.org/cache/epub/46602/pg46602-images.html';
