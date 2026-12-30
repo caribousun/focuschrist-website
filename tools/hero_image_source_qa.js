@@ -49,6 +49,17 @@ const matchedCompositionRoutes = new Set([
     "history/john-rowe-moyle.html",
     "be-still-and-know.html"
 ]);
+const threeVersionRoutes = new Set([
+    "jesus-christ/before-bethlehem.html",
+    "jesus-christ/miracles-and-compassion.html",
+    "jesus-christ/mortal-ministry.html",
+    "jesus-christ/restoration-and-today.html",
+    "jesus-christ/risen-savior-in-the-book-of-mormon.html",
+    "jesus-christ/teachings-and-parables.html",
+    "spiritual-whirlwinds.html",
+    "history/elizabeth-crook-panting.html"
+]);
+assert.deepEqual(new Set(manifest.records.filter(row => row.include_original).map(row => row.route)), threeVersionRoutes, 'Exact original artwork alternatives are retained');
 function checkController(scripts, helper, route, name) {
     const controllers = scripts.filter(match => match[1].split(/[?#]/)[0].split('/').pop() === name + '.js');
     assert.equal(controllers.length, 1, route + ': exactly one controller reference');
@@ -67,7 +78,7 @@ for (const route of canonicalRoutes) {
     const helpers = scripts.filter(match => /(?:^|\/)hero-image-source\.js(?:\?|$)/.test(match[1]));
     assert.equal(helpers.length, expectedRoutes.has(route) ? 1 : 0, route + ': exact helper consumer set');
     if (!expectedRoutes.has(route)) continue;
-    assert(helpers[0][1].endsWith('hero-image-source.js?v=' + (matchedCompositionRoutes.has(route) ? '20261230-matched-composition' : route === 'jesus-christ/doctrine-of-christ.html' ? '20261202-doctrine-art' : route === 'timelines/life-of-christ-journey-map.html' ? '20261007-timeline-panels-1' : '20261006-visible-art-1')));
+    assert(helpers[0][1].endsWith('hero-image-source.js?v=' + (threeVersionRoutes.has(route) ? '20261230-matched-composition-2' : matchedCompositionRoutes.has(route) ? '20261230-matched-composition' : route === 'jesus-christ/doctrine-of-christ.html' ? '20261202-doctrine-art' : route === 'timelines/life-of-christ-journey-map.html' ? '20261007-timeline-panels-1' : '20261006-visible-art-1')));
     const sync = matchedCompositionRoutes.has(route) && (route.startsWith('history/') || route === 'spiritual-whirlwinds.html' || route === 'be-still-and-know.html');
     assert.equal(/\bdefer\b/.test(helpers[0][0]), !sync, route + ': helper and controller execution order');
     assert(!/\basync\b/.test(helpers[0][0]));

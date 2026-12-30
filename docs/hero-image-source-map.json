@@ -730,7 +730,8 @@
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
           "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "jesus-christ/miracles-and-compassion.html",
@@ -750,7 +751,8 @@
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
           "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "jesus-christ/mortal-ministry.html",
@@ -770,7 +772,8 @@
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
           "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "jesus-christ/parables/good-samaritan.html",
@@ -860,7 +863,8 @@
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
           "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "jesus-christ/risen-savior-in-the-book-of-mormon.html",
@@ -880,7 +884,8 @@
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
           "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "jesus-christ/teachings-and-parables.html",
@@ -900,7 +905,8 @@
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
           "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "history/joseph-millett.html",
@@ -934,7 +940,8 @@
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
           "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "history/elizabeth-crook-panting.html",
@@ -954,7 +961,8 @@
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
           "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "be-still-and-know.html",
