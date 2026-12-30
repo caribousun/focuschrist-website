@@ -32917,8 +32917,8 @@
     {
       "title": "The promised Savior is born",
       "category": "Gospel Studies",
-      "thumbnail": "/assets/page-art/atonement/flagship/bethlehem-960.webp",
-      "fullImage": "/assets/page-art/atonement/flagship/bethlehem-full.webp",
+      "thumbnail": "/assets/page-art/atonement/flagship/bethlehem-identity-r2-960.webp",
+      "fullImage": "/assets/page-art/atonement/flagship/bethlehem-identity-r2-full.webp",
       "alt": "Mary and Joseph watch over the swaddled newborn Jesus as shepherds kneel nearby.",
       "id": "art-3d902d406b2a",
       "occurrences": [
@@ -32928,7 +32928,7 @@
           "pageTitle": "The Atonement of Jesus Christ",
           "category": "Gospel Studies",
           "kind": "topic",
-          "selector": "a[href=\"/assets/page-art/atonement/flagship/bethlehem-full.webp\"]:has(img[src=\"/assets/page-art/atonement/flagship/bethlehem-960.webp\"])",
+          "selector": "a[href=\"/assets/page-art/atonement/flagship/bethlehem-identity-r2-full.webp\"]:has(img[src=\"/assets/page-art/atonement/flagship/bethlehem-identity-r2-960.webp\"])",
           "title": "The promised Savior is born"
         }
       ],
