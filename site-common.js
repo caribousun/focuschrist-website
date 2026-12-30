@@ -1527,7 +1527,7 @@
             document.head.appendChild(openingStyle);
         }
         if (/[?&]gallery-(?:art|position)=/.test(window.location.search)) {
-            appendScript(relativeAssetHref('art-gallery-bridge.js?v=20261202-doctrine-art'), 'data-focuschrist-art-gallery-bridge');
+            appendScript(relativeAssetHref('art-gallery-bridge.js?v=sha256-fcbc5f6cc9f29c4686fb'), 'data-focuschrist-art-gallery-bridge');
         }
         installScriptureDisplayGate();
         if (scriptureStartupResolve) scriptureStartupTimer = setTimeout(function () {
@@ -1545,8 +1545,8 @@
         ensureMainLandmark();
         normalizeFooterIdentity();
         if (!/[?&]gallery-embed=1(?:&|$)/.test(location.search)) {
-            appendScript(relativeAssetHref('study-continuation.js?v=sha256-846f0422b3f61adff2c3'), 'data-focuschrist-study-continuation');
-            appendScript(relativeAssetHref('study-choices.js?v=sha256-2fb969897437b75b4c75'), 'data-focuschrist-study-choices');
+            appendScript(relativeAssetHref('study-continuation.js?v=sha256-77f2624df1c1151ca9fd'), 'data-focuschrist-study-continuation');
+            appendScript(relativeAssetHref('study-choices.js?v=sha256-0831d70ba60f54181bda'), 'data-focuschrist-study-choices');
         }
         initFooterTop();
         ensurePrimaryStudyNavigation();

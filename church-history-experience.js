@@ -482,7 +482,12 @@
             if (requestId !== historyRequestSerial) return;
             if (loading.isConnected) loading.remove();
             const answer = result && typeof result === 'object' && result.answer ? result.answer : String(result || '');
-            const finalAnswer = answer || 'I could not complete that history answer. Please use the official source paths below.';
+            // This History form renders official source paths, not the shared bank's
+            // suggestion buttons. Describe what actually appears without altering retrieval.
+            const finalAnswer = result && result.bankSuggestion === true &&
+                answer === 'I do not have a reviewed answer for that exact question yet. One of these reviewed topics may be close:'
+                ? 'I do not have a reviewed answer for that exact question yet. Here are official Church history resources to help you continue studying.'
+                : answer || 'I could not complete that history answer. Please use the official source paths below.';
             const message = createMessage('assistant', finalAnswer);
             appendVerifiedSources(message, sources);
             appendMessage(message);

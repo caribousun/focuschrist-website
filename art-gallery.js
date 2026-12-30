@@ -271,7 +271,7 @@
     }
     const stories = loadCatalog('sacred-stories-gallery.json?v=20261229-sacred-art-revisions-3').catch(() => null);
     const bookCatalog = loadCatalog('art-gallery-books.json?v=20261227-native-study-reconciliation-5');
-    Promise.all([loadCatalog('art-gallery.json?v=20261227-native-study-reconciliation-5'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
+    Promise.all([loadCatalog('art-gallery.json?v=sha256-3bb9979f4b1aa469be1a'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
         if (!storyCatalog && entry.get('collection') === 'sacred-stories') throw new Error('Sacred Stories unavailable');
         artworks = [...catalog.artworks, ...(storyCatalog?.artworks || [])];
         if (bookData.version !== 1 || !bookData.byArt) throw new Error('Gallery book index unavailable');

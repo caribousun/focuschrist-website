@@ -1,0 +1,1136 @@
+{
+  "/art/Be-Still.png": {
+    "original": "/art/Be-Still.png",
+    "preview": "/assets/page-art/optimized-previews/Be-Still-59531f693c-1440.webp",
+    "sourceSha": "2da75e162c978df887d3cf9dbd2c19ccf7dcd2ca",
+    "previewSha": "167e50b6bb37f0976326135d74470fc27b9cc354",
+    "sha256": "3ebe54193ebe0b3183b32a78d7a8b628065325baa8e9c1f042bb35285dc542e6",
+    "originalBytes": 2311197,
+    "previewBytes": 179428,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      1440,
+      960
+    ],
+    "PSNR": 41.43,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/art/Suffer-the-Little-Children-approved-20260929.webp": {
+    "original": "/art/Suffer-the-Little-Children-approved-20260929.webp",
+    "preview": "/assets/page-art/optimized-previews/Suffer-the-Little-Children-approved-20260929-a4a34ce635-1440.webp",
+    "sourceSha": "110b5c32e594801e37b6ea76cc151307c1c25b90",
+    "previewSha": "c152fc4341b20cde3517f2335423f8a0a8d56013",
+    "sha256": "3ddeab9a43f0cfbc44cbc12400fa980f4cbc3ba720889c175aba22375b9b316f",
+    "originalBytes": 1744340,
+    "previewBytes": 270796,
+    "originalDimensions": [
+      1444,
+      1089
+    ],
+    "previewDimensions": [
+      1440,
+      1086
+    ],
+    "PSNR": 40.21,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/answers-christ-portrait.png": {
+    "original": "/assets/answers-christ-portrait.png",
+    "preview": "/assets/page-art/optimized-previews/answers-christ-portrait-8cff7fa673-960.webp",
+    "sourceSha": "2e5e3be1ba57e396d9bdab1782b09c4f43b8d8e9",
+    "previewSha": "3681fcd2831b40bdb3443f316349b672420aeeb1",
+    "sha256": "b5733ebf88f2de9dd60691cebdae8c0723d83d31eead5ae8790b1b4038705a13",
+    "originalBytes": 3356026,
+    "previewBytes": 106346,
+    "originalDimensions": [
+      941,
+      1672
+    ],
+    "previewDimensions": [
+      540,
+      960
+    ],
+    "PSNR": 39.9,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/answers-christ-walking.png": {
+    "original": "/assets/answers-christ-walking.png",
+    "preview": "/assets/page-art/optimized-previews/answers-christ-walking-c4a1b020e8-960.webp",
+    "sourceSha": "acceace5a3e200f2b9c86d58d0c6689674de0b3b",
+    "previewSha": "2c5747778aff2c9292674c007b55406d77bf2031",
+    "sha256": "d49bc7b24e2f613072eea20cc4c05486c6d87753f376e12c85ff3ed301e84ef1",
+    "originalBytes": 2538285,
+    "previewBytes": 46780,
+    "originalDimensions": [
+      2048,
+      682
+    ],
+    "previewDimensions": [
+      960,
+      320
+    ],
+    "PSNR": 40.1,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/answers-christ-companion.png": {
+    "original": "/assets/heroes/answers-christ-companion.png",
+    "preview": "/assets/page-art/optimized-previews/answers-christ-companion-14b5c1e7ab-1440.webp",
+    "sourceSha": "1ee0e5045a85d1242732220713d1a53795d1d704",
+    "previewSha": "217b0352d1ad80e8865d2a5e209728f5550503f9",
+    "sha256": "ea79c7555e49a265ed62e553337afb9f97361ba9494ee427d0ad5f6448f76409",
+    "originalBytes": 2083647,
+    "previewBytes": 160186,
+    "originalDimensions": [
+      2048,
+      682
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 39.34,
+    "shared": false,
+    "gallery": true,
+    "static": true
+  },
+  "/assets/heroes/atonement-gethsemane-approved-20260914.webp": {
+    "original": "/assets/heroes/atonement-gethsemane-approved-20260914.webp",
+    "preview": "/assets/page-art/optimized-previews/atonement-gethsemane-approved-20260914-4680367be5-1440.webp",
+    "sourceSha": "8b05a1eaece13bd9d1b2a00b1f0269bd9803ece2",
+    "previewSha": "b9db4c792bb3ea7558ef203c4f98a3fe72e0b022",
+    "sha256": "ce03d6cec60ac206fb40d18c62083d906381e84e96f0440f1b382ee341804b44",
+    "originalBytes": 1744742,
+    "previewBytes": 166280,
+    "originalDimensions": [
+      2170,
+      725
+    ],
+    "previewDimensions": [
+      1440,
+      481
+    ],
+    "PSNR": 38.83,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/holy-ghost-hero-full.webp": {
+    "original": "/assets/heroes/holy-ghost-hero-full.webp",
+    "preview": "/assets/page-art/optimized-previews/holy-ghost-hero-full-5d51ebd840-1440.webp",
+    "sourceSha": "ddfc421e97bef3fd9f926a3767148ee327574edd",
+    "previewSha": "709d80068c28d12a3a6ae516e9bd9093a5692882",
+    "sha256": "f25884a8a3cb5c242031da45f0a621f6dae99dfb0cfc8a8d3b1625971fa2f665",
+    "originalBytes": 1947320,
+    "previewBytes": 208454,
+    "originalDimensions": [
+      2170,
+      725
+    ],
+    "previewDimensions": [
+      1440,
+      481
+    ],
+    "PSNR": 37.71,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/home-christ-signature-approved-20260907.png": {
+    "original": "/assets/heroes/home-christ-signature-approved-20260907.png",
+    "preview": "/assets/page-art/optimized-previews/home-christ-signature-approved-20260907-c5172d6457-960.webp",
+    "sourceSha": "e64fc0697f7e66f13b2060f1ddcf30dd0f1c3eb2",
+    "previewSha": "aedcfce902e99a6e5b1ccca3cf04fe487ca10668",
+    "sha256": "8dde8091df2413f462a8b25f7285fffd9c4245a668c9fa0e52784ce19da9d768",
+    "originalBytes": 2440189,
+    "previewBytes": 45852,
+    "originalDimensions": [
+      2048,
+      684
+    ],
+    "previewDimensions": [
+      960,
+      321
+    ],
+    "PSNR": 39.55,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/timeline.png": {
+    "original": "/assets/heroes/timeline.png",
+    "preview": "/assets/page-art/optimized-previews/timeline-2b4a01e365-1440.webp",
+    "sourceSha": "ab5de383463e2b711ad951f2e0400e833b4a795b",
+    "previewSha": "3f068f16394bf4c12eadec8189fc078a49fb828a",
+    "sha256": "dcf9948a9fdf28eddb0f5e39d35e563b88f344ab660117218c882601bf340674",
+    "originalBytes": 2202479,
+    "previewBytes": 135406,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 38.93,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/aaronic-full.webp": {
+    "original": "/assets/heroes/topics/aaronic-full.webp",
+    "preview": "/assets/page-art/optimized-previews/aaronic-full-1316b00c72-1440.webp",
+    "sourceSha": "8febe275b206591813141b14012e1568e20b5196",
+    "previewSha": "7a36d32dabe1006ce8b433b51792e15daeb18f6a",
+    "sha256": "dba469eab93a18ad6d97747f292db1afbcae43aaf3dcc961dfe9f6c9531ca1a8",
+    "originalBytes": 1420706,
+    "previewBytes": 89818,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 40.18,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/bible-bom-full.webp": {
+    "original": "/assets/heroes/topics/bible-bom-full.webp",
+    "preview": "/assets/page-art/optimized-previews/bible-bom-full-5b0b482660-1440.webp",
+    "sourceSha": "40d25ba87f69eb07a69dc0530ac414da7d7b1a5f",
+    "previewSha": "d1c903876ed998a2651c921f561cecdb9106db58",
+    "sha256": "7c294ec48f64bfe2dd3aded1f381e03fef203477e80bac911837854156716bac",
+    "originalBytes": 1474486,
+    "previewBytes": 115196,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 38.88,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/book-of-mormon-full.webp": {
+    "original": "/assets/heroes/topics/book-of-mormon-full.webp",
+    "preview": "/assets/page-art/optimized-previews/book-of-mormon-full-3a58a4ada0-1440.webp",
+    "sourceSha": "aec62179a5760e2a476d30652a8bc8a0578d8410",
+    "previewSha": "90802a11f3b53d8d9049e99072ab20ae357319e1",
+    "sha256": "21fb4a2e42af6b09f6139ca8f95854bce7ab1de832b76a82491e8235e10e012e",
+    "originalBytes": 1423622,
+    "previewBytes": 96148,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 40.49,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/child-loss-full.webp": {
+    "original": "/assets/heroes/topics/child-loss-full.webp",
+    "preview": "/assets/page-art/optimized-previews/child-loss-full-be4455af00-960.webp",
+    "sourceSha": "28155cb0c472675d5fb2b6f0ec5d36926a22f0be",
+    "previewSha": "cad9a57307618060a979927f004c72b11f3989d4",
+    "sha256": "e77ff9ab412700641a61d1348cb03863e74149a73528576b7320067ed871767a",
+    "originalBytes": 1627978,
+    "previewBytes": 70706,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      960,
+      320
+    ],
+    "PSNR": 36.74,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/christian-full.webp": {
+    "original": "/assets/heroes/topics/christian-full.webp",
+    "preview": "/assets/page-art/optimized-previews/christian-full-ae93160442-1440.webp",
+    "sourceSha": "bb0aa1758493d5fc2fd46823160816bc5ef29088",
+    "previewSha": "337c6c7eb2d62cc3ce3b95855f077b09446b1318",
+    "sha256": "2215026027fe36c939d75091d71557bc281fc32fe1f55e93151b6a8db36cf19f",
+    "originalBytes": 1347428,
+    "previewBytes": 84432,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 40.82,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/divorce-full.webp": {
+    "original": "/assets/heroes/topics/divorce-full.webp",
+    "preview": "/assets/page-art/optimized-previews/divorce-full-a02b72dc96-960.webp",
+    "sourceSha": "e3c895f199d95eeed83d5409657ccdd4921997f5",
+    "previewSha": "d3e66d8a62385f1ff46b504ab94bf54c8ccc3201",
+    "sha256": "c1a2c787bd1cec9ddb5f10ffec9226448d1acce70cfa5ea775fc8ef8a80c36f7",
+    "originalBytes": 1462030,
+    "previewBytes": 52482,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      960,
+      320
+    ],
+    "PSNR": 37.65,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/families-full.webp": {
+    "original": "/assets/heroes/topics/families-full.webp",
+    "preview": "/assets/page-art/optimized-previews/families-full-11c22742e8-1440.webp",
+    "sourceSha": "e95acc3c17a0b1a6c729af9da4ef3582b9b55a0b",
+    "previewSha": "b641389d0cf5534d172de7ae4c556b5d1ef17a03",
+    "sha256": "39ad5ce110d4033d47551a95f7fb4eafdd5bf7f293635b01e7568c21ec8e133e",
+    "originalBytes": 1621546,
+    "previewBytes": 150110,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 36.9,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/father-full.webp": {
+    "original": "/assets/heroes/topics/father-full.webp",
+    "preview": "/assets/page-art/optimized-previews/father-full-9f326294ba-1440.webp",
+    "sourceSha": "af001b65e5ac9791e687b2bfe11930d64e4d7906",
+    "previewSha": "14eb9c93183d7d46c40a5e91256ff5b5d977d10e",
+    "sha256": "d308c5291e48d450afdbdb7b02ae3be4853d136cdc711f9d48dda707eaa86399",
+    "originalBytes": 1601728,
+    "previewBytes": 145178,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 39.05,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/grief-full.webp": {
+    "original": "/assets/heroes/topics/grief-full.webp",
+    "preview": "/assets/page-art/optimized-previews/grief-full-0fc10f4b4d-1440.webp",
+    "sourceSha": "5cfb6157870bb1559d3c4fdc318a3ce7087b8573",
+    "previewSha": "874907692c4d4bf7f44fd19847acce6fd001cd3d",
+    "sha256": "78e806f2bdaac9219a06005f915eb64c34c3f0952bb6e93575d6c952784cb7fe",
+    "originalBytes": 1594738,
+    "previewBytes": 121242,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 40.13,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/jesus-full.webp": {
+    "original": "/assets/heroes/topics/jesus-full.webp",
+    "preview": "/assets/page-art/optimized-previews/jesus-full-afba33e4ef-1440.webp",
+    "sourceSha": "34c3073d54ced32e56fb182523b7320b66023715",
+    "previewSha": "e671a1c7333c308874cff619188f7ead17f32f32",
+    "sha256": "3eaef75678667cefd82994d2f9bb2a63a0761ffacfe5cda0781c40fc490d9388",
+    "originalBytes": 1861878,
+    "previewBytes": 192814,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 37.9,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/joseph-full.webp": {
+    "original": "/assets/heroes/topics/joseph-full.webp",
+    "preview": "/assets/page-art/optimized-previews/joseph-full-4d33a2cd85-1440.webp",
+    "sourceSha": "aa29676792ee9be27b995424d6f38fff90b63132",
+    "previewSha": "93ed9153ff770b18280f8fc572cc53cf66f48192",
+    "sha256": "9e3710dfa0a973653cef02c110ff5324f27106d9c402c3b735487391ac7dd108",
+    "originalBytes": 1615368,
+    "previewBytes": 141504,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 39.16,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/life-after-death-full.webp": {
+    "original": "/assets/heroes/topics/life-after-death-full.webp",
+    "preview": "/assets/page-art/optimized-previews/life-after-death-full-b75c0282b0-1440.webp",
+    "sourceSha": "3f2df9d7f64658fdd65b8e73448900d5a71ae110",
+    "previewSha": "902e21f6487f212d7e1ae6ad15adedee1d3aba64",
+    "sha256": "ed0688f4e72e7b4479f3a257a2e484a12dd0f1f913d815f578e2018bc088641d",
+    "originalBytes": 1420086,
+    "previewBytes": 119442,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 39.15,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/living-christ-full.webp": {
+    "original": "/assets/heroes/topics/living-christ-full.webp",
+    "preview": "/assets/page-art/optimized-previews/living-christ-full-8da2635259-1440.webp",
+    "sourceSha": "c06c05b00e328f897efbf0fcc21ebdef0674e0cc",
+    "previewSha": "ac135081824187e0c1744d005212377b00b2bba8",
+    "sha256": "39573040bc5ae7f6205763b74795387057f1216314838ee3f4baf75ac1cb3485",
+    "originalBytes": 1612126,
+    "previewBytes": 139838,
+    "originalDimensions": [
+      2170,
+      725
+    ],
+    "previewDimensions": [
+      1440,
+      481
+    ],
+    "PSNR": 38.57,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/look-unto-full.webp": {
+    "original": "/assets/heroes/topics/look-unto-full.webp",
+    "preview": "/assets/page-art/optimized-previews/look-unto-full-b9f388e058-1440.webp",
+    "sourceSha": "2efa87e0ed32b5dda6d5fc863382c0c5ee9d81ac",
+    "previewSha": "5982c24229f692800dd6ef6038f13476390815a4",
+    "sha256": "36f7fca0932c995ed58e06a06c356276b30e12fc7ff43a9b20db8632536e5eba",
+    "originalBytes": 1692602,
+    "previewBytes": 169500,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 37.9,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/marriage-full.webp": {
+    "original": "/assets/heroes/topics/marriage-full.webp",
+    "preview": "/assets/page-art/optimized-previews/marriage-full-8203143207-1440.webp",
+    "sourceSha": "5620265d8a55d7c862d430d34485241ec432a8de",
+    "previewSha": "f0d996e79684c279bd7d521fa7b17672493ec558",
+    "sha256": "9bf4f3dd942fdbc9e0766194d8b8421538f87b83e4413af1f043509ec4e87e2b",
+    "originalBytes": 1912712,
+    "previewBytes": 192320,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 37.25,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/melchizedek-full.webp": {
+    "original": "/assets/heroes/topics/melchizedek-full.webp",
+    "preview": "/assets/page-art/optimized-previews/melchizedek-full-bd000c809b-1440.webp",
+    "sourceSha": "e7b207261291f4a149731dd586788a10c2a10f29",
+    "previewSha": "fc1b4bce88226663a3d55a376e05c8a120bdef2e",
+    "sha256": "28cb7cfc8a189ca400d8889108caeeb9fec8d8d38864bb58956f5373f1472732",
+    "originalBytes": 1451750,
+    "previewBytes": 88098,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 40.88,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/prayer-full.webp": {
+    "original": "/assets/heroes/topics/prayer-full.webp",
+    "preview": "/assets/page-art/optimized-previews/prayer-full-1c45a5dad2-1440.webp",
+    "sourceSha": "df2b4d08301b6c5e7f9d20108648218067b81c40",
+    "previewSha": "7883e5c9d603d9cdf1f3e7892a9b0f64814d1c36",
+    "sha256": "2196df4f073dac788cdc76e2f8a81b1cf79051f8777f522fae084931b281cfc9",
+    "originalBytes": 1863082,
+    "previewBytes": 182084,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 38.25,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/restoration-full.webp": {
+    "original": "/assets/heroes/topics/restoration-full.webp",
+    "preview": "/assets/page-art/optimized-previews/restoration-full-0930e0b545-1440.webp",
+    "sourceSha": "92a4a1df6768a1a0a08740ca5a6b8567006b33cd",
+    "previewSha": "b206c8c10417ca81a1d81db4ac0de01f9fd13a0c",
+    "sha256": "4aa30f07350066a426a6d8cb396e9ee0b8804a98035dba22e9570e2a5afe49d9",
+    "originalBytes": 1449198,
+    "previewBytes": 106740,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 39.54,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/stand-forever-full.webp": {
+    "original": "/assets/heroes/topics/stand-forever-full.webp",
+    "preview": "/assets/page-art/optimized-previews/stand-forever-full-9a82759c0a-1440.webp",
+    "sourceSha": "c100d0b89d8114ec4b85dcc1a6cd07f8954dd59d",
+    "previewSha": "7d439941a3a85fa0cba2292b25d11fda2983600c",
+    "sha256": "23dd88b8a81a9566fc74b639f7705c976bac19ec6cf62b8f0d70079554fc375c",
+    "originalBytes": 1701854,
+    "previewBytes": 141508,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 38.6,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/temples-full.webp": {
+    "original": "/assets/heroes/topics/temples-full.webp",
+    "preview": "/assets/page-art/optimized-previews/temples-full-ca4190e47b-1440.webp",
+    "sourceSha": "3c9261fa7b85544df42faa92f3883feb431438ae",
+    "previewSha": "8c4525c72aac1f6ba690a02438cb558b33c0eb12",
+    "sha256": "39f44d596fc360091c627cc3f0333f1ae6c1926f754fc9823b559c46b39ba495",
+    "originalBytes": 1433662,
+    "previewBytes": 110006,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 39.4,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/heroes/topics/trials-full.webp": {
+    "original": "/assets/heroes/topics/trials-full.webp",
+    "preview": "/assets/page-art/optimized-previews/trials-full-43b4692dfe-1440.webp",
+    "sourceSha": "5c0bc519de3bfa73b3d879d02535ebb03ee89925",
+    "previewSha": "7eab737df2dde13da2be2c0a2b06f01e0d5c4b1b",
+    "sha256": "3abf89c2ff88d303f315574e26a3a2e1024bcacf6776b271a92b9753f8a419b8",
+    "originalBytes": 1705664,
+    "previewBytes": 167098,
+    "originalDimensions": [
+      2172,
+      724
+    ],
+    "previewDimensions": [
+      1440,
+      480
+    ],
+    "PSNR": 38.7,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/identities/joseph-smith-owner-approved-20260914.png": {
+    "original": "/assets/identities/joseph-smith-owner-approved-20260914.png",
+    "preview": "/assets/page-art/optimized-previews/joseph-smith-owner-approved-20260914-79134dda54-960.webp",
+    "sourceSha": "b9ac43cc8898ad8acd2141af042ebe30d2f09fcb",
+    "previewSha": "f37cae94e006882efd556aa117380ddfc0f8df3b",
+    "sha256": "ab374de6d7b3ff38842d1dd938d1faecb069302efe7233818f0226fe3da70b94",
+    "originalBytes": 2116708,
+    "previewBytes": 100472,
+    "originalDimensions": [
+      1312,
+      1199
+    ],
+    "previewDimensions": [
+      960,
+      877
+    ],
+    "PSNR": 41.19,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/birth-of-christ/12-nativity-hero-full.webp": {
+    "original": "/assets/page-art/birth-of-christ/12-nativity-hero-full.webp",
+    "preview": "/assets/page-art/optimized-previews/12-nativity-hero-full-b92e46bf37-1440.webp",
+    "sourceSha": "639c79cfaed08a9a6f8637cc5170774fe7e048d7",
+    "previewSha": "9cd41f5004a4f60fcd6eb30b4909221a34dc88a4",
+    "sha256": "0d24ffa25359b2af44916e62b8208b29b82fa10f414be2cdfc6903b808b4c5ef",
+    "originalBytes": 1668302,
+    "previewBytes": 191344,
+    "originalDimensions": [
+      1869,
+      842
+    ],
+    "previewDimensions": [
+      1440,
+      649
+    ],
+    "PSNR": 38.78,
+    "shared": true,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/history-stories/miller-teaching-brigham-master.png": {
+    "original": "/assets/page-art/history-stories/miller-teaching-brigham-master.png",
+    "preview": "/assets/page-art/optimized-previews/miller-teaching-brigham-master-7f4e41f14b-960.webp",
+    "sourceSha": "fb95ad2f72ccb2d6261a17117ff671663ef4bedd",
+    "previewSha": "ac4e0c2cd3d63ced9f9136c4be74b7675e6752d1",
+    "sha256": "02e5d11f2c91a2818f07234593f29a1989100d32d581301c6c2ff13306ad990f",
+    "originalBytes": 2531434,
+    "previewBytes": 125494,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 39.49,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/joseph-smith-likeness/hyrum-reconstruction-blue-eyes-20261003.png": {
+    "original": "/assets/page-art/joseph-smith-likeness/hyrum-reconstruction-blue-eyes-20261003.png",
+    "preview": "/assets/page-art/optimized-previews/hyrum-reconstruction-blue-eyes-20261003-265daf0123-960.webp",
+    "sourceSha": "8b3778f5b2b43a294615fdf7101e1893d904eba3",
+    "previewSha": "7f74c7cac2efbc587d711ddeb1d0613e66804c17",
+    "sha256": "e29e2885c6bba7e6683d3fd76ab18f49f22f3cdaed5407c456f70745bdb56774",
+    "originalBytes": 2164290,
+    "previewBytes": 92544,
+    "originalDimensions": [
+      1122,
+      1402
+    ],
+    "previewDimensions": [
+      768,
+      960
+    ],
+    "PSNR": 40.97,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-christ-invitation.png": {
+    "original": "/assets/page-art/priesthood-history/original-christ-invitation.png",
+    "preview": "/assets/page-art/optimized-previews/original-christ-invitation-8e3c058d10-960.webp",
+    "sourceSha": "9ad37195510cfe14f9a102caebbdff0defe783a2",
+    "previewSha": "a0c426ef65c44a5e594fcaa5c00f43967494bd5f",
+    "sha256": "889d87b3ed0d0e8a89b5b83de414b0d5fcdeb10ece274e0fb826da336de3b0c3",
+    "originalBytes": 2730874,
+    "previewBytes": 156378,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 38.48,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-elijah-carpentry.png": {
+    "original": "/assets/page-art/priesthood-history/original-elijah-carpentry.png",
+    "preview": "/assets/page-art/optimized-previews/original-elijah-carpentry-bcc002435f-960.webp",
+    "sourceSha": "24aa8bee1d620eb3cc4dc310e07b23563e877611",
+    "previewSha": "11d44167c0f226913efd7c62fee287a0ad61b25f",
+    "sha256": "c7e7122025eadff440c1f28aa08aa203d24c50eba0cd6e8500639603e123868c",
+    "originalBytes": 2170330,
+    "previewBytes": 101142,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 39.41,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-elijah-mission.png": {
+    "original": "/assets/page-art/priesthood-history/original-elijah-mission.png",
+    "preview": "/assets/page-art/optimized-previews/original-elijah-mission-b6854a128e-960.webp",
+    "sourceSha": "535738d2727d353422af449431d1381f2b852054",
+    "previewSha": "42840201067395238fdcc40a53aa88452c802714",
+    "sha256": "47f1db1dddf2af9af459f9ad9dc41113c27fa92493b0723647ff721ce4b3ec57",
+    "originalBytes": 2151190,
+    "previewBytes": 103578,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 39.36,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-elijah-portrait.png": {
+    "original": "/assets/page-art/priesthood-history/original-elijah-portrait.png",
+    "preview": "/assets/page-art/optimized-previews/original-elijah-portrait-485ec8a240-960.webp",
+    "sourceSha": "ee898226bbf9b7abac5558e23c93959beb098902",
+    "previewSha": "9f388f7603b6deb1132585abc91fde697fabe950",
+    "sha256": "7b46ea5a0abf7a89e3bd981ddbeda23385d3deaf30a3e7c7b18ee38ce46f4118",
+    "originalBytes": 1995873,
+    "previewBytes": 56828,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 41.71,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-family-prayer.png": {
+    "original": "/assets/page-art/priesthood-history/original-family-prayer.png",
+    "preview": "/assets/page-art/optimized-previews/original-family-prayer-b623df5836-960.webp",
+    "sourceSha": "109088d37219c6028ebbfdb8289cb0fce8f8d127",
+    "previewSha": "a1bbd621a0ee063cac42e158170cb3b31ec17787",
+    "sha256": "c5b077afd2a84efd5d9c26779b13850f6a18131c1d413513ebcfb3a366c694f9",
+    "originalBytes": 2475383,
+    "previewBytes": 113190,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 39.52,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-family-scripture.png": {
+    "original": "/assets/page-art/priesthood-history/original-family-scripture.png",
+    "preview": "/assets/page-art/optimized-previews/original-family-scripture-ba362d5f87-960.webp",
+    "sourceSha": "1d3e8ed1e62d021ce6a43351136ca6d461acea14",
+    "previewSha": "142260540a7f27a90dc269f00ed2a05d30946c2e",
+    "sha256": "612f69871ecb061f33f292a7e4abb8b7f18992e4977126d5de25aa3c2662e53f",
+    "originalBytes": 2347027,
+    "previewBytes": 108772,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 38.93,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-ghana-study.png": {
+    "original": "/assets/page-art/priesthood-history/original-ghana-study.png",
+    "preview": "/assets/page-art/optimized-previews/original-ghana-study-6c6e7de0ba-960.webp",
+    "sourceSha": "8461a0e934de7eadcd727f1b710bca7336a93291",
+    "previewSha": "418cfa80cb2b51c17a74167a2577417d8eda2409",
+    "sha256": "4d856f9d35a86d1ff193e5c3a8b8ae1bb7c67d59f74b03b41bc6cebd8f9ba8cf",
+    "originalBytes": 2592074,
+    "previewBytes": 155864,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 34.28,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-green-flake-farm.png": {
+    "original": "/assets/page-art/priesthood-history/original-green-flake-farm.png",
+    "preview": "/assets/page-art/optimized-previews/original-green-flake-farm-224ed0d715-960.webp",
+    "sourceSha": "5648ad40bd8eac53ba406227d1ad1bd414e2b481",
+    "previewSha": "0e6f27d4fe17cfebd369b39a2f2447fa3a3e5423",
+    "sha256": "fc86569d970a6d775d16f0f03a79eb7e8b14f0cddf2a92cb0e726ea744527c84",
+    "originalBytes": 2693079,
+    "previewBytes": 169762,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 36.74,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-green-flake-journey.png": {
+    "original": "/assets/page-art/priesthood-history/original-green-flake-journey.png",
+    "preview": "/assets/page-art/optimized-previews/original-green-flake-journey-383c20e6be-960.webp",
+    "sourceSha": "ed68c748420b74fe107ae262b5b522d5a30feae9",
+    "previewSha": "d7641b38f8ac12d37123a2b1e411459d97dd5def",
+    "sha256": "723322033778c2913e77be7ebe6768a94531198ae59b5b4ea1ae558aa6c2d7cb",
+    "originalBytes": 2692761,
+    "previewBytes": 158476,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 38.36,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-green-flake-portrait.png": {
+    "original": "/assets/page-art/priesthood-history/original-green-flake-portrait.png",
+    "preview": "/assets/page-art/optimized-previews/original-green-flake-portrait-6e2420097b-960.webp",
+    "sourceSha": "337cf9bc0dfc4dd348dcb269cd802f491f0d9cb1",
+    "previewSha": "6519295e3eefad1d0af34ff6a6a89bc7e9d17972",
+    "sha256": "047f841ba573684af5d8f1c85a98a75bb7b76cd63fcaa0b653c6bab2690bebc1",
+    "originalBytes": 2257492,
+    "previewBytes": 99274,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 40.02,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-jane-journey.png": {
+    "original": "/assets/page-art/priesthood-history/original-jane-journey.png",
+    "preview": "/assets/page-art/optimized-previews/original-jane-journey-5107e21374-960.webp",
+    "sourceSha": "f45e38ba20eaede55db619e73e438f5336de2726",
+    "previewSha": "78fe09477525ae1c82b2a9348f76a3d3cf317ae6",
+    "sha256": "60bc18a231d297ea3ada8d8043c74fd5a5b11cdb36ec5e4a3ab34360428242be",
+    "originalBytes": 2564165,
+    "previewBytes": 134680,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 38.57,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-jane-portrait.png": {
+    "original": "/assets/page-art/priesthood-history/original-jane-portrait.png",
+    "preview": "/assets/page-art/optimized-previews/original-jane-portrait-317ef74b18-960.webp",
+    "sourceSha": "b164bf19a7a3d129059bd183d5b6f7a22c7c7f0e",
+    "previewSha": "9fe40a617e58f32a0cae36bf40853d55a296b511",
+    "sha256": "b6ea980fc052532463cd67672465581ebc40ded8ede8e60769bef7e1cb8e1333",
+    "originalBytes": 2243694,
+    "previewBytes": 99294,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 40.01,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-jane-sewing.png": {
+    "original": "/assets/page-art/priesthood-history/original-jane-sewing.png",
+    "preview": "/assets/page-art/optimized-previews/original-jane-sewing-5b70e0f382-960.webp",
+    "sourceSha": "f070f5367c84faffab7e5d5efed233c97f110f39",
+    "previewSha": "3ff678660cf40b89dc1a8a69e61ad0a44b6bbb9e",
+    "sha256": "d482ac291dd1d2ce389df0d8af19b6a987adc234ea018748db58420d96f0bf4e",
+    "originalBytes": 2233684,
+    "previewBytes": 104558,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 39.79,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-kimball-study.png": {
+    "original": "/assets/page-art/priesthood-history/original-kimball-study.png",
+    "preview": "/assets/page-art/optimized-previews/original-kimball-study-693d435c5b-960.webp",
+    "sourceSha": "92bc708131fead16862aada985fb58e2b1b5c95a",
+    "previewSha": "20cb0ba6377b17b5310265a5fab275c84d8ba074",
+    "sha256": "70ec1746f6b2722ec077604204b2bb1988816a3ddbb5389e0626d6cac8e2b31e",
+    "originalBytes": 2206782,
+    "previewBytes": 68042,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 41.37,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-priesthood-service.png": {
+    "original": "/assets/page-art/priesthood-history/original-priesthood-service.png",
+    "preview": "/assets/page-art/optimized-previews/original-priesthood-service-90719f1002-960.webp",
+    "sourceSha": "59620b3963a2bc90180ad346a442a48f907ce24f",
+    "previewSha": "d5c478011989695cd0e5dfcd253fd1231800582c",
+    "sha256": "8c0f3abd7c3466b0dde2fc51444bf3c1369e21eb5fe007a4a14c440ce7963a70",
+    "originalBytes": 2108742,
+    "previewBytes": 87948,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 40.36,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-temple-family.png": {
+    "original": "/assets/page-art/priesthood-history/original-temple-family.png",
+    "preview": "/assets/page-art/optimized-previews/original-temple-family-5ec5d9d5fe-960.webp",
+    "sourceSha": "3851c9e0e77f6f08639c2c75d73ca453f78116cf",
+    "previewSha": "7bc876b7e94dd5239e000cb39ee02ecf41f390f0",
+    "sha256": "ef65b9565496619bc44f7f73724e7f39bad3e51724fd69806438fe430eddcfde",
+    "originalBytes": 2686686,
+    "previewBytes": 165704,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 32.96,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/priesthood-history/original-welcome.png": {
+    "original": "/assets/page-art/priesthood-history/original-welcome.png",
+    "preview": "/assets/page-art/optimized-previews/original-welcome-01d2dc9ab5-960.webp",
+    "sourceSha": "e90df8c12595657adb5322b0cd922426569ab65f",
+    "previewSha": "776457b0b187b1f269278007a67a9744a4696d18",
+    "sha256": "8e82e52a88a1da6eb1a6afefdd4e2d27f83a5d691fae4cfca814a486a3d0e62b",
+    "originalBytes": 2265741,
+    "previewBytes": 97142,
+    "originalDimensions": [
+      1536,
+      1024
+    ],
+    "previewDimensions": [
+      960,
+      640
+    ],
+    "PSNR": 40.1,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/page-art/spiritual-whirlwinds/full/01-rooted-in-the-storm-hero.webp": {
+    "original": "/assets/page-art/spiritual-whirlwinds/full/01-rooted-in-the-storm-hero.webp",
+    "preview": "/assets/page-art/optimized-previews/01-rooted-in-the-storm-hero-85a81f07bb-960.webp",
+    "sourceSha": "82f82fced98cab58b036d0639656aaec5f86f53b",
+    "previewSha": "ee276d1607f78e5f0d5fbda66f6ac0fcb0f99a7d",
+    "sha256": "63aae80a90a2945c9cc36026c827b678eb0b496d940ff9dddc10e2052256aa81",
+    "originalBytes": 1578566,
+    "previewBytes": 60896,
+    "originalDimensions": [
+      1774,
+      887
+    ],
+    "previewDimensions": [
+      960,
+      480
+    ],
+    "PSNR": 38.65,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/portraits/emma-smith-natural-20261008.png": {
+    "original": "/assets/portraits/emma-smith-natural-20261008.png",
+    "preview": "/assets/page-art/optimized-previews/emma-smith-natural-20261008-bc6d535484-960.webp",
+    "sourceSha": "63b4b24801c480538a175ef2cdf15abcb1f39ef5",
+    "previewSha": "ba37b06a40f7b2291d711b55decfcb0dcfbd2983",
+    "sha256": "4489b0ce38b90a2d3bb64703635a42ebbbdd0cfb40c1e626af891b00b5db7f09",
+    "originalBytes": 2048457,
+    "previewBytes": 80294,
+    "originalDimensions": [
+      1112,
+      1414
+    ],
+    "previewDimensions": [
+      755,
+      960
+    ],
+    "PSNR": 40.94,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  },
+  "/assets/research/joseph-documents/haven-1890-p621.png": {
+    "original": "/assets/research/joseph-documents/haven-1890-p621.png",
+    "preview": "/assets/page-art/optimized-previews/haven-1890-p621-7f2722c8db-960.webp",
+    "sourceSha": "f89e6edacca9a5de0888120fcfcc74742cb84775",
+    "previewSha": "399b9e3c086572e3ccb77e4d222f7ccb3c2e5b8a",
+    "sha256": "5680011124d9a3b818491fcd87bc6f19f92f5a486ae71dd8732bed784fbe6790",
+    "originalBytes": 1128110,
+    "previewBytes": 133772,
+    "originalDimensions": [
+      1018,
+      1500
+    ],
+    "previewDimensions": [
+      652,
+      960
+    ],
+    "PSNR": 42.62,
+    "shared": false,
+    "gallery": true,
+    "static": false
+  }
+}

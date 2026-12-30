@@ -368,12 +368,30 @@ def build():
         identity = identities.get(digest, family)
         identities[digest] = identity
         groups.setdefault(identity, []).append(entry)
+    # Technical browsing derivatives are pinned to exact source bytes, with the
+    # authoritative full artwork unchanged. Apply only after the identity grouping.
+    preview_file = ROOT / 'assets/page-art/optimized-previews/manifest.json'
+    previews = json.loads(preview_file.read_text(encoding='utf-8')) if preview_file.is_file() else {}
+    def gallery_preview(original):
+        row = previews.get(original)
+        if not row or not row.get('gallery'):
+            return original
+        source = (ROOT / original.lstrip('/')).read_bytes()
+        git_blob = hashlib.sha1(b'blob ' + str(len(source)).encode() + b'\0' + source).hexdigest()
+        if git_blob != row['sourceSha']:
+            return original  # a replaced original must never use a stale preview
+        preview = row['preview']
+        if hashlib.sha256((ROOT / preview.lstrip('/')).read_bytes()).hexdigest() != row['sha256']:
+            raise ValueError('Changed optimized gallery preview: ' + preview)
+        return preview
+
     artworks = []
     for identity, group in groups.items():
         # Prefer substantive study panels to the older Art drawer for duplicates.
         group.sort(key=lambda e: ({'artwork': 0, 'topic': 1, 'missionary': 2, 'hero': 3, 'legacy': 4, 'full': 5, 'gallery-only': 6}[e['occurrence']['kind']], e['occurrence']['page']))
         chosen = group[0]
         item = {key: chosen[key] for key in ['title', 'category', 'thumbnail', 'fullImage', 'alt']}
+        item['thumbnail'] = gallery_preview(item['thumbnail'])
         if Path(chosen['fullImage']).suffix.lower() == '.svg':
             item['mediaType'] = 'analytical-svg'
             item['countsAsPhotographicArtwork'] = False
