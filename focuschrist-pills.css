@@ -21,7 +21,7 @@
     --fcp-gold-ink: #302314;
     --fcp-keyline: linear-gradient(128deg,#e4c88c,#887049);
     --fcp-pressed-shadow: inset 0 1px 4px #07162161;
-    --fcp-face: Arial, Helvetica, sans-serif;
+    --fcp-face: InterVariable, Verdana, sans-serif;
 }
 /* Fired Enamel functional color registry. All inference selectors are :where()
    so later roles win regardless of selector shape, text, DOM order, or width.
@@ -210,4 +210,14 @@ dialog:is(.fc-artwork-detail-dialog,.fc-missionary-detail-dialog)
         min-block-size: 44px;
         padding-inline: clamp(14px,1.3vw,22px);
     }
+}
+
+/* Clear native text on common content actions. Keep existing color, shape and size reserve;
+   allow long labels to wrap, never scale text. The header and icon-only controls retain their own roles. */
+html body.fc-site.fc-site.fc-site.fc-site.fc-site
+:is(main,#main-content,#related-studies,dialog)
+:is(a.fc-button,button.fc-button,.fc-study-visual-sources>a,.jj-actions>a,.fc-artwork-detail-actions>a,.fc-full-image-download,.fc-scripture-source)
+:not([data-hero-close],[data-artwork-detail-close],[data-gallery-close],.fc-search-close,.fc-art-gallery-x,[hidden]) {
+ font-family:var(--fcp-face)!important;font-size:16px!important;font-weight:600!important;
+ line-height:1.3!important;text-shadow:none!important;
 }

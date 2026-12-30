@@ -25,7 +25,7 @@ body.fc-site .fc-art-continue { display: none; }
     text-wrap: balance;
   }
   body.fc-site .fc-page-intro .fc-page-intro-copy {
-    font: 1.05rem/1.5 Arial, Helvetica, sans-serif !important;
+    font: 1.05rem/1.5 InterVariable, Verdana, sans-serif !important;
     max-width: 850px;
     width: 100%;
     text-align: center;

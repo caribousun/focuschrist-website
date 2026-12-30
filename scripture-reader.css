@@ -21,7 +21,7 @@ dialog.fc-scripture-reader {
 .fc-scripture-status:empty { display: none; }
 .fc-scripture-verse { color: var(--fc-ink); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.08rem, 2.8vw, 1.2rem); line-height: 1.85; margin: 0 0 18px; padding-left: 2.1em; position: relative; overflow-wrap: anywhere; }
 .fc-scripture-verse:last-child { margin-bottom: 0; }
-.fc-scripture-number { position: absolute; left: 0; top: .15em; width: 2em; color: var(--fc-ink-link); font-family: Arial, Helvetica, sans-serif; font-size: .7em; font-weight: 600; line-height: 2.4; }
+.fc-scripture-number { position: absolute; left: 0; top: .15em; width: 2em; color: var(--fc-ink-link); font-family: InterVariable, Verdana, sans-serif; font-size: .7em; font-weight: 600; line-height: 2.4; }
 .fc-scripture-footer { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 30px; border-top: 1px solid rgba(217, 184, 119, .22); background: #0c222a; }
 .fc-scripture-reader .fc-scripture-source { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: #edd49f; font-size: .9rem; text-decoration: none; text-underline-offset: 4px; }
 .fc-scripture-reader .fc-scripture-source:hover { text-decoration: underline; }

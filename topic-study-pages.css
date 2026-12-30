@@ -6,7 +6,7 @@ body.fc-site.fc-topic-page .fc-topic-opening .fc-page-intro{min-height:0!importa
 body.fc-site.fc-topic-page .fc-topic-opening .fc-page-intro>.fc-container--standard{width:100%;max-width:1240px;margin:auto;min-height:0;display:flex;gap:12px;align-items:center;justify-content:center}
 body.fc-site.fc-topic-page .fc-topic-opening .fc-display{font:clamp(2rem,3.7vw,3.65rem)/1.12 Georgia,serif;letter-spacing:0;text-wrap:balance;margin:0;color:#fff2dc}
 body.fc-site.fc-topic-page .fc-topic-opening .fc-eyebrow{font-size:.75rem;line-height:1.35;letter-spacing:.14em;color:#f0c36a;margin:0}
-body.fc-site.fc-topic-page .fc-topic-opening .fc-topic-subtitle{font:1.05rem/1.5 Arial, Helvetica, sans-serif;color:#d5e0df;max-width:850px;width:100%;margin:0;text-align:center;text-wrap:balance}
+body.fc-site.fc-topic-page .fc-topic-opening .fc-topic-subtitle{font:1.05rem/1.5 InterVariable, Verdana, sans-serif;color:#d5e0df;max-width:850px;width:100%;margin:0;text-align:center;text-wrap:balance}
 body.fc-site.fc-topic-page .fc-topic-opening .fc-scroll-cue{margin:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-direction:row;padding:10px 20px;border:1px solid #f0c36a;border-radius:999px;color:#f0c36a;font-size:.85rem}
 body.fc-site.fc-topic-page #main-content{scroll-margin-top:var(--fc-anchor-offset, 16px)}
 body.fc-site.fc-topic-page .fc-deep-study{padding-block:28px}

@@ -28,7 +28,7 @@
 @media (max-width:700px){body.fc-site.cfm-page .cfm-hero::before{background-position:center 25%}}
 /* One page composition using the shared study rail, colors and reading type. */
 :root{--cfm-navy:#102c3a;--cfm-gold:var(--fc-gold);--cfm-gold-light:var(--fc-gold-light);--cfm-cream:#fff2dc;--cfm-text:#e8e3d8;--cfm-muted:#c3c8bd}
-.cfm-page{background:var(--fc-bg);color:var(--fc-text);font-family:Arial, Helvetica, sans-serif}
+.cfm-page{background:var(--fc-bg);color:var(--fc-text);font-family:InterVariable, Verdana, sans-serif}
 .cfm-main{background:var(--fc-bg)}
 .cfm-wrap{width:min(var(--fc-standard),100%);margin-inline:auto;min-width:0}
 .cfm-section{padding:40px 24px}.cfm-section+.cfm-section{border-top:1px solid var(--fc-line)}

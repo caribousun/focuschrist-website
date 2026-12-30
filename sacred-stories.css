@@ -37,7 +37,7 @@
 .fc-sacred-card figcaption > p:not(.fc-sacred-label) {padding-inline:.86rem;color:#e4d6c4;}
 .fc-sacred-card .fc-sacred-label {
     display:block;margin:0;padding:.76rem .86rem .26rem;color:#e6bf83;
-    font:550 .75rem/1.35 Arial, Helvetica, sans-serif;overflow-wrap:anywhere;
+    font:550 .75rem/1.35 InterVariable, Verdana, sans-serif;overflow-wrap:anywhere;
 }
 .fc-sacred-card:focus-visible,.fc-sacred-card > a:focus-visible {
     outline:3px solid #f5d094;outline-offset:-4px;

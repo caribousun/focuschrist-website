@@ -133,7 +133,7 @@
     border: 1px solid rgba(240,195,106,0.55) !important;
     border-radius: 14px !important;
     box-shadow: 0 16px 38px rgba(4,16,22,0.46);
-    backdrop-filter: blur(12px);
+    backdrop-filter:none;
     z-index: 1100 !important;
 }
 
@@ -504,7 +504,7 @@ body.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu[data-fc-gro
 body.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu[data-fc-grouped] .fc-nav-menu-group-title {
     padding:3px 12px 5px;
     color:#fff2dc;
-    font:600 .74rem/1.4 Arial, Helvetica, sans-serif;
+    font:600 .74rem/1.4 InterVariable, Verdana, sans-serif;
     text-transform:uppercase;
     letter-spacing:.11em;
     overflow-wrap:anywhere;
@@ -514,7 +514,7 @@ body.fc-site .nav[data-focuschrist-header="standard"] #hamburgerMenu[data-fc-gro
    unchanged; the reading controller clears the actual floating bar below. */
 @media(min-width:1021px) {
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] {
- position:fixed!important;inset:0 auto auto 50%!important;transform:translateX(-50%);
+ position:fixed!important;inset:0 0 auto 0!important;transform:none!important;margin-inline:auto!important;
  padding:7px 20px!important; width:min(calc(100% - 58px),1450px)!important;
  height:max(68px,4.25rem)!important;min-height:max(68px,4.25rem)!important;
  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
@@ -522,14 +522,14 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] {
  border:1px solid rgba(247,232,211,.26)!important;border-radius:22px!important;
  background:linear-gradient(180deg,rgba(28,38,54,.985),rgba(10,20,32,.99))!important;
  box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 30px rgba(4,11,19,.37)!important;
- color:#f7ede0!important;font-family:Arial, Helvetica, sans-serif;
+ color:#f7ede0!important;font-family:InterVariable, Verdana, sans-serif;
  --fc-modern-label:#f1e7db;--fc-modern-center-width:max(220px,13.75rem);
 }
 html body.fc-site.fc-site:has(.nav[data-focuschrist-header="standard"]) {
   --fc-anchor-offset:calc(max(68px,4.25rem) + 38px);
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .nav-logo {
- color:#f3ddbb!important;font:400 1.69rem/1 Georgia,serif!important;letter-spacing:.055em!important;
+ color:#f3ddbb!important;font:400 28px/1 Georgia,serif!important;letter-spacing:.055em!important;
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .nav-links:has(.fc-nav-atonement),
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"].fc-nav-compact > .nav-links {
@@ -541,7 +541,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a 
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="ask.html"],[href$="answers.html"],[href$="art.html"],[href$="missionary.html"],[href$="watch.html"]):not([data-focuschrist-generated-topic]) {
  display:inline-flex!important;align-items:center;justify-content:center;justify-self:center;align-self:center;
  min-height:40px;box-sizing:border-box;padding:0 9px!important;border:1px solid transparent;border-radius:10px;
- color:var(--fc-modern-label)!important;font:550 .875rem/1.2 Arial, Helvetica, sans-serif!important;
+ color:var(--fc-modern-label)!important;font:600 16px/1.25 InterVariable, Verdana, sans-serif!important;
  letter-spacing:.016em!important;text-decoration:none!important;text-shadow:none!important;
  white-space:nowrap!important;grid-row:1;
 }
@@ -556,7 +556,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="missionary.html"] {grid-column:6;font-size:0!important}
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="watch.html"] {grid-column:7}
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href$="ask.html"],[href$="answers.html"],[href$="missionary.html"])::before {
-  font:550 .875rem/1.2 Arial, Helvetica, sans-serif;letter-spacing:.016em
+  font:600 16px/1.25 InterVariable, Verdana, sans-serif;letter-spacing:.016em
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="ask.html"]::before {content:"Ask"}
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a[href$="answers.html"]::before {content:"Answers"}
@@ -573,7 +573,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.
  content:"The Atonement";font:600 1.31rem/1.05 Georgia,serif;letter-spacing:-.018em;
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::after {
- content:"of Jesus Christ";font:650 .565rem/1.2 Arial, Helvetica, sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#39414e;
+ content:"of Jesus Christ";font:650 .565rem/1.2 InterVariable, Verdana, sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#39414e;
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap {display:flex!important;align-items:center;gap:7px}
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > :is(.hamburger,.fc-search-trigger) {
@@ -581,7 +581,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-
  margin:0!important;gap:7px;height:40px!important;min-height:40px;width:auto;
  padding:0 10px!important;border:1px solid rgba(243,229,208,.18)!important;border-radius:11px;
  background:rgba(242,227,207,.035)!important;color:#f7ede0!important;
- font:500 .81rem/1.15 Arial, Helvetica, sans-serif!important;text-shadow:none!important;
+ font:600 16px/1.25 InterVariable, Verdana, sans-serif!important;text-shadow:none!important;
 }
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > .hamburger {
  background:rgba(242,227,207,.10)!important;border-color:rgba(243,229,208,.28)!important;
@@ -716,8 +716,8 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > a.nav-logo[
 @media (min-width:1021px) and (not (forced-colors:active)) {
   @supports (backdrop-filter: blur(14px)) {
     html body.fc-site.fc-site.fc-site.fc-site > .nav[data-focuschrist-header="standard"] {
-      background:linear-gradient(180deg,rgba(17,30,44,.94),rgba(12,24,37,.96)) !important;
-      backdrop-filter:blur(14px) saturate(88%);
+      background:linear-gradient(180deg,#111e2c,#0c1825) !important;
+      backdrop-filter:none;
     }
   }
 }
@@ -727,6 +727,13 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > a.nav-logo[
 @media (min-width:1021px) {
 html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement { box-sizing:border-box!important; min-width:0!important; inline-size:clamp(168px, 15.5vw, 204px)!important; max-width:100%!important; min-height:44px!important; height:44px!important; padding:4px 12px!important; gap:1px!important; align-self:center!important; justify-self:center!important; }
 html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement:not(:focus-visible) { outline:1px solid #b79a65!important; outline-offset:-1px!important; }
-html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::before { font-size:21px!important; line-height:1.04!important; }
-html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::after { font-size:10px!important; line-height:1.12!important; }
+html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::before { font-size:20px!important; line-height:1.04!important; }
+html body.fc-site.fc-site.fc-site.fc-site.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a.fc-nav-atonement::after { font-size:12px!important; line-height:1.12!important; }
+}
+
+/* Native label typography: 16px at normal desktop, compact at the existing wide-to-mobile transition. */
+@media (min-width:1021px) and (max-width:1299px){
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:not(.fc-nav-atonement):not([href$="ask.html"]):not([href$="answers.html"]):not([href$="missionary.html"]),
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href$="ask.html"],[href$="answers.html"],[href$="missionary.html"])::before,
+html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] > .hamburger-wrap > :is(.hamburger,.fc-search-trigger){font-size:14px!important;line-height:1.25!important;}
 }

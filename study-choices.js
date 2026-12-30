@@ -62,7 +62,7 @@
             });
         });
     }
-    const css=document.createElement('link');css.rel='stylesheet';css.href='/study-choices.css?v=sha256-b95958a888e4189a9427';
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/study-choices.css?v=sha256-7166eacfb48267b939a6';
     css.addEventListener('load',paint,{once:true});
     document.head.appendChild(css);
 }());

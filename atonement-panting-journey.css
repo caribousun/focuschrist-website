@@ -319,8 +319,8 @@ html body.fc-site.fc-atonement-study #main-content .fc-center-invitation > h2 {
   font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.15;
 }
 html body.fc-site.fc-atonement-study #main-content .fc-center-invitation > p {margin-inline:auto!important;max-width:76ch;}
-html body.fc-site.fc-atonement-study #main-content .fc-center-intro-lead {font-size:clamp(1.05rem,1.4vw,1.22rem);line-height:1.55}
-html body.fc-site.fc-atonement-study #main-content .fc-center-intro-small {font-size:.98rem;line-height:1.55}
+html body.fc-site.fc-atonement-study #main-content .fc-center-intro-lead {font-size:20px;line-height:1.55}
+html body.fc-site.fc-atonement-study #main-content .fc-center-intro-small {font-size:16px;line-height:1.55}
 html body.fc-site.fc-atonement-study #main-content .fc-center-jump {
   display:flex;justify-content:center;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:1rem;min-width:0
 }
@@ -444,7 +444,7 @@ html body.fc-site.fc-atonement-study #main-content .fc-r7-stage :is(.fc-center-s
 }
 html body.fc-site.fc-atonement-study #main-content .fc-r7-stage .fc-center-scene>:first-child{margin-top:0!important}
 html body.fc-site.fc-atonement-study #main-content .fc-r7-stage :is(.fc-center-scene-copy,.fc-r7-scene>p:not(.fc-center-sources)){
-  color:#f1eadb!important;font-family:var(--fc-font-body,Arial, Helvetica, sans-serif)!important;
+  color:#f1eadb!important;font-family:var(--fc-font-body,InterVariable, Verdana, sans-serif)!important;
   font-size:clamp(1rem,1.15vw,1.08rem)!important;line-height:1.5!important;
   margin:.35rem 0 .55rem!important;max-width:none!important;
 }
@@ -498,7 +498,7 @@ html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-card {
 }
 html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-copy{display:block;min-width:0;height:auto;flex:none!important}
 html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-credit {
-  font-family:var(--fc-font-body,Arial, Helvetica, sans-serif)!important;color:#ebc982;font-size:.77rem!important;line-height:1.4;margin:.25rem 0!important;
+  font-family:var(--fc-font-body,InterVariable, Verdana, sans-serif)!important;color:#ebc982;font-size:.77rem!important;line-height:1.4;margin:.25rem 0!important;
 }
 html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-art{display:block;width:100%;margin:.55rem auto 0;border-radius:9px;overflow:hidden}
 html body.fc-site.fc-atonement-study #main-content .fc-r7-resource-art>img{
@@ -586,7 +586,7 @@ html body.fc-site.fc-atonement-study #main-content .fc-r8-scene .fc-center-scene
   font-family:var(--fc-font-display,Georgia,serif)!important;color:#f6dfad!important;font-size:clamp(1.15rem,1.65vw,1.6rem)!important;line-height:1.2!important;margin:0 0 .35rem!important;
 }
 html body.fc-site.fc-atonement-study #main-content .fc-r8-scene .fc-center-scene-copy{
-  font-family:var(--fc-font-body,Arial, Helvetica, sans-serif)!important;line-height:1.5!important;font-size:clamp(1rem,1.1vw,1.08rem)!important;margin:0 0 .65rem!important;max-width:none!important;
+  font-family:var(--fc-font-body,InterVariable, Verdana, sans-serif)!important;line-height:1.5!important;font-size:clamp(1rem,1.1vw,1.08rem)!important;margin:0 0 .65rem!important;max-width:none!important;
 }
 html body.fc-site.fc-be-still-rebuild.fc-life-story-template.fc-atonement-study #main-content .fc-r8-scene figure.fc-study-visual.fc-life-figure.fc-atn-figure.fc-center-figure{
   margin:0!important;min-height:0!important;height:auto!important;max-width:100%!important;width:100%!important;overflow:hidden;border:1px solid rgba(217,178,107,.52)!important;border-radius:10px;
@@ -616,7 +616,7 @@ html body.fc-site.fc-atonement-study #main-content .fc-r8-resource{
   background:linear-gradient(125deg,#21504f,#17364a)!important;color:#f5e7c9!important;text-decoration:none!important;
 }
 html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-title{
-  font:600 1rem/1.35 var(--fc-font-body,Arial, Helvetica, sans-serif)!important;color:#f4d18a!important;margin:0 0 .35rem!important;text-wrap:pretty;
+  font:600 1rem/1.35 var(--fc-font-body,InterVariable, Verdana, sans-serif)!important;color:#f4d18a!important;margin:0 0 .35rem!important;text-wrap:pretty;
 }
 html body.fc-site.fc-atonement-study #main-content .fc-r8-resource-label{font-size:.84rem!important;color:#f2e9d8!important;line-height:1.4}
 html body.fc-site.fc-atonement-study #main-content .fc-r8-resource>img{

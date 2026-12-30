@@ -30,7 +30,7 @@ html body.fc-site.fc-missionary-page [data-mission-journey-panel="journey"]{--mi
 html body.fc-site.fc-missionary-page [data-mission-journey-panel="resources"]{--mission-scene:url("assets/missionary/journey/community-garden.webp")}
 html body.fc-site.fc-missionary-page .fc-mission-journey-guide > h2{color:#f3d18f;font-size:clamp(1.65rem,3.1vw,2.6rem);margin:0 0 16px;text-align:left}
 html body.fc-site.fc-missionary-page .fc-mission-journey-guide .fc-mission-directory{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.85fr)!important;gap:clamp(12px,2vw,24px);margin:0!important}
-html body.fc-site.fc-missionary-page .fc-mission-guide-group h3{font:600 1rem/1.3 var(--fc-sans,Arial,sans-serif);margin:0 0 10px;color:#f3d498}
+html body.fc-site.fc-missionary-page .fc-mission-guide-group h3{font:600 1rem/1.3 var(--fc-sans,InterVariable, Verdana, sans-serif);margin:0 0 10px;color:#f3d498}
 html body.fc-site.fc-missionary-page .fc-mission-guide-group > div{display:grid;grid-template-columns:1fr;gap:7px}
 html body.fc-site.fc-missionary-page .fc-mission-guide-group:nth-child(2)>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 html body.fc-site.fc-missionary-page .fc-mission-guide-group .fc-button{width:100%;min-height:44px;justify-content:center;margin:0!important;font-size:.84rem;line-height:1.3;padding:9px 12px}
