@@ -65,3 +65,8 @@ body.fc-site[data-page-finish="search"] #related-studies{margin-block-start:32px
 @media(max-width:700px){body.fc-site[data-page-finish="search"] #related-studies{margin-block-start:20px!important}}
 /* The existing About study action uses the same rounded emerald pill geometry. */
 body.fc-site[data-page-finish="about"] p.fc-resource-next > a[href="answers/jesus-christ-latter-day-saint-beliefs.html"]{border-radius:999px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:10px 18px!important;max-width:100%!important;white-space:normal!important}
+
+/* Equal closed gallery card edges; preserve independently opened details. */
+@media (min-width:541px){
+ html body.fc-site[data-page-finish="art-gallery"] main .fc-gallery-grid:not(:has(> .fc-gallery-card details[open]))>.fc-gallery-card{align-self:stretch!important}
+}
