@@ -136,3 +136,34 @@ html body.fc-home-presentation .fc-resource-section .fc-resource-card:has(> .fc-
 html body.fc-home-presentation .fc-resource-section .fc-resource-card > .fc-resource-card__body:has(> img.fc-home-bg) { flex: 1 1 auto; }
 
 html body.fc-home-presentation img.fc-home-bg[src*="rejoice-salt-lake-temple"] { object-position: center top; }
+
+
+/* Home weekly feature: two complete, matched reading surfaces, with the
+   original landscape photograph contained rather than cropped. The grid
+   naturally stacks when two readable columns cannot fit. */
+html body.fc-home-presentation .fc-home-weekly{
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,31rem),1fr))!important;
+    align-items:stretch!important;
+}
+html body.fc-home-presentation .fc-home-weekly > .fc-home-preview{
+    display:flex!important;align-items:center;justify-content:center;
+    min-width:0;border:1px solid rgba(205,174,112,.62)!important;border-radius:16px!important;
+    background:linear-gradient(180deg,rgba(10,28,38,.65),rgba(10,28,38,.75)),url("/assets/page-art/home/bg/home-bg-cfm-garden-path-960.webp") center/cover no-repeat,#142f3a;
+}
+html body.fc-home-presentation .fc-home-weekly > .fc-home-preview > img{
+    display:block;width:100%!important;height:auto!important;object-fit:contain!important;
+}
+html body.fc-home-presentation .fc-home-weekly > .fc-home-weekly-copy{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    border:1px solid rgba(205,174,112,.62)!important;border-radius:16px!important;
+    padding:14px 16px!important;box-sizing:border-box;
+}
+html body.fc-home-presentation .fc-home-weekly > .fc-home-weekly-copy > :is(.fc-eyebrow,h2,.fc-page-intro-copy,.fc-cfm-home__highlights,.fc-actions){
+    margin-block:0!important;
+}
+html body.fc-home-presentation .fc-home-weekly .fc-cfm-home__highlights{gap:4px 6px!important}
+html body.fc-home-presentation .fc-home-weekly .fc-cfm-home__highlights span{padding:2px 7px!important}
+html body.fc-home-presentation .fc-home-weekly .fc-actions{gap:8px!important}
+html body.fc-home-presentation section[aria-labelledby="look-unto-me-home"] > .fc-container--standard{
+    border:1px solid rgba(205,174,112,.62)!important;
+}
