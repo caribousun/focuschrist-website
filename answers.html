@@ -190,7 +190,7 @@ body.fc-site main [data-focuschrist-evidences-entry] .fc-c-study-art {background
   body.fc-site #saved-studies { padding-block-start: 174px; }
 }
 </style>
-<link rel="stylesheet" href="answers-journey-refinement.css?v=sha256-f59c1b28e7b765b5fe3b">
+<link rel="stylesheet" href="answers-journey-refinement.css?v=sha256-6f90c8ad713c74a94560">
 <link rel="stylesheet" href="/reading-sharpness.css?v=20261229-r1">
 <style id="fc-answers-guided-scenes-dec29">
 /* Three long guided-study paths each receive their own distinct scene. */
@@ -343,8 +343,26 @@ html body.fc-site main.answers-journey #guided-studies article.fc-guided-path p 
     fallback.hidden = true;
     trigger.id = 'study-topics';
     trigger.hidden = false;
+    var sceneImage;
+    function prewarmTopicScene() {
+        if (sceneImage) return;
+        sceneImage = new Image();
+        sceneImage.fetchPriority = 'low';
+        sceneImage.decoding = 'async';
+        sceneImage.src = '/assets/page-art/bom-evidences/bg/bom-bg-study-method.webp';
+    }
+    if ('IntersectionObserver' in window) {
+        var sceneObserver = new IntersectionObserver(function (entries) {
+            if (entries.some(function (entry) { return entry.isIntersecting; })) {
+                prewarmTopicScene();
+                sceneObserver.disconnect();
+            }
+        }, {rootMargin:'360px 0px'});
+        sceneObserver.observe(trigger);
+    }
     var openedFromHash = false;
     function showTopics(fromHash) {
+        prewarmTopicScene();
         if (dialog.open) return;
         openedFromHash = !!fromHash;
         body.scrollTop = 0;

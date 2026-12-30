@@ -15,7 +15,7 @@ html body.fc-site .answers-journey .fc-section--warm .fc-grid > article {
  box-shadow:none!important;
  padding:var(--ans-inset)!important;box-sizing:border-box!important;
 }
-html body.fc-site .answers-journey [data-focuschrist-atonement-entry]{--ans-art:url('/assets/page-art/home/bg/home-bg-atonement-olive-garden-dawn-960.webp')}
+html body.fc-site .answers-journey [data-focuschrist-atonement-entry]{--ans-art:url('/assets/page-art/atonement/flagship/bg-resurrection-01.webp');--ans-scrim:linear-gradient(105deg,rgba(10,32,40,.78),rgba(13,39,46,.72) 52%,rgba(12,36,50,.45));}
 html body.fc-site .answers-journey [data-focuschrist-evidences-entry]{--ans-art:url('/assets/page-art/home/bg/home-bg-evidences-candle-manuscript-960.webp')}
 html body.fc-site .answers-journey .fc-answers-art--portrait{--ans-art:url('/assets/page-art/atonement/flagship/bg-remember-02.webp')}
 html body.fc-site .answers-journey [aria-labelledby="quiet-prayer-title"]{--ans-art:url('/assets/page-art/atonement/flagship/bg-healing-03.webp')}
@@ -179,10 +179,10 @@ html body.fc-site main.answers-journey .fc-answers-jump-panel.fc-topic-collectio
   --topic-gold:#cda96a;
   --topic-cream:#f4eddf;
   --topic-heading:#f3cf83;
-  --topic-scene:url('/assets/page-art/home/bg/home-bg-atonement-olive-garden-dawn-960.webp');
+  --topic-scene:url('/assets/page-art/home/bg/home-bg-reading-two-scrolls-960.webp');
   --topic-gap:clamp(10px,1.2vw,14px);
   display:flex!important;flex-direction:column;gap:18px!important;
-  background:linear-gradient(90deg,rgba(20,47,59,.85),rgba(20,47,59,.88)),var(--topic-scene) center/cover no-repeat,#152f3b!important;
+  background:linear-gradient(100deg,rgba(16,38,47,.68),rgba(18,41,52,.69)),var(--topic-scene) center/cover no-repeat,#152f3b!important;
   border:1px solid rgba(205,174,112,.75)!important;border-radius:16px!important;
   box-shadow:none!important;padding:clamp(16px,2.3vw,30px)!important;
 }
@@ -287,7 +287,7 @@ html body.fc-site .fc-topic-collection .fc-search-form,html body.fc-site .fc-top
 html body.fc-site .fc-topic-collection .fc-topic-browse-trigger {display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:52px;padding:8px 14px!important;border:1px solid #cda96a!important;border-radius:9px!important;color:#f3cf83!important;background:linear-gradient(100deg,rgba(24,62,64,.81),rgba(16,43,53,.78)),url('/assets/page-art/church-history/bg/connected-study-bg.webp') center 60%/cover no-repeat!important;font:400 clamp(1.03rem,1.7vw,1.35rem)/1.15 Georgia,serif!important;cursor:pointer;text-align:left;min-width:0;}
 html body.fc-site .fc-topic-collection .fc-topic-count {margin-left:auto;font:400 .73rem/1.2 var(--fc-font-body,InterVariable,Verdana,sans-serif);color:#f0e9dd;white-space:nowrap;}
 html body.fc-site .fc-topic-collection .fc-topic-pop-icon {color:#f3cf83;font-size:1.1rem;}
-html body.fc-site .fc-topic-collection .fc-topic-dialog {position:fixed!important;inset:0!important;margin:auto!important;padding:0!important;width:min(1000px,calc(100% - 28px));max-width:none!important;max-height:min(84dvh,790px);border:1px solid #cda96a!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(11,34,40,.58),rgba(17,43,53,.62)),url('/assets/page-art/bom-evidences/bg/bom-bg-study-method.webp') center/cover no-repeat!important;color:#f7eedb;box-shadow:0 20px 80px #0009;overflow:hidden;}
+html body.fc-site .fc-topic-collection .fc-topic-dialog {position:fixed!important;inset:0!important;margin:auto!important;padding:0!important;width:min(1000px,calc(100% - 28px));max-width:none!important;max-height:min(84dvh,790px);border:1px solid #cda96a!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(11,34,40,.58),rgba(17,43,53,.62)),url('/assets/page-art/bom-evidences/bg/bom-bg-study-method.webp') center/cover no-repeat,#122b36!important;color:#f7eedb;box-shadow:0 20px 80px #0009;overflow:hidden;}
 html body.fc-site .fc-topic-dialog[open] {display:flex!important;flex-direction:column;}
 html body.fc-site .fc-topic-dialog::backdrop {background:rgba(4,15,21,.78);}
 html body.fc-site .fc-topic-dialog-header {display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px!important;border-bottom:1px solid #b49a5e7d;background:transparent!important;flex:none;}
@@ -329,3 +329,20 @@ html body.fc-site .fc-topic-collection .answers-topic-directory[id="study-topics
 html body.fc-site .fc-topic-collection .fc-topic-browse-trigger .fc-topic-pop-icon {font:500 1.15rem/1 var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;}
 @media(max-width:365px){html body.fc-site .fc-topic-collection .fc-topic-browse-trigger .fc-topic-count,html body.fc-site .fc-topic-collection .answers-topic-directory[id="study-topics"] .fc-topic-count{display:none;}}
 @media(max-height:450px){html body.fc-site .fc-topic-dialog {max-height:calc(100dvh - 14px)!important;}html body.fc-site .fc-topic-dialog-header {padding:8px 15px!important;}html body.fc-site .fc-topic-dialog-footer {padding:6px 15px!important;}}
+
+/* Crisp, comfortable directory type. Keep approved Georgia display heading and native Inter everywhere else. */
+html body.fc-site .fc-topic-dialog,
+html body.fc-site .fc-topic-dialog :is(p,h3,a,button) {
+ font-family:var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;
+ text-shadow:none!important;-webkit-text-stroke:0!important;
+ -webkit-font-smoothing:auto!important;text-rendering:auto!important;
+}
+html body.fc-site .fc-topic-dialog-header p {font-size:15px!important;font-weight:450!important;line-height:1.35!important;letter-spacing:0!important;}
+html body.fc-site .fc-topic-dialog .fc-c-topic-group h3 {font:700 14px/1.3 var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;letter-spacing:.045em!important;min-height:48px!important;box-sizing:border-box;}
+html body.fc-site .fc-topic-dialog .fc-c-topic-group a {font:500 15px/1.3 var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;letter-spacing:0!important;min-height:48px;}
+html body.fc-site .fc-topic-dialog .fc-topic-close-bottom {font:600 16px/1.25 var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;}
+html body.fc-site .fc-topic-dialog .fc-topic-close-x {font:500 24px/1 var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;}
+html body.fc-site .fc-topic-collection .fc-topic-search-action {font:600 15px/1.25 var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;text-shadow:none!important;-webkit-text-stroke:0!important;}
+html body.fc-site .fc-topic-collection .fc-search-row input {font-family:var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;font-weight:400!important;}
+@media(min-width:801px) and (max-width:1050px){html body.fc-site .fc-topic-dialog .fc-answers-jump-links{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:800px){html body.fc-site .answers-journey [data-focuschrist-atonement-entry]{--ans-scrim:linear-gradient(180deg,rgba(10,32,40,.78),rgba(13,39,46,.75) 51%,rgba(12,36,50,.45));}html body.fc-site .fc-topic-dialog .fc-c-topic-group h3{min-height:0!important;}html body.fc-site .fc-topic-dialog .fc-c-topic-group a{font-size:15px!important;}}
