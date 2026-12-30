@@ -190,3 +190,11 @@ html body.fc-site.fc-birth-page[data-birth-refinement] main#main-content > :is(#
 html body.fc-site.fc-birth-page[data-birth-refinement] #related-studies .fc-study-featured .fc-study-continuation-card::before {
  background:linear-gradient(180deg,rgba(10,28,37,.14),rgba(10,28,37,.72) 22%,rgba(10,28,37,.87) 44%,rgba(10,28,37,.96) 94%)!important;
 }
+
+/* Match the chapter picker to the paired single-outline pill on all widths. */
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-controls .jj-chapter-picker{
+ border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;box-shadow:none!important;
+}
+html body.fc-site.fc-birth-page[data-birth-refinement] main > .jj-chapter-controls .jj-chapter-picker>summary{
+ width:100%!important;min-height:44px!important;box-sizing:border-box!important;
+}
