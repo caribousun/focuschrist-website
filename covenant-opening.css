@@ -80,3 +80,15 @@ body.fc-site.fc-jesus-journey .jj-opening .fc-covenant-continue {
 @media (max-width: 700px) {
   body.fc-site.fc-jesus-journey .jj-opening .lede { font-size: .96rem; }
 }
+
+/* Covenant opening uses a moved real artwork figure, not the standard
+   pseudo-background hero. Match the standard smooth canvas transition
+   without changing its picture, aspect ratio, link or Continue layout. */
+body.fc-site.fc-jesus-journey [data-covenant-hero-slot] .fc-covenant-hero > a{
+  position:relative;isolation:isolate;
+}
+body.fc-site.fc-jesus-journey [data-covenant-hero-slot] .fc-covenant-hero > a::after{
+  content:"";position:absolute;inset:auto 0 0;height:clamp(68px,19%,146px);
+  z-index:2;pointer-events:none;border-radius:0;
+  background:linear-gradient(to bottom,transparent 0%,rgba(23,50,63,.26) 42%,rgba(23,50,63,.74) 76%,#17323f 100%);
+}
