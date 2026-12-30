@@ -49,7 +49,7 @@
         });
     }
 
-    function approvedBankAnswer(question) {
+    function approvedBankAnswer(question, exactRecordId) {
         const lane = window.FocusChristAnswerBankLane;
         if (!lane || typeof lane.answer !== 'function') return null;
         let hit;
@@ -62,6 +62,8 @@
             hit.provenance !== 'reviewed-bank' || !/^sha256:[a-f0-9]{64}$/.test(hit.pin || '') ||
             !hit.record_id || typeof hit.answer !== 'string' || !hit.answer.trim() ||
             !Array.isArray(hit.sources)) return null;
+        if (exactRecordId && (hit.layer !== 'exact' || hit.record_id !== exactRecordId ||
+            typeof lane.verifyPinnedServe !== 'function' || !lane.verifyPinnedServe(hit))) return null;
         const sources = hit.sources.filter(function (item) {
             if (!item || !item.url) return false;
             try { return new URL(item.url, window.location.href).protocol === 'https:'; }
@@ -440,7 +442,11 @@
         appendMessage(createMessage('user', question));
         if (input) input.value = '';
         const contextResolution = resolveHistoryContext(question);
-        const reviewed = approvedBankAnswer(question) || reviewedHistoryKnowledge(question, contextResolution);
+        // A short definition question is the same intent as the reviewed First Vision definition.
+        const simpleFirstVision = /^(?:what is|what['’]s) (?:the|joseph smith['’]s) first vision[?!.]*$/i.test(question);
+        const exactFirstVision = simpleFirstVision
+            ? approvedBankAnswer('What was the First Vision?', 'ask-what-was-the-first-vision') : null;
+        const reviewed = exactFirstVision || approvedBankAnswer(question) || reviewedHistoryKnowledge(question, contextResolution);
         if (reviewed) {
             const message = createMessage('assistant', reviewed.answer);
             if (reviewed.bankRecordId) message.dataset.focuschristReviewedBankRecord = reviewed.bankRecordId;

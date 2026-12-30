@@ -58,9 +58,14 @@ html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pa
 html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway>img{
  position:static!important;inset:auto!important;display:block!important;transform:none!important;translate:none!important;
  flex:0 0 auto!important;inline-size:100%!important;block-size:auto!important;width:100%!important;height:auto!important;min-height:0!important;min-block-size:0!important;
- max-width:100%!important;max-inline-size:100%!important;max-height:none!important;max-block-size:none!important;aspect-ratio:auto!important;
+ max-width:100%!important;max-inline-size:100%!important;max-height:none!important;max-block-size:none!important;aspect-ratio:auto 640 / 213!important;
  object-fit:contain!important;object-position:center!important;opacity:1!important;filter:none!important;z-index:auto!important;
 }
+/* Reserve the natural image height while lazy images have not decoded. The auto
+   keyword switches to their intrinsic ratio after load; contain preserves the artwork. */
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway>img[height="214"]{aspect-ratio:auto 640 / 214!important}
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway>img[height="274"]{aspect-ratio:auto 640 / 274!important}
+html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway>img[width="1920"][height="640"]{aspect-ratio:auto 3 / 1!important}
 html body.gc-page[data-gc-presentation] #general-conference .gc-pathways>a.gc-pathway>.gc-pathway-body{
  position:static!important;width:100%!important;inline-size:100%!important;max-width:none!important;max-inline-size:none!important;
  min-height:0!important;min-block-size:0!important;height:auto!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;

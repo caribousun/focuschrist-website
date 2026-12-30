@@ -176,6 +176,14 @@
             mode: 'reviewed-local-pioneer-family', sourceIntegrityPassed: true, verifiedGrounding: true };
     }
 
+    // The Willie company encountered several Sweetwater crossings. A broad company
+    // overview is not a reviewed answer to an unspecified geographic crossing question.
+    function ambiguousWillieSweetwaterLocation(question) {
+        const q = String(question || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+        return /\bwillie\b/.test(q) && /\bsweetwater\b/.test(q) && /\bcross(?:ed|ing|ings)?\b/.test(q) &&
+            (/^where\b/.test(q) || /^which\b.*\bcross(?:ing|ings)?\b/.test(q) || /^(?:what|which)\b.*\blocation\b/.test(q));
+    }
+
     function directPioneerQuestion(question) {
         const family = reviewedPioneerFamilyQuestion(question);
         if (family) return family;
@@ -1153,6 +1161,27 @@
                 return;
             }
             const exactReviewed = crossPageCandidate && crossPageCandidate.bankLayer === 'exact' ? crossPageCandidate : null;
+            if (!exactFollowUp && !exactReviewed && ambiguousWillieSweetwaterLocation(question)) {
+                const crossingQuestions = [
+                    ['What was the Sixth Crossing of the Sweetwater?', 'ask-what-was-the-sixth-crossing-of-the-sweetwater'],
+                    ['What was Three Crossings on the Sweetwater River?', 'ask-what-was-three-crossings-on-the-sweetwater-river'],
+                    ['What happened at the Sweetwater River crossings?', 'ask-what-happened-at-the-sweetwater-river-crossings']
+                ];
+                const candidates = crossingQuestions.map(function (entry) {
+                    return { question: entry[0], recordId: entry[1], served: approvedPioneerBankAnswer(entry[0], entry[1]) };
+                }).filter(function (entry) { return entry.served; });
+                const choices = await displayablePioneerOptions(candidates, 3);
+                if (requestId !== pioneerRequestSerial) return;
+                const clarification = choices.length
+                    ? 'The Willie handcart company encountered more than one crossing of the Sweetwater River. Which crossing would you like to study?'
+                    : 'I don’t have a confirmed location for that specific crossing. Please ask about a named Sweetwater crossing.';
+                const response = window.addMessage(clarification, false);
+                if (response && choices.length) appendPioneerFriendlyOptions(response, choices);
+                rememberExchange(question, clarification, null);
+                setConversationMode(true);
+                positionAnswer(response);
+                return;
+            }
             let reviewed = exactFollowUp || handcartGearExact || crossPageExact || reviewedPioneerFamilyQuestion(question) ||
                 exactReviewed || directPioneerQuestion(question) || reviewedPioneerKnowledge(question, contextResolution) || crossPageCandidate;
             // A context-resolved follow-up must not replay the record the visitor just read
