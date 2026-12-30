@@ -10,6 +10,7 @@
     "/answers/death-of-a-child.html",
     "/answers/divorce-and-faith.html",
     "/answers/faith-in-jesus-christ-during-trials.html",
+    "/answers/faith.html",
     "/answers/god-our-heavenly-father.html",
     "/answers/grief-and-faith.html",
     "/answers/holy-ghost.html",
@@ -1571,6 +1572,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/parent-gifts-02-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/parent-gifts-02-960.webp\"])",
           "title": "A good gift for the child"
+        },
+        {
+          "id": "source-130f1c3fd575",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/parent-gifts-02-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/parent-gifts-02-960.webp\"])",
+          "title": "A good gift"
         }
       ],
       "categories": [
@@ -5088,6 +5098,15 @@
           "kind": "topic",
           "selector": "a[href=\"assets/page-art/bom-evidences/christwelcome.webp\"]:has(img[src=\"assets/page-art/bom-evidences/christwelcome-960.webp\"])",
           "title": "A welcome for the one"
+        },
+        {
+          "id": "source-1948515d3107",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/bom-evidences/christwelcome.webp\"]:has(img[src=\"/assets/page-art/bom-evidences/christwelcome-960.webp\"])",
+          "title": "The pure love of Christ"
         }
       ],
       "categories": [
@@ -5785,6 +5804,15 @@
           "kind": "topic",
           "selector": "a[href=\"assets/page-art/spiritual-whirlwinds/full/27-after-the-storm-r5.webp\"]:has(img[src=\"assets/page-art/spiritual-whirlwinds/27-after-the-storm-r5.webp\"])",
           "title": "After the storm"
+        },
+        {
+          "id": "source-6c6e6c4cf27e",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/spiritual-whirlwinds/full/27-after-the-storm-r5.webp\"]:has(img[src=\"/assets/page-art/spiritual-whirlwinds/27-after-the-storm-r5.webp\"])",
+          "title": "Look for a way to help after the storm"
         }
       ],
       "categories": [
@@ -8487,6 +8515,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/exclusive/look-honest-question-1536.webp\"]:has(img[src=\"../assets/page-art/exclusive/look-honest-question-800.webp\"])",
           "title": "Bring an honest question with you"
+        },
+        {
+          "id": "source-b1bf62889eb8",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/exclusive/look-honest-question-1536.webp\"]:has(img[src=\"/assets/page-art/exclusive/look-honest-question-800.webp\"])",
+          "title": "A question can come with us"
         }
       ],
       "categories": [
@@ -8752,6 +8789,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/exclusive/joseph-inquiry-prayer-1536.webp\"]:has(img[src=\"../assets/page-art/exclusive/joseph-inquiry-prayer-800.webp\"])",
           "title": "Bring the question to God"
+        },
+        {
+          "id": "source-563606ccad9c",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/exclusive/joseph-inquiry-prayer-1536.webp\"]:has(img[src=\"/assets/page-art/exclusive/joseph-inquiry-prayer-800.webp\"])",
+          "title": "Ask the Giver of wisdom"
         }
       ],
       "categories": [
@@ -8885,10 +8931,20 @@
           "kind": "topic",
           "selector": "a[href=\"assets/page-art/exclusive/conference-study-prayer-1536.webp\"]:has(img[src=\"assets/page-art/exclusive/conference-study-prayer-800.webp\"])",
           "title": "Bring your study into prayer"
+        },
+        {
+          "id": "source-209a6e33042e",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/exclusive/conference-study-prayer-1536.webp\"]:has(img[src=\"/assets/page-art/exclusive/conference-study-prayer-800.webp\"])",
+          "title": "Bring the question into prayer"
         }
       ],
       "categories": [
-        "General Conference"
+        "General Conference",
+        "Gospel Studies"
       ]
     },
     {
@@ -9408,10 +9464,20 @@
           "kind": "topic",
           "selector": "a[href=\"assets/page-art/sitewide-community/history-relief-practical-care-20260919-full.webp\"]:has(img[src=\"assets/page-art/sitewide-community/history-relief-practical-care-20260919-800.webp\"])",
           "title": "Care Takes Shape in Ordinary Hands"
+        },
+        {
+          "id": "source-aeb35a3a3ac4",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/sitewide-community/history-relief-practical-care-20260919-full.webp\"]:has(img[src=\"/assets/page-art/sitewide-community/history-relief-practical-care-20260919-800.webp\"])",
+          "title": "Care becomes an action"
         }
       ],
       "categories": [
-        "Church History"
+        "Church History",
+        "Gospel Studies"
       ]
     },
     {
@@ -9825,6 +9891,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/settle-heart/05-ruth-commitment-full.webp\"]:has(img[src=\"../assets/page-art/settle-heart/05-ruth-commitment-800.webp\"])",
           "title": "Choose faithful companionship"
+        },
+        {
+          "id": "source-00a770548813",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/settle-heart/05-ruth-commitment-full.webp\"]:has(img[src=\"/assets/page-art/settle-heart/05-ruth-commitment-800.webp\"])",
+          "title": "Stay with those you love"
         }
       ],
       "categories": [
@@ -13368,11 +13443,21 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/elizabeth-panting-study/19-new-life-full.webp\"]:has(img[src=\"../assets/page-art/elizabeth-panting-study/19-new-life-full.webp\"])",
           "title": "Faith carried into an ordinary life"
+        },
+        {
+          "id": "source-a071504744a5",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/elizabeth-panting-study/19-new-life-full.webp\"]:has(img[src=\"/assets/page-art/elizabeth-panting-study/19-new-life-full.webp\"])",
+          "title": "Faith carried into the next season"
         }
       ],
       "categories": [
         "Church History",
-        "Pioneers"
+        "Pioneers",
+        "Gospel Studies"
       ]
     },
     {
@@ -14228,6 +14313,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/vine-branches-03-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/vine-branches-03-960.webp\"])",
           "title": "Fruit on the living branch"
+        },
+        {
+          "id": "source-93940bbfcc0d",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/vine-branches-03-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/vine-branches-03-960.webp\"])",
+          "title": "Fruit that comes from abiding in Christ"
         }
       ],
       "categories": [
@@ -14480,6 +14574,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/settle-heart/12-build-in-faith-full.webp\"]:has(img[src=\"../assets/page-art/settle-heart/12-build-in-faith-800.webp\"])",
           "title": "Give faith the work of your hands"
+        },
+        {
+          "id": "source-5a97abc78f6d",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/settle-heart/12-build-in-faith-full.webp\"]:has(img[src=\"/assets/page-art/settle-heart/12-build-in-faith-800.webp\"])",
+          "title": "Faith in action"
         }
       ],
       "categories": [
@@ -14502,6 +14605,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/modern-neighbor-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/modern-neighbor-960.webp\"])",
           "title": "Give practical help"
+        },
+        {
+          "id": "source-8b10616b9ec1",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/modern-neighbor-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/modern-neighbor-960.webp\"])",
+          "title": "The language of love"
         }
       ],
       "categories": [
@@ -15264,6 +15376,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/great-supper-03-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/great-supper-03-960.webp\"])",
           "title": "Guests welcomed from streets"
+        },
+        {
+          "id": "source-f2bddbb238e3",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/great-supper-03-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/great-supper-03-960.webp\"])",
+          "title": "An invitation that makes room"
         }
       ],
       "categories": [
@@ -17252,6 +17373,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/heavenly-father/kirtland-readers-full.webp\"]:has(img[src=\"/assets/page-art/heavenly-father/kirtland-readers-800.webp\"])",
           "title": "How early Saints thought about receiving a witness"
+        },
+        {
+          "id": "source-987923d56a50",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/heavenly-father/kirtland-readers-full.webp\"]:has(img[src=\"/assets/page-art/heavenly-father/kirtland-readers-800.webp\"])",
+          "title": "Studying faith together"
         }
       ],
       "categories": [
@@ -17274,6 +17404,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/heavenly-father/adam-eve-teach-full.webp\"]:has(img[src=\"/assets/page-art/heavenly-father/adam-eve-teach-800.webp\"])",
           "title": "How knowledge of God began"
+        },
+        {
+          "id": "source-a1f2d1df8331",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/heavenly-father/adam-eve-teach-full.webp\"]:has(img[src=\"/assets/page-art/heavenly-father/adam-eve-teach-800.webp\"])",
+          "title": "A witness shared across generations"
         }
       ],
       "categories": [
@@ -17451,6 +17590,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/sitewide-narratives/look-peter-rescue-approved-20260919-full.webp\"]:has(img[src=\"../assets/page-art/sitewide-narratives/look-peter-rescue-approved-20260919-960.webp\"])",
           "title": "Immediately Jesus reached for him"
+        },
+        {
+          "id": "source-647689851ef4",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/sitewide-narratives/look-peter-rescue-approved-20260919-full.webp\"]:has(img[src=\"/assets/page-art/sitewide-narratives/look-peter-rescue-approved-20260919-960.webp\"])",
+          "title": "Immediately He reached for him"
         }
       ],
       "categories": [
@@ -19601,6 +19749,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/doorkeeper-02-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/doorkeeper-02-960.webp\"])",
           "title": "Keeping watch at the door"
+        },
+        {
+          "id": "source-81e9d2b3e7f0",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/doorkeeper-02-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/doorkeeper-02-960.webp\"])",
+          "title": "Faith that stays watchful"
         }
       ],
       "categories": [
@@ -19645,6 +19802,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/temples/temple-kirtland-house-full.webp\"]:has(img[src=\"../assets/page-art/temples/temple-kirtland-house-960.webp\"])",
           "title": "Kirtland: building a house together"
+        },
+        {
+          "id": "source-13d3759e3fda",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/temples/temple-kirtland-house-full.webp\"]:has(img[src=\"/assets/page-art/temples/temple-kirtland-house-960.webp\"])",
+          "title": "Faith that builds"
         }
       ],
       "categories": [
@@ -19932,6 +20098,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/stand-forever-journey/stand-john7-do-his-will-full.webp\"]:has(img[src=\"../assets/page-art/stand-forever-journey/stand-john7-do-his-will-960.webp\"])",
           "title": "Learn through faithful action"
+        },
+        {
+          "id": "source-eb13bcc46d14",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/stand-forever-journey/stand-john7-do-his-will-full.webp\"]:has(img[src=\"/assets/page-art/stand-forever-journey/stand-john7-do-his-will-960.webp\"])",
+          "title": "Practice the teaching"
         }
       ],
       "categories": [
@@ -21014,6 +21189,15 @@
           "kind": "topic",
           "selector": "a[href=\"assets/page-art/be-still-and-know/15-first-vision-from-the-1838-account.webp\"]:has(img[src=\"assets/page-art/be-still-and-know/15-first-vision-from-the-1838-account.webp\"])",
           "title": "Light in the Sacred Grove"
+        },
+        {
+          "id": "source-2ecc9eedaf15",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/be-still-and-know/15-first-vision-from-the-1838-account.webp\"]:has(img[src=\"/assets/page-art/be-still-and-know/15-first-vision-from-the-1838-account.webp\"])",
+          "title": "The Father and the Son"
         }
       ],
       "categories": [
@@ -21367,6 +21551,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/rt-persuasion-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/rt-persuasion-960.webp\"])",
           "title": "Listening with patience"
+        },
+        {
+          "id": "source-195e723b6de8",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/rt-persuasion-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/rt-persuasion-960.webp\"])",
+          "title": "Wisdom that listens"
         }
       ],
       "categories": [
@@ -23959,6 +24152,15 @@
           "kind": "topic",
           "selector": "a[href=\"assets/page-art/be-still-and-know/09-albert-gethsemane.webp\"]:has(img[src=\"assets/page-art/be-still-and-know/09-albert-gethsemane.webp\"])",
           "title": "Not my will, but thine"
+        },
+        {
+          "id": "source-94d0faa45ce4",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/be-still-and-know/09-albert-gethsemane.webp\"]:has(img[src=\"/assets/page-art/be-still-and-know/09-albert-gethsemane.webp\"])",
+          "title": "Not my will, but thine"
         }
       ],
       "categories": [
@@ -24092,6 +24294,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/exclusive/god-faith-seed-care-1536.webp\"]:has(img[src=\"../assets/page-art/exclusive/god-faith-seed-care-800.webp\"])",
           "title": "Nurture the faith that is growing"
+        },
+        {
+          "id": "source-d238e5903ff4",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/exclusive/god-faith-seed-care-1536.webp\"]:has(img[src=\"/assets/page-art/exclusive/god-faith-seed-care-800.webp\"])",
+          "title": "A living seed needs care"
         }
       ],
       "categories": [
@@ -25337,6 +25548,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/exclusive/prayer-private-room-1536.webp\"]:has(img[src=\"../assets/page-art/exclusive/prayer-private-room-800.webp\"])",
           "title": "Prayer before the Father"
+        },
+        {
+          "id": "source-f7fe96af671a",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/exclusive/prayer-private-room-1536.webp\"]:has(img[src=\"/assets/page-art/exclusive/prayer-private-room-800.webp\"])",
+          "title": "Pray wherever you are"
         }
       ],
       "categories": [
@@ -25847,6 +26067,15 @@
           "kind": "hero",
           "selector": "a[data-hero-viewer][href=\"/assets/page-art/jesus-journey/sheep-goats-01-full.webp\"]",
           "title": "A woman offers a clay cup to a seated man, with a loaf of bread beside him and a water jug near her other hand."
+        },
+        {
+          "id": "source-55acde92ca2d",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/sheep-goats-01-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/sheep-goats-01-960.webp\"])",
+          "title": "Faith gives practical help"
         }
       ],
       "categories": [
@@ -28106,6 +28335,15 @@
           "kind": "hero",
           "selector": "a[data-hero-viewer][href=\"/assets/page-art/jesus-journey/growing-seed-01-full.webp\"]",
           "title": "A gray-bearded farmer scatters seed by hand across a tilled field."
+        },
+        {
+          "id": "source-47090786184e",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/growing-seed-01-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/growing-seed-01-960.webp\"])",
+          "title": "Begin with what you can plant"
         }
       ],
       "categories": [
@@ -28814,6 +29052,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-today-2.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-today-2.webp\"])",
           "title": "Small pieces of bread rest in a tray on a white sacrament cloth."
+        },
+        {
+          "id": "source-a7b09a3b3c50",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/doctrine-of-christ/doctrine-today-2.webp\"]:has(img[src=\"/assets/doctrine-of-christ/doctrine-today-2.webp\"])",
+          "title": "Remember Him again"
         }
       ],
       "categories": [
@@ -29325,6 +29572,15 @@
           "id": "source-2d35394cf2c4",
           "page": "/jesus-christ/before-bethlehem.html",
           "pageTitle": "Jesus Christ Before Bethlehem",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/bb-stones-prepared-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/bb-stones-prepared-960.webp\"])",
+          "title": "Stones carried to the mountain"
+        },
+        {
+          "id": "source-563299b6c0a3",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
           "category": "Gospel Studies",
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/bb-stones-prepared-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/bb-stones-prepared-960.webp\"])",
@@ -30516,6 +30772,15 @@
           "kind": "hero",
           "selector": "a[data-hero-viewer][href=\"/assets/page-art/jesus-journey/prodigal-son-06-full.webp\"]",
           "title": "The gray-haired father holds his returning son by the shoulders while the young man reaches around his side, and they look into one another’s faces."
+        },
+        {
+          "id": "source-364c4d2786b6",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/prodigal-son-06-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/prodigal-son-06-960.webp\"])",
+          "title": "A Father who welcomes us"
         }
       ],
       "categories": [
@@ -31191,6 +31456,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/growing-seed-03-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/growing-seed-03-960.webp\"])",
           "title": "The harvest has come"
+        },
+        {
+          "id": "source-0180e40d89a9",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/growing-seed-03-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/growing-seed-03-960.webp\"])",
+          "title": "Wait for the fruit"
         }
       ],
       "categories": [
@@ -34225,6 +34499,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/widows-offering-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/widows-offering-960.webp\"])",
           "title": "The widow’s two coins"
+        },
+        {
+          "id": "source-4873be83e210",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/widows-offering-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/widows-offering-960.webp\"])",
+          "title": "The offering no one would count"
         }
       ],
       "categories": [
@@ -34999,6 +35282,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/abrahamic-covenant/ac-abraham-sarah-journey-full.webp\"]:has(img[src=\"/assets/page-art/abrahamic-covenant/ac-abraham-sarah-journey-960.webp\"])",
           "title": "Together along the way"
+        },
+        {
+          "id": "source-3783c0c9952a",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/abrahamic-covenant/ac-abraham-sarah-journey-full.webp\"]:has(img[src=\"/assets/page-art/abrahamic-covenant/ac-abraham-sarah-journey-960.webp\"])",
+          "title": "A promise on the road"
         }
       ],
       "categories": [
@@ -35209,6 +35501,15 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/exclusive/look-christ-invitation-1536.webp\"]:has(img[src=\"../assets/page-art/exclusive/look-christ-invitation-800.webp\"])",
           "title": "Turn attention toward Christ"
+        },
+        {
+          "id": "source-357798a90691",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/exclusive/look-christ-invitation-1536.webp\"]:has(img[src=\"/assets/page-art/exclusive/look-christ-invitation-800.webp\"])",
+          "title": "A Savior we can trust"
         }
       ],
       "categories": [
@@ -35231,6 +35532,15 @@
           "kind": "topic",
           "selector": "a[href=\"/assets/page-art/jesus-journey/modern-prayer-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/modern-prayer-960.webp\"])",
           "title": "Turn to God before the day begins"
+        },
+        {
+          "id": "source-d4898f157a36",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/jesus-journey/modern-prayer-full.webp\"]:has(img[src=\"/assets/page-art/jesus-journey/modern-prayer-960.webp\"])",
+          "title": "Begin with prayer"
         }
       ],
       "categories": [
@@ -35337,6 +35647,15 @@
           "kind": "hero",
           "selector": "a[data-hero-viewer][href=\"../assets/heroes/topics/melchizedek-full.webp\"]",
           "title": "Two men place their hands on a seated man’s head as they offer a priesthood blessing."
+        },
+        {
+          "id": "source-b8ea7e37137b",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/heroes/topics/melchizedek-full.webp\"]:has(img[src=\"/assets/page-art/optimized-previews/melchizedek-full-bd000c809b-1440.webp\"])",
+          "title": "Prayer and a priesthood blessing"
         }
       ],
       "categories": [
@@ -35541,10 +35860,20 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/art-study/full/shepherd-seeks-one-20260919.webp\"]:has(img[src=\"../assets/page-art/art-study/thumbs/shepherd-seeks-one-20260919.webp\"])",
           "title": "Until He Finds It"
+        },
+        {
+          "id": "source-efb15ad30738",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/art-study/full/shepherd-seeks-one-20260919.webp\"]:has(img[src=\"/assets/page-art/art-study/thumbs/shepherd-seeks-one-20260919.webp\"])",
+          "title": "Mercy that seeks the one"
         }
       ],
       "categories": [
-        "Art & Study"
+        "Art & Study",
+        "Gospel Studies"
       ]
     },
     {
@@ -36720,6 +37049,15 @@
           "kind": "topic",
           "selector": "a[href=\"assets/page-art/spiritual-whirlwinds/full/17-when-jesus-saw-their-faith-r2.webp\"]:has(img[src=\"assets/page-art/spiritual-whirlwinds/17-when-jesus-saw-their-faith-r2.webp\"])",
           "title": "When Jesus saw their faith"
+        },
+        {
+          "id": "source-dbd84db482cc",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/spiritual-whirlwinds/full/17-when-jesus-saw-their-faith-r2.webp\"]:has(img[src=\"/assets/page-art/spiritual-whirlwinds/17-when-jesus-saw-their-faith-r2.webp\"])",
+          "title": "Carry one another toward Christ"
         }
       ],
       "categories": [
@@ -37686,18 +38024,172 @@
       "categories": [
         "Gospel Studies"
       ]
+    },
+    {
+      "title": "Lord, help my unbelief",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/heroes/topics/faith-desktop.webp",
+      "fullImage": "/assets/heroes/topics/faith-full.webp",
+      "alt": "Jesus Christ listens to a father and his son",
+      "id": "art-e93d92a5d1c6",
+      "occurrences": [
+        {
+          "id": "source-6f6f857bb4e7",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "hero",
+          "selector": "a[data-hero-viewer][href=\"../assets/heroes/topics/faith-full.webp\"]",
+          "title": "Lord, help my unbelief"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "A word planted in the heart",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/alma-seed-960.webp",
+      "fullImage": "/assets/page-art/faith-study/alma-seed-full.webp",
+      "alt": "Alma teaches a humble gathering of men and women while holding a tiny seed.",
+      "id": "art-ec7e081efd96",
+      "occurrences": [
+        {
+          "id": "source-edb3a141b630",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/alma-seed-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/alma-seed-960.webp\"])",
+          "title": "A word planted in the heart"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Make room for the seed",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/faith-seed-960.webp",
+      "fullImage": "/assets/page-art/faith-study/faith-seed-full.webp",
+      "alt": "Hands press a small seed into fertile soil in morning light.",
+      "id": "art-3a3f8e0fbe19",
+      "occurrences": [
+        {
+          "id": "source-c7b43eae83ad",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/faith-seed-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/faith-seed-960.webp\"])",
+          "title": "Make room for the seed"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Everyone has a place",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/faith-james-impartial-welcome-960.webp",
+      "fullImage": "/assets/page-art/faith-study/faith-james-impartial-welcome-full.webp",
+      "alt": "A host welcomes two visitors in fine and worn clothing with equal warmth.",
+      "id": "art-c723c8c3c7a4",
+      "occurrences": [
+        {
+          "id": "source-3b97a9225541",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/faith-james-impartial-welcome-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/faith-james-impartial-welcome-960.webp\"])",
+          "title": "Everyone has a place"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Patient waiting",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/faith-james-patient-farmer-960.webp",
+      "fullImage": "/assets/page-art/faith-study/faith-james-patient-farmer-full.webp",
+      "alt": "A farmer waits beside a field of young grain as rain clouds approach.",
+      "id": "art-4fce6fa62a26",
+      "occurrences": [
+        {
+          "id": "source-37e5a431f1fd",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/faith-james-patient-farmer-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/faith-james-patient-farmer-960.webp\"])",
+          "title": "Patient waiting"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Keep the lamp burning",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/faith-lamp-960.webp",
+      "fullImage": "/assets/page-art/faith-study/faith-lamp-full.webp",
+      "alt": "A small oil lamp glows at a window beneath a dawn sky.",
+      "id": "art-67312d3c13e3",
+      "occurrences": [
+        {
+          "id": "source-5094f61be2b8",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/faith-lamp-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/faith-lamp-960.webp\"])",
+          "title": "Keep the lamp burning"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "The material He works with",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/faith-potter-960.webp",
+      "fullImage": "/assets/page-art/faith-study/faith-potter-full.webp",
+      "alt": "A potter steadies a wet clay vessel with both hands.",
+      "id": "art-d8387128c117",
+      "occurrences": [
+        {
+          "id": "source-10d3cdb163a8",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/faith-potter-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/faith-potter-960.webp\"])",
+          "title": "The material He works with"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
     }
   ],
   "stats": {
-    "artworks": 1646,
-    "occurrences": 1737,
+    "artworks": 1653,
+    "occurrences": 1781,
     "byKind": {
       "artwork": 65,
       "gallery-only": 425,
-      "hero": 130,
+      "hero": 131,
       "legacy": 27,
       "missionary": 13,
-      "topic": 1130
+      "topic": 1120
     }
   }
 }

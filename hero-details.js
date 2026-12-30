@@ -2,6 +2,12 @@
     'use strict';
     if (typeof HTMLDialogElement === 'undefined' || document.getElementById('heroDetailDialog')) return;
     const records = {
+        'topic-faith': {
+            title: 'Lord, help my unbelief',
+            paragraphs: ['A father comes to Jesus with his son and brings his sincere desire to believe. Faith begins with turning toward the Savior, even while our understanding is still growing.', 'Mark 9:14–29 records the father’s plea and the Savior’s compassionate response. This artwork reflects the hope of that encounter.'],
+            source: 'https://www.churchofjesuschrist.org/study/scriptures/nt/mark/9?lang=eng&id=p14-p29#p14', sourceLabel: 'Read Mark 9:14–29', study: 'answers/faith.html#begin-with-christ', studyLabel: 'Begin the Faith Study'
+        },
+
         'doctrine-of-christ': {
             title: 'Come sit with Nephi',
             paragraphs: ['Older Nephi listens to a boy while families gather around him on a wooded hillside.', 'Nephi’s teaching is preserved in 2 Nephi 31.'],
