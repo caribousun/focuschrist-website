@@ -216,8 +216,8 @@ html body.fc-site .fc-topic-collection .fc-topic-browse-detail {font:400 .85rem/
 html body.fc-site main.answers-journey .fc-topic-collection #study-topics[open]>.fc-answers-jump-links {padding:16px 0 0!important;margin:0!important;}
 html body.fc-site .fc-topic-collection .fc-topic-tiles {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--topic-gap);align-items:stretch;}
 html body.fc-site .fc-topic-collection .fc-topic-tile {display:flex!important;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(205,174,112,.78);border-radius:11px;color:var(--topic-heading)!important;background:#142d37!important;text-decoration:none!important;box-shadow:none!important;transform:none!important;}
-html body.fc-site .fc-topic-collection .fc-topic-tile-art {display:block;position:relative;aspect-ratio:2.2/1;overflow:hidden;background:#173440;}
-html body.fc-site .fc-topic-collection .fc-topic-tile-art img {display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 26%!important;position:static!important;border:0!important;border-radius:0!important;}
+html body.fc-site .fc-topic-collection .fc-topic-tile-art {display:block;position:relative;aspect-ratio:3/2;overflow:hidden;background:#173440;}
+html body.fc-site .fc-topic-collection .fc-topic-tile-art img {display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;position:static!important;border:0!important;border-radius:0!important;}
 html body.fc-site .fc-topic-collection .fc-topic-tile-title {display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-height:68px;padding:12px;color:var(--topic-heading)!important;font:400 clamp(1.05rem,1.55vw,1.35rem)/1.2 Georgia,serif!important;background:linear-gradient(90deg,rgba(20,45,55,.88),rgba(20,45,55,.83)),var(--topic-scene) center/cover no-repeat;}
 html body.fc-site .fc-topic-collection .fc-topic-tile-arrow {font:400 1.15rem/1 var(--fc-font-body,InterVariable,Verdana,sans-serif);color:var(--topic-heading);flex:none;}
 html body.fc-site .fc-topic-collection .fc-topic-foundations {border-top:1px solid rgba(205,174,112,.4);padding-top:13px;display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;text-align:center;color:var(--topic-cream)!important;}
@@ -237,7 +237,7 @@ html body.fc-site .fc-topic-collection .fc-topic-tile:hover {border-color:#f5d28
  html body.fc-site main.answers-journey .fc-answers-jump-panel.fc-topic-collection {gap:14px!important;}
  html body.fc-site .fc-topic-collection .fc-topic-heading {text-align:left;}
  html body.fc-site .fc-topic-collection .fc-topic-tiles {grid-template-columns:repeat(2,minmax(0,1fr));}
- html body.fc-site .fc-topic-collection .fc-topic-tile-art {aspect-ratio:1.55/1;}
+ html body.fc-site .fc-topic-collection .fc-topic-tile-art {aspect-ratio:3/2;}
  html body.fc-site .fc-topic-collection .fc-topic-tile-title {min-height:74px;padding:9px;font:400 clamp(1rem,4.4vw,1.2rem)/1.22 Georgia,serif!important;}
  html body.fc-site .fc-topic-collection .fc-topic-tile-arrow {display:none;}
  html body.fc-site main.answers-journey .fc-topic-collection .fc-search-row input {font-size:.82rem!important;padding:10px 8px!important;}
@@ -247,4 +247,33 @@ html body.fc-site .fc-topic-collection .fc-topic-tile:hover {border-color:#f5d28
  html body.fc-site .fc-topic-collection .fc-topic-foundation-separator {display:none;}
  html body.fc-site .fc-topic-collection .fc-topic-foundations a {padding:6px 0;justify-content:center;text-align:center;}
 }
+}
+
+/* Keep the approved Answers search control rectangular against shared pill styling. */
+html body.fc-site main.answers-journey .fc-topic-collection #answers-find .fc-search-row > button.fc-button--primary {border-radius:8px!important;}
+
+/* Full-bleed illustrated study navigation: full source image, title over the same artwork. */
+html body.fc-site .fc-topic-collection .fc-topic-tile {
+ position:relative!important;display:block!important;aspect-ratio:3/2;isolation:isolate;
+ background:#173440!important;
+}
+html body.fc-site .fc-topic-collection .fc-topic-tile-art {
+ position:absolute!important;inset:0;aspect-ratio:auto!important;width:100%;height:100%;
+}
+html body.fc-site .fc-topic-collection .fc-topic-tile-art img {
+ width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;
+}
+html body.fc-site .fc-topic-collection .fc-topic-tile::after {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(to top,rgba(9,27,37,.88) 0%,rgba(9,27,37,.70) 22%,rgba(9,27,37,.14) 53%,transparent 75%);
+}
+html body.fc-site .fc-topic-collection .fc-topic-tile-title {
+ position:absolute!important;inset:auto 0 0;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;
+ min-height:0!important;padding:11px 12px;background:none!important;color:#f7d69a!important;
+ font:400 clamp(1rem,1.7vw,1.32rem)/1.14 Georgia,serif!important;text-shadow:none!important;
+}
+html body.fc-site .fc-topic-collection .fc-topic-tile-arrow {padding-bottom:2px;}
+@media(max-width:800px){
+ html body.fc-site .fc-topic-collection .fc-topic-tile-title {font:400 clamp(.91rem,4vw,1.18rem)/1.14 Georgia,serif!important;padding:8px 9px;}
+ html body.fc-site .fc-topic-collection .fc-topic-tile::after {background:linear-gradient(to top,rgba(9,27,37,.92) 0%,rgba(9,27,37,.79) 24%,rgba(9,27,37,.18) 60%,transparent 82%);}
 }
