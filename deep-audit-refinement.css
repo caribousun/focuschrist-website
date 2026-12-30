@@ -35,7 +35,7 @@ html body.fc-site.fc-be-still-rebuild #official-sources#official-sources,
 html body.fc-site.fc-be-still-rebuild #final-invitation#final-invitation,
 html body.fc-site.fc-grief-enriched :is(#jesus-wept#jesus-wept,#continue-study#continue-study,#official-sources#official-sources){
  box-sizing:border-box!important;border:1px solid rgba(205,174,112,.72)!important;border-radius:20px!important;padding:clamp(18px,2.6vw,32px)!important;
- background:linear-gradient(115deg,rgba(11,31,39,.86),rgba(13,40,48,.75)),var(--audit-reading-scene,url('/assets/watch/journey/quiet-foothills.webp')) center/cover no-repeat,#142f3a!important;color:#f3eee2!important;box-shadow:none!important
+ background:linear-gradient(115deg,rgba(11,31,39,.76),rgba(13,40,48,.71)),var(--audit-reading-scene,url('/assets/watch/journey/quiet-foothills.webp')) center/cover no-repeat,#142f3a!important;color:#f3eee2!important;box-shadow:none!important
 }
 html body.fc-site.fc-be-still-rebuild #official-sources#official-sources{--audit-reading-scene:url('/assets/page-art/church-history/bg/source-saints-library-bg.webp')}
 html body.fc-site.fc-be-still-rebuild #final-invitation#final-invitation{--audit-reading-scene:url('/assets/watch/journey/quiet-lake-evening.webp')}
@@ -78,7 +78,7 @@ html body.gc-page[data-gc-presentation] #general-conference .fc-conference-inner
  background:linear-gradient(115deg,rgba(11,31,39,.82),rgba(13,40,48,.72)),var(--gc-presentation-scene) center/cover no-repeat,#142f3a!important
 }
 html body.gc-page[data-gc-presentation] #general-conference .fc-conference-sessions .gc-talk-body{
- background:linear-gradient(115deg,rgba(11,31,39,.88),rgba(13,40,48,.78)),var(--gc-talk-scene,url('/assets/watch/journey/morning-scripture-desk.webp')) center/cover no-repeat,#142f3a!important
+ background:linear-gradient(115deg,rgba(11,31,39,.76),rgba(13,40,48,.71)),var(--gc-talk-scene,url('/assets/watch/journey/morning-scripture-desk.webp')) center/cover no-repeat,#142f3a!important
 }
 html body.gc-page[data-gc-presentation] #general-conference .gc-talk:nth-child(3n+2){--gc-talk-scene:url('/assets/watch/journey/quiet-foothills.webp')}
 html body.gc-page[data-gc-presentation] #general-conference .gc-talk:nth-child(3n){--gc-talk-scene:url('/assets/watch/journey/study-library.webp')}

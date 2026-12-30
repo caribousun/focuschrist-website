@@ -1545,8 +1545,8 @@
         ensureMainLandmark();
         normalizeFooterIdentity();
         if (!/[?&]gallery-embed=1(?:&|$)/.test(location.search)) {
-            appendScript(relativeAssetHref('study-continuation.js?v=sha256-77f2624df1c1151ca9fd'), 'data-focuschrist-study-continuation');
-            appendScript(relativeAssetHref('study-choices.js?v=sha256-0831d70ba60f54181bda'), 'data-focuschrist-study-choices');
+            appendScript(relativeAssetHref('study-continuation.js?v=sha256-badfb3f5da16e5dc5de9'), 'data-focuschrist-study-continuation');
+            appendScript(relativeAssetHref('study-choices.js?v=sha256-0efa46a2845d5f8226c3'), 'data-focuschrist-study-choices');
         }
         initFooterTop();
         ensurePrimaryStudyNavigation();

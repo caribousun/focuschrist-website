@@ -8,7 +8,7 @@ body.gc-page[data-gc-presentation] .fc-conference-inner>.gc-block::before{
 body.gc-page[data-gc-presentation] .fc-conference-inner :is(h2,h3,h4,p,a,summary,span,li){text-shadow:none!important;filter:none!important;-webkit-font-smoothing:auto!important;text-rendering:auto!important}
 body.gc-page[data-gc-presentation] .gc-heading h2{font:400 clamp(1.9rem,3.3vw,2.65rem)/1.23 Georgia,serif!important;color:#f3cf83!important;margin-bottom:16px!important}
 body.gc-page[data-gc-presentation] .fc-conference-inner :is(.gc-topic,.gc-practice>article,.gc-pathway,.fc-conference-sessions details){
- box-sizing:border-box!important;border:1px solid rgba(205,174,112,.60)!important;border-radius:15px!important;background:linear-gradient(112deg,rgba(10,30,37,.86),rgba(13,39,48,.74)),var(--gc-presentation-card) center/cover no-repeat,#142f3a!important;padding:18px!important
+ box-sizing:border-box!important;border:1px solid rgba(205,174,112,.60)!important;border-radius:15px!important;background:linear-gradient(112deg,rgba(10,30,37,.76),rgba(13,39,48,.70)),var(--gc-presentation-card) center/cover no-repeat,#142f3a!important;padding:18px!important
 }
 body.gc-page[data-gc-presentation] .fc-conference-inner :is(.gc-topic,.gc-practice>article) h3{color:#f3cf83!important}
 body.gc-page[data-gc-presentation] .fc-conference-sessions summary{min-height:44px!important;align-content:center!important;color:#f3cf83!important}

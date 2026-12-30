@@ -155,7 +155,7 @@ a[data-fc-choice-card] {color:#fff0d8 !important;text-decoration:none !important
     inset:0;
     z-index:1;
     pointer-events:none;
-    background:linear-gradient(180deg,#0b1c261c 8%,#0a1c266b 32%,#0d232de8 63%,#102730 100%);
+    background:linear-gradient(180deg,rgba(11,28,38,.10) 5%,rgba(10,28,38,.60) 27%,rgba(13,35,45,.72) 49%,rgba(16,39,48,.74) 100%);
 }
 [data-fc-choice-layout="feature"]:not([data-fc-choice-full-art]) > [data-fc-choice-card="option"] > .fc-choice-media::after {
     background:linear-gradient(90deg,transparent 69%,#17323f 97%);

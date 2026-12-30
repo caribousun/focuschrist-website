@@ -4283,7 +4283,7 @@ body.fc-site figure.fc-study-visual:is(
         [data-exclusive-artwork="handcart-supplies"]
     ):not(.jj-art):not(.fc-priesthood-scene):not(.fc-study-visual--panel):not(.fc-stand-series-art) {
     background:
-        linear-gradient(180deg, rgba(18,42,54,.88) 0%, rgba(18,42,54,.91) 45%, rgba(18,42,54,.93) 100%),
+        linear-gradient(180deg, rgba(18,42,54,.74) 0%, rgba(18,42,54,.76) 45%, rgba(18,42,54,.78) 100%),
         var(--fc-explore-art) var(--fc-explore-art-pos, center 40%) / cover no-repeat,
         #122a36 !important;
 }
@@ -4296,7 +4296,7 @@ body.fc-site figure.fc-study-visual:is(
 @media (min-width: 701px) {
     body.fc-site figure.fc-study-visual[data-exclusive-artwork="look-talk-learning"] > figcaption {
         background:
-            linear-gradient(180deg, rgba(18,42,54,.88) 0%, rgba(18,42,54,.91) 45%, rgba(18,42,54,.93) 100%),
+            linear-gradient(180deg, rgba(18,42,54,.74) 0%, rgba(18,42,54,.76) 45%, rgba(18,42,54,.78) 100%),
             var(--fc-explore-art) var(--fc-explore-art-pos, center 40%) / cover no-repeat,
             #122a36 !important;
     }
@@ -4998,7 +4998,7 @@ body.fc-site figure[data-exclusive-artwork="christ-under-countless-stars"] {
    opaque and untouched; the art reads behind the figcaption only. */
 body.fc-site figure:is([data-exclusive-artwork="history-joseph-baptizes-oliver"], [data-exclusive-artwork="history-oliver-baptizes-joseph"], [data-exclusive-artwork="history-apostles-ordain-joseph"], [data-exclusive-artwork="history-apostles-ordain-oliver"], [data-exclusive-artwork="child-loss-father-comfort"], [data-exclusive-artwork="child-loss-parents-company"], [data-exclusive-artwork="divorce-porch-support"], [data-exclusive-artwork="stand-john6-remain"], [data-exclusive-artwork="joseph-printing-work"], [data-exclusive-artwork="grief-savior-compassion"], [data-exclusive-artwork="christ-caregiver-night"], [data-exclusive-artwork="christ-children-colorful-day"], [data-exclusive-artwork="christ-last-bus"], [data-exclusive-artwork="christ-under-countless-stars"]) {
     background:
-        linear-gradient(180deg, rgba(18,42,54,.88) 0%, rgba(18,42,54,.91) 45%, rgba(18,42,54,.93) 100%),
+        linear-gradient(180deg, rgba(18,42,54,.74) 0%, rgba(18,42,54,.76) 45%, rgba(18,42,54,.78) 100%),
         var(--fc-explore-art) var(--fc-explore-art-pos, center 40%) / cover no-repeat,
         #122a36 !important;
 }
@@ -5066,7 +5066,7 @@ html body.fc-site #related-studies#related-studies .fc-study-feature-kicker{
  }
  html body.fc-site #related-studies#related-studies .fc-study-featured .fc-study-card-copy{
   position:relative!important;min-width:0!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-height:0!important;justify-content:center!important;padding:clamp(16px,1.6vw,24px)!important;margin:0!important;
-  background:linear-gradient(110deg,rgba(11,33,43,.92),rgba(14,42,49,.84)),url('/assets/watch/journey/quiet-foothills.webp') center/cover no-repeat!important
+  background:linear-gradient(110deg,rgba(11,33,43,.76),rgba(14,42,49,.72)),url('/assets/watch/journey/quiet-foothills.webp') center/cover no-repeat!important
  }
 }
 

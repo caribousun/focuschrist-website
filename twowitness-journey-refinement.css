@@ -74,7 +74,7 @@ html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies
  box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0 0 32px!important;
  padding:clamp(24px,2.8vw,36px)!important;border:1px solid rgba(205,174,112,.55)!important;border-radius:22px!important;
  position:relative;isolation:isolate;
- background:linear-gradient(115deg,rgba(10,30,37,.88),rgba(13,39,48,.72)),var(--twowitness-section-scene,none) center/cover no-repeat,#142f3a!important;
+ background:linear-gradient(115deg,rgba(10,30,37,.76),rgba(13,39,48,.70)),var(--twowitness-section-scene,none) center/cover no-repeat,#142f3a!important;
 }
 html body.fc-site.fc-bible-together[data-twowitness-refinement] main#main-content > .fc-deep-study::before,
 html body.fc-site.fc-bible-together[data-twowitness-refinement] #related-studies::before {

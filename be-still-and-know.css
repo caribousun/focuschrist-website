@@ -109,7 +109,7 @@ body.fc-be-still-rebuild #main-content .fc-bsk-painted-copy .fc-study-visual-lab
 /* Large reading features carry their own painting beneath the original panel palette. */
 html body.fc-site.fc-be-still-rebuild #main-content .fc-bsk-reading.fc-bsk-illustrated-panel{
   background:
-    linear-gradient(100deg,rgba(11,41,37,.94) 0%,rgba(18,48,55,.84) 49%,rgba(13,40,55,.56) 76%,rgba(12,33,47,.36)),
+    linear-gradient(100deg,rgba(11,41,37,.81) 0%,rgba(18,48,55,.74) 49%,rgba(13,40,55,.56) 76%,rgba(12,33,47,.36)),
     var(--bsk-panel-art) 69% center / cover no-repeat,#173746!important;
   isolation:isolate;
 }

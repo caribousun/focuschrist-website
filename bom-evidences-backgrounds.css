@@ -119,7 +119,7 @@ html body.fc-site.fc-bom-evidences .bom-panel {
     padding: clamp(24px, 3.4vw, 40px);
     margin: 0 0 26px;
     background:
-        linear-gradient(180deg, rgba(13, 32, 43, var(--bom-sa, .79)) 0%, rgba(13, 32, 43, var(--bom-sb, .85)) 58%, rgba(13, 32, 43, var(--bom-sc, .89)) 100%),
+        linear-gradient(180deg, rgba(13, 32, 43, var(--bom-sa, .73)) 0%, rgba(13, 32, 43, var(--bom-sb, .76)) 58%, rgba(13, 32, 43, var(--bom-sc, .78)) 100%),
         var(--bom-panel-art) center / cover no-repeat,
         #122a36;
     box-shadow: inset 0 0 0 1px rgba(240, 195, 106, .10), 0 14px 30px rgba(4, 17, 24, .28);

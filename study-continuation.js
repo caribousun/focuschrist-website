@@ -46,7 +46,7 @@
         footer.before(region);
     }
     const style = el('link');style.rel = 'stylesheet';
-    style.href = '/study-continuation.css?v=sha256-5640acd7194b4da30181';
+    style.href = '/study-continuation.css?v=sha256-2d8dd6c95a33920fafcf';
     style.addEventListener('load',mount,{once:true});
     style.addEventListener('error',mount,{once:true});
     document.head.appendChild(style);

@@ -37,7 +37,7 @@ html body.fc-site.fc-history-page #emma-portrait-entry {--section-scene:url("ass
 html body.fc-site.fc-history-page main>section:has(.fc-history-era-grid) {--section-scene:url("assets/page-art/church-history/bg/journey-meetinghouse.webp")}
 html body.fc-site.fc-history-page #official-history-index {--section-scene:url("assets/page-art/church-history/bg/journey-archive-letters.webp")}
 html body.fc-site.fc-history-page main>section:has(.fc-history-continue-grid) {--section-scene:url("assets/page-art/home/bg/home-bg-pioneer-prairie-handcart-960.webp")}
-html body.fc-site.fc-history-page .fc-history-life-body {background:linear-gradient(120deg,rgba(9,33,38,.85),rgba(18,40,53,.75)),var(--life-scene) center/cover}
+html body.fc-site.fc-history-page .fc-history-life-body {background:linear-gradient(120deg,rgba(9,33,38,.75),rgba(18,40,53,.70)),var(--life-scene) center/cover}
 html body.fc-site.fc-history-page #john-tanner {--life-scene:url("assets/page-art/life-story-backgrounds/tanner-02-orchard-bg-1280.webp")}
 html body.fc-site.fc-history-page #eleazer-miller {--life-scene:url("assets/page-art/life-story-backgrounds/miller-06-millstream-bg-1280.webp")}
 html body.fc-site.fc-history-page #john-rowe-moyle {--life-scene:url("assets/page-art/life-story-backgrounds/moyle-08-workshop-bg-1280.webp")}
