@@ -69,6 +69,7 @@ body.fc-likeness-page #joseph-study-entrance{margin-top:24px}
 /* Distinct Joseph leading pictures retain the panorama on desktop and a reviewed central phone composition. */
 body.fc-site .joseph-leading-hero{display:block;width:100%;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:2170/725}
 body.fc-site .joseph-leading-hero>img{object-fit:contain!important;object-position:center!important}
-body.fc-site .joseph-leading-hero::before,body.fc-site .joseph-leading-hero::after{display:none}
+body.fc-site .joseph-leading-hero::before{display:none}
+body.fc-site .joseph-leading-hero::after{display:block;background:linear-gradient(180deg,transparent 76%,rgba(21,47,59,.32) 88%,#17323f 100%);pointer-events:none}
 body.fc-site .joseph-bridge-intro[data-unified-opening]{margin-block:0}
 @media(max-width:700px){body.fc-site .joseph-leading-hero{height:var(--fc-mobile-hero-height)!important;min-height:var(--fc-mobile-hero-height)!important;aspect-ratio:auto}body.fc-site .joseph-leading-hero>img{object-fit:cover!important;object-position:45% 50%!important}}

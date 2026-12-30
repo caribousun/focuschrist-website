@@ -44,8 +44,13 @@ html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-pag
 html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research .research-section-nav>a:last-child{
  background:linear-gradient(120deg,#fff0b9,#c99d4d)!important;color:#2c251c!important
 }
+/* Keep the section scene continuous through the entire artwork card, including
+   the space around contained historical portraits. The foreground is not cropped. */
+html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research figure.research-visual{
+ background:linear-gradient(120deg,rgba(12,34,42,.78),rgba(12,34,42,.73)),var(--finish-scene) center/cover no-repeat,#142f3a!important;
+}
 html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research figure.research-visual>figcaption{
- background:linear-gradient(120deg,rgba(12,34,42,.82),rgba(12,34,42,.66)),var(--finish-scene) center/cover no-repeat,#142f3a!important;
+ background:transparent!important;
 }
 @media(max-width:700px){
  html body.fc-site[data-page-finish="portrait-research"].fc-portrait-research-page main .joseph-research :is(.research-reading-copy,.research-painted-copy,.research-painted-source-heading){
