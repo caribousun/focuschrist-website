@@ -9,29 +9,54 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'docs/hero-image-sou
 const rules = JSON.parse(source.match(/const SOURCE_RULES = (\[[^\n]+\]);/)[1]);
 assert.deepEqual(rules, manifest.records.map(row => ({route: '/' + row.route, selector: row.selector, original: '/' + row.href, alternates: row.confirmed_variants.map(v => '/' + v.asset), versions: {
     phone: '/' + (row.confirmed_variants.find(v => v.condition.includes('max-width'))?.asset || row.href),
-    wide: '/' + (row.confirmed_variants.find(v => v.condition.includes('min-width'))?.asset || row.href)
+    wide: '/' + (row.confirmed_variants.find(v => v.condition.includes('min-width'))?.asset || row.href),
+    ...(row.include_original ? { original: '/' + row.href } : {})
 }})), 'Embedded rules and version choices must exactly match the reviewed map');
-assert.equal(rules.length, 46);
-assert.equal(new Set(rules.map(x => x.route)).size, 40);
-assert.equal(rules.reduce((n, x) => n + x.alternates.length, 0), 50);
+assert.equal(rules.length, 64);
+assert.equal(new Set(rules.map(x => x.route)).size, 58);
+assert.equal(rules.reduce((n, x) => n + x.alternates.length, 0), 76);
 assert.equal(new Set(rules.map(x => x.route + '|' + x.original)).size, rules.length, 'No ambiguous original mapping');
 const expectedRoutes = new Set(manifest.records.map(row => row.route));
 const scopedTopicRoutes = new Set([
     'general-conference.html',
     'answers/abrahamic-covenant.html',
-    'history/john-tanner.html',
-    'history/eleazer-miller.html',
-    'history/john-rowe-moyle.html',
     'answers/what-is-eternal-marriage.html'
 ]);
 assert.deepEqual(new Set(manifest.records.filter(row => row.controller === 'topic-artwork-details').map(row => row.route)), scopedTopicRoutes,
-    'Exact six reviewed topic-controller consumers in the hero map');
+    'Exact reviewed topic-controller consumers in the hero map');
+const matchedCompositionRoutes = new Set([
+    "answers/what-happens-after-death.html",
+    "answers/prayer-and-personal-revelation.html",
+    "answers/faith-in-jesus-christ-during-trials.html",
+    "art-study/the-living-christ.html",
+    "answers/melchizedek-priesthood-restoration.html",
+    "jesus-christ/before-bethlehem.html",
+    "jesus-christ/miracles-and-compassion.html",
+    "jesus-christ/mortal-ministry.html",
+    "jesus-christ/parables/good-samaritan.html",
+    "jesus-christ/parables/persistent-widow.html",
+    "jesus-christ/parables/royal-wedding.html",
+    "jesus-christ/parables/two-debtors.html",
+    "jesus-christ/redeemer-and-risen-lord.html",
+    "jesus-christ/restoration-and-today.html",
+    "jesus-christ/risen-savior-in-the-book-of-mormon.html",
+    "jesus-christ/teachings-and-parables.html",
+    "history/joseph-millett.html",
+    "spiritual-whirlwinds.html",
+    "history/elizabeth-crook-panting.html",
+    "history/john-tanner.html",
+    "history/eleazer-miller.html",
+    "history/john-rowe-moyle.html",
+    "be-still-and-know.html"
+]);
 function checkController(scripts, helper, route, name) {
     const controllers = scripts.filter(match => match[1].split(/[?#]/)[0].split('/').pop() === name + '.js');
     assert.equal(controllers.length, 1, route + ': exactly one controller reference');
     const controller = controllers[0];
     assert(helper.index < controller.index, route + ': helper loads before controller');
-    const version = route === 'timelines/life-of-christ-journey-map.html' ? '20261007-timeline-panels-1'
+    const version = matchedCompositionRoutes.has(route) ? '20261230-matched-composition'
+        : route === 'jesus-christ/doctrine-of-christ.html' ? '20261202-doctrine-art'
+        : route === 'timelines/life-of-christ-journey-map.html' ? '20261007-timeline-panels-1'
         : scopedTopicRoutes.has(route) && name === 'topic-artwork-details' ? '20261021-continue-motion-1' : '20261006-visible-art-1';
     assert(controller[1].endsWith(name + '.js?v=' + version), route + ': exact controller version');
 }
@@ -42,8 +67,10 @@ for (const route of canonicalRoutes) {
     const helpers = scripts.filter(match => /(?:^|\/)hero-image-source\.js(?:\?|$)/.test(match[1]));
     assert.equal(helpers.length, expectedRoutes.has(route) ? 1 : 0, route + ': exact helper consumer set');
     if (!expectedRoutes.has(route)) continue;
-    assert(helpers[0][1].endsWith('hero-image-source.js?v=' + (route === 'timelines/life-of-christ-journey-map.html' ? '20261007-timeline-panels-1' : route === 'history/eleazer-miller.html' ? '20261006-eleazer-hero-1' : '20261006-visible-art-1')));
-    assert(/\bdefer\b/.test(helpers[0][0]) && !/\basync\b/.test(helpers[0][0]));
+    assert(helpers[0][1].endsWith('hero-image-source.js?v=' + (matchedCompositionRoutes.has(route) ? '20261230-matched-composition' : route === 'jesus-christ/doctrine-of-christ.html' ? '20261202-doctrine-art' : route === 'timelines/life-of-christ-journey-map.html' ? '20261007-timeline-panels-1' : '20261006-visible-art-1')));
+    const sync = matchedCompositionRoutes.has(route) && (route.startsWith('history/') || route === 'spiritual-whirlwinds.html' || route === 'be-still-and-know.html');
+    assert.equal(/\bdefer\b/.test(helpers[0][0]), !sync, route + ': helper and controller execution order');
+    assert(!/\basync\b/.test(helpers[0][0]));
     for (const row of manifest.records.filter(row => row.route === route)) {
         checkController(scripts, helpers[0], route, row.controller);
     }
@@ -102,7 +129,7 @@ for (const rule of rules) {
         assert.equal(window.fcHeroImageSource(trigger), origin + selected, rule.route + ': selected composition');
         assert.equal(trigger.href, original, 'Original no-JS fallback is never mutated');
         const options = JSON.parse(JSON.stringify(window.fcHeroImageOptions(trigger)));
-        assert.deepEqual(options, [{label: 'Phone version', src: origin + rule.versions.phone}, {label: 'Wide version', src: origin + rule.versions.wide}]);
+        assert.deepEqual(options, [{label: 'Phone version', src: origin + rule.versions.phone}, {label: 'Wide version', src: origin + rule.versions.wide}, ...(rule.versions.original ? [{label: 'Original artwork', src: origin + rule.versions.original}] : [])]);
         for (const option of options) assert([rule.original, ...rule.alternates].includes(new URL(option.src).pathname), 'Version choices stay within exact reviewed assets');
         assert.equal(trigger.href, original, 'Version options never mutate fallback');
         if (mechanism === 'picture') trigger.picture.currentSrc = origin + rule.original;
@@ -153,6 +180,9 @@ for (const original of ['/assets/heroes/joseph-gateway-20261004.png', '/assets/h
     trigger = fixture(rule, origin + rule.alternates[0]);trigger.href = origin + original;
     assert.equal(window.fcHeroImageSource(trigger), trigger.href, 'Intentional high-resolution original preserved');
 }
+const unlistedParable = {route: '/jesus-christ/parables/lost-sheep.html', selector:'a[data-hero-viewer]', original:'/assets/page-art/jesus-journey/lost-sheep-01-full.webp'};
+trigger = fixture(unlistedParable, origin + '/assets/page-art/jesus-journey/lost-sheep-01-960.webp', 'background');
+assert.equal(window.fcHeroImageSource(trigger), trigger.href, 'Same-composition lower-resolution variants do not replace the original');
 assert.equal(window.fcHeroImageSource(null), null);
 assert.equal(window.fcHeroImageOptions(null).length, 0);
 for (const mutation of ['route', 'selector', 'original', 'origin']) {

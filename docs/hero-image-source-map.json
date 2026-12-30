@@ -149,10 +149,10 @@
       "href": "assets/heroes/topics/life-after-death-full.webp",
       "confirmed_variants": [
         {
-          "asset": "assets/heroes/topics/life-after-death-mobile.webp",
+          "asset": "assets/heroes/topics/life-after-death-presentation-mobile.webp",
           "condition": "max-width:700px",
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
-          "evidence": "docs/sitewide-artwork-review.json explicit generated portrait recomposition"
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
       ]
     },
@@ -177,10 +177,10 @@
       "href": "assets/heroes/topics/prayer-full.webp",
       "confirmed_variants": [
         {
-          "asset": "assets/heroes/topics/prayer-mobile.webp",
+          "asset": "assets/heroes/topics/prayer-presentation-mobile.webp",
           "condition": "max-width:700px",
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
-          "evidence": "docs/sitewide-artwork-review.json explicit generated portrait recomposition"
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
       ]
     },
@@ -247,10 +247,10 @@
       "href": "assets/heroes/topics/trials-full.webp",
       "confirmed_variants": [
         {
-          "asset": "assets/heroes/topics/trials-mobile.webp",
+          "asset": "assets/heroes/topics/trials-presentation-mobile.webp",
           "condition": "max-width:700px",
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
-          "evidence": "docs/sitewide-artwork-review.json explicit generated portrait recomposition"
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
         }
       ]
     },
@@ -518,43 +518,43 @@
     },
     {
       "route": "history/john-tanner.html",
-      "selector": "a[href=\"../assets/page-art/history-stories/tanner-healing-witness-full.webp\"]",
-      "controller": "topic-artwork-details",
+      "selector": "a[data-hero-viewer]",
+      "controller": "life-story-hero-details",
       "href": "assets/page-art/history-stories/tanner-healing-witness-full.webp",
       "confirmed_variants": [
         {
-          "asset": "assets/heroes/tanner-responsive-desktop-20260929.webp",
-          "condition": "(min-width: 701px)",
-          "mechanism": "trigger.querySelector(\"picture img\").currentSrc",
-          "evidence": "responsive variant/desktop exact-center review records"
+          "asset": "assets/page-art/history-stories/tanner-healing-witness-wide-hero-desktop.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 native desktop 1366x768: displayed new wide hero; detail/full-size had used older original."
         }
       ]
     },
     {
       "route": "history/eleazer-miller.html",
-      "selector": ".fc-life-hero > a.fc-visual-hero",
-      "controller": "topic-artwork-details",
+      "selector": "a[data-hero-viewer]",
+      "controller": "life-story-hero-details",
       "href": "assets/page-art/history-stories/miller-teaching-brigham-master.png",
       "confirmed_variants": [
         {
-          "asset": "assets/page-art/history-stories/miller-teaching-brigham-desktop.png",
+          "asset": "assets/page-art/history-stories/miller-teaching-brigham-wide-hero-desktop.webp",
           "condition": "min-width:701px",
-          "mechanism": "picture img.currentSrc",
-          "evidence": "docs/artwork-creation-reviews.json"
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 native desktop 1366x768: displayed new wide hero; detail/full-size had used older original."
         }
       ]
     },
     {
       "route": "history/john-rowe-moyle.html",
-      "selector": "a[href=\"../assets/page-art/history-stories/moyle-handcart-journey-full.webp\"]",
-      "controller": "topic-artwork-details",
+      "selector": "a[data-hero-viewer]",
+      "controller": "life-story-hero-details",
       "href": "assets/page-art/history-stories/moyle-handcart-journey-full.webp",
       "confirmed_variants": [
         {
-          "asset": "assets/page-art/history-stories/moyle-handcart-journey-desktop.webp",
-          "condition": "(min-width: 701px)",
-          "mechanism": "trigger.querySelector(\"picture img\").currentSrc",
-          "evidence": "independent pixel comparison"
+          "asset": "assets/page-art/history-stories/moyle-handcart-journey-wide-hero-desktop.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 native desktop 1366x768: displayed new wide hero; detail/full-size had used older original."
         }
       ]
     },
@@ -681,6 +681,292 @@
           "condition": "max-width:700px",
           "mechanism": "picture img.currentSrc",
           "evidence": "Paired visual compositions in the approved Doctrine of Christ study"
+        }
+      ]
+    },
+    {
+      "route": "art-study/the-living-christ.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/heroes/topics/living-christ-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/heroes/topics/living-christ-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "answers/melchizedek-priesthood-restoration.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/heroes/topics/melchizedek-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/heroes/topics/melchizedek-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/before-bethlehem.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/bb-birds-over-waters-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/before-bethlehem-presentation-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/before-bethlehem-hero-panorama.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/miracles-and-compassion.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/mc-daughter-go-in-peace-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/miracles-and-compassion-presentation-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/miracles-and-compassion-hero-panorama.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/mortal-ministry.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/mm-john-questions-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/mortal-ministry-presentation-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/mortal-ministry-hero-panorama.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/parables/good-samaritan.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/good-samaritan-04-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/good-samaritan-presentation-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/parables/persistent-widow.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/persistent-widow-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/persistent-widow-presentation-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/parables/royal-wedding.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/royal-wedding-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/royal-wedding-presentation-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/parables/two-debtors.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/two-debtors-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/two-debtors-presentation-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/redeemer-and-risen-lord.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/redeemer-and-risen-lord-hero-panorama.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/redeemer-and-risen-lord-hero-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/restoration-and-today.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/rt-vision-1832-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/restoration-and-today-hero-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/restoration-and-today-hero-panorama.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/risen-savior-in-the-book-of-mormon.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/bn-hear-the-voice-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/risen-savior-in-the-book-of-mormon-presentation-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/risen-savior-in-the-book-of-mormon-hero-panorama.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "jesus-christ/teachings-and-parables.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/tp-scribe-dialogue-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/teachings-and-parables-hero-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/teachings-and-parables-hero-panorama.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "history/joseph-millett.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "life-story-hero-details",
+      "href": "assets/page-art/joseph-millett/02-cape-breton-hero-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/joseph-millett/13-cape-breton-phone-hero-full.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "spiritual-whirlwinds.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "spiritual-whirlwinds-hero-details",
+      "href": "assets/page-art/spiritual-whirlwinds/full/01-rooted-in-the-storm-hero.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/spiritual-whirlwinds/01-rooted-in-the-storm-hero-phone.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        },
+        {
+          "asset": "assets/page-art/spiritual-whirlwinds/01-rooted-in-the-storm-hero-wide.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "history/elizabeth-crook-panting.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "life-story-hero-details",
+      "href": "assets/page-art/elizabeth-panting-study/01-hero-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/elizabeth-panting-study/01-hero-mobile-portrait.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        },
+        {
+          "asset": "assets/page-art/elizabeth-panting-study/01-hero-desktop-wide.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+        }
+      ]
+    },
+    {
+      "route": "be-still-and-know.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "be-still-hero-details",
+      "href": "assets/page-art/be-still-and-know/00-before-dawn-original.jpg",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/be-still-and-know/00-before-dawn-wide.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Dec 30 native desktop 1366x768: displayed reviewed wide hero; detail/fullsize defaulted to original portrait."
         }
       ]
     }
