@@ -149,7 +149,7 @@
     }
 
     function loadArtStudyRouter() {
-        if (window.location.pathname.toLowerCase().endsWith('/art.html')) appendDynamicScript('art-study-router.js?v=20261009-picture-reflections-1', 'data-focuschrist-art-study-router');
+        if (window.location.pathname.toLowerCase().endsWith('/art.html')) appendDynamicScript('art-study-router.js?v=sha256-d62aa585b62de3b39835', 'data-focuschrist-art-study-router');
     }
 
     function loadWatchStudyEnrichment() {

@@ -540,7 +540,7 @@ html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links .f
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a {display:none!important}
 html body.fc-site.fc-site .nav[data-focuschrist-header="standard"] .nav-links a:is([href="/"],[href$="index.html"],[href$="ask.html"],[href$="answers.html"],[href$="art.html"],[href$="missionary.html"],[href$="watch.html"]):not([data-focuschrist-generated-topic]) {
  display:inline-flex!important;align-items:center;justify-content:center;justify-self:center;align-self:center;
- min-height:40px;box-sizing:border-box;padding:0 9px!important;border:1px solid transparent;border-radius:10px;
+ min-height:40px;min-width:44px;box-sizing:border-box;padding:0 4px!important;border:1px solid transparent;border-radius:10px;
  color:var(--fc-modern-label)!important;font:600 16px/1.25 InterVariable, Verdana, sans-serif!important;
  letter-spacing:.016em!important;text-decoration:none!important;text-shadow:none!important;
  white-space:nowrap!important;grid-row:1;

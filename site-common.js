@@ -1222,7 +1222,7 @@
 
     function loadStudyJourney() {
         if (document.querySelector('script[data-focuschrist-study-journey]')) return;
-        appendScript(relativeAssetHref('study-journey.js?v=20261205-sticky-ask-1'), 'data-focuschrist-study-journey');
+        appendScript(relativeAssetHref('study-journey.js?v=sha256-39dd2e4d2f5f70b5427d'), 'data-focuschrist-study-journey');
     }
 
     function loadStudyIntelligence() {
