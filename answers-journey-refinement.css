@@ -346,3 +346,14 @@ html body.fc-site .fc-topic-collection .fc-topic-search-action {font:600 15px/1.
 html body.fc-site .fc-topic-collection .fc-search-row input {font-family:var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;font-weight:400!important;}
 @media(min-width:801px) and (max-width:1050px){html body.fc-site .fc-topic-dialog .fc-answers-jump-links{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
 @media(max-width:800px){html body.fc-site .answers-journey [data-focuschrist-atonement-entry]{--ans-scrim:linear-gradient(180deg,rgba(10,32,40,.78),rgba(13,39,46,.75) 51%,rgba(12,36,50,.45));}html body.fc-site .fc-topic-dialog .fc-c-topic-group h3{min-height:0!important;}html body.fc-site .fc-topic-dialog .fc-c-topic-group a{font-size:15px!important;}}
+
+/* Optical centering: use geometric strokes, not the font glyph baseline. */
+html body.fc-site .fc-topic-dialog .fc-topic-close-x {
+    position:relative;box-sizing:border-box;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;padding:0!important;font-size:0!important;line-height:0!important;
+}
+html body.fc-site .fc-topic-dialog .fc-topic-close-x::before,
+html body.fc-site .fc-topic-dialog .fc-topic-close-x::after {
+    content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:currentColor;border-radius:1px;pointer-events:none;
+}
+html body.fc-site .fc-topic-dialog .fc-topic-close-x::before {transform:translate(-50%,-50%) rotate(45deg);}
+html body.fc-site .fc-topic-dialog .fc-topic-close-x::after {transform:translate(-50%,-50%) rotate(-45deg);}

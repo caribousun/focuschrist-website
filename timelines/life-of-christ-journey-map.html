@@ -107,6 +107,12 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:52px;li
 .fc-footer{padding:30px 20px;text-align:center;max-width:1180px;margin:auto;font-size:14px;}
 .journey-nav{flex-wrap:wrap;}
 .sheet-close{min-width:44px;min-height:44px;}
+/* Match the shared viewer X: symmetric strokes centered inside the circle. */
+.sheet-close{width:44px;height:44px;box-sizing:border-box;padding:0;font-size:0!important;line-height:0!important;}
+.sheet-close::before,.sheet-close::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:currentColor;border-radius:1px;pointer-events:none;}
+.sheet-close::before{transform:translate(-50%,-50%) rotate(45deg);}
+.sheet-close::after{transform:translate(-50%,-50%) rotate(-45deg);}
+
 @media(max-width:900px){.sheet-head{padding-right:44px;}.sheet-head>div{min-width:0;}.sheet{overflow-wrap:anywhere;}}
 @media(max-width:700px){.wrap,.timeline-navigation{overflow-wrap:anywhere;}.controls{position:relative;top:auto;}.view-btns{flex-wrap:wrap;}.pill,.view-btn,.meta{min-width:0;max-width:100%;}.card{grid-template-columns:36px minmax(0,1fr);}.card .tag{grid-column:2;justify-self:start;white-space:normal;max-width:100%;}.panel{min-width:0;}}
 </style>
