@@ -1,0 +1,33 @@
+name: Read-only browser compatibility diagnostic
+on:
+  push:
+    branches: ['qa/compatibility-20261231']
+permissions:
+  contents: read
+jobs:
+  actual-browsers:
+    runs-on: macos-15
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [safari, firefox]
+    env:
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable native Safari WebDriver
+        if: matrix.browser == 'safari'
+        run: sudo /usr/bin/safaridriver --enable
+      - name: Install test dependency
+        run: |
+          python3 -m venv /tmp/fcqa
+          /tmp/fcqa/bin/pip install selenium==4.27.1
+      - name: Read public website
+        run: /tmp/fcqa/bin/python tools/compatibility_readonly_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-${{ matrix.browser }}
+          path: qa-${{ matrix.browser }}.json
+          retention-days: 1
