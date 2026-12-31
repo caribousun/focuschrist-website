@@ -25,6 +25,7 @@ const server = http.createServer((req,res) => {
         const page=await browser.newPage({viewport:{width,height:1000}});
         await page.goto('http://127.0.0.1:'+server.address().port+'/answers/what-happens-after-death.html',{waitUntil:'networkidle'});
         if(scale===2) await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+        await page.evaluate(()=>{const picker=document.querySelector('details.fc-life-after-death-picker');if(picker)picker.open=true;});
         const read=()=>page.evaluate(()=>{
           const nav=document.querySelector('.fc-life-after-death-journey');
           return {display:getComputedStyle(nav).display,overflow:document.documentElement.scrollWidth>innerWidth,
@@ -61,6 +62,7 @@ const server = http.createServer((req,res) => {
         assert.notEqual(focus.style,'none');assert(parseFloat(focus.width)>=2);
         await page.screenshot({path:path.join(out,width+'-'+scale+'x-focus.png')});
         for(const a of candidate.links){
+          await page.evaluate(()=>{const picker=document.querySelector('details.fc-life-after-death-picker');if(picker)picker.open=true;});
           await page.locator('.fc-life-after-death-journey a[href="'+a.href+'"]').click();
           assert.equal(new URL(page.url()).hash,a.href);
         }
