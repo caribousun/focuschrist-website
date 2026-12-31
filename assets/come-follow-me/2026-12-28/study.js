@@ -469,6 +469,7 @@ window.cfmLoadScriptureLibrary=load;load();
             passage.replaceChildren(fragment);
             if (documentAnchor) passage.querySelector('[data-source-paragraph="'+documentAnchor+'"]')?.scrollIntoView({block:'center'});
             status.textContent = '';
+            source.hidden = false;
             body.removeAttribute('aria-busy');
         } catch (error) {
             if (generation !== current || !dialog.open) return;
