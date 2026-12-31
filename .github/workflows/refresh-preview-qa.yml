@@ -1,0 +1,23 @@
+name: Inspect Emma and devotional preview
+on:
+  push:
+    branches: ['qa/emma-settle-refresh-20261231']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo /usr/bin/safaridriver --enable
+      - run: |
+          python3 -m venv /tmp/fcqa
+          /tmp/fcqa/bin/pip install selenium==4.27.1
+          /tmp/fcqa/bin/python tools/refresh_preview_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refresh-receipt
+          path: refresh-receipt
+          retention-days: 1

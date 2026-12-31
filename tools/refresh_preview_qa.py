@@ -1,0 +1,54 @@
+import json, os, time, http.server, threading
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.common.keys import Keys
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+local=f"http://127.0.0.1:{server.server_port}"
+driver=webdriver.Safari();driver.set_page_load_timeout(40)
+os.makedirs("refresh-receipt",exist_ok=True);rows=[]
+def ready(): 
+    WebDriverWait(driver,25).until(lambda d:d.execute_script("return document.readyState")=="complete")
+    driver.execute_async_script("const done=arguments[0];document.fonts.ready.then(done)")
+def metrics():
+    return driver.execute_script("return {w:innerWidth,h:innerHeight,scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}")
+def shot(name,selector=None):
+    if selector:
+        driver.execute_script("const el=document.querySelector(arguments[0]); if(el)el.scrollIntoView({block:'start'});",selector)
+        time.sleep(1.3)
+    driver.save_screenshot("refresh-receipt/"+name+".png")
+def read_modal():
+    return driver.execute_script("return [...document.querySelectorAll('dialog,[role=dialog]')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>({text:e.innerText.slice(0,250),links:[...e.querySelectorAll('a[href]')].map(a=>a.href)}))")
+try:
+    for w in (1366,390):
+        driver.set_window_size(w,900)
+        for path,short,nav,target,stage in [("/history/emma-hale-smith.html","emma",".fc-refresh-emma-directory","#emma-beginnings","#emma-pen-family"),("/answers/settle-this-in-your-hearts.html","settle",".fc-refresh-settle-nav","#the-invitation","#new-testament")]:
+            row={"page":short,"requested_width":w}
+            try:
+                driver.get("https://focuschrist.com"+path);ready();time.sleep(.5)
+                row["old"]=metrics()
+                driver.get(local+path);ready();time.sleep(1)
+                row["candidate"]=metrics()
+                row["nav_cards"]=len(driver.find_elements(By.CSS_SELECTOR,nav+" .fc-refresh-nav-image"))
+                row["nav_current"]=driver.execute_script("return [...document.querySelectorAll(arguments[0]+' .fc-refresh-nav-image')].map(a=>({title:a.innerText,href:a.getAttribute('href'),w:a.getBoundingClientRect().width,h:a.getBoundingClientRect().height}))",nav)
+                row["hero"]=driver.execute_script("const e=document.querySelector('.fc-visual-hero img');return {loaded:e.complete,naturalWidth:e.naturalWidth,rect:e.getBoundingClientRect().toJSON()}")
+                shot(f"{short}-{w}-hero")
+                shot(f"{short}-{w}-navigation",nav)
+                shot(f"{short}-{w}-start",target)
+                shot(f"{short}-{w}-stage",stage)
+                if short=="emma":
+                    row["pairs"]=driver.execute_script("return [...document.querySelectorAll('.fc-emma-reading-pair')].map(e=>({display:getComputedStyle(e).display,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}))")
+                    row["begin"]=driver.execute_script("return document.querySelector('#heading-emma-beginnings').textContent")
+                else:
+                    row["recording_at_top"]=driver.execute_script("return document.querySelector('#the-invitation #devotional-recording')!==null")
+                    row["moments"]=driver.execute_script("return [...document.querySelectorAll('.fc-settle-moment>figure')].map(e=>({display:getComputedStyle(e).display,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}))")
+                row["no_overflow"]=row["candidate"]["scroll"]<=row["candidate"]["w"]+1
+                row["pass"]=row["no_overflow"] and row["nav_cards"]==6 and row["hero"]["naturalWidth"]>0
+            except Exception as e:row["pass"]=False;row["error"]=repr(e)
+            print(json.dumps(row,ensure_ascii=False),flush=True);rows.append(row)
+finally:
+    json.dump(rows,open("refresh-receipt/results.json","w"),indent=2);driver.quit();server.shutdown()
+if not all(r["pass"] for r in rows):raise SystemExit("Inspection found failing checks")
