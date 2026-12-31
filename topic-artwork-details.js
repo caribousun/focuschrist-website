@@ -266,6 +266,16 @@
 
 
         function readingTarget(figure, index) {
+            // Faith's illustrated optional reader is selected independently from its stage.
+            if (location.pathname === '/answers/faith.html') {
+                const reading = figure.closest('[data-faith-reading-panel][id], .faith-moments > article[id]');
+                if (reading) {
+                    const target = reading.querySelector('.faith-depth-reading-title h3[id], .faith-moment-copy h3[id]') || reading;
+                    target.setAttribute('data-topic-reading-target', '');
+                    return target;
+                }
+            }
+
             if (document.body.classList.contains('fc-doctrine-study')) {
                 const local = figure.closest('.dc-return, .dc-canon-panel, .dc-invite') || figure.closest('.dc-chapter');
                 const approvedHeading = local && local.querySelector('h2,h3');

@@ -38267,18 +38267,860 @@
         "Gospel Studies",
         "Study Backgrounds"
       ]
+    },
+    {
+      "title": "Plant the word",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-plant-the-word-960.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-plant-the-word-full.webp",
+      "alt": "A seed splits in moist soil as a tiny pale root begins to emerge.",
+      "id": "art-3438660cfafc",
+      "occurrences": [
+        {
+          "id": "source-b4af2450487c",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v6-plant-the-word-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v6-plant-the-word-960.webp\"])",
+          "title": "Plant the word"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Nourish what begins to grow",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-nourish-the-seed-960.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-nourish-the-seed-full.webp",
+      "alt": "Hands gently water a young orchard sapling with a clay pitcher.",
+      "id": "art-c6d1d24e544c",
+      "occurrences": [
+        {
+          "id": "source-4bca8d85cd90",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v6-nourish-the-seed-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v6-nourish-the-seed-960.webp\"])",
+          "title": "Nourish what begins to grow"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "The word is Christ-centered",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-word-centered-christ-960.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-word-centered-christ-full.webp",
+      "alt": "Jesus speaks with a listener beside an open ancient scroll.",
+      "id": "art-a7465657f2a1",
+      "occurrences": [
+        {
+          "id": "source-1075418d4acc",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v6-word-centered-christ-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v6-word-centered-christ-960.webp\"])",
+          "title": "The word is Christ-centered"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Faith moves our feet",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-faith-moves-feet-960.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-faith-moves-feet-full.webp",
+      "alt": "A woman brings a bag of groceries to an older neighbor at his doorway.",
+      "id": "art-3998de1533db",
+      "occurrences": [
+        {
+          "id": "source-1ddb1197af77",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v6-faith-moves-feet-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v6-faith-moves-feet-960.webp\"])",
+          "title": "Faith moves our feet"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Faith, hope and charity",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-faith-hope-charity-960.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-faith-hope-charity-full.webp",
+      "alt": "Three generations share a quiet moment of care and companionship on a garden bench.",
+      "id": "art-65437540229f",
+      "occurrences": [
+        {
+          "id": "source-1c3100cce25b",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v6-faith-hope-charity-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v6-faith-hope-charity-960.webp\"])",
+          "title": "Faith, hope and charity"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Kirtland-era classroom - Study background",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-depth-ground.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-depth-ground.webp",
+      "alt": "Kirtland-era classroom",
+      "id": "art-a3dc021c6de0",
+      "occurrences": [
+        {
+          "id": "source-f8f013c4ab99",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "gallery-only",
+          "title": "Kirtland-era classroom - Study background",
+          "sourceHref": "/answers/faith.html#part-ground-depth"
+        }
+      ],
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Quiet garden seed rows - Study background",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-depth-plant.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-depth-plant.webp",
+      "alt": "Quiet garden seed rows",
+      "id": "art-9302cea0b7a4",
+      "occurrences": [
+        {
+          "id": "source-78c723cc7fa9",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "gallery-only",
+          "title": "Quiet garden seed rows - Study background",
+          "sourceHref": "/answers/faith.html#part-plant-depth"
+        }
+      ],
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Orchard irrigation channel - Study background",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-depth-roots.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-depth-roots.webp",
+      "alt": "Orchard irrigation channel",
+      "id": "art-56489f865745",
+      "occurrences": [
+        {
+          "id": "source-acb83e84f590",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "gallery-only",
+          "title": "Orchard irrigation channel - Study background",
+          "sourceHref": "/answers/faith.html#part-roots-depth"
+        }
+      ],
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Provisions ready for service - Study background",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-depth-branches.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-depth-branches.webp",
+      "alt": "Provisions ready for service",
+      "id": "art-43526e4e85f6",
+      "occurrences": [
+        {
+          "id": "source-695c580c731c",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "gallery-only",
+          "title": "Provisions ready for service - Study background",
+          "sourceHref": "/answers/faith.html#part-branches-depth"
+        }
+      ],
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Shelter after the rain - Study background",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-depth-seasons.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-depth-seasons.webp",
+      "alt": "Shelter after the rain",
+      "id": "art-2e0e96ae0d05",
+      "occurrences": [
+        {
+          "id": "source-723d734428fe",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "gallery-only",
+          "title": "Shelter after the rain - Study background",
+          "sourceHref": "/answers/faith.html#part-seasons-depth"
+        }
+      ],
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "A harvest of figs and shared bread - Study background",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v6-depth-fruit.webp",
+      "fullImage": "/assets/page-art/faith-study/v6-depth-fruit.webp",
+      "alt": "A harvest of figs and shared bread",
+      "id": "art-328af85ad41c",
+      "occurrences": [
+        {
+          "id": "source-64868619ed9a",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "gallery-only",
+          "title": "A harvest of figs and shared bread - Study background",
+          "sourceHref": "/answers/faith.html#part-fruit-depth"
+        }
+      ],
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Study the original",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-kirtland-work-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-kirtland-work-full.webp",
+      "alt": "An open nineteenth-century study book, ink bottle and quill on a school desk.",
+      "id": "art-d7c2cbc373f2",
+      "occurrences": [
+        {
+          "id": "source-0bd548436119",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-kirtland-work-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-kirtland-work-thumb.webp\"])",
+          "title": "Study the original"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Testimony leads us to know God",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-lecture-2-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-lecture-2-full.webp",
+      "alt": "Older and younger hands pass a cherished leather-bound scripture volume.",
+      "id": "art-c4ae224ce88b",
+      "occurrences": [
+        {
+          "id": "source-5674efedfbc2",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-lecture-2-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-lecture-2-thumb.webp\"])",
+          "title": "Testimony leads us to know God"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Knowing His character",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-lecture-3-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-lecture-3-full.webp",
+      "alt": "Sunrise illuminates a stone path through olive trees.",
+      "id": "art-d4f311f6fe69",
+      "occurrences": [
+        {
+          "id": "source-6742d02bf7b5",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-lecture-3-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-lecture-3-thumb.webp\"])",
+          "title": "Knowing His character"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "His six attributes",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-lecture-4-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-lecture-4-full.webp",
+      "alt": "Ancient scales, a water vessel and a lamp rest on a stone ledge.",
+      "id": "art-b3dd29c83e97",
+      "occurrences": [
+        {
+          "id": "source-4275203ceaa3",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-lecture-4-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-lecture-4-thumb.webp\"])",
+          "title": "His six attributes"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Faith is open to everyone",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-alma-32-humility-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-alma-32-humility-full.webp",
+      "alt": "An open ancient stone doorway and simple sandals at the threshold.",
+      "id": "art-f1b635b974bd",
+      "occurrences": [
+        {
+          "id": "source-49e64e269fe4",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-alma-32-humility-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-alma-32-humility-thumb.webp\"])",
+          "title": "Faith is open to everyone"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "You do not need perfect knowledge",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-alma-32-evidence-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-alma-32-evidence-full.webp",
+      "alt": "Anonymous hands examine a small dry grain.",
+      "id": "art-f881c19ab56a",
+      "occurrences": [
+        {
+          "id": "source-9459d3e969f9",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-alma-32-evidence-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-alma-32-evidence-thumb.webp\"])",
+          "title": "You do not need perfect knowledge"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Start with one seed",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-sowing-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-sowing-full.webp",
+      "alt": "A hand scatters seed over cultivated ground.",
+      "id": "art-ed491eb6dc4e",
+      "occurrences": [
+        {
+          "id": "source-10487f5ba5a2",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-sowing-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-sowing-thumb.webp\"])",
+          "title": "Start with one seed"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Faith as a principle of action and power",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-lecture-1-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-lecture-1-full.webp",
+      "alt": "Anonymous hands guide a wooden plow through cultivated soil.",
+      "id": "art-545be77bae55",
+      "occurrences": [
+        {
+          "id": "source-550b8e37c350",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-lecture-1-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-lecture-1-thumb.webp\"])",
+          "title": "Faith as a principle of action and power"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Live what He teaches",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-learning-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-learning-full.webp",
+      "alt": "An ancient parchment and sandals on a stone bench beside a path.",
+      "id": "art-e2492854d484",
+      "occurrences": [
+        {
+          "id": "source-4b60716c3251",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-learning-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-learning-thumb.webp\"])",
+          "title": "Live what He teaches"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Ask for wisdom",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-james-1-patience-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-james-1-patience-full.webp",
+      "alt": "A quiet journal and open scripture book rest beside a window.",
+      "id": "art-41b844700ab5",
+      "occurrences": [
+        {
+          "id": "source-688be687a914",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-james-1-patience-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-james-1-patience-thumb.webp\"])",
+          "title": "Ask for wisdom"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Diligence and patience",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-alma-32-nourishment-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-alma-32-nourishment-full.webp",
+      "alt": "A fruit tree grows in freshly tended orchard soil.",
+      "id": "art-5cc08ebb7ec1",
+      "occurrences": [
+        {
+          "id": "source-ce9629aa3e3e",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-alma-32-nourishment-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-alma-32-nourishment-thumb.webp\"])",
+          "title": "Diligence and patience"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Trust the Giver",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-james-1-temptation-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-james-1-temptation-full.webp",
+      "alt": "Sunlight reaches a rocky garden path and fresh water after rain.",
+      "id": "art-0683b85c1ad7",
+      "occurrences": [
+        {
+          "id": "source-06dc3618f236",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-james-1-temptation-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-james-1-temptation-thumb.webp\"])",
+          "title": "Trust the Giver"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "The Godhead and Christ’s mediation",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-lecture-5-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-lecture-5-full.webp",
+      "alt": "Sunlight illuminates an open scripture volume on a stone ledge.",
+      "id": "art-7656573ba97a",
+      "occurrences": [
+        {
+          "id": "source-e25400243a51",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-lecture-5-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-lecture-5-thumb.webp\"])",
+          "title": "The Godhead and Christ’s mediation"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Continue in His covenant path",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-covenant-path-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-covenant-path-full.webp",
+      "alt": "A winding path approaches still water amid trees.",
+      "id": "art-768e12b60a6d",
+      "occurrences": [
+        {
+          "id": "source-dc415b571d1f",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-covenant-path-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-covenant-path-thumb.webp\"])",
+          "title": "Continue in His covenant path"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Hear and do",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-james-1-doers-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-james-1-doers-full.webp",
+      "alt": "Hands carefully mend a small woven blanket.",
+      "id": "art-38a5662d59fc",
+      "occurrences": [
+        {
+          "id": "source-63a5ec71f5e4",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-james-1-doers-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-james-1-doers-thumb.webp\"])",
+          "title": "Hear and do"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Love becomes action",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-james-2-works-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-james-2-works-full.webp",
+      "alt": "Hands gather provisions into a basket at a doorway.",
+      "id": "art-72c7dcd2d3fb",
+      "occurrences": [
+        {
+          "id": "source-8582f46aa0b1",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-james-2-works-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-james-2-works-thumb.webp\"])",
+          "title": "Love becomes action"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "An offering of the heart",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-widow-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-widow-full.webp",
+      "alt": "Two small ancient bronze coins rest in a hand above a stone floor.",
+      "id": "art-c66326dc24a6",
+      "occurrences": [
+        {
+          "id": "source-4000a172f6a4",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-widow-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-widow-thumb.webp\"])",
+          "title": "An offering of the heart"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Reach for His hand",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-peter-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-peter-full.webp",
+      "alt": "One hand offers a firm grip to another beside a lake and wooden boat.",
+      "id": "art-ac9cd62c234a",
+      "occurrences": [
+        {
+          "id": "source-9647a09d575a",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-peter-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-peter-thumb.webp\"])",
+          "title": "Reach for His hand"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Choose peaceable wisdom",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-james-3-wisdom-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-james-3-wisdom-full.webp",
+      "alt": "Two clay cups and an olive branch sit on a table in gentle sunlight.",
+      "id": "art-c8044de871d2",
+      "occurrences": [
+        {
+          "id": "source-8f054661854b",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-james-3-wisdom-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-james-3-wisdom-thumb.webp\"])",
+          "title": "Choose peaceable wisdom"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Seek the Lord's will",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-james-4-humility-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-james-4-humility-full.webp",
+      "alt": "Folded hands rest in prayer beside a quiet ancient window.",
+      "id": "art-836405393f21",
+      "occurrences": [
+        {
+          "id": "source-f53979422e4d",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-james-4-humility-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-james-4-humility-thumb.webp\"])",
+          "title": "Seek the Lord's will"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "A willing heart",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-lecture-6-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-lecture-6-full.webp",
+      "alt": "Well-worn sandals and a cloth satchel wait beside an open doorway.",
+      "id": "art-d30659cc39a5",
+      "occurrences": [
+        {
+          "id": "source-2a6f91ca910d",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-lecture-6-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-lecture-6-thumb.webp\"])",
+          "title": "A willing heart"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Pray and care for each other",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-james-5-prayer-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-james-5-prayer-full.webp",
+      "alt": "Anonymous hands clasp in prayer beside a bedside chair.",
+      "id": "art-173ddfaa4ea3",
+      "occurrences": [
+        {
+          "id": "source-f752151d6034",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-james-5-prayer-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-james-5-prayer-thumb.webp\"])",
+          "title": "Pray and care for each other"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Remember the witnesses",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-hebrews-witnesses-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-hebrews-witnesses-full.webp",
+      "alt": "An ancient road winds across rocky hills toward the sunrise.",
+      "id": "art-5a1279573538",
+      "occurrences": [
+        {
+          "id": "source-65dc9e5443ca",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-hebrews-witnesses-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-hebrews-witnesses-thumb.webp\"])",
+          "title": "Remember the witnesses"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Stay faithful in uncertainty",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-ruth-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-ruth-full.webp",
+      "alt": "Two travel bundles rest beside a dusty ancient road.",
+      "id": "art-e176024c03b6",
+      "occurrences": [
+        {
+          "id": "source-8fc0500cdf93",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-ruth-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-ruth-thumb.webp\"])",
+          "title": "Stay faithful in uncertainty"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "A life of enduring faith",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-faith-pioneer-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-faith-pioneer-full.webp",
+      "alt": "A nineteenth-century cart wheel and modest belongings stand beside a prairie trail.",
+      "id": "art-1c056942c454",
+      "occurrences": [
+        {
+          "id": "source-2ea7c0ab631b",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-faith-pioneer-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-faith-pioneer-thumb.webp\"])",
+          "title": "A life of enduring faith"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Strength after the storm",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-after-storm-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-after-storm-full.webp",
+      "alt": "A rope is secured around a shoreline rock as light returns after a storm.",
+      "id": "art-f3e820f93018",
+      "occurrences": [
+        {
+          "id": "source-5063b4f37a68",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-after-storm-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-after-storm-thumb.webp\"])",
+          "title": "Strength after the storm"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
+    },
+    {
+      "title": "The fruits of faith",
+      "category": "Gospel Studies",
+      "thumbnail": "/assets/page-art/faith-study/v7-reading-lecture-7-thumb.webp",
+      "fullImage": "/assets/page-art/faith-study/v7-reading-lecture-7-full.webp",
+      "alt": "Ripe figs hang from a living fig branch in golden sunlight.",
+      "id": "art-c04b8de7f977",
+      "occurrences": [
+        {
+          "id": "source-9093b21feafa",
+          "page": "/answers/faith.html",
+          "pageTitle": "Faith in Jesus Christ",
+          "category": "Gospel Studies",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/faith-study/v7-reading-lecture-7-full.webp\"]:has(img[src=\"/assets/page-art/faith-study/v7-reading-lecture-7-thumb.webp\"])",
+          "title": "The fruits of faith"
+        }
+      ],
+      "categories": [
+        "Gospel Studies"
+      ]
     }
   ],
   "stats": {
-    "artworks": 1672,
-    "occurrences": 1763,
+    "artworks": 1710,
+    "occurrences": 1801,
     "byKind": {
       "artwork": 65,
-      "gallery-only": 433,
+      "gallery-only": 439,
       "hero": 131,
       "legacy": 27,
       "missionary": 13,
-      "topic": 1094
+      "topic": 1126
     }
   }
 }

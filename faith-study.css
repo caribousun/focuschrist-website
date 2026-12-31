@@ -1,234 +1,284 @@
-/* Faith journey: existing Atonement/Be Still presentation grammar. No shared site changes. */
+/* Faith: a content-sized study using the shared typography, colors and panel rhythm.
+   No background parallax or hover motion on stationary reading content. */
 html body.fc-site.fc-faith-study #main-content.faith-reader{width:min(var(--fc-standard,1040px),calc(100% - 2 * var(--fc-body-gutter,16px)))!important;max-width:var(--fc-standard,1040px)!important;margin:0 auto!important;padding:0!important}
-html body.fc-site.fc-faith-study #main-content .faith-flow{margin:32px 0!important;padding:0!important}
-html body.fc-site.fc-faith-study #main-content .faith-stage{padding:clamp(18px,2.4vw,34px)!important;min-height:0!important;height:auto!important;box-sizing:border-box;border:1px solid rgba(217,178,107,.55)!important;border-radius:18px!important;overflow:hidden;background:linear-gradient(105deg,rgba(10,36,35,.84),rgba(14,42,49,.75) 55%,rgba(12,36,50,.60)),var(--faith-scene,none) center/cover no-repeat,#153442!important}
-html body.fc-site.fc-faith-study #main-content .fc-center-stage-heading{text-align:left;margin:0 0 .9rem!important;max-width:100%!important}
-html body.fc-site.fc-faith-study #main-content .fc-center-stage-heading h2,.faith-sources h2{font-family:var(--fc-font-display,Georgia,serif)!important;color:#f5d28a!important;font-size:clamp(1.65rem,2.7vw,2.35rem)!important;font-weight:400!important;line-height:1.16;margin:.3rem 0 .45rem!important;max-width:none!important}
-html body.fc-site.fc-faith-study #main-content .fc-center-stage-heading p{margin:.35rem 0 .3rem!important;line-height:1.5;max-width:75ch}
-html body.fc-site.fc-faith-study #main-content .faith-moments{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,1.8vw,22px)!important;align-items:stretch}
-html body.fc-site.fc-faith-study #main-content .faith-moment{display:flex;flex-direction:column;min-width:0;min-height:0!important;background:rgba(11,34,42,.42)!important;border:1px solid rgba(217,178,107,.40)!important;border-radius:14px;padding:clamp(12px,1.2vw,18px)!important;margin:0!important;box-shadow:none!important;scroll-margin-top:calc(var(--fc-anchor-offset,76px) + 16px)}
-html body.fc-site.fc-faith-study #main-content .faith-illustrated{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(14px,2vw,24px);padding:clamp(12px,1.6vw,20px)!important}
-html body.fc-site.fc-faith-study #main-content .faith-illustrated:nth-of-type(even) .faith-figure{order:-1}
-html body.fc-site.fc-faith-study #main-content .fc-center-scene-title{font-family:var(--fc-font-display,Georgia,serif)!important;color:#f6dfad!important;font-weight:400!important;font-size:clamp(1.15rem,1.65vw,1.6rem)!important;line-height:1.2!important;margin:0 0 .35rem!important}
-html body.fc-site.fc-faith-study #main-content .fc-center-scene-copy{font-family:var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;line-height:1.5!important;font-size:clamp(1rem,1.1vw,1.08rem)!important;margin:.35rem 0 .65rem!important;max-width:66ch!important;color:#f1eadb!important}
-html body.fc-site.fc-faith-study #main-content .faith-range{font-family:var(--fc-font-body,InterVariable,Verdana,sans-serif);font-size:.83rem!important;line-height:1.4;color:#f0c77d;margin:0 0 .45rem!important}
-html body.fc-site.fc-faith-study #main-content .faith-refs{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.65rem 0 0!important;min-width:0}
-html body.fc-site.fc-faith-study #main-content .faith-refs a{font-family:var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;min-height:44px;white-space:normal;text-align:center;max-width:100%;font-size:.88rem!important;padding:.42rem .85rem!important}
-html body.fc-site.fc-faith-study #main-content figure.faith-figure{display:block!important;margin:0!important;width:100%!important;min-height:0!important;max-width:100%!important;overflow:hidden;border:1px solid rgba(217,178,107,.62);border-radius:14px;padding:0!important}
-html body.fc-site.fc-faith-study #main-content figure.faith-figure>a{display:block!important;width:100%!important;max-width:100%!important;border:0!important;margin:0!important;box-shadow:none;overflow:hidden}
-html body.fc-site.fc-faith-study #main-content figure.faith-figure img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;object-fit:contain!important;border:0!important}
-html body.fc-site.fc-faith-study #main-content figure.faith-figure figcaption{display:none!important}
-html body.fc-site.fc-faith-study #main-content .faith-next{margin:1.1rem 0 0!important;display:inline-flex!important;max-width:100%;white-space:normal;min-height:44px}
-html body.fc-site.fc-faith-study .faith-jump-panel{display:flex;justify-content:center;margin:20px 0 8px}
-html body.fc-site.fc-faith-study .faith-jump-trigger{display:inline-flex!important;gap:.85rem;align-items:center;justify-content:center;min-height:44px;max-width:100%;white-space:normal}
-html body.fc-site.fc-faith-study #faith-jump-dialog{border:1px solid #d9b26b;border-radius:18px;color:#f1eadb;background:linear-gradient(110deg,rgba(10,36,35,.88),rgba(14,42,49,.82)),url('/assets/page-art/faith-study/rebuild-bg-menu.webp') center/cover no-repeat,#17323f;width:min(880px,calc(100% - 28px));max-width:none;max-height:85dvh;padding:0;overflow:hidden;box-shadow:0 15px 50px #0009}
-html body.fc-site.fc-faith-study #faith-jump-dialog[open]{display:flex;flex-direction:column}
-html body.fc-site.fc-faith-study #faith-jump-dialog::backdrop{background:rgba(4,16,24,.79)}
-html body.fc-site.fc-faith-study .faith-jump-head{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid #d9b26b66}
-html body.fc-site.fc-faith-study .faith-jump-head h2{font:400 clamp(1.45rem,3vw,2rem)/1.2 var(--fc-font-display,Georgia,serif);color:#f5d28a;margin:0 0 .2rem}
-html body.fc-site.fc-faith-study .faith-jump-head p{margin:0;font:500 .95rem/1.4 var(--fc-font-body,InterVariable,Verdana,sans-serif)}
-html body.fc-site.fc-faith-study .faith-dialog-x{flex:none;position:relative;width:44px;height:44px;border:1px solid #d9b26b;border-radius:50%;background:transparent;color:#fff3dc}
-.faith-dialog-x::before,.faith-dialog-x::after{content:"";position:absolute;width:16px;height:2px;background:currentColor;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);border-radius:1px}
-.faith-dialog-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
-html body.fc-site.fc-faith-study .faith-jump-body{overflow:auto;overscroll-behavior:contain;min-height:0;padding:12px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-html body.fc-site.fc-faith-study .faith-jump-group{border:1px solid #d9b26b55;border-radius:12px;background:#0b2533b8;padding:14px;margin:0;min-width:0}
-html body.fc-site.fc-faith-study .faith-jump-group h3{font:400 1.13rem/1.3 var(--fc-font-display,Georgia,serif);color:#f5d28a;margin:0 0 5px}
-html body.fc-site.fc-faith-study .faith-jump-links{display:grid;gap:3px}
-html body.fc-site.fc-faith-study .faith-jump-links a,.faith-jump-start{display:flex;align-items:center;min-height:44px;font:500 .9rem/1.3 var(--fc-font-body,InterVariable,Verdana,sans-serif);text-decoration:none!important;color:#f1eadb!important;border-bottom:1px solid #d9b26b26;padding:5px 0}
-html body.fc-site.fc-faith-study .faith-jump-start{justify-content:space-between;color:#f5d28a!important;font-weight:650}
-html body.fc-site.fc-faith-study .faith-jump-foot{padding:12px 20px;border-top:1px solid #d9b26b66}
-html body.fc-site.fc-faith-study .faith-dialog-close{display:block!important;width:100%;background:transparent!important;border:1px solid #d9b26b!important}
-html body.fc-site.fc-faith-study .faith-related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
-html body.fc-site.fc-faith-study .faith-related a{position:relative;display:block;aspect-ratio:3/2;border:1px solid #d9b26b;border-radius:12px;overflow:hidden;text-decoration:none!important}
-html body.fc-site.fc-faith-study .faith-related img{width:100%;height:100%;object-fit:cover;display:block}
-html body.fc-site.fc-faith-study .faith-related span{position:absolute;inset:auto 0 0;padding:28px 12px 12px;color:#f5d18c;background:linear-gradient(transparent,#102b35f0);font:400 1.2rem/1.2 var(--fc-font-display,Georgia,serif)}
-html body.fc-site.fc-faith-study .faith-photo-pending{aspect-ratio:3/2;background:#294551;display:grid;place-items:center;border:1px solid #d9b26b;border-radius:12px;font-size:.9rem;color:#f4d28a}
-@media(max-width:700px){html body.fc-site.fc-faith-study #main-content .faith-flow{margin:20px 0!important}html body.fc-site.fc-faith-study #main-content .faith-stage{padding:16px!important}html body.fc-site.fc-faith-study #main-content .faith-moments{grid-template-columns:1fr;gap:14px!important}html body.fc-site.fc-faith-study #main-content .faith-illustrated{grid-template-columns:minmax(0,1fr);gap:14px}html body.fc-site.fc-faith-study #main-content .faith-illustrated:nth-of-type(even) .faith-figure{order:0}html body.fc-site.fc-faith-study .faith-jump-body{grid-template-columns:1fr;padding:12px}html body.fc-site.fc-faith-study .faith-jump-head,.faith-jump-foot{padding:12px}html body.fc-site.fc-faith-study .faith-related{grid-template-columns:1fr}.faith-related a{aspect-ratio:2/1}}
-/* A full-width final moment prevents orphaned half rows on desktop. */
-html body.fc-site.fc-faith-study #main-content .faith-wide{grid-column:1/-1}
-@media(min-width:701px){html body.fc-site.fc-faith-study #main-content .faith-stage{background-attachment:fixed!important;background-size:cover!important;background-position:center!important}
-html body.fc-site.fc-faith-study #main-content .faith-wide .faith-moment-copy{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.1rem 1.1rem;align-items:center}
-html body.fc-site.fc-faith-study #main-content .faith-wide .faith-moment-copy h3{grid-column:1;grid-row:1}
-html body.fc-site.fc-faith-study #main-content .faith-wide .faith-moment-copy .fc-center-scene-copy{grid-column:1;grid-row:2}
-html body.fc-site.fc-faith-study #main-content .faith-wide .faith-moment-copy .faith-refs{grid-column:2;grid-row:1/3;justify-content:flex-end;margin:0!important}
-html body.fc-site.fc-faith-study #main-content .faith-wide .faith-range{grid-column:1;grid-row:auto}
-}
-/* Preserve landscape context on tall phone reading panels rather than magnifying the middle of one image. */
-@media(max-width:700px){html body.fc-site.fc-faith-study #main-content .faith-stage{background-attachment:fixed!important;background-size:auto 100dvh!important;background-position:center top!important}}
-/* WebKit mobile does not reliably support fixed attachment; use natural scroll fallback. */
-@supports (-webkit-touch-callout:none){html body.fc-site.fc-faith-study #main-content .faith-stage{background-attachment:scroll!important;background-size:cover!important}}
-html body.fc-site.fc-faith-study .faith-jump-body{display:block}
-html body.fc-site.fc-faith-study .faith-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
-html body.fc-site.fc-faith-study .faith-category{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;min-height:76px;border:1px solid #d9b26b88;border-radius:11px;background:#173542cb!important;color:#f1eadb!important;padding:10px 13px!important;text-align:left;font:500 15px/1.2 var(--fc-font-body,InterVariable,Verdana,sans-serif)!important}
-html body.fc-site.fc-faith-study .faith-category span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#f5d28a}
-html body.fc-site.fc-faith-study .faith-category strong{font:400 1.05rem/1.25 var(--fc-font-display,Georgia,serif)}
-html body.fc-site.fc-faith-study .faith-category[aria-selected="true"]{background:linear-gradient(125deg,#286752,#163f3b)!important;border-color:#f1c978!important}
-html body.fc-site.fc-faith-study .faith-jump-group[hidden]{display:none!important}
-html body.fc-site.fc-faith-study .faith-jump-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
-html body.fc-site.fc-faith-study #faith-jump-dialog .faith-dialog-close{background:transparent!important;background-image:none!important;border:1px solid #d9b26b!important;color:#f1eadb!important}
-@media(max-width:700px){html body.fc-site.fc-faith-study .faith-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html body.fc-site.fc-faith-study .faith-category{min-height:66px;padding:9px!important}html body.fc-site.fc-faith-study .faith-category strong{font-size:.95rem}html body.fc-site.fc-faith-study .faith-jump-links{grid-template-columns:1fr}}
-/* Owner-directed Faith journey: brighter themed panorama and visual stage progression.
-   Illustrated chapter selector matches the existing Answers picture-led style. */
+html body.fc-site.fc-faith-study #main-content .faith-flow{margin:clamp(16px,2vw,26px) 0!important;padding:0!important;min-height:0!important}
 html body.fc-site.fc-faith-study #main-content .faith-stage{
- background:linear-gradient(110deg,rgba(10,36,35,.67),rgba(14,42,49,.53) 56%,rgba(12,36,50,.43)),var(--faith-scene,none) center/cover no-repeat,#153442!important;
- background-attachment:fixed!important;
+ position:relative;isolation:isolate;min-height:0!important;height:auto!important;box-sizing:border-box;
+ padding:clamp(14px,1.8vw,22px)!important;overflow:hidden;border:1px solid var(--fc-line-strong)!important;border-radius:var(--fc-radius-lg,20px)!important;
+ background:linear-gradient(110deg,rgba(9,32,40,.77),rgba(11,37,46,.64)),var(--faith-scene,none) center/cover no-repeat,var(--fc-bg)!important;
+ background-attachment:scroll!important;background-position:center!important;background-size:cover!important;color:var(--fc-text)!important
 }
-html body.fc-site.fc-faith-study #main-content .faith-moment{background:linear-gradient(120deg,rgba(9,36,43,.66),rgba(12,36,50,.40))!important;border-color:rgba(217,178,107,.56)!important}
+html body.fc-site.fc-faith-study #main-content :is(.faith-stage,.faith-moment,.faith-depth,.faith-stage-opening):is(:hover,:focus-within),
+html body.fc-site.fc-faith-study #main-content :is(.faith-stage,.faith-moment,.faith-depth,.faith-stage-opening){transform:none!important;transition:none!important;box-shadow:none!important}
 html body.fc-site.fc-faith-study #main-content .faith-stage-opening{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3vw,34px);align-items:center;
- padding:0 0 1.15rem!important;margin:0 0 1.15rem!important;border-bottom:1px solid rgba(217,178,107,.43)
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:clamp(14px,2vw,22px);align-items:center;
+ margin:0 0 12px!important;padding:0 0 14px!important;border-bottom:1px solid var(--fc-line);text-align:left!important;max-width:none!important
 }
-html body.fc-site.fc-faith-study #main-content .faith-stage-opening h2{font-size:clamp(1.9rem,3.15vw,2.7rem)!important;line-height:1.13!important}
-html body.fc-site.fc-faith-study #main-content .faith-stage-opening .fc-center-stage-lead{font-size:1.05rem!important;font-weight:500!important;line-height:1.52!important;text-shadow:0 1px 2px #0a242b}
-html body.fc-site.fc-faith-study #main-content figure.faith-stage-art{display:block!important;margin:0!important;padding:0!important;max-width:none!important;width:100%!important;overflow:hidden;border:1px solid rgba(217,178,107,.67);border-radius:14px;background:transparent}
-html body.fc-site.fc-faith-study #main-content figure.faith-stage-art>a{display:block!important;width:100%!important;margin:0!important;max-width:none!important;border:0!important;box-shadow:none!important}
-html body.fc-site.fc-faith-study #main-content figure.faith-stage-art img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important;aspect-ratio:auto!important;max-height:none!important;border:0!important}
-html body.fc-site.fc-faith-study #main-content figure.faith-stage-art figcaption{display:none!important}
-html body.fc-site.fc-faith-study #faith-jump-dialog{
- background:linear-gradient(110deg,rgba(10,36,35,.54),rgba(14,42,49,.61)),url('/assets/page-art/faith-study/rebuild-bg-menu.webp') center/cover no-repeat,#17323f!important;
- width:min(960px,calc(100% - 28px));
+html body.fc-site.fc-faith-study #main-content .faith-stage-opening>.faith-stage-art{order:-1}
+html body.fc-site.fc-faith-study #main-content .faith-stage-opening .fc-eyebrow{font:700 12px/1.3 var(--fc-font-body)!important;color:var(--fc-gold-light)!important;margin:0 0 5px!important;letter-spacing:.14em}
+html body.fc-site.fc-faith-study #main-content .faith-stage-opening h2,.faith-sources h2{font:400 clamp(1.55rem,2.15vw,2rem)/1.22 var(--fc-font-display)!important;color:var(--fc-gold-light)!important;margin:0 0 6px!important;max-width:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-stage-opening .fc-center-stage-lead{font:400 16px/1.52 var(--fc-font-body)!important;color:var(--fc-text)!important;margin:0!important;max-width:64ch;text-shadow:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-moments{display:grid!important;grid-template-columns:minmax(0,1fr);gap:0!important;min-width:0;align-items:start}
+html body.fc-site.fc-faith-study #main-content .faith-moment{
+ display:block!important;min-width:0;min-height:0!important;height:auto!important;box-sizing:border-box;
+ background:none!important;border:0!important;border-radius:0!important;margin:0!important;padding:14px 0!important;scroll-margin-top:calc(var(--fc-anchor-offset,76px) + 16px)!important;
+ border-bottom:1px solid var(--fc-line)!important
 }
-html body.fc-site.fc-faith-study .faith-category-grid{gap:12px}
-html body.fc-site.fc-faith-study .faith-category{
- position:relative;isolation:isolate;overflow:hidden;display:flex!important;justify-content:flex-end!important;align-items:flex-start!important;
- min-height:clamp(118px,12vw,156px);padding:12px 14px!important;border:1px solid rgba(217,178,107,.70)!important;border-radius:13px;
- background:linear-gradient(180deg,rgba(9,29,37,.04) 18%,rgba(9,29,37,.20) 43%,rgba(9,29,37,.82) 78%,rgba(9,29,37,.96) 100%),var(--part-card-art) center/cover no-repeat,#17323f!important;
+html body.fc-site.fc-faith-study #main-content .faith-illustrated{display:grid!important;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(14px,2vw,22px);align-items:start}
+html body.fc-site.fc-faith-study #main-content .faith-moment-copy{display:block!important;min-width:0}
+html body.fc-site.fc-faith-study #main-content .fc-center-scene-title{font:400 clamp(1.2rem,1.55vw,1.45rem)/1.24 var(--fc-font-display)!important;color:var(--fc-gold-light)!important;max-width:none!important;margin:0 0 6px!important}
+html body.fc-site.fc-faith-study #main-content .fc-center-scene-copy{font:400 16px/1.55 var(--fc-font-body)!important;max-width:72ch!important;color:var(--fc-text)!important;margin:0 0 8px!important;text-shadow:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-range{font:500 13px/1.4 var(--fc-font-body)!important;color:var(--fc-gold-light)!important;margin:0 0 5px!important}
+html body.fc-site.fc-faith-study #main-content .faith-refs{display:flex!important;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:6px 0 0!important;min-width:0}
+html body.fc-site.fc-faith-study #main-content .faith-refs a{font:650 14px/1.35 var(--fc-font-body)!important;display:inline-flex!important;align-items:center;justify-content:center;min-height:44px!important;width:auto!important;max-width:100%;white-space:normal!important;text-align:center;padding:7px 12px!important}
+html body.fc-site.fc-faith-study #main-content :is(figure.faith-figure,figure.faith-stage-art){display:block!important;margin:0!important;width:100%!important;max-width:100%!important;min-height:0!important;height:auto!important;overflow:hidden;border:1px solid var(--fc-line-strong)!important;border-radius:var(--fc-radius,14px)!important;padding:0!important;background:none!important}
+html body.fc-site.fc-faith-study #main-content :is(figure.faith-figure,figure.faith-stage-art)>a{display:block!important;width:100%!important;max-width:100%!important;border:0!important;margin:0!important;padding:0!important;box-shadow:none!important;transform:none!important;overflow:hidden}
+html body.fc-site.fc-faith-study #main-content :is(figure.faith-figure,figure.faith-stage-art) img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;object-fit:contain!important;border:0!important;transform:none!important}
+html body.fc-site.fc-faith-study #main-content :is(figure.faith-figure,figure.faith-stage-art) figcaption{display:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth{
+ background:rgba(12,36,44,.44)!important;border:1px solid var(--fc-line-strong)!important;border-radius:var(--fc-radius,14px)!important;margin:12px 0 0!important;padding:0!important;overflow:hidden;min-width:0
 }
-html body.fc-site.fc-faith-study .faith-category[aria-selected="true"]{border:2px solid #f3d28a!important;box-shadow:0 0 0 1px #f3d28a77,0 4px 12px #0005!important;background:linear-gradient(180deg,rgba(9,29,37,.02) 18%,rgba(9,29,37,.10) 43%,rgba(9,29,37,.77) 76%,rgba(9,29,37,.96)),var(--part-card-art) center/cover no-repeat,#17323f!important}
-html body.fc-site.fc-faith-study .faith-category span{color:#ffda91;font:700 11px/1.25 var(--fc-font-body,InterVariable,Verdana,sans-serif);letter-spacing:.13em}
-html body.fc-site.fc-faith-study .faith-category strong{font:400 1.22rem/1.15 var(--fc-font-display,Georgia,serif)!important;color:#fff0d0;text-shadow:0 1px 2px #000a}
-html body.fc-site.fc-faith-study .faith-jump-group{background:linear-gradient(120deg,rgba(10,38,44,.60),rgba(12,38,49,.48))!important;border-color:#d9b26b77}
-html body.fc-site.fc-faith-study .faith-jump-links a{font-weight:500!important;color:#fff1df!important}
-html body.fc-site.fc-faith-study .faith-jump-head{background:rgba(8,25,32,.24)}
-html body.fc-site.fc-faith-study .faith-jump-foot{background:rgba(8,25,32,.35)}
+html body.fc-site.fc-faith-study #main-content .faith-depth>summary,
+html body.fc-site.fc-faith-study #main-content details.faith-deeper>summary{
+ display:flex!important;align-items:center;list-style:none;cursor:pointer;gap:12px;min-height:48px;box-sizing:border-box;padding:8px 14px;
+ color:var(--fc-gold-light)!important;background:none!important;transform:none!important;letter-spacing:normal!important
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth>summary{font:650 16px/1.3 var(--fc-font-body)!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-count{font:400 13px/1.3 var(--fc-font-body);color:var(--fc-text);margin-left:auto;white-space:nowrap}
+html body.fc-site.fc-faith-study #main-content :is(.faith-depth,details.faith-deeper)>summary::-webkit-details-marker{display:none}
+html body.fc-site.fc-faith-study #main-content .faith-depth-body{display:grid;gap:0;box-sizing:border-box;padding:0 14px 8px}
+html body.fc-site.fc-faith-study #main-content details.faith-deeper{padding:0!important;border-bottom:1px solid var(--fc-line)!important}
+html body.fc-site.fc-faith-study #main-content details.faith-deeper>summary{justify-content:space-between;padding:8px 2px}
+html body.fc-site.fc-faith-study #main-content details.faith-deeper>summary strong{display:block;font:600 16px/1.3 var(--fc-font-body)!important;color:var(--fc-gold-light)!important}
+html body.fc-site.fc-faith-study #main-content details.faith-deeper>summary small{display:block;margin-top:2px;font:400 13px/1.3 var(--fc-font-body)!important;color:var(--fc-text)!important}
+html body.fc-site.fc-faith-study #main-content .faith-deep-chevron{width:10px;height:10px;border-right:2px solid var(--fc-gold-light);border-bottom:2px solid var(--fc-gold-light);transform:rotate(45deg);flex:0 0 10px;margin:0 3px 5px 0}
+html body.fc-site.fc-faith-study #main-content details[open]>summary>.faith-deep-chevron{transform:rotate(225deg);margin-bottom:0}
+html body.fc-site.fc-faith-study #main-content .faith-deeper-copy{padding:4px 2px 12px}
+html body.fc-site.fc-faith-study #main-content .faith-bridge{background:none!important;border:0!important;max-width:76ch!important;margin:14px 0 4px!important;padding:0!important;font:400 16px/1.52 var(--fc-font-body)!important;color:var(--fc-text)!important}
+html body.fc-site.fc-faith-study #main-content a.fc-unified-continue.faith-next{box-sizing:border-box!important;display:inline-flex!important;inline-size:fit-content!important;width:fit-content!important;max-inline-size:100%!important;min-block-size:44px!important;block-size:auto!important;height:auto!important;margin:10px 0 0!important;padding:9px 18px!important;align-items:center;justify-content:center;text-align:center;line-height:1.3!important;letter-spacing:normal!important;white-space:normal!important;font:650 15px/1.3 var(--fc-font-body)!important}
+html body.fc-site.fc-faith-study .faith-jump-panel{display:flex;justify-content:center;margin:14px 0 2px}
+html body.fc-site.fc-faith-study .faith-jump-trigger{display:inline-flex!important;gap:10px;align-items:center;justify-content:center;min-height:44px;max-width:100%;white-space:normal}
+html body.fc-site.fc-faith-study #faith-jump-dialog{border:1px solid var(--fc-line-strong);border-radius:var(--fc-radius-lg);color:var(--fc-text);background:linear-gradient(110deg,rgba(9,32,40,.72),rgba(11,37,46,.66)),url('/assets/page-art/faith-study/rebuild-bg-menu.webp') center/cover no-repeat,var(--fc-bg)!important;width:min(770px,calc(100% - 28px));max-width:none;max-height:88dvh;padding:0;overflow:hidden;box-shadow:0 15px 40px #0008}
+html body.fc-site.fc-faith-study #faith-jump-dialog[open]{display:flex;flex-direction:column}
+html body.fc-site.fc-faith-study #faith-jump-dialog::backdrop{background:rgba(4,16,24,.78)}
+html body.fc-site.fc-faith-study .faith-jump-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--fc-line)}
+html body.fc-site.fc-faith-study .faith-jump-head h2{font:400 clamp(1.35rem,2vw,1.65rem)/1.22 var(--fc-font-display);color:var(--fc-gold-light);margin:0 0 3px}
+html body.fc-site.fc-faith-study .faith-jump-head p{margin:0;font:400 14px/1.35 var(--fc-font-body)}
+html body.fc-site.fc-faith-study .faith-dialog-x{flex:none;position:relative;width:44px;height:44px;border:1px solid var(--fc-line-strong);border-radius:50%;background:transparent;color:var(--fc-text)}
+.faith-dialog-x::before,.faith-dialog-x::after{content:"";position:absolute;width:15px;height:2px;background:currentColor;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);border-radius:1px}
+.faith-dialog-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+html body.fc-site.fc-faith-study .faith-jump-body{display:block;overflow:auto;overscroll-behavior:contain;min-height:0;padding:10px 16px}
+html body.fc-site.fc-faith-study .faith-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+html body.fc-site.fc-faith-study #faith-jump-dialog .faith-category{position:relative;isolation:isolate;overflow:hidden;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;min-height:116px;padding:9px 10px!important;border:1px solid var(--fc-line-strong)!important;border-radius:var(--fc-radius,14px);
+ background:linear-gradient(180deg,rgba(9,29,37,.05) 20%,rgba(9,29,37,.24) 43%,rgba(9,29,37,.88) 78%,rgba(9,29,37,.98)),var(--part-card-art) center/cover no-repeat,var(--fc-bg)!important;transform:none!important;text-decoration:none!important}
+html body.fc-site.fc-faith-study #faith-jump-dialog .faith-category:hover{transform:none!important;border-color:var(--fc-gold-light)!important}
+html body.fc-site.fc-faith-study #faith-jump-dialog .faith-category:focus-visible{outline:2px solid var(--fc-gold-light);outline-offset:2px}
+html body.fc-site.fc-faith-study .faith-category span{color:var(--fc-gold-light);font:700 10px/1.25 var(--fc-font-body);letter-spacing:.1em}
+html body.fc-site.fc-faith-study .faith-category strong{font:400 17px/1.15 var(--fc-font-display)!important;color:var(--fc-text);text-shadow:none!important}
+html body.fc-site.fc-faith-study .faith-specific-choice{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--fc-line);border-radius:var(--fc-radius-sm);background:rgba(12,37,45,.52);margin-bottom:8px}
+html body.fc-site.fc-faith-study .faith-specific-choice label{font:600 14px/1.3 var(--fc-font-body);color:var(--fc-gold-light)}
+html body.fc-site.fc-faith-study #faith-specific-select{box-sizing:border-box;width:min(52%,330px);min-inline-size:0;min-height:44px;border:1px solid var(--fc-line-strong);border-radius:var(--fc-radius-sm);padding:8px 44px 8px 12px!important;appearance:none;font:500 15px/1.35 var(--fc-font-body);color:var(--fc-text);background-color:var(--fc-bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23f3cf83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center}
+@media(forced-colors:active){html body.fc-site.fc-faith-study #faith-specific-select{appearance:auto;background-image:none;padding-inline-end:12px!important}}
+html body.fc-site.fc-faith-study .faith-jump-group{border:1px solid var(--fc-line);border-radius:var(--fc-radius-sm);background:rgba(10,38,44,.64)!important;padding:10px;margin:0;min-width:0}
+html body.fc-site.fc-faith-study .faith-jump-group[hidden]{display:none!important}
+html body.fc-site.fc-faith-study .faith-jump-group h3{font:400 18px/1.3 var(--fc-font-display);color:var(--fc-gold-light);margin:0 0 4px}
+html body.fc-site.fc-faith-study .faith-jump-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+html body.fc-site.fc-faith-study .faith-jump-links a,.faith-jump-start{display:flex;align-items:center;min-height:44px;font:500 14px/1.3 var(--fc-font-body);text-decoration:none!important;color:var(--fc-text)!important;border-bottom:1px solid var(--fc-line);padding:4px 0}
+html body.fc-site.fc-faith-study .faith-jump-start{justify-content:space-between;color:var(--fc-gold-light)!important;font-weight:650}
+html body.fc-site.fc-faith-study .faith-jump-foot{padding:8px 16px;border-top:1px solid var(--fc-line)}
+html body.fc-site.fc-faith-study #faith-jump-dialog .faith-dialog-close{display:block!important;width:100%;min-height:44px;background:transparent!important;border:1px solid var(--fc-line-strong)!important;color:var(--fc-text)!important}
+html body.fc-site.fc-faith-study .faith-related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+html body.fc-site.fc-faith-study .faith-related a{position:relative;display:block;aspect-ratio:3/2;border:1px solid var(--fc-line-strong);border-radius:var(--fc-radius);overflow:hidden;text-decoration:none!important;transform:none!important}
+html body.fc-site.fc-faith-study .faith-related img{width:100%;height:100%;object-fit:cover;display:block}
+html body.fc-site.fc-faith-study .faith-related span{position:absolute;inset:auto 0 0;padding:22px 10px 10px;color:var(--fc-gold-light);background:linear-gradient(transparent,rgba(9,32,42,.94));font:400 18px/1.2 var(--fc-font-display)}
+html body.fc-site.fc-faith-study #main-content .faith-sources .faith-refs{align-items:stretch}
 @media(max-width:700px){
- html body.fc-site.fc-faith-study #main-content .faith-stage{background-attachment:fixed!important;background-size:auto 100dvh!important;background-position:center top!important}
- html body.fc-site.fc-faith-study #main-content .faith-stage-opening{grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:16px!important}
- html body.fc-site.fc-faith-study .faith-category{min-height:118px;padding:10px!important}
- html body.fc-site.fc-faith-study .faith-category strong{font-size:1rem!important;line-height:1.15}
-}
-@supports (-webkit-touch-callout:none){html body.fc-site.fc-faith-study #main-content .faith-stage{background-attachment:scroll!important;background-size:cover!important}}
-html body.fc-site.fc-faith-study #main-content .faith-stage-opening .fc-center-stage-lead{text-shadow:none!important}
-/* Compact 44px reading controls retain the approved sapphire style on phones, without long stacks. */
-@media(max-width:700px){
- html body.fc-site.fc-faith-study #main-content .faith-refs a{width:auto!important;flex:0 1 auto!important;min-height:44px!important;max-width:100%!important;white-space:normal!important;padding:.42rem .78rem!important}
-}
-/* Review pass 1: alternate each stage's photographic composition on desktop. */
-@media(min-width:701px){
- html body.fc-site.fc-faith-study #main-content section.faith-flow:nth-of-type(even) .faith-stage-opening{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
- html body.fc-site.fc-faith-study #main-content section.faith-flow:nth-of-type(even) .faith-stage-opening>.faith-stage-art{order:-1}
-}
-/* Review pass 2: stage photos are direct navigation, secondary chapter selector stays out of the way. */
-html body.fc-site.fc-faith-study #main-content section.faith-flow{scroll-margin-top:calc(var(--fc-anchor-offset,76px) + 14px)}
-html body.fc-site.fc-faith-study .faith-stage-link{text-decoration:none!important}
-html body.fc-site.fc-faith-study .faith-stage-link:is(:hover,:focus-visible){outline:2px solid #f3d28a;outline-offset:2px;border-color:#f3d28a!important}
-html body.fc-site.fc-faith-study .faith-specific-choice{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #d9b26b75;border-radius:11px;background:rgba(12,37,45,.52);margin-bottom:10px}
-html body.fc-site.fc-faith-study .faith-specific-choice label{font:600 15px/1.35 var(--fc-font-body,InterVariable,Verdana,sans-serif);color:#f5d28a}
-html body.fc-site.fc-faith-study .faith-specific-choice select{width:min(50%,360px);min-height:44px;background:#173542;color:#fff0dc;border:1px solid #d9b26b90;border-radius:8px;padding:8px 12px;font:500 .95rem/1.35 var(--fc-font-body,InterVariable,Verdana,sans-serif)}
-@media(max-width:700px){html body.fc-site.fc-faith-study .faith-specific-choice{display:grid;gap:8px;padding:10px}html body.fc-site.fc-faith-study .faith-specific-choice select{width:100%}}
-/* Review pass 3: readable normal-weight shared fonts, local veil only behind the words. */
-html body.fc-site.fc-faith-study #main-content .faith-stage-opening>div{
- position:relative;isolation:isolate;
-}
-html body.fc-site.fc-faith-study #main-content .faith-stage-opening>div::before{
- content:"";position:absolute;z-index:-1;inset:-12px -12px -12px -12px;border-radius:13px;pointer-events:none;
- background:linear-gradient(110deg,rgba(8,29,37,.48),rgba(8,29,37,.33) 80%,rgba(8,29,37,.12));
-}
-html body.fc-site.fc-faith-study #main-content .faith-stage-opening .fc-center-stage-lead{
- font-family:var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;
- font-size:clamp(1rem,1.1vw,1.08rem)!important;font-weight:400!important;line-height:1.5!important;letter-spacing:normal!important;text-shadow:none!important
-}
-@media(max-width:700px){
- html body.fc-site.fc-faith-study #main-content .faith-stage-opening>div::before{
-  inset:-9px -9px -9px -9px;
-  background:linear-gradient(100deg,rgba(8,29,37,.45),rgba(8,29,37,.36) 86%,rgba(8,29,37,.28));
- }
-}
-/* Review pass 4: soften the reading veil into the continuous scene; connected transitions. */
-html body.fc-site.fc-faith-study #main-content .faith-stage-opening>div::before{
- mask-image:linear-gradient(to bottom,transparent 0%,#000 5%,#000 95%,transparent 100%);
-}
-html body.fc-site.fc-faith-study #main-content .faith-bridge{
- margin:1.2rem 0 .2rem!important;color:#f1eadb;font-family:var(--fc-font-body,InterVariable,Verdana,sans-serif)!important;font-size:1rem!important;line-height:1.5;max-width:65ch!important;
-}
-html body.fc-site.fc-faith-study #main-content .faith-range{font-weight:500;letter-spacing:.02em}
-/* Hannah review 1: keep the narrative open, with deeper source teachings available in-place. */
-html body.fc-site.fc-faith-study #main-content details.faith-deeper{display:block!important;padding:0!important;align-self:start;overflow:hidden}
-html body.fc-site.fc-faith-study #main-content details.faith-deeper>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px;padding:14px 17px;cursor:pointer}
-html body.fc-site.fc-faith-study #main-content details.faith-deeper>summary::-webkit-details-marker{display:none}
-html body.fc-site.fc-faith-study #main-content details.faith-deeper>summary strong{display:block;color:#f6dfad;font:400 clamp(1.15rem,1.65vw,1.6rem)/1.2 var(--fc-font-display,Georgia,serif)}
-html body.fc-site.fc-faith-study #main-content details.faith-deeper>summary small{display:block;margin-top:5px;color:#f0c77d;font:500 .85rem/1.35 var(--fc-font-body,InterVariable,Verdana,sans-serif)}
-html body.fc-site.fc-faith-study #main-content .faith-deep-chevron{width:10px;height:10px;border-right:2px solid #eac47b;border-bottom:2px solid #eac47b;transform:rotate(45deg);flex:0 0 10px;margin-right:4px}
-html body.fc-site.fc-faith-study #main-content details[open] .faith-deep-chevron{transform:rotate(225deg)}
-html body.fc-site.fc-faith-study #main-content details[open].faith-deeper>summary{border-bottom:1px solid #d9b26b50}
-html body.fc-site.fc-faith-study #main-content .faith-deeper-copy{padding:14px 17px 17px}
-html body.fc-site.fc-faith-study #main-content .faith-moments{align-items:start}
-/* Hannah review 2: the standard gold Continue needs natural width for stage labels. */
-html body.fc-site.fc-faith-study #main-content a.fc-unified-continue.faith-next{box-sizing:border-box!important;inline-size:fit-content!important;width:fit-content!important;min-inline-size:0!important;max-inline-size:100%!important;min-block-size:48px!important;block-size:auto!important;height:auto!important;padding:12px 24px!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.25!important;letter-spacing:normal!important;overflow:visible!important;white-space:normal!important}
-html body.fc-site.fc-faith-study #main-content .faith-bridge{background:rgba(10,34,42,.44);padding:10px 14px;border-left:2px solid #d9b26b83;border-radius:0 8px 8px 0;max-width:75ch!important}
-@media(max-width:700px){html body.fc-site.fc-faith-study #main-content a.fc-unified-continue.faith-next{display:flex!important;width:100%!important;inline-size:100%!important;padding:12px 16px!important;margin:12px 0 0!important}}
-/* Hannah review 3: primary narrative never competes with a closed reference card in the same row. */
-html body.fc-site.fc-faith-study #main-content .faith-moment.faith-wide:not(details){grid-column:1/-1}
-@media(min-width:701px){html body.fc-site.fc-faith-study #main-content .faith-moment.faith-wide:not(details) .faith-moment-copy{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
-html body.fc-site.fc-faith-study #main-content .faith-moment.faith-wide:not(details) .faith-refs{align-self:center;justify-content:flex-end}}
-/* Hannah review 4: align artwork and narrative starting edges, not a vertically floating picture. */
-html body.fc-site.fc-faith-study #main-content .faith-illustrated{align-items:start!important}
-html body.fc-site.fc-faith-study #main-content .faith-illustrated>.faith-moment-copy,
-html body.fc-site.fc-faith-study #main-content .faith-illustrated>.faith-figure{align-self:start!important}
-html body.fc-site.fc-faith-study #main-content .faith-moment-copy .fc-center-scene-copy{line-height:1.58!important}
-/* Hannah review 5: phone readers see the story artwork before its text, and modal artwork never collapses. */
-@media(max-width:700px){
-html body.fc-site.fc-faith-study #main-content .faith-illustrated>.faith-figure{order:-1!important}
-html body.fc-site.fc-faith-study #main-content .faith-illustrated{gap:15px!important}
+ html body.fc-site.fc-faith-study #main-content .faith-flow{margin:16px 0!important}
+ html body.fc-site.fc-faith-study #main-content .faith-stage{padding:12px!important}
+ html body.fc-site.fc-faith-study #main-content .faith-stage-opening{grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:10px!important}
+ html body.fc-site.fc-faith-study #main-content .faith-stage-opening>.faith-stage-art{order:-1}
+ html body.fc-site.fc-faith-study #main-content .faith-illustrated{grid-template-columns:minmax(0,1fr);gap:10px}
+ html body.fc-site.fc-faith-study #main-content .faith-illustrated>.faith-figure{order:-1}
+ html body.fc-site.fc-faith-study #main-content .faith-moment{padding:10px 0!important}
+ html body.fc-site.fc-faith-study #main-content .faith-refs a{padding:8px 10px!important}
+ html body.fc-site.fc-faith-study .faith-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ html body.fc-site.fc-faith-study #faith-jump-dialog .faith-category{min-height:100px;padding:8px!important}
+ html body.fc-site.fc-faith-study .faith-category strong{font-size:15px!important}
+ html body.fc-site.fc-faith-study .faith-jump-head,.faith-jump-foot{padding:10px}
+ html body.fc-site.fc-faith-study .faith-jump-body{padding:8px 10px}
+ html body.fc-site.fc-faith-study .faith-specific-choice{display:grid;gap:5px}
+ html body.fc-site.fc-faith-study #faith-specific-select{width:100%}
+ html body.fc-site.fc-faith-study .faith-jump-links{grid-template-columns:1fr}
+ html body.fc-site.fc-faith-study .faith-related{grid-template-columns:1fr}
 }
 @media(max-width:820px){
-html body.fc-site.fc-faith-study #topicArtworkDetailDialog[open] > [data-fc-dual-close]{max-block-size:none!important;block-size:auto}
-html body.fc-site.fc-faith-study #topicArtworkDetailDialog[open] [data-fc-dual-close] .fc-artwork-detail-media{flex:0 0 auto;grid-template-rows:auto;min-block-size:0}
-html body.fc-site.fc-faith-study #topicArtworkDetailDialog[open] [data-fc-dual-close] .fc-artwork-detail-media>img{inline-size:auto;block-size:auto;max-inline-size:100%;max-block-size:min(38dvh,360px)}
+ html body.fc-site.fc-faith-study #topicArtworkDetailDialog[open]>[data-fc-dual-close]{max-block-size:none!important;block-size:auto}
+ html body.fc-site.fc-faith-study #topicArtworkDetailDialog[open] [data-fc-dual-close] .fc-artwork-detail-media{flex:0 0 auto;grid-template-rows:auto;min-block-size:0}
+ html body.fc-site.fc-faith-study #topicArtworkDetailDialog[open] [data-fc-dual-close] .fc-artwork-detail-media>img{inline-size:auto;block-size:auto;max-inline-size:100%;max-block-size:min(38dvh,360px)}
 }
-/* Supplemental review: deep links must settle below the sticky site header after expansion. */
-html body.fc-site.fc-faith-study #main-content .faith-moment{scroll-margin-top:max(90px,calc(var(--fc-anchor-offset,76px) + 16px))!important}
-/* Additional visitor pass 1: remove the visibly rectangular text scrim while preserving its readable center. */
-html body.fc-site.fc-faith-study #main-content .faith-stage-opening>div::before{
- inset:-24px -24px -24px -24px;border-radius:0;
- mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent),linear-gradient(0deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
- mask-composite:intersect;
- background:linear-gradient(105deg,rgba(8,29,37,.55),rgba(8,29,37,.40) 66%,rgba(8,29,37,.23));
+
+/* Compact connected-study links on phones: original uncropped thumbnail, gold title alongside. */
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content .faith-related{grid-template-columns:minmax(0,1fr);gap:8px}
+ html body.fc-site.fc-faith-study #main-content .faith-related a{display:grid!important;grid-template-columns:minmax(0,112px) minmax(0,1fr);align-items:center;aspect-ratio:auto!important;min-height:76px;background:rgba(12,36,44,.54)!important}
+ html body.fc-site.fc-faith-study #main-content .faith-related img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;object-position:center}
+ html body.fc-site.fc-faith-study #main-content .faith-related span{position:static;padding:9px 12px;background:none;font:400 17px/1.25 var(--fc-font-display);color:var(--fc-gold-light)}
 }
-@media(max-width:700px){html body.fc-site.fc-faith-study #main-content .faith-stage-opening>div::before{inset:-12px;mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent),linear-gradient(0deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-composite:intersect;background:linear-gradient(105deg,rgba(8,29,37,.52),rgba(8,29,37,.43) 80%,rgba(8,29,37,.36))}}
-/* Additional visitor pass 2: align the secondary selector with its full width on phones. */
-html body.fc-site.fc-faith-study #faith-jump-dialog .faith-specific-choice select{
- box-sizing:border-box;min-inline-size:0;max-inline-size:none;font-weight:500!important;line-height:1.4!important;
+/* Short portrait openings retain the approved Christ likeness within the shared hero height. */
+@media(max-width:700px) and (max-height:680px){
+ html body.fc-site.fc-faith-study .fc-visual-hero[data-hero-record="topic-faith"]::before{background-position:center top!important}
+}
+/* Every core teaching receives a distinct image. Alternate picture placement
+   without enlarging the compact approved reading grid. */
+@media(min-width:701px){
+ html body.fc-site.fc-faith-study #main-content .faith-moments>article.faith-illustrated:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+ html body.fc-site.fc-faith-study #main-content .faith-moments>article.faith-illustrated:nth-of-type(even)>.faith-figure{order:-1}
+}
+/* Six independently themed depth groups, using images separate from foregrounds
+   and from the parent stage. Scenes scroll normally with their own surface. */
+html body.fc-site.fc-faith-study #main-content .faith-depth{
+ background:linear-gradient(110deg,rgba(9,32,40,.76),rgba(11,37,46,.64)),var(--faith-depth-scene,none) center/cover no-repeat,var(--fc-bg)!important;
+ background-attachment:scroll!important;background-position:center!important;transform:none!important;transition:none!important
+}
+
+/* Portrait framing keeps scenic detail visible in tall reading panels. No scroll or hover movement. */
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content #part-ground .faith-stage{--faith-mobile-x:22%}
+ html body.fc-site.fc-faith-study #main-content #part-plant .faith-stage{--faith-mobile-x:40%}
+ html body.fc-site.fc-faith-study #main-content #part-roots .faith-stage{--faith-mobile-x:26%}
+ html body.fc-site.fc-faith-study #main-content #part-branches .faith-stage{--faith-mobile-x:34%}
+ html body.fc-site.fc-faith-study #main-content #part-seasons .faith-stage{--faith-mobile-x:21%}
+ html body.fc-site.fc-faith-study #main-content #part-fruit .faith-stage{--faith-mobile-x:68%}
+ html body.fc-site.fc-faith-study #main-content #part-ground-depth{--faith-mobile-depth-x:65%}
+ html body.fc-site.fc-faith-study #main-content #part-plant-depth{--faith-mobile-depth-x:42%}
+ html body.fc-site.fc-faith-study #main-content #part-roots-depth{--faith-mobile-depth-x:48%}
+ html body.fc-site.fc-faith-study #main-content #part-branches-depth{--faith-mobile-depth-x:30%}
+ html body.fc-site.fc-faith-study #main-content #part-seasons-depth{--faith-mobile-depth-x:25%}
+ html body.fc-site.fc-faith-study #main-content #part-fruit-depth{--faith-mobile-depth-x:32%}
+ html body.fc-site.fc-faith-study #main-content .faith-stage{background-position:center,var(--faith-mobile-x,50%) center!important}
+ html body.fc-site.fc-faith-study #main-content .faith-depth{background-position:center,var(--faith-mobile-depth-x,50%) center!important}
 }
 @media(max-width:700px){
- html body.fc-site.fc-faith-study #faith-jump-dialog .faith-specific-choice select{width:100%!important;inline-size:100%!important;max-width:none!important;justify-self:stretch}
- html body.fc-site.fc-faith-study #faith-jump-dialog .faith-specific-choice{align-items:stretch;gap:9px}
+ html body.fc-site.fc-faith-study #main-content .faith-depth{position:relative;isolation:isolate}
+ html body.fc-site.fc-faith-study #main-content .faith-depth[open]::before{
+  content:"";position:absolute;inset:0 0 auto;height:min(74vw,290px);z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,rgba(9,32,40,.70),rgba(11,37,46,.55)),var(--faith-depth-scene,none) center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 38%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 38%,transparent 100%);
+ }
 }
-@media(max-width:360px){html body.fc-site.fc-faith-study #faith-jump-dialog .faith-category{min-height:108px;padding:9px!important}}
-/* The phone grid was still using an auto track because desktop space-between persisted. */
-@media(max-width:700px){html body.fc-site.fc-faith-study #faith-jump-dialog .faith-specific-choice{grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:stretch}}
-/* Additional visitor pass 3: a deliberately centered, inset dropdown chevron; native select remains accessible. */
-html body.fc-site.fc-faith-study #faith-jump-dialog #faith-specific-select{
- appearance:none!important;-webkit-appearance:none!important;
- background-color:#173542!important;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M2 3l5 5 5-5' fill='none' stroke='%23f5d28a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
- background-size:14px 10px!important;background-repeat:no-repeat!important;background-position:right 18px center!important;
- padding-inline-end:46px!important;padding-inline-start:14px!important;
+
+/* Optional teachings are a compact, illustrated choice, not a stack of plain
+   nested disclosures. One chosen reading is displayed at a time. */
+html body.fc-site.fc-faith-study #main-content details.faith-depth {
+ border:1px solid var(--fc-line-strong)!important; isolation:isolate;position:relative;
+ margin:14px 0 0!important;background-position:center,var(--faith-mobile-depth-x,50%) center!important;
 }
-html body.fc-site.fc-faith-study #faith-jump-dialog #faith-specific-select:focus-visible{outline:2px solid #f3d28a;outline-offset:3px}
-@media(forced-colors:active){html body.fc-site.fc-faith-study #faith-jump-dialog #faith-specific-select{appearance:auto!important;background-image:none!important;padding-inline-end:14px!important}}
-/* Additional visitor pass 4: a hovered picture should not appear already selected. Keep clear keyboard focus. */
-@media(hover:hover){html body.fc-site.fc-faith-study #faith-jump-dialog .faith-stage-link:hover:not(:focus-visible){outline:none!important;outline-offset:0!important;border-color:#f3d28a!important;box-shadow:0 0 0 1px #f3d28a33!important}}
-html body.fc-site.fc-faith-study #faith-jump-dialog .faith-stage-link:focus-visible{outline:2px solid #f3d28a!important;outline-offset:2px!important}
-@media(hover:none){html body.fc-site.fc-faith-study #faith-jump-dialog .faith-stage-link:hover:not(:focus-visible){outline:none!important;outline-offset:0!important;box-shadow:none!important}}
-/* Additional visitor pass 5: finish the actual bottom reading section with aligned source controls. */
-html body.fc-site.fc-faith-study #main-content .faith-sources>.faith-refs{
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px!important;margin-top:18px!important;
+html body.fc-site.fc-faith-study #main-content details.faith-depth>summary{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto 14px;gap:12px;align-items:center;
+ min-height:66px!important;padding:12px 16px!important;
+ background:linear-gradient(90deg,rgba(9,32,40,.76),rgba(11,37,46,.36)),var(--faith-depth-scene,none) center/cover no-repeat!important;
+ border:0!important;color:var(--fc-gold-light)!important;
 }
-html body.fc-site.fc-faith-study #main-content .faith-sources>.faith-refs>a{
- display:flex!important;align-items:center;justify-content:center;inline-size:100%!important;max-inline-size:none!important;min-block-size:46px!important;padding:10px 14px!important;text-align:center;white-space:normal!important;
+html body.fc-site.fc-faith-study #main-content details.faith-depth>summary>span:first-child{
+ font:400 clamp(1.15rem,1.55vw,1.38rem)/1.3 var(--fc-font-display)!important;
 }
-html body.fc-site.fc-faith-study #main-content .faith-related span{background:linear-gradient(transparent,rgba(9,32,42,.94));padding:30px 12px 12px}
-@media(max-width:700px){html body.fc-site.fc-faith-study #main-content .faith-sources>.faith-refs{grid-template-columns:minmax(0,1fr);gap:8px!important}}
-/* Supplemental micro-refinement found by actual 320px control geometry: preserve padding on wrapped scripture labels. */
-@media(max-width:360px){html body.fc-site.fc-faith-study #main-content .faith-refs a{padding-block:10px!important}}
+html body.fc-site.fc-faith-study #main-content details.faith-depth>summary>.faith-depth-count{
+ font:600 .8125rem/1.4 var(--fc-font-body)!important;color:var(--fc-text)!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth>summary>.faith-deep-chevron{
+ justify-self:center;margin:0 2px 4px 0!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth[open]>summary>.faith-deep-chevron{margin:3px 2px 0 0!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth[open]>summary{border-bottom:1px solid var(--fc-line-strong)!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-body{display:block!important;padding:12px!important;min-width:0}
+html body.fc-site.fc-faith-study #main-content .faith-depth-tiles{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:10px;
+ margin:0!important;padding:0!important;min-height:0!important;background:none!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-tile{
+ position:relative;isolation:isolate;display:flex!important;flex-direction:column!important;justify-content:flex-end;
+ align-items:flex-start;gap:3px;text-align:left!important;box-sizing:border-box;width:100%;aspect-ratio:3/2;min-height:116px;
+ margin:0!important;padding:10px!important;overflow:hidden;border:1px solid var(--fc-line-strong)!important;
+ border-radius:var(--fc-radius,14px)!important;cursor:pointer;color:var(--fc-gold-light)!important;
+ background:linear-gradient(180deg,rgba(9,32,40,.02) 0%,rgba(9,32,40,.08) 22%,rgba(9,32,40,.86) 72%,rgba(9,32,40,.97) 100%),var(--faith-reading-art) center/cover no-repeat!important;
+ transform:none!important;transition:none!important;box-shadow:none!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-tile strong{
+ display:block!important;position:relative;max-width:100%;overflow-wrap:anywhere;
+ font:400 clamp(1.05rem,1.4vw,1.25rem)/1.15 var(--fc-font-display)!important;color:var(--fc-gold-light)!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-tile small{
+ display:block;position:relative;font:500 .75rem/1.25 var(--fc-font-body)!important;color:var(--fc-text)!important;overflow-wrap:anywhere;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-tile[aria-pressed="true"]{
+ border-color:var(--fc-gold-light)!important;box-shadow:inset 0 0 0 1px var(--fc-gold-light)!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-tile:focus-visible,
+html body.fc-site.fc-faith-study #main-content .faith-depth-return:focus-visible{outline:2px solid var(--fc-gold-light)!important;outline-offset:2px}
+html body.fc-site.fc-faith-study #main-content .faith-depth-enhanced .faith-depth-body>[hidden]{display:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-enhanced .faith-depth-body>.faith-depth-selected{
+ display:block!important;border:1px solid var(--fc-line-strong)!important;border-radius:var(--fc-radius,14px)!important;
+ margin:12px 0 0!important;padding:14px!important;background:rgba(9,32,40,.44)!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-enhanced .faith-depth-selected>summary{
+ display:block!important;min-height:0!important;padding:0 0 10px!important;cursor:default!important;pointer-events:none;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-selected>summary strong{
+ font:400 clamp(1.25rem,1.8vw,1.55rem)/1.22 var(--fc-font-display)!important;color:var(--fc-gold-light)!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-selected>summary small{font:500 .8125rem/1.35 var(--fc-font-body)!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-selected>summary>.faith-deep-chevron{display:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-selected .faith-deeper-copy{display:block!important;padding:0!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-reading-grid{
+ display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:16px;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-reading-copy{min-width:0}
+html body.fc-site.fc-faith-study #main-content .faith-depth-return{
+ display:inline-flex!important;min-height:44px;align-items:center;justify-content:flex-start;gap:7px;
+ border:0!important;background:none!important;box-shadow:none!important;transform:none!important;
+ color:var(--fc-gold-light)!important;border-radius:0!important;margin:10px 0 0!important;padding:6px 0!important;
+ font:600 .875rem/1.4 var(--fc-font-body)!important;text-decoration:underline;text-underline-offset:4px;cursor:pointer;
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-selected .faith-depth-return{grid-column:1/-1}
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content details.faith-depth>summary{min-height:68px!important;padding:10px 12px!important;gap:8px}
+ html body.fc-site.fc-faith-study #main-content .faith-depth-body{padding:9px!important}
+ html body.fc-site.fc-faith-study #main-content .faith-depth-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html body.fc-site.fc-faith-study #main-content .faith-depth-tile{
+  min-height:110px;aspect-ratio:1.35;padding:8px!important;
+ }
+ html body.fc-site.fc-faith-study #main-content .faith-depth-tile strong{font-size:1rem!important;line-height:1.16!important}
+ html body.fc-site.fc-faith-study #main-content .faith-depth-tile small{font-size:.69rem!important;line-height:1.25!important}
+ html body.fc-site.fc-faith-study #main-content .faith-depth-reading-grid{grid-template-columns:1fr;gap:10px}
+ html body.fc-site.fc-faith-study #main-content .faith-depth-reading-grid>.faith-figure{order:-1}
+ html body.fc-site.fc-faith-study #main-content .faith-depth-enhanced .faith-depth-body>.faith-depth-selected{padding:10px!important}
+}
+
+/* Keep multi-teaching choices aligned in equal columns; a one-teaching
+   chapter opens the reading directly rather than creating a giant extra card. */
+@media(min-width:701px){
+ html body.fc-site.fc-faith-study #main-content .faith-depth-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-enhanced[data-faith-single="true"] .faith-depth-tiles{display:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-reading-title{display:none}
+html body.fc-site.fc-faith-study #main-content .faith-depth-enhanced details.faith-depth-selected>summary{display:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-enhanced details.faith-depth-selected .faith-depth-reading-title{display:block;margin:0 0 12px}
+html body.fc-site.fc-faith-study #main-content .faith-depth-selected .faith-depth-reading-title h3{
+ font:400 clamp(1.25rem,1.7vw,1.55rem)/1.22 var(--fc-font-display)!important;color:var(--fc-gold-light)!important;
+ margin:0 0 5px!important
+}
+html body.fc-site.fc-faith-study #main-content .faith-depth-return{text-decoration:none!important}
+@media(max-width:360px){
+ html body.fc-site.fc-faith-study #main-content .faith-depth-tile{min-height:138px;aspect-ratio:auto}
+}
+/* Short-phone labels must remain legible over the photograph, with the full
+   original teaching title in the actual reader and accessible control name. */
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content .faith-depth-tile{
+  background:linear-gradient(180deg,rgba(9,32,40,.02) 0%,rgba(9,32,40,.08) 22%,rgba(9,32,40,.84) 57%,rgba(9,32,40,.97) 100%),var(--faith-reading-art) center/cover no-repeat!important
+ }
+}
+/* Previously illustrated optional articles use the same selected-reader
+   heading, picture and copy rhythm as the new ones. */
+html body.fc-site.fc-faith-study #main-content article[data-faith-reading-panel]>.faith-depth-reading-title,
+html body.fc-site.fc-faith-study #main-content .faith-depth-enhanced .faith-depth-selected .faith-depth-reading-title{display:block;margin:0 0 12px}

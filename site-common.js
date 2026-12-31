@@ -1504,7 +1504,7 @@
             document.head.appendChild(openingStyle);
         }
         if (/[?&]gallery-(?:art|position)=/.test(window.location.search)) {
-            appendScript(relativeAssetHref('art-gallery-bridge.js?v=sha256-979422467787e55fe0ee'), 'data-focuschrist-art-gallery-bridge');
+            appendScript(relativeAssetHref('art-gallery-bridge.js?v=sha256-122a7fef24c006ee66a9'), 'data-focuschrist-art-gallery-bridge');
         }
         installScriptureDisplayGate();
         if (scriptureStartupResolve) scriptureStartupTimer = setTimeout(function () {
