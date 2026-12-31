@@ -1,0 +1,55 @@
+name: Candidate accessibility and native browser zoom
+on:
+  push:
+    branches: ['qa/accessibility-candidate-20261231']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: macos-15
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [safari, firefox]
+    env:
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable native Safari WebDriver
+        if: matrix.browser == 'safari'
+        run: sudo /usr/bin/safaridriver --enable
+      - name: Install test dependency
+        run: |
+          python3 -m venv /tmp/fcqa
+          /tmp/fcqa/bin/pip install selenium==4.27.1
+      - name: Verify exact local candidate and native zoom
+        run: /tmp/fcqa/bin/python tools/accessibility_candidate_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-${{ matrix.browser }}
+          path: candidate-${{ matrix.browser }}.json
+          retention-days: 1
+  ios-simulator:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - name: Open public site on iPhone simulator
+        run: |
+          mkdir -p simulator-receipt
+          xcrun simctl list devices available -j > simulator-receipt/devices.json
+          udid=$(python3 -c 'import json; d=json.load(open("simulator-receipt/devices.json")); print(next(x["udid"] for xs in d["devices"].values() for x in xs if x["name"].startswith("iPhone") and x["isAvailable"]))')
+          echo "iOS simulator UDID $udid"
+          xcrun simctl boot "$udid" || true
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl status_bar "$udid" override --time "9:41" || true
+          xcrun simctl openurl "$udid" "https://focuschrist.com/answers/faith.html#lectures-on-faith"
+          sleep 20
+          xcrun simctl io "$udid" screenshot simulator-receipt/faith.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator
+          path: simulator-receipt
+          retention-days: 1
