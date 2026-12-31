@@ -779,7 +779,7 @@
  .qa-section { padding: 15px 10px; }
  .qa-container { margin-top: 5px; }
  .chat-box { padding: 8px; min-height: 80px; }
- .welcome h3 { font-size: 1.4em; margin-bottom: 8px; }
+ .welcome .pioneer-ask-welcome-heading { font-size: 1.4em; margin-bottom: 8px; }
  .welcome p { font-size: 0.9em; }
  .input-area { margin-bottom: 15px; }
  .input-area input { padding: 12px; font-size: 0.9em; }
@@ -881,7 +881,7 @@
     .qa-section { background: #111; padding: 30px 20px; }
     .qa-container { max-width: 900px; margin: 0 auto; margin-top: 10px; }
     .chat-box { background: #1a1a1a; border-radius: 15px; padding: 10px; min-height: 100px; max-height: 500px; overflow-y: auto; margin-bottom: 20px; }
-    .welcome h3 { color: #c9a961; font-size: 1.8em; margin-bottom: 10px; }
+    .welcome .pioneer-ask-welcome-heading { color: #c9a961; font-size: 1.8em; margin-bottom: 10px; }
     .welcome p { color: #aaa; line-height: 1.6; }
     .welcome-sub { color: #888; font-size: 0.9em; margin-top: 10px; font-style: italic; }
     .input-area { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
@@ -1333,7 +1333,7 @@ html body.fc-site #pioneer-rescue-story details.pioneer-source-notes > p:not([cl
  <div class="qa-container">
  <div class="chat-box" id="chatBox">
  <div class="welcome">
- <h3>What would you like to understand?</h3>
+ <h2 class="pioneer-ask-welcome-heading">What would you like to understand?</h2>
  <p>Ask about pioneer lives, journeys, and faith. Follow historical sources and related focusChrist studies beneath each answer.</p>
  </div>
  </div>
@@ -2144,7 +2144,7 @@ html body.fc-site #pioneer-rescue-story details.pioneer-source-notes > p:not([cl
      }
     function clearChat() {
         conversationHistory = [];
-        document.getElementById('chatBox').innerHTML = '<div class="welcome"><h3>What would you like to understand?</h3><p>Ask about pioneer lives, journeys, and faith. Follow historical sources and related focusChrist studies beneath each answer.</p></div>';
+        document.getElementById('chatBox').innerHTML = '<div class="welcome"><h2 class="pioneer-ask-welcome-heading">What would you like to understand?</h2><p>Ask about pioneer lives, journeys, and faith. Follow historical sources and related focusChrist studies beneath each answer.</p></div>';
         document.getElementById('userInput').value = '';
     }
 </script>

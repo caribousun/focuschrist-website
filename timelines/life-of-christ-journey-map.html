@@ -77,11 +77,11 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:52px;li
 .card:hover{border-color:var(--gold)}
 .card.map-selected{outline:2px solid var(--gold);outline-offset:1px}
 .card .n{width:32px;height:32px;border-radius:50%;background:var(--gold-fill);color:#2e2305;border:1px solid var(--gold-deep);display:grid;place-items:center;font-weight:700;font-size:13px}
-.card h3{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.1;font-weight:600;color:var(--head)}
-.card p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.card .stop-title{display:block;margin:0;font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.1;font-weight:600;color:var(--head)}
+.card .stop-description{display:block;margin:4px 0 0;color:var(--muted);font-size:13.5px}
 .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--deep);color:var(--gold-light);border:1px solid var(--line);padding:5px 7px;border-radius:999px;white-space:nowrap}
 .panel{background:linear-gradient(155deg,var(--surf1),var(--surf2));border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-.panel h4{margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:22px;color:var(--head)}
+.panel .map-reading-heading{margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:22px;color:var(--head)}
 .panel p, .panel li{color:var(--muted);font-size:14px}
 .panel ul{margin:8px 0 0;padding-left:18px}
 .note{font-size:13px;color:var(--muted);background:var(--warm);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
@@ -221,7 +221,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:52px;li
 
   </section>
       <div class="panel">
-        <h4>How to read this map</h4>
+        <h2 class="map-reading-heading">How to read this map</h2>
         <p>The first 29 stops follow places in the Holy Land and Egypt. Stops 30 and 31 follow the ministry recorded in 3 Nephi without assigning it a modern geographic location. Seven later entries show where witnesses received appearances and visions. The dotted study sequence stays within the first 29 stops; no route joins the later visions.</p>
         <ul>
           <li>Individual numbered pins match the list; count markers open nearby events.</li>
@@ -322,9 +322,9 @@ STOPS.forEach(function(s,i){
   btn.type = 'button';
   btn.setAttribute('data-stop-index', i);
   btn.setAttribute('data-phase', s.phase);
-  btn.innerHTML = '<span class="n">'+(i+1)+'</span><span><h3></h3><p></p></span><span class="tag"></span>';
-  btn.querySelector('h3').textContent = s.title;
-  btn.querySelector('p').textContent = s.place + ' · ' + s.scripture;
+  btn.innerHTML = '<span class="n">'+(i+1)+'</span><span><span class="stop-title"></span><span class="stop-description"></span></span><span class="tag"></span>';
+  btn.querySelector('.stop-title').textContent = s.title;
+  btn.querySelector('.stop-description').textContent = s.place + ' · ' + s.scripture;
   btn.querySelector('.tag').textContent = PHASES[s.phase];
   timeline.appendChild(btn);
   rows.push(btn);
