@@ -776,7 +776,7 @@
           "pageTitle": "The Redeemer and Risen Lord",
           "category": "Gospel Studies",
           "kind": "hero",
-          "selector": "a[data-hero-viewer][href=\"/assets/page-art/jesus-journey/rr-cloud-receives-full.webp\"]",
+          "selector": "a[data-hero-viewer][href=\"/assets/page-art/jesus-journey/redeemer-and-risen-lord-hero-panorama.webp\"]",
           "title": "Jesus rises above an olive-covered hillside, looking tenderly down toward the disciples watching Him."
         }
       ],
@@ -17840,11 +17840,11 @@
       ]
     },
     {
-      "title": "Isaac Hale Home",
+      "title": "Isaac Hale home site",
       "category": "Gospel Studies",
       "thumbnail": "/assets/research/joseph-family/hale-family-home.jpg",
       "fullImage": "/assets/research/joseph-family/hale-family-home.jpg",
-      "alt": "The Hale family home in a photograph catalogued around 1897–1899.",
+      "alt": "A later house at the Isaac Hale home site, in a photograph catalogued around 1897–1899.",
       "id": "art-bb0cd2122c19",
       "occurrences": [
         {
@@ -17854,7 +17854,7 @@
           "category": "Gospel Studies",
           "kind": "topic",
           "selector": "a[href=\"../assets/research/joseph-family/hale-family-home.jpg\"]:has(img[src=\"../assets/research/joseph-family/hale-family-home.jpg\"])",
-          "title": "Isaac Hale Home"
+          "title": "Isaac Hale home site"
         }
       ],
       "categories": [

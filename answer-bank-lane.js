@@ -69,7 +69,7 @@
 
     function mapSources(sources) {
         var out = [];
-        ['site', 'church'].forEach(function (group) {
+        ['site', 'church', 'other_faith'].forEach(function (group) {
             var list = sources && Array.isArray(sources[group]) ? sources[group] : [];
             list.forEach(function (source) {
                 if (source && source.url) out.push({ text: source.label || 'Source', url: source.url });
@@ -245,6 +245,9 @@
                 church: Array.isArray(record.raw.sources_church) ? record.raw.sources_church : []
             }
         }];
+        if (Array.isArray(record.raw.sources_other_faith_own_statement) && record.raw.sources_other_faith_own_statement.length) {
+            candidates[0].sources.other_faith = record.raw.sources_other_faith_own_statement;
+        }
         var block = record.raw.followup;
         if (block && Array.isArray(block.variants)) {
             block.variants.forEach(function (variant) {

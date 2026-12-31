@@ -4,7 +4,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit, quote
+from urllib.parse import urlsplit, quote, unquote
 from xml.etree import ElementTree as ET
 sys.dont_write_bytecode = True
 from answer_study_qa import Document
@@ -34,6 +34,18 @@ def build():
     pages = sorted({('/index.html' if urlsplit(x.text).path in {'','/'} else urlsplit(x.text).path) for x in ET.parse(ROOT/'sitemap.xml').getroot().findall('{*}url/{*}loc')})
     pages = [p for p in pages if p != '/search.html']
     records = []
+    # Preserve previously indexed, still-valid deep links even when a heading
+    # has moved into a header, details panel, or compatibility anchor.
+    # The retained list stores URLs only; every title and passage comes from
+    # today's public HTML. Missing anchors are never indexed.
+    retained_path = ROOT/'tools/site-search-retained-anchors.json'
+    retained = json.loads(retained_path.read_text(encoding='utf-8'))['urls'] if retained_path.exists() else []
+    retained_by_path = {}
+    for destination in retained:
+        u=urlsplit(destination)
+        if u.scheme or u.netloc or u.query or not u.fragment or u.path not in pages:
+            continue
+        retained_by_path.setdefault(u.path, []).append(destination)
     for path in pages:
         doc = Document(); doc.feed((ROOT/path.lstrip('/')).read_text(encoding='utf-8'))
         nodes = list(doc.root.walk())
@@ -44,6 +56,19 @@ def build():
         body = next((n for n in nodes if n.tag == 'body'), doc.root)
         main = next((n for n in nodes if n.tag == 'main'), body)
         search_keywords = next((n.attrs.get('content', '') for n in nodes if n.tag == 'meta' and n.attrs.get('name') == 'keywords'), '')
+        if path == '/come-follow-me.html':
+            search_keywords += " find this week's lesson current week weekly study"
+        if re.fullmatch(r'/come-follow-me-\d{4}-\d{2}-\d{2}\.html', path):
+            search_keywords += ' archived past week'
+        if path.startswith('/come-follow-me') and path.endswith('.html'):
+            # The actual official manual destinations establish the year and
+            # testament, not a stale page title or a hardcoded study year.
+            for n in nodes:
+                if n.tag != 'a': continue
+                m=re.search(r'/come-follow-me-for-home-and-church-(old-testament|new-testament|book-of-mormon|doctrine-and-covenants)-(\d{4})(?:[/?#]|$)', n.attrs.get('href',''))
+                if m:
+                    search_keywords += ' ' + m.group(2) + ' ' + m.group(1).replace('-',' ') + ' schedule'
+                    break
         base = {'url':path, 'title':title, 'pageTitle':title, 'category':category(path), 'keywords':clean(Path(path).stem.replace('-',' ') + ' ' + search_keywords)}
         records.append(dict(base, text=clean(visible(main)), excerpt=clean(meta)))
         used = set()
@@ -74,6 +99,58 @@ def build():
             if not bodytext or not headingtext: continue
             if bodytext.startswith(headingtext): bodytext=bodytext[len(headingtext):].strip()
             records.append(dict(base, url=path+'#'+quote(target.attrs['id']),title=headingtext,text=bodytext,excerpt='',keywords=clean(target.attrs['id'].replace('-',' ')+' '+next((n.attrs['data-search-keywords'] for n in lineage if n.attrs.get('data-search-keywords')), ''))))
+        # Keep the visible content reached by older working public anchors.
+        # Each compatibility row is rebuilt from the matching current source,
+        # never copied from a stale prior index. A heading can live in a
+        # header wrapper, while an article's descriptive heading may be in
+        # the parent details summary.
+        indexed = {r['url'] for r in records if r['url'].split('#')[0] == path}
+        for destination in sorted(set(retained_by_path.get(path, []))):
+            if destination in indexed: continue
+            target_id=unquote(urlsplit(destination).fragment)
+            matched=[n for n in nodes if n.attrs.get('id')==target_id]
+            if len(matched)!=1: continue
+            target=matched[0]
+            context=target
+            if target.tag in {'h2','h3','h4','span'}:
+                # A heading/legacy marker needs its surrounding actual prose.
+                context=target.parent or target
+                while context.parent and context.tag not in {'main','body'} and len(clean(visible(context))) <= len(clean(visible(target)))+35:
+                    context=context.parent
+            if target.tag=='article' and target.parent and target.parent.tag=='details':
+                context=target.parent
+            if target.tag=='a':
+                # The public anchor itself is a navigable link. Include its
+                # actual label, not the old story wording from the index.
+                context=target
+            if hidden(context): continue
+            if target.tag in {'h2','h3','h4','a'}:
+                headingtext=clean(visible(target))
+            else:
+                h=next((n for n in context.walk() if n.tag in {'h2','h3','h4'} and not hidden(n)),None)
+                if not h and context.tag=='details':
+                    h=next((n for n in context.children if n.tag=='summary'),None)
+                if not h and target.tag=='p':
+                    h=next((n for n in target.children if n.tag in {'strong','b'}),None)
+                headingtext=clean(visible(h)) if h else clean(visible(target))[:100]
+            bodytext=clean(visible(context))
+            if bodytext.startswith(headingtext): bodytext=bodytext[len(headingtext):].strip()
+            if not headingtext: continue
+            if not bodytext: bodytext=headingtext
+            # The current generator may also find the new heading ID inside
+            # the retained reading panel. Prefer the stable panel URL when
+            # both titles and the actual ancestor relation agree. This avoids
+            # creating a second result for the same reading, not removing the
+            # source section or its heading/bookmark.
+            redundant = destination+'-title'
+            if redundant in indexed:
+                child=next((n for n in target.walk() if n.attrs.get('id')==target_id+'-title'),None)
+                existing=next((r for r in records if r['url']==redundant),None)
+                if child is not None and existing is not None and existing['title']==headingtext:
+                    records=[r for r in records if r['url']!=redundant]
+                    indexed.discard(redundant)
+            records.append(dict(base, url=destination,title=headingtext,text=bodytext,excerpt='',keywords=clean(target_id.replace('-',' '))))
+            indexed.add(destination)
     # Artwork routes use the existing gallery's own stable picture IDs and detail panels.
     gallery=json.loads((ROOT/'art-gallery.json').read_text(encoding='utf-8'))
     for art in gallery['artworks']:

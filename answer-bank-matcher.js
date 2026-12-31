@@ -440,6 +440,9 @@
                 church: Array.isArray(rec.raw.sources_church) ? rec.raw.sources_church : []
             }
         };
+        if (Array.isArray(rec.raw.sources_other_faith_own_statement) && rec.raw.sources_other_faith_own_statement.length) {
+            result.sources.other_faith = rec.raw.sources_other_faith_own_statement;
+        }
         if (extra) Object.keys(extra).forEach(function (k) { result[k] = extra[k]; });
         return result;
     }
