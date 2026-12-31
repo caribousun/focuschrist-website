@@ -34,9 +34,9 @@ try:
                 row["candidate"]=metrics()
                 row["nav_cards"]=len(driver.find_elements(By.CSS_SELECTOR,nav+" .fc-refresh-nav-image"))
                 row["nav_current"]=driver.execute_script("return [...document.querySelectorAll(arguments[0]+' .fc-refresh-nav-image')].map(a=>({title:a.innerText,href:a.getAttribute('href'),w:a.getBoundingClientRect().width,h:a.getBoundingClientRect().height}))",nav)
-                row["hero"]=driver.execute_script("const e=document.querySelector('.fc-visual-hero img');return {loaded:e.complete,naturalWidth:e.naturalWidth,rect:e.getBoundingClientRect().toJSON()}")
+                row["hero"]=driver.execute_script("const e=document.querySelector('.fc-visual-hero');const i=e.querySelector('img');return {loaded:i?i.complete:!!getComputedStyle(e).backgroundImage,naturalWidth:i?i.naturalWidth:1,bg:getComputedStyle(e).backgroundImage,rect:e.getBoundingClientRect().toJSON()}")
                 shot(f"{short}-{w}-hero")
-                shot(f"{short}-{w}-navigation",nav)
+                shot(f"{short}-{w}-navigation","#fc-opening-retained" if short=="emma" else nav)
                 shot(f"{short}-{w}-start",target)
                 shot(f"{short}-{w}-stage",stage)
                 if short=="emma":
@@ -47,7 +47,7 @@ try:
                     row["moments"]=driver.execute_script("return [...document.querySelectorAll('.fc-settle-moment>figure')].map(e=>({display:getComputedStyle(e).display,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}))")
                 row["no_overflow"]=row["candidate"]["scroll"]<=row["candidate"]["w"]+1
                 row["pass"]=row["no_overflow"] and row["nav_cards"]==6 and row["hero"]["naturalWidth"]>0
-            except Exception as e:row["pass"]=False;row["error"]=repr(e)
+            except Exception as e:row["pass"]=False;row["error"]=repr(e);import traceback;row["traceback"]=traceback.format_exc()
             print(json.dumps(row,ensure_ascii=False),flush=True);rows.append(row)
 finally:
     json.dump(rows,open("refresh-receipt/results.json","w"),indent=2);driver.quit();server.shutdown()

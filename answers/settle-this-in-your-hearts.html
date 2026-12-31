@@ -43,25 +43,26 @@ html body.fc-site main figure.fc-study-visual figcaption > p.fc-study-visual-lab
 }
 
 @media screen {
-body:has(.fc-refresh-settle-nav) .fc-refresh-settle-nav{display:flex!important;flex-direction:column!important;gap:14px!important;padding:clamp(14px,3vw,24px)!important}
-body:has(.fc-refresh-settle-nav) .fc-refresh-settle-essential{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px}
-body:has(.fc-refresh-settle-nav) .fc-refresh-settle-essential>a{display:inline-flex!important;min-height:44px;align-items:center;border:0!important;background:transparent!important;color:#f3d38d!important;border-radius:0!important;padding:0 8px!important;width:auto!important;text-decoration:underline!important;text-underline-offset:4px}
-body:has(.fc-refresh-settle-nav) .fc-refresh-recording-start{margin:1rem 0 1.25rem;background:rgba(13,35,43,.75);border:1px solid #b79859;border-radius:14px;padding:clamp(12px,2vw,20px)}
-body:has(.fc-refresh-settle-nav) .fc-refresh-recording-start #devotional-recording{margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:none!important}
-body:has(.fc-refresh-settle-nav) .fc-refresh-recording-start #devotional-recording h3{margin:0 0 .8rem!important;color:#f3d38d;font-family:Georgia,serif}
-body:has(.fc-refresh-settle-nav) .fc-refresh-recording-start audio{width:100%!important;max-width:none}
-body:has(.fc-refresh-settle-nav) .fc-refresh-two-invitations{margin:1rem 0 1.6rem!important}
-body:has(.fc-refresh-settle-nav) main>section.fc-deep-study{padding:clamp(14px,2.7vw,28px)!important}
-body:has(.fc-refresh-settle-nav) main>section.fc-deep-study>h2{margin:0 0 1rem!important}
-body:has(.fc-refresh-settle-nav) section.fc-settle-moment{padding:12px!important;margin:1rem 0!important;border-radius:14px}
-body:has(.fc-refresh-settle-nav) section.fc-settle-moment>figure.fc-study-visual{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:clamp(12px,2vw,22px)!important;align-items:center!important;padding:0!important;margin:0!important;background:none!important;border:none!important;box-shadow:none!important}
-body:has(.fc-refresh-settle-nav) section.fc-settle-moment>figure.fc-study-visual>a{width:100%!important;max-width:none!important;min-width:0!important;align-self:center!important}
-body:has(.fc-refresh-settle-nav) section.fc-settle-moment>figure.fc-study-visual>a img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
-body:has(.fc-refresh-settle-nav) section.fc-settle-moment>figure.fc-study-visual>figcaption{display:block!important;max-width:none!important;padding:0!important;background:none!important;border:none!important;box-shadow:none!important;min-width:0}
-body:has(.fc-refresh-settle-nav) section.fc-settle-moment>figure.fc-study-visual>figcaption p{margin:.45rem 0 .8rem!important;line-height:1.55}
-body:has(.fc-refresh-settle-nav) section.fc-settle-moment>figure.fc-study-visual>figcaption h3{margin:.3rem 0 .65rem!important;text-align:left!important}
-body:has(.fc-refresh-settle-nav) .fc-settle-quote{margin:1rem 0!important;padding:14px!important}
-@media(max-width:760px){body:has(.fc-refresh-settle-nav) section.fc-settle-moment>figure.fc-study-visual{display:block!important}body:has(.fc-refresh-settle-nav) section.fc-settle-moment>figure.fc-study-visual>figcaption{padding:12px 0 0!important}body:has(.fc-refresh-settle-nav) .fc-refresh-settle-essential{gap:2px 12px}body:has(.fc-refresh-settle-nav) .fc-refresh-settle-essential>a{font-size:14px}}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-settle-nav .fc-refresh-stage-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-settle-nav{display:flex!important;flex-direction:column!important;gap:14px!important;padding:clamp(14px,3vw,24px)!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-settle-essential{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-settle-essential>a{display:inline-flex!important;min-height:44px;align-items:center;border:0!important;background:transparent!important;color:#f3d38d!important;border-radius:0!important;padding:0 8px!important;width:auto!important;text-decoration:underline!important;text-underline-offset:4px}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-recording-start{margin:1rem 0 1.25rem;background:rgba(13,35,43,.75);border:1px solid #b79859;border-radius:14px;padding:clamp(12px,2vw,20px)}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-recording-start #devotional-recording{margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:none!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-recording-start #devotional-recording h3{margin:0 0 .8rem!important;color:#f3d38d;font-family:Georgia,serif}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-recording-start audio{width:100%!important;max-width:none}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-two-invitations{margin:1rem 0 1.6rem!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content>section.fc-deep-study{padding:clamp(14px,2.7vw,28px)!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content>section.fc-deep-study>h2{margin:0 0 1rem!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content section.fc-settle-moment{padding:12px!important;margin:1rem 0!important;border-radius:14px}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content section.fc-settle-moment>figure.fc-study-visual{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:clamp(12px,2vw,22px)!important;align-items:center!important;padding:0!important;margin:0!important;background:none!important;border:none!important;box-shadow:none!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content section.fc-settle-moment>figure.fc-study-visual>a{width:100%!important;max-width:none!important;min-width:0!important;align-self:center!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content section.fc-settle-moment>figure.fc-study-visual>a img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content section.fc-settle-moment>figure.fc-study-visual>figcaption{display:block!important;max-width:none!important;padding:0!important;background:none!important;border:none!important;box-shadow:none!important;min-width:0}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content section.fc-settle-moment>figure.fc-study-visual>figcaption p{margin:.45rem 0 .8rem!important;line-height:1.55}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content section.fc-settle-moment>figure.fc-study-visual>figcaption h3{margin:.3rem 0 .65rem!important;text-align:left!important}
+html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-settle-quote{margin:1rem 0!important;padding:14px!important}
+@media(max-width:760px){html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-settle-nav .fc-refresh-stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content section.fc-settle-moment>figure.fc-study-visual{display:block!important}html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content section.fc-settle-moment>figure.fc-study-visual>figcaption{padding:12px 0 0!important}html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-settle-essential{gap:2px 12px}html body.fc-site.fc-settle-page[data-fc-presentation] main#main-content .fc-refresh-settle-essential>a{font-size:14px}}
 }
 
 </style>
