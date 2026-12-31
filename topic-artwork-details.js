@@ -185,6 +185,8 @@
             if (!container) return [];
 
             return Array.from(container.querySelectorAll('a[href]')).filter(function (link) {
+                // Keep Faith's explicit source actions intact; prose citations remain clickable inside the copied caption.
+                if (location.pathname === '/answers/faith.html' && link.classList.contains('fc-faith-citation')) return false;
 
                 try {
 

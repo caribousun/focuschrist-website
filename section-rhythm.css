@@ -1,0 +1,161 @@
+/* FocusChrist outer reading rhythm: one fixed, shared border-to-border
+   distance. Do not change hero geometry, card interiors or nested grids. */
+@media screen {
+html body.fc-site{--fc-major-section-gap:32px;--fc-major-section-half:16px}
+@media(max-width:800px){html body.fc-site{--fc-major-section-gap:20px;--fc-major-section-half:10px}}
+
+/* The legacy primary wrappers are transparent, with their visible frame
+   inside the standard container. Both neighboring wrappers share the gap.
+   Answers/Watch have separate measured card-group rules below. */
+html body.fc-site.fc-site.fc-site:is(:has(.fc-home-purpose-section),.fc-history-page) :is(main,main#main-content):not(.answers-journey) > :is(.fc-section,.section,.qa-section,.pioneer-visual-chapter):has(> :is(.fc-container,.fc-container--standard,.fc-container--reading,.fc-container--wide)){
+ padding-block:var(--fc-major-section-half)!important
+}
+html body.fc-site.fc-site.fc-site :is(main,main#main-content):not(.answers-journey) > :is(.fc-resource-section,.fc-study-hub){
+ margin-block:var(--fc-major-section-gap)!important
+}
+html body.fc-site.fc-site.fc-site:is(:has(.fc-home-purpose-section),.fc-history-page) :is(main,main#main-content):not(.answers-journey) > .fc-section:has(> :is(.fc-container,.fc-container--standard,.fc-container--reading,.fc-container--wide)) + :is(.fc-resource-section,.fc-study-hub){
+ margin-block-start:var(--fc-major-section-half)!important
+}
+
+/* Full-width study/chapter panels. One margin supplies the space; leave
+   their internal padding, first opening and within-grid gutters in place. */
+html body.fc-site.fc-site.fc-site :is(main,main#main-content) > :is(.fc-deep-study:not(.fc-study-hub),.fc-presentation-reading,.jj-chapter,.fc-bsk-flow,.fc-life-reading,.fc-life-opening-panel,.dc-chapter,.fc-art-meditation,.fc-source-panel):has(+ :is(.fc-deep-study:not(.fc-study-hub),.fc-presentation-reading,.jj-chapter,.fc-bsk-flow,.fc-life-reading,.fc-life-opening-panel,.dc-chapter,.fc-art-meditation,.fc-source-panel):not([hidden])){
+ margin-block-end:0!important
+}
+html body.fc-site.fc-site.fc-site :is(main,main#main-content) > :is(.fc-deep-study:not(.fc-study-hub),.fc-presentation-reading,.jj-chapter,.fc-bsk-flow,.fc-life-reading,.fc-life-opening-panel,.dc-chapter,.fc-art-meditation,.fc-source-panel):not([hidden]) + :is(.fc-deep-study:not(.fc-study-hub),.fc-presentation-reading,.jj-chapter,.fc-bsk-flow,.fc-life-reading,.fc-life-opening-panel,.dc-chapter,.fc-art-meditation,.fc-source-panel):not([hidden]){
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+/* A framed terminal ribbon/Part Four is the group edge, not extra spacing. */
+html body.fc-site.fc-site.fc-site main#main-content > .fc-bsk-flow > .bsk-journey-ribbon:last-child{margin-block-end:0!important}
+html body.fc-site.fc-site.fc-site main#main-content #atonement-chapters > .fc-part4-panel{margin-block-start:0!important}
+
+/* Answers: sibling illustrated surfaces are distinct editorial sections;
+   the four/two-card grid itself is one section, keeping its interior gap. */
+html body.fc-site.fc-site.fc-site main.answers-journey > section.fc-section > .fc-container--standard > :is(.fc-grid,.fc-answers-art--wide,.fc-answers-art--portrait,.fc-answers-reflection,.fc-answers-family-art,.fc-answers-topic){
+ margin-block:0!important
+}
+html body.fc-site.fc-site.fc-site main.answers-journey > section.fc-section > .fc-container--standard > :is(.fc-grid,.fc-answers-art--wide,.fc-answers-art--portrait,.fc-answers-reflection,.fc-answers-family-art,.fc-answers-topic) + :is(.fc-grid,.fc-answers-art--wide,.fc-answers-art--portrait,.fc-answers-reflection,.fc-answers-family-art,.fc-answers-topic){
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+
+/* Watch's index is a separate framed block in a transparent wrapper. */
+html body.fc-site.fc-watch-shorts main > .fc-container--standard:has(> #watch-topics){
+ padding-block-end:0!important;margin-block-end:0!important
+}
+html body.fc-site.fc-watch-shorts main > .fc-container--standard > #watch-topics{margin-block-end:0!important}
+html body.fc-site.fc-watch-shorts main > :is([data-watch-journey-panel],#latest-shorts,#connected-study,.fc-resource-section){
+ margin-block:var(--fc-major-section-gap) 0!important
+}
+
+html body.fc-site.fc-watch-shorts main > .fc-section:has(> .fc-container--standard > #fc-watch-media-paths){
+ margin-block:var(--fc-major-section-gap) 0!important
+}
+html body.fc-site.fc-watch-shorts main > .fc-section:has(> .fc-container--standard > #fc-watch-start-panel){
+ margin-block:0!important;padding-block:var(--fc-major-section-gap) 0!important
+}
+html body.fc-site.fc-watch-shorts main > .fc-section:has(> .fc-container--standard > #fc-watch-start-panel) + .fc-resource-section{
+ margin-block:var(--fc-major-section-gap) 0!important
+}
+/* A single shared contributor at the Continue-studying and footer edges.
+   Final wrappers are transparent reading containers, not content cards. */
+html body.fc-site.fc-site.fc-site :is(main,main#main-content):has(~ :is(#related-studies,footer.fc-footer)){
+ margin-block-end:0!important;padding-block-end:0!important
+}
+html body.fc-site.fc-site.fc-site :is(main,main#main-content):has(~ :is(#related-studies,footer.fc-footer)) > :nth-last-child(1 of :is(.fc-deep-study,.fc-bsk-flow,.fc-presentation-reading,.jj-chapter,.jj-actions,.jj-chapter-steps,.fc-life-reading,.fc-life-opening-panel,.dc-chapter,.dc-close,.fc-resource-section,.fc-study-hub,.fc-study-tools,.fc-section,.fc-conference-section,.vx-reader,.fc-art-meditation,.fc-source-panel):not([hidden])){
+ margin-block-end:0!important
+}
+html body.fc-site.fc-site.fc-site #related-studies#related-studies{
+ margin-block-start:var(--fc-major-section-gap)!important;margin-block-end:0!important
+}
+html body.fc-site.fc-site.fc-site footer.fc-footer[data-focuschrist-footer="standard"]{
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+/* Measured special-family outer transitions. */
+html body.fc-site.fc-site.fc-site[data-hf-refinement] main#main-content > .jj-chapter + #continue-study{
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main > .dc-chapter + .dc-close{
+ margin-block-start:0!important
+}
+html body.fc-site.fc-doctrine-study[data-doctrine-refinement] main.dc-main > .dc-chapter:has(+ .dc-close){
+ margin-block-end:var(--fc-major-section-gap)!important
+}
+html body.fc-site.fc-site.fc-site main#main-content[data-bom-refinement] > .bom-entry-panel:has(+ .fc-section){
+ margin-block-end:0!important
+}
+html body.fc-site.fc-site.fc-site main#main-content[data-bom-refinement] > .bom-entry-panel + .fc-section{
+ margin-block:var(--fc-major-section-gap) 0!important;padding-block:0!important
+}
+html body.fc-site.fc-site.fc-site main#main-content[data-bom-refinement] > .bom-entry-panel + .fc-section + .fc-deep-study{
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+html body.fc-site.fc-bom-evidences #bom-main > .bom-reading{
+ margin-block:var(--fc-major-section-gap) 0!important
+}
+html body.fc-site.fc-bom-evidences #bom-main > .bom-reading > .fc-study-hub:first-child{
+ margin-block-start:0!important
+}
+html body.fc-site.fc-bom-evidences #bom-main > .bom-reading > .fc-study-hub:last-child{
+ margin-block-end:0!important
+}
+html body.fc-site.fc-bom-evidences #bom-main > .fc-resource-section{
+ margin-block:var(--fc-major-section-gap) 0!important
+}
+html body.fc-site.fc-bom-evidences #bom-main > .fc-resource-section + .fc-section{
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+html body.fc-site.fc-site.fc-site main > #general-conference.fc-conference-section{
+ padding-block-end:0!important
+}
+html body.fc-site.fc-site.fc-site .fc-conference-inner > .fc-conference-note:last-child{
+ margin-block-end:0!important
+}
+html body.fc-site.fc-site.fc-site main:has(~ :is(#related-studies,footer.fc-footer)) > #weekly-reader.vx-reader{
+ padding-block-end:0!important
+}
+/* Specific late-cascade contributors found in independent replays. */
+html body.fc-site.fc-watch-shorts main > section#connected-study.fc-deep-study.fc-study-hub[data-watch-journey-panel]{
+ margin-block:var(--fc-major-section-gap) 0!important
+}
+html body.fc-site[data-page-finish="about"] main > section:is([style*="--finish-scene"],#connected-study#connected-study):not(:first-child){
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+html body.fc-site.cfm-page:is([data-page-finish="come-follow-me-2026-12-07"],[data-page-finish="come-follow-me-2026-12-21"]) #wr-children.family-spread{
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+html body.fc-site.cfm-page[data-page-finish="come-follow-me-2026-12-14"] :is(.wk-malachi,.wr-article) .mal-card + .mal-card{
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+/* The final inner frame must not add another half-gap at the shared rail. */
+html body.fc-site.fc-history-page main > #connected-study.fc-study-hub:has(+ #timeline-history-study){
+ margin-block-end:var(--fc-major-section-half)!important
+}
+html body.fc-site.fc-site.fc-site.fc-history-page :is(main,main#main-content) > #guided-reflections.fc-section{
+ padding-block-end:0!important
+}
+html body.fc-site.fc-grief-enriched #main-content > .grief-section:has(+ .grief-section) > figure.grief-feature:last-child{
+ margin-block-end:0!important
+}
+html body.fc-site.cfm-page[data-page-finish="come-follow-me-2026-12-14"] #weekly-reader.wk-malachi > section:has(> #wr-messiah.mal-card:last-child) + #wr-children.mal-card{
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+html body.fc-site.fc-site.fc-site.fc-history-page.fc-lives-index :is(main,main#main-content) > #life-stories.fc-section{
+ padding-block-end:0!important
+}
+html body.fc-site.fc-lives-index main > #life-stories.fc-section > .fc-container--standard{
+ margin-block-end:0!important
+}
+html body.fc-site.fc-gallery-format main > .fc-gallery-results{
+ padding-block-end:0!important
+}
+html body.fc-site.fc-gallery-format main .fc-gallery-results .fc-gallery-chunk:last-child{
+ margin-block-end:0!important
+}
+html body.fc-site.fc-gallery-format[data-page-finish="sacred-stories"] main > .fc-sacred-collection{
+ margin-block-end:0!important
+}
+/* The map experience has separate framed introduction and reading panels. */
+html body.fc-site.fc-timeline-experience[data-production-panels="timelines-willie-and-martin-handcart-map.html"] main > :is(.timeline-life-overview + .intro,.block + .block){
+ margin-block-start:var(--fc-major-section-gap)!important
+}
+}

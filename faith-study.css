@@ -450,3 +450,19 @@ html body.fc-site.fc-faith-study #main-content .faith-reader-scroll{container-ty
   }
  }
 }
+
+/* In-prose scriptures retain the reading typography; they are not pills. */
+html body.fc-site.fc-faith-study a.fc-faith-citation{
+ display:inline!important;font:inherit!important;line-height:inherit!important;color:#f6d58b!important;
+ background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;
+ font-weight:600!important;text-decoration:none!important;
+ white-space:normal!important;min-height:0!important;text-shadow:none!important
+}
+html body.fc-site.fc-faith-study a.fc-faith-citation:hover,html body.fc-site.fc-faith-study a.fc-faith-citation:focus-visible{color:#ffebc0!important}
+
+html body.fc-site.fc-faith-study a.fc-faith-citation:focus-visible{outline:2px solid #f6d58b;outline-offset:2px;border-radius:2px}
+
+/* Keep scripture source actions stationary inside Faith artwork dialogs, including fine-pointer compact layouts. */
+html body.fc-site.fc-faith-study #topicArtworkDetailDialog[open] .fc-artwork-detail-actions > a.fc-inline-scripture{
+ transform:none!important;transition:none!important
+}
