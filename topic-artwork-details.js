@@ -86,7 +86,7 @@
 
         const pictures = Array.from(main.querySelectorAll('figure > a[href], .fc-marriage-era__art[href], .fc-foundation-card__image[href]')).filter(function (link) {
 
-            return link.querySelector('img') && !link.closest('.fc-resource-card, dialog')
+            return link.querySelector('img') && !link.closest('.fc-resource-card') && (!link.closest('dialog') || (location.pathname === '/answers/faith.html' && link.closest('.faith-reader-dialog')))
 
                 && !link.hasAttribute('data-artwork-detail') && !link.hasAttribute('data-hero-viewer');
 
@@ -674,6 +674,8 @@
             if (continueTarget) {
 
                 const target = continueTarget;
+
+                if (location.pathname === '/answers/faith.html' && window.FaithDepthReader?.resume(target)) { returnFocus = null; continueTarget = null; return; }
 
                 afterClosedLayout(target, function (first) {
 

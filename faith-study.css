@@ -282,3 +282,171 @@ html body.fc-site.fc-faith-study #main-content .faith-depth-return{text-decorati
    heading, picture and copy rhythm as the new ones. */
 html body.fc-site.fc-faith-study #main-content article[data-faith-reading-panel]>.faith-depth-reading-title,
 html body.fc-site.fc-faith-study #main-content .faith-depth-enhanced .faith-depth-selected .faith-depth-reading-title{display:block;margin:0 0 12px}
+
+/* Faith V8: a native, focused reading room, without expanding the main journey. */
+html body.fc-faith-study.faith-reader-open{overflow:hidden!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-modal[open]>summary{border-bottom:0!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-modal[open]::before{display:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-depth-modal>summary>.faith-deep-chevron{
+ transform:rotate(-45deg)!important;margin:0 3px 0 0!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog{
+ position:fixed;inset:0;margin:auto;box-sizing:border-box;isolation:isolate;
+ width:min(920px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 40px);
+ border:1px solid var(--fc-line-strong);border-radius:var(--fc-radius-lg,20px);
+ padding:0;overflow:hidden;color:var(--fc-text);
+ background:linear-gradient(110deg,rgba(9,32,40,.76),rgba(11,37,46,.64)),var(--faith-depth-scene) center/cover no-repeat,var(--fc-bg)!important;
+ box-shadow:0 16px 50px #0009;
+}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog[open]{display:flex;flex-direction:column}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog:not([open]){display:none!important}
+.faith-reader-dialog::backdrop{background:rgba(4,16,24,.78)}
+html body.fc-site.fc-faith-study #main-content .faith-reader-head{
+ display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--fc-line);flex-shrink:0;
+}
+html body.fc-site.fc-faith-study #main-content .faith-reader-kicker{
+ color:var(--fc-gold-light);font:650 11px/1.3 var(--fc-font-body);letter-spacing:.15em;text-transform:uppercase;margin:0 0 5px;
+}
+html body.fc-site.fc-faith-study #main-content .faith-reader-head h2{
+ font:400 clamp(1.35rem,2.5vw,1.75rem)/1.2 var(--fc-font-display)!important;color:var(--fc-gold-light)!important;margin:0 0 4px!important;
+}
+html body.fc-site.fc-faith-study #main-content .faith-reader-progress{font:500 .875rem/1.4 var(--fc-font-body);color:var(--fc-text);margin:0}
+html body.fc-site.fc-faith-study #main-content .faith-reader-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;min-width:0;scrollbar-gutter:stable}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-body{padding:16px!important}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-selected{margin:0!important;background:rgba(9,32,40,.42)!important}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-return{display:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tiles[hidden],
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog [hidden]{display:none!important}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tile{min-height:140px}
+html body.fc-site.fc-faith-study #main-content .faith-reader-foot{padding:10px 16px;border-top:1px solid var(--fc-line);flex-shrink:0;background:rgba(9,32,40,.72)}
+html body.fc-site.fc-faith-study #main-content .faith-reader-actions{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin:0}
+html body.fc-site.fc-faith-study #main-content .faith-reader-foot button{
+ display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0;border:1px solid var(--fc-line-strong);border-radius:var(--fc-radius-sm,9px);
+ padding:9px 12px;font:600 .9rem/1.25 var(--fc-font-body);color:var(--fc-gold-light);background:rgba(12,40,49,.82);cursor:pointer;text-align:center;
+}
+html body.fc-site.fc-faith-study #main-content .faith-reader-foot button[data-faith-next]:not(:disabled){background:var(--fc-gold-light);color:#17252a}
+html body.fc-site.fc-faith-study #main-content .faith-reader-foot button:disabled{opacity:.42;cursor:default}
+html body.fc-site.fc-faith-study #main-content .faith-reader-foot button[data-faith-all]{background:transparent}
+html body.fc-site.fc-faith-study #main-content .faith-reader-arrow{display:inline-block;width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);flex:none;margin-inline:3px}
+html body.fc-site.fc-faith-study #main-content .faith-reader-arrow.prev{transform:rotate(-135deg)}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog :is(button,a):focus-visible{outline:2px solid var(--fc-gold-light)!important;outline-offset:2px}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog h3[tabindex="-1"]:focus{outline:none}
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog{width:calc(100% - 14px);max-height:calc(100dvh - 18px);border-radius:14px}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-head{padding:10px 13px}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-body{padding:10px!important}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tile{min-height:125px;aspect-ratio:1.25}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-foot{padding:8px}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-foot button{font-size:.8125rem;padding:8px 5px;gap:4px}
+}
+
+/* Keep the source stage exactly the same size while the dialog is open.
+   Shared disclosure styling otherwise adds 16px to an open summary. */
+html body.fc-site.fc-faith-study #main-content .faith-depth-modal[open]>summary{margin-bottom:0!important}
+html body.fc-site.fc-faith-study #main-content .faith-reader-scroll{scrollbar-gutter:auto;scrollbar-width:thin}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tiles{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tile{flex:0 0 calc((100% - 36px)/4);width:auto;min-width:0}
+html body.fc-site.fc-faith-study #main-content .faith-reader-actions{align-items:stretch}
+html body.fc-site.fc-faith-study #main-content .faith-reader-actions button{min-width:0;height:100%;white-space:nowrap;align-self:stretch}
+.faith-reader-prev-short{display:none}
+@media(min-width:701px) and (max-width:899px){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tile{flex-basis:calc((100% - 24px)/3)}
+}
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tiles{gap:8px}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tile{flex-basis:calc((100% - 8px)/2)}
+}
+@media(max-width:360px){
+ .faith-reader-prev-full{display:none}
+ .faith-reader-prev-short{display:inline}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-actions{gap:6px;grid-template-columns:1fr 1.25fr 1fr}
+}
+/* Allow controls to reflow at enlarged reading text without clipping a word. */
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-actions{display:flex;flex-wrap:wrap;align-items:stretch}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-actions button{flex:1 1 4.8em;width:auto;height:auto;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-actions button[data-faith-all]{flex-grow:1.25}
+}
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tile{
+  flex-basis:max(calc((100% - 8px)/2),min(100%,8.5rem));
+  aspect-ratio:auto;min-height:max(125px,7.8rem);height:auto;padding-top:max(30px,2.25rem)!important
+ }
+}
+
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-actions button[data-faith-all]{flex-basis:6em}
+}
+
+/* Keep the reader's Next/Previous touch and mouse targets in exactly the
+   same place as passages change. The illustrated index and single teaching
+   keep their natural compact height; only a multi-teaching reading room
+   takes a consistent, bounded height. */
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog.faith-reader-selected-mode{
+ height:min(640px,calc(100dvh - 40px));
+}
+html body.fc-site.fc-faith-study #main-content .faith-reader-selected-mode>.faith-reader-scroll{
+ flex:1 1 auto;
+}
+@media(max-width:700px){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog.faith-reader-selected-mode{
+  height:calc(100dvh - 18px);
+ }
+}
+/* Text-resize must reflow illustrated choices at tablet/desktop too, not
+   only on phones. Normal geometry remains the approved four/three columns. */
+@media(min-width:701px){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tile{
+  flex-basis:max(calc((100% - 36px)/4),min(100%,8.5rem));
+  aspect-ratio:auto;min-height:max(140px,7.8rem);height:auto;padding-top:max(30px,2.25rem)!important;
+ }
+}
+@media(min-width:701px) and (max-width:899px){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tile{
+  flex-basis:max(calc((100% - 24px)/3),min(100%,8.5rem));
+ }
+}
+/* Short landscape displays need usable reading space. Keep Close and the
+   progress/context line, but place them in a compact header without a
+   repeated decorative eyebrow. Reflow the picture beside copy when there
+   is enough usable width; enlarged text naturally falls to one column. */
+@media(max-height:500px) and (orientation:landscape){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog{max-height:calc(100dvh - 12px)}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog.faith-reader-selected-mode{height:calc(100dvh - 12px)}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-head{padding:8px 12px;gap:8px}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-head>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-kicker{display:none}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-head h2{margin:0!important;min-width:0}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-progress{margin:0;min-width:0}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-body{padding:10px!important}
+ html body.fc-site.fc-faith-study #main-content .faith-reader-foot{padding:8px}
+}
+@media(min-width:500px) and (max-height:500px) and (orientation:landscape){
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-reading-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px;align-items:start
+ }
+ html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-reading-grid>.faith-figure{order:0}
+}
+/* Enlarge the actual teaching text and source labels with reader text size;
+   normal sizes remain identical to the approved 16/14/13 px reading. */
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .fc-center-scene-copy{font-size:1rem!important;overflow-wrap:break-word}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-refs a{font-size:.875rem!important;overflow-wrap:anywhere;min-width:0}
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-range{font-size:.8125rem!important}
+/* Returning to the index should visibly mark the current teaching even
+   when touch/pointer focus does not display a keyboard focus ring. */
+html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-tile[aria-current="step"]{
+ border-color:var(--fc-gold-light)!important;box-shadow:inset 0 0 0 1px var(--fc-gold-light)!important
+}
+/* At enlarged type, a nominally desktop viewport can still have a narrow
+   reading measure. Stack the art and prose rather than forcing long text
+   into a thin column. Normal desktop proportions are unchanged. */
+html body.fc-site.fc-faith-study #main-content .faith-reader-scroll{container-type:inline-size;container-name:faith-reader}
+@media(min-width:701px){
+ @container faith-reader (max-width:36rem){
+  html body.fc-site.fc-faith-study #main-content .faith-reader-dialog .faith-depth-reading-grid{
+   grid-template-columns:minmax(0,1fr);gap:12px
+  }
+ }
+}
