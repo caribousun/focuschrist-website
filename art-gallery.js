@@ -200,6 +200,39 @@
         if (!data || data.channel !== 'focuschrist-art-gallery') return;
         if (data.action === 'ready') {
             if (frame.contentDocument?.documentElement.dataset.galleryArtworkReady !== active.source.id) return;
+            const readyActive = active;
+            const readyDocument = frame.contentDocument;
+            if (readyActive.source.page === '/answers/faith.html' && readyActive.source.kind === 'hero') {
+                const panel = readyDocument.getElementById('heroDetailDialog');
+                const image = panel && panel.querySelector('img');
+                const full = panel && panel.querySelector('[data-full-image-viewer]');
+                const exact = new URL(readyActive.art.fullImage, location.origin);
+                // A gallery card names one exact work, not the current composition
+                // of a narrower embedded study. Normal direct hero clicks remain responsive.
+                if (image && full && exact.origin === location.origin && /^\/assets\//.test(exact.pathname)) {
+                    image.src = exact.href;
+                    image.alt = readyActive.art.alt || readyActive.art.title;
+                    full.href = exact.href;
+                    let versions = [];
+                    try { versions = JSON.parse(full.dataset.fullImageVersions || '[]'); } catch (_) {}
+                    if (Array.isArray(versions) && !versions.some(item => new URL(item.src, location.origin).pathname === exact.pathname)) {
+                        versions.push({label:'Original artwork',src:exact.href});
+                        full.dataset.fullImageVersions = JSON.stringify(versions);
+                    }
+                    await Promise.race([image.decode().catch(() => {}), new Promise(resolve => setTimeout(resolve, 2500))]);
+                }
+            }
+            // The original controller and text remain intact. In a narrow Gallery frame,
+            // long copy must scroll instead of squeezing a decoded native preview to zero.
+            const nativePanel = readyDocument.querySelector('dialog[open]:has(> [data-fc-dual-close])');
+            if (readyActive.source.page === '/answers/faith.html' && nativePanel && !readyDocument.getElementById('fc-gallery-native-preview-style')) {
+                nativePanel.setAttribute('data-fc-gallery-native-preview', '');
+                const style = readyDocument.createElement('style');
+                style.id = 'fc-gallery-native-preview-style';
+                style.textContent = '@media (max-width:820px){html body dialog[data-fc-gallery-native-preview][open]>[data-fc-dual-close]{max-block-size:none!important;block-size:auto!important}html body dialog[data-fc-gallery-native-preview][open] [data-fc-dual-close] :is(.fc-artwork-detail-media,.fc-missionary-detail-media){flex:0 0 auto!important;grid-template-rows:auto!important;min-block-size:0}html body dialog[data-fc-gallery-native-preview][open] [data-fc-dual-close] :is(.fc-artwork-detail-media,.fc-missionary-detail-media)>img{inline-size:auto;block-size:auto;max-inline-size:100%;max-block-size:min(38dvh,360px)}}';
+                readyDocument.head.append(style);
+            }
+            if (active !== readyActive || frame.contentDocument !== readyDocument) return;
             clearTimeout(timer); frame.hidden = false; loading.hidden = true;
             grid.removeAttribute('aria-busy'); render(); show();
             frame.contentWindow.focus();
@@ -270,8 +303,8 @@
         });
     }
     const stories = loadCatalog('sacred-stories-gallery.json?v=20261229-sacred-art-revisions-3').catch(() => null);
-    const bookCatalog = loadCatalog('art-gallery-books.json?v=20261227-native-study-reconciliation-5');
-    Promise.all([loadCatalog('art-gallery.json?v=sha256-3bb9979f4b1aa469be1a'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
+    const bookCatalog = loadCatalog('art-gallery-books.json?v=sha256-e3b3d15c4160ef930b8c');
+    Promise.all([loadCatalog('art-gallery.json?v=sha256-f4051092a64e28c13c0a'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
         if (!storyCatalog && entry.get('collection') === 'sacred-stories') throw new Error('Sacred Stories unavailable');
         artworks = [...catalog.artworks, ...(storyCatalog?.artworks || [])];
         if (bookData.version !== 1 || !bookData.byArt) throw new Error('Gallery book index unavailable');
