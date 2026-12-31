@@ -20,7 +20,7 @@
     const PICTURE_STORIES = {
     "Divine Push": {
         "paragraphs": [
-            "The woman keeps her hands on the handcart while two children rest inside. Behind her, Christ bends to help move its weight over the rocky ground. The long trail remains, but the effort is shared. In this tender picture of pioneer endurance, His help is close enough to touch the very burden she carries.",
+            "The woman keeps her hands on the handcart while two children rest inside. Behind her, Christ bends to help move its weight over the rocky ground. The long trail remains, but the effort is shared. The Lord can strengthen us to carry burdens, often through willing neighbors and renewed courage.",
             "Mosiah 24:14–15 tells how the Lord strengthened Alma's people to bear their burdens before their deliverance came. That promise gives the scene its spiritual meaning. Sometimes help arrives as renewed strength, a willing neighbor, or enough courage for the next step. The children can rest while the adults keep going; care itself becomes part of the journey."
         ],
         "sources": [
@@ -32,7 +32,7 @@
     },
     "Forever Friends": {
         "paragraphs": [
-            "A forest path, an easy smile, and a hand resting on a shoulder make this meeting feel wonderfully familiar. The man's blue suit brings the scene into everyday life. Christ walks beside him as a companion, and their shared smile gives friendship a place in the picture of discipleship.",
+            "A forest path, an easy smile, and a hand resting on a shoulder make this meeting feel wonderfully familiar. The man's blue suit brings the scene into everyday life. Christ calls His disciples friends and invites them to share His love.",
             "In John 15:12–15, Jesus asks His disciples to love one another and calls them His friends. His friendship includes truth, sacrifice, and a life shaped by love. The warmth here invites us to think of prayer as honest conversation and of following Him as a relationship that can deepen through ordinary days, as well as difficult ones."
         ],
         "sources": [
@@ -44,7 +44,7 @@
     },
     "Forever": {
         "paragraphs": [
-            "Christ kneels between two grieving people beside a grave marked Forever. He is down at their level, holding them close. The sunset reaches across the cemetery, but the sorrow has not been hurried away. The picture gives quiet space to both love and loss.",
+            "Christ kneels between two grieving people beside a grave marked Forever. He is down at their level, holding them close. The sunset reaches across the cemetery, but the sorrow has not been hurried away. Love endures, even when grief is deep.",
             "At Lazarus's death, Jesus wept with those who mourned, even as He testified of resurrection. John 11:25–35 holds those truths together: hope in Him and tears belong in the same story. For someone missing a loved one, this embrace can be a reminder that grief need not be faced alone and that Christ's promise reaches beyond the grave."
         ],
         "sources": [
@@ -81,7 +81,7 @@
     "Jesus with His Disciples at Sea": {
         "paragraphs": [
             "Waves press against the wooden boat, and the men around Jesus look toward Him with urgency. His presence holds the center of the scene while the water remains restless. The contrast makes the disciples' need for help feel immediate.",
-            "In Mark 4:35–41, a storm fills the disciples' boat with water. They wake Jesus, He stills the wind and sea, and they marvel at His power. Their frightened question is part of the account, too. We can bring our own fear honestly to Him. This picture invites trust in the Savior who hears a cry for help, even before the storm has passed."
+            "In Mark 4:35–41, a storm fills the disciples' boat with water. They wake Jesus, He stills the wind and sea, and they marvel at His power. Their frightened question is part of the account, too. We can bring our own fear honestly to Him. We can trust the Savior who hears our cries for help before the storm has passed."
         ],
         "sources": [
             {
@@ -117,7 +117,7 @@
     "Joy Beside the Lake": {
         "paragraphs": [
             "Jesus smiles beside a busy lakeside village, with nets, boats, and the work of the shore around Him. The setting gives joy an ordinary home. It belongs among neighbors and daily tasks, not only at the end of a difficult story.",
-            "Jesus told His disciples that He wanted His joy to remain in them and their joy to be full in John 15:9–12. He connected that joy with abiding in His love and loving one another. The smile in this picture invites a grateful pause: companionship, honest work, and simple pleasures can all become occasions to receive and share the goodness of God."
+            "Jesus told His disciples that He wanted His joy to remain in them and their joy to be full in John 15:9–12. He connected that joy with abiding in His love and loving one another. Receive the goodness of God with gratitude in companionship, honest work, and simple joys."
         ],
         "sources": [
             {
@@ -129,7 +129,7 @@
     "Jesus in Africa": {
         "paragraphs": [
             "Children and adults gather closely around Jesus in the shade of a tree. Patterned clothing, nearby homes, and the circle of attentive faces give this African setting warmth and life. Christ sits among the people, within their conversation and companionship.",
-            "The scene brings His invitation into a community far beyond the places named in the Gospel accounts. In 2 Nephi 26:33, the invitation to come to Him includes everyone, and all are alike unto God. No nation or people stands outside His love. We can practice that welcome ourselves by honoring each person's dignity and making room for their voice."
+            "Christ’s invitation extends to every nation. In 2 Nephi 26:33, the invitation to come to Him includes everyone, and all are alike unto God. No nation or people stands outside His love. We can practice that welcome ourselves by honoring each person's dignity and making room for their voice."
         ],
         "sources": [
             {
@@ -140,7 +140,7 @@
     },
     "The Healing Touch of Jesus": {
         "paragraphs": [
-            "Jesus bends close to a man in worn clothing and reaches toward his face. The man's lowered posture and Christ's careful attention make the encounter personal. Before our eyes settle on illness, the picture asks us to notice the person being met with compassion.",
+            "Jesus bends close to a man in worn clothing and reaches toward his face. The man's lowered posture and Christ's careful attention make the encounter personal. Jesus meets the man with compassion and recognizes his dignity.",
             "Mark 1:40–42 tells of a man with leprosy who asked whether Jesus was willing to make him clean. Jesus responded with compassion, touch, and healing. His willingness matters as much as His power in this encounter. For those who have felt avoided or reduced to a condition, the story offers the dignity of being seen and approached with love."
         ],
         "sources": [
@@ -177,7 +177,7 @@
     "Walking with the Apostles": {
         "paragraphs": [
             "Sunflowers line the path as Jesus walks with His companions in the evening light. Faces turn toward one another, and the shared smiles make the journey feel full of friendship. The bright field gives this devotional scene a joyful character.",
-            "In John 15:12–17, Jesus calls His disciples friends and commands them to love one another. Their calling includes service and sacrifice, yet it is held within His love. The picture lets us dwell on the companionship of discipleship: people learning together, encouraging one another, and discovering that following Christ can fill a shared life with gladness."
+            "In John 15:12–17, Jesus calls His disciples friends and commands them to love one another. Their calling includes service and sacrifice, yet it is held within His love. Disciples learn together, encourage one another, and find gladness in following Christ."
         ],
         "sources": [
             {
@@ -200,7 +200,7 @@
     },
     "Never Alone": {
         "paragraphs": [
-            "A hospital room surrounds the resting woman with the ordinary signs of medical care. Jesus sits beside her, His hand gently on her shoulder. The quiet bedside presence brings the picture's promise close to anyone who knows the long hours of illness or waiting.",
+            "A hospital room surrounds the resting woman with the ordinary signs of medical care. Jesus sits beside her, His hand gently on her shoulder. Christ understands long hours of sickness and waiting.",
             "Alma 7:11–12 teaches that Christ took upon Himself pain, sickness, and infirmity so He could succor His people. The modern setting carries that assurance into a place many families recognize. His compassion can be remembered alongside the care of nurses, physicians, loved ones, and friends. A visit or a patient hour beside someone may help them feel less alone."
         ],
         "sources": [
@@ -212,7 +212,7 @@
     },
     "Now I See": {
         "paragraphs": [
-            "Jesus reaches toward an older man's closed eyes while others watch from the stone passageway. The encounter is close and unhurried, with the man's face turned toward the One helping him. The picture draws our attention to the wonder of sight and the tenderness of personal care.",
+            "Jesus reaches toward an older man's closed eyes while others watch from the stone passageway. The encounter is close and unhurried, with the man's face turned toward the One helping him. The Lord’s healing invites gratitude, and His attention teaches us to care for each person.",
             "The title recalls the witness of the man healed in John 9:1–7, 25. Jesus sent him to wash in the pool of Siloam, and he returned seeing. Later, amid questioning, he held to what he knew of the change in his life. His story invites us to value honest testimony and to keep learning from the light we have received."
         ],
         "sources": [
@@ -237,7 +237,7 @@
     "Posterity": {
         "paragraphs": [
             "An older man and woman stand smiling with Christ's arms around their shoulders. Golden light opens behind them, and a distant gathering stretches across the background. Their familiar clothing keeps the joy personal, like the pleasure of being welcomed among people we love.",
-            "Doctrine and Covenants 130:2 teaches that the relationships we enjoy here can continue with eternal glory. The picture gives that hope the warmth of recognizable faces and shared affection. We can cherish those whose love has shaped us and pass something of that love to another generation through patience, faithfulness, and everyday acts of care."
+            "Doctrine and Covenants 130:2 teaches that the relationships we enjoy here can continue with eternal glory. Our love for family carries lasting meaning as we cherish and serve one another. We can cherish those whose love has shaped us and pass something of that love to another generation through patience, faithfulness, and everyday acts of care."
         ],
         "sources": [
             {
@@ -297,7 +297,7 @@
     "Tranquil Morning": {
         "paragraphs": [
             "A girl sits beside Jesus at the water's edge while ducks and ducklings gather for food. Their feet rest near the pond, and the rising sun spreads across the water. His arm around her and their shared smiles make this small activity feel precious.",
-            "In Matthew 6:26–30, Jesus draws attention to birds and flowers when teaching about the Father's care. The picture turns that attentiveness into a quiet morning together. Wonder often begins with something small: a moving ripple, a hungry duckling, a child's delight. Taking time to notice can help gratitude become part of the way we live."
+            "In Matthew 6:26–30, Jesus draws attention to birds and flowers when teaching about the Father's care. We can notice God’s creation with gratitude in the ordinary hours of our day. Wonder often begins with something small: a moving ripple, a hungry duckling, a child's delight. Taking time to notice can help gratitude become part of the way we live."
         ],
         "sources": [
             {
@@ -320,7 +320,7 @@
     },
     "Let It Go": {
         "paragraphs": [
-            "The man beside Jesus looks weighed down as they walk a sunlit hillside path. Christ rests a hand on his shoulder and turns toward him. The gesture offers company while the man's expression remains thoughtful; the picture allows a burden to be acknowledged before it is released.",
+            "The man beside Jesus looks weighed down as they walk a sunlit hillside path. Christ rests a hand on his shoulder and turns toward him. We can bring our burdens honestly to Christ and accept His help.",
             "Matthew 11:28–30 invites the weary to come to Christ and learn from Him. The invitation is gentle, and it asks for a relationship of trust. Letting go may begin with an honest prayer, accepting help, or taking one faithful step instead of trying to solve everything at once. The road ahead is still there, but the man no longer walks it alone."
         ],
         "sources": [
@@ -344,7 +344,7 @@
     },
     "The Savior's Invitation": {
         "paragraphs": [
-            "An open hand reaches toward us beside the water, with the evening sky glowing behind Christ. His face and gesture make the invitation personal. There is space in the picture for the viewer to become part of the encounter.",
+            "An open hand reaches toward us beside the water, with the evening sky glowing behind Christ. His face and gesture make the invitation personal. Christ’s invitation to come unto Him includes each of us.",
             "Matthew 11:28–30 records His invitation to those who labor and are burdened. Coming to Him includes learning from His meekness and trusting His care. The outstretched hand encourages a beginning wherever we are today. We do not need perfect words for a first prayer or complete understanding before we take a sincere step toward Him."
         ],
         "sources": [
@@ -357,7 +357,7 @@
     "Rest in the Lord, Trust in the Lord": {
         "paragraphs": [
             "Children run along a path through sunflowers while Christ extends His hand toward us. Warm light, growing things, and the freedom of their movement give the scene a sense of welcome. Rest here has room for gladness and life.",
-            "Psalm 37:3–7 joins trust with doing good, committing our way to God, and waiting patiently for Him. The picture draws those ideas together in a bright invitation. Trust can free us to keep doing the good that is within reach, even when we cannot settle every concern. A moment of delight may become one way to receive the day as a gift."
+            "Psalm 37:3–7 joins trust with doing good, committing our way to God, and waiting patiently for Him. Trust the Lord, do good, and wait patiently for Him. Trust can free us to keep doing the good that is within reach, even when we cannot settle every concern. A moment of delight may become one way to receive the day as a gift."
         ],
         "sources": [
             {
@@ -368,8 +368,8 @@
     },
     "See That Ye Be Not Troubled": {
         "paragraphs": [
-            "Lightning, dark clouds, and distant fires fill the landscape behind Jesus. His open hand reaches into the foreground, nearer than the turmoil. The contrast gives the picture its steady center without hiding the troubled world around Him.",
-            "In Matthew 24:4–8, Jesus warns His disciples about deception and news of wars, while cautioning them against alarm and hasty conclusions. His steady presence in the picture gives those words a personal warmth. We can seek trustworthy understanding, care for those affected by suffering, and continue following Christ without letting every frightening report decide the condition of our hearts."
+            "Lightning, dark clouds, and distant fires fill the landscape behind Jesus. His open hand reaches into the foreground, nearer than the turmoil. Jesus calls us to remain faithful and compassionate even when the world is troubled.",
+            "In Matthew 24:4–8, Jesus warns His disciples about deception and news of wars, while cautioning them against alarm and hasty conclusions. We can seek trustworthy understanding, care for those affected by suffering, and continue following Christ without letting every frightening report decide the condition of our hearts."
         ],
         "sources": [
             {
@@ -381,7 +381,7 @@
     "Joy Cometh in the Morning": {
         "paragraphs": [
             "A woman and child hold each other close among the flowers, their faces bright with affection. Jesus stands behind them with a smile. The embrace makes joy feel tangible: the warmth of another person, a welcome held for a little longer.",
-            "Psalm 30:5, 11–12 moves from weeping to renewed gladness and thanksgiving. Its hope gives the morning light in this picture a deeper meaning. Joy can return to a life that has known sorrow, sometimes in quiet and unexpected ways. We can cherish those moments without rushing anyone's grief or placing a deadline on healing."
+            "Psalm 30:5, 11–12 moves from weeping to renewed gladness and thanksgiving. The psalm holds sorrow and renewed gratitude together. Joy can return to a life that has known sorrow, sometimes in quiet and unexpected ways. We can cherish those moments without rushing anyone's grief or placing a deadline on healing."
         ],
         "sources": [
             {
@@ -393,7 +393,7 @@
     "Blessed Be the Name of the Lord": {
         "paragraphs": [
             "Jesus sits among sunflowers with His arm around another man. The man's face turns toward Him, and their closeness gives warmth to the solemn words above them. The scene invites us to think about companionship in seasons when gratitude and sorrow meet.",
-            "Job 1:20–22 places Job's blessing of the Lord alongside his grief after devastating loss. His worship does not erase his mourning. Bringing these words beside Christ's embrace offers a reflection on faith that can speak honestly through pain. We may hold tightly to God while also receiving comfort, asking difficult questions, and accepting the help of people who care."
+            "Job 1:20–22 places Job's blessing of the Lord alongside his grief after devastating loss. His worship does not erase his mourning. Faith can speak honestly through pain. We may hold tightly to God while also receiving comfort, asking difficult questions, and accepting the help of people who care."
         ],
         "sources": [
             {
@@ -405,7 +405,7 @@
     "There Is a Green Hill Far Away": {
         "paragraphs": [
             "Christ stands before a walled city with three crosses on a distant hill. The quiet foreground and the far-off crosses bring His living presence and His sacrifice into one reflective composition. The green mantle and subdued expression keep the mood reverent.",
-            "Cecil Frances Alexander's hymn There Is a Green Hill Far Away directs our thoughts to the Savior's redeeming love. John 19:16–20 records His Crucifixion at Golgotha, near the city. The picture invites a grateful response to that sacrifice: trust in Him, remembrance of His love, and a willingness to let that love shape how we treat others."
+            "Cecil Frances Alexander's hymn There Is a Green Hill Far Away directs our thoughts to the Savior's redeeming love. John 19:16–20 records His Crucifixion at Golgotha, near the city. Respond to His sacrifice with gratitude, trust, and loving service."
         ],
         "sources": [
             {
@@ -421,7 +421,7 @@
     "Make a Joyful Noise Unto God": {
         "paragraphs": [
             "Laughter passes through the gathering beside the stream. Children lean close to Jesus, and the adults share their delight among the flowers. The scene gives us a welcome reminder that joy and reverence can belong together.",
-            "Psalm 66:1–5 calls the whole earth to praise God and come see His works. Here the invitation finds an echo in shared happiness and gratitude for life. Praise can be sung, spoken, or lived through generous attention to another person. The picture encourages us to receive wholesome joy gladly and let gratitude become something we share."
+            "Psalm 66:1–5 calls the whole earth to praise God and come see His works. Here the invitation finds an echo in shared happiness and gratitude for life. Praise can be sung, spoken, or lived through generous attention to another person. Receive wholesome joy gladly and share your gratitude."
         ],
         "sources": [
             {
@@ -432,8 +432,8 @@
     },
     "In the Name of the Lord of Hosts": {
         "paragraphs": [
-            "The boy holds a sling while an armored warrior towers behind him. Christ's hands rest on the boy's shoulders, bringing reassurance into a scene of danger. The composition gives visible form to the courage of trusting the Lord when the odds seem overwhelming.",
-            "In 1 Samuel 17:40–47, David faces Goliath with a sling and confidence in the God of Israel. The picture brings that ancient testimony together with a Christian reflection on the Savior's sustaining presence. Its strongest invitation is to trust God while acting faithfully with the means we have, rather than measuring every challenge only by its size."
+            "The boy holds a sling while an armored warrior towers behind him. Christ's hands rest on the boy's shoulders, bringing reassurance into a scene of danger. Trusting God brings courage when the odds seem overwhelming.",
+            "In 1 Samuel 17:40–47, David faces Goliath with a sling and confidence in the God of Israel. David’s ancient testimony also encourages us to trust the Savior’s sustaining power. Its strongest invitation is to trust God while acting faithfully with the means we have, rather than measuring every challenge only by its size."
         ],
         "sources": [
             {
@@ -444,7 +444,7 @@
     },
     "There Is a Greater Victory Ahead": {
         "paragraphs": [
-            "A heavily armed warrior stands before the Savior's outstretched hand. The spear and armor suggest a life prepared for conflict; Christ offers another direction with a gentle, open gesture. The picture places a choice before us rather than showing a battle won.",
+            "A heavily armed warrior stands before the Savior's outstretched hand. The spear and armor suggest a life prepared for conflict; Christ offers another direction with a gentle, open gesture. Christ invites us to lay aside anger and pride and learn His meekness.",
             "The words from Matthew 11:28–30 turn our attention toward rest, meekness, and learning from Jesus. In this scene, a greater victory can be understood as accepting His invitation and allowing a life to change. Courage may be needed to loosen our grip on pride or anger and choose the patient work of becoming more like Him."
         ],
         "sources": [
@@ -468,7 +468,7 @@
     },
     "God Will Feel After You": {
         "paragraphs": [
-            "Jesus walks beside a stream toward a sunlit tree, with rough ground still beneath His feet. The path and the flowing water give the picture a sense of continuing onward. Its light offers hope beside words that speak seriously about trials.",
+            "Jesus walks beside a stream toward a sunlit tree, with rough ground still beneath His feet. Faithful endurance means continuing one step at a time with the Lord’s help.",
             "In Stand Fast through the Storms of Life, John Taylor recalls Joseph Smith teaching the Twelve that faith would be tested deeply. The chapter also preserves Joseph's confidence that God would support His people in affliction. Read together, these teachings encourage faithful endurance sustained by divine help. As we keep walking with Christ, we can offer companionship to those whose present path is hard."
         ],
         "sources": [
@@ -480,7 +480,7 @@
     },
     "Jesus Christ": {
         "paragraphs": [
-            "The portrait brings us close to the Savior's face, with the evening landscape softly behind Him. His attentive gaze and gentle expression invite a quiet pause. There is no crowd or dramatic action to follow, only the opportunity to turn our attention toward Him.",
+            "The portrait brings us close to the Savior's face, with the evening landscape softly behind Him. His attentive gaze and gentle expression invite a quiet pause. Take a quiet moment to turn your thoughts toward Him.",
             "In John 14:6–9, Jesus teaches that He is the way to the Father and that knowing Him reveals the Father. A portrait can begin a moment of reflection, while His words and life deepen it. As we study His compassion, truthfulness, and willing service, we come to know more of the love He invites us to receive and practice."
         ],
         "sources": [

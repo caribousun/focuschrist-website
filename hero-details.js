@@ -4,7 +4,7 @@
     const records = {
         'topic-faith': {
             title: 'Lord, help my unbelief',
-            paragraphs: ['A father comes to Jesus with his son and brings his sincere desire to believe. Faith begins with turning toward the Savior, even while our understanding is still growing.', 'Mark 9:14–29 records the father’s plea and the Savior’s compassionate response. This artwork reflects the hope of that encounter.'],
+            paragraphs: ['A father comes to Jesus with his son and brings his sincere desire to believe. Faith begins with turning toward the Savior, even while our understanding is still growing.', 'Mark 9:14–29 records the father’s plea and the Savior’s compassionate response. We can bring our sincere faith and our questions to Him.'],
             source: 'https://www.churchofjesuschrist.org/study/scriptures/nt/mark/9?lang=eng&id=p14-p29#p14', sourceLabel: 'Read Mark 9:14–29', study: 'answers/faith.html#begin-with-christ', studyLabel: 'Begin the Faith Study'
         },
 
@@ -45,7 +45,7 @@
         },
         'joseph-likeness': {
             title: 'The Face Behind the History',
-            paragraphs: ['Light brown hair, a white neckcloth and a dark coat frame the Joseph Smith portrait adopted by focusChrist. This artistic likeness guides the face used in the new scenes on this page.', 'Explore the historical death masks and the creative choices behind our portrait. The adopted image offers a consistent artistic interpretation rather than an authenticated historical photograph.'],
+            paragraphs: ['This modern portrait of Joseph Smith accompanies a study of his life through writings, eyewitness accounts, and surviving historical records.', 'Explore the historical portraits, sittings, and death masks in the Joseph Smith portrait research study.'],
             source: 'https://churchhistorylibrary.churchofjesuschrist.org/joseph-and-hyrum-death-masks?lang=eng', sourceLabel: 'Explore the Historical Death Masks', study: 'joseph-smith-likeness.html#our-portrait', studyLabel: 'How We Developed the Portrait'
         },
         'bom-evidences': {
@@ -55,7 +55,7 @@
         },
         home: {
             title: 'A Welcoming Savior',
-            paragraphs: ["This devotional portrait places Christ's warm expression against golden light. The close composition invites a personal moment of reflection on His compassion and welcome.", 'Consider what helps you turn toward Jesus Christ in daily life. Continue with the study of His life and mission, using scripture to deepen the reflection suggested by the artwork.'],
+            paragraphs: ["Jesus Christ welcomes us with compassion. We can turn to Him in prayer and seek His help in daily life.", 'Consider what helps you turn toward Jesus Christ in daily life. Continue with the study of His life and mission, and deepen your understanding through scripture.'],
             source: 'https://www.churchofjesuschrist.org/study/manual/gospel-topics/jesus-christ-study-guide?lang=eng', sourceLabel: 'Study Jesus Christ', study: 'art-study/the-living-christ.html', studyLabel: 'Study the Living Christ'
         },
         ask: {
@@ -65,7 +65,7 @@
         },
         answers: {
             title: 'Take Time to Study',
-            paragraphs: ['Open scriptures, a notebook, and a quiet conversation overlook a lake at sunset. Together, these details suggest that seeking understanding can include careful reading, recording questions, and listening to another person.', 'The scene offers a place to pause without requiring every question to be settled at once. Read James 1 alongside your own questions, then explore how prayer and thoughtful study can work together.'],
+            paragraphs: ['Open scriptures, a notebook, and a quiet conversation overlook a lake at sunset. Together, these details suggest that seeking understanding can include careful reading, recording questions, and listening to another person.', 'Bring your questions before God and take time to learn. Read James 1 alongside your own questions, then explore how prayer and thoughtful study can work together.'],
             source: 'https://www.churchofjesuschrist.org/study/scriptures/nt/james/1?lang=eng', sourceLabel: 'Read James 1', study: 'answers/prayer-and-personal-revelation.html', studyLabel: 'Explore Prayer and Personal Revelation'
         },
         art: {
@@ -75,7 +75,7 @@
         },
         mission: {
             title: 'His Work Throughout the World',
-            paragraphs: ['Christ stands among modern missionaries and neighbors. Around Him, people teach, listen, clean, and share food beneath a subtle world map.', "The scene connects an invitation to know Christ with attentive care for people. Read the Savior's commission in Matthew 28, then consider how to share faith with respect for another person's questions, circumstances, and choices."],
+            paragraphs: ['Christ stands among modern missionaries and neighbors. Around Him, people teach, listen, clean, and share food beneath a subtle world map.', "The Savior invites us to know Him and care for one another. Read the Savior's commission in Matthew 28, then consider how to share faith with respect for another person's questions, circumstances, and choices."],
             source: 'https://www.churchofjesuschrist.org/study/scriptures/nt/matt/28?lang=eng', sourceLabel: 'Read Matthew 28', study: 'answers/jesus-christ-latter-day-saint-beliefs.html', studyLabel: 'Explore Faith in Jesus Christ'
         },
         history: {
@@ -90,7 +90,7 @@
         },
         watch: {
             title: 'Hear Him and Continue Learning',
-            paragraphs: ['Christ welcomes listeners beside the water, while an open tomb appears at the edge of the scene. Consider how His teaching and Resurrection bring hope.', 'A moving image can begin reflection that continues after viewing. Read John 20 and consider what its resurrection witnesses actually report, then explore how faith in the living Christ shapes discipleship.'],
+            paragraphs: ['Christ welcomes listeners beside the water, while an open tomb appears at the edge of the scene. Consider how His teaching and Resurrection bring hope.', 'Read John 20 and reflect on the witnesses of His Resurrection. Consider how faith in the living Christ shapes our discipleship.'],
             source: 'https://www.churchofjesuschrist.org/study/scriptures/nt/john/20?lang=eng', sourceLabel: 'Read John 20', study: 'answers/jesus-christ-latter-day-saint-beliefs.html', studyLabel: "Explore the Savior's Life and Mission"
         },
         about: {
@@ -100,7 +100,7 @@
         },
         'living-christ-art': {
             title: 'The Living Christ',
-            paragraphs: ['A radiant portrait centers the smiling face of Jesus Christ against a field of golden light. Consider the hope Christians find in a Savior who rose from the tomb and lives.', 'Let the image lead into the witnesses of John 20: Mary hears Jesus call her by name, the disciples see His wounds, and Thomas receives an invitation to believe.'],
+            paragraphs: ['A radiant portrait centers the smiling face of Jesus Christ against a field of golden light. Consider the hope Christians find in a Savior who rose from the tomb and lives.', 'Read the witnesses in John 20: Mary hears Jesus call her by name, the disciples see His wounds, and Thomas receives an invitation to believe.'],
             source: 'https://www.churchofjesuschrist.org/study/scriptures/nt/john/20?lang=eng', sourceLabel: 'Read John 20', study: 'art-study/the-living-christ.html#scripture-study', studyLabel: 'Begin the Scripture Study'
         },
         'good-shepherd-art': {
@@ -115,7 +115,7 @@
         },
         'be-still-art': {
             title: 'Be Still',
-            paragraphs: ['Christ walks beside a burdened man through a crowded modern street, placing a steadying hand on his shoulder. The surrounding movement makes their quiet companionship the center of the scene.', 'Psalm 46 speaks of God as refuge and strength amid upheaval before giving the invitation to be still and know Him. The image invites reflection on Christ’s presence without pretending that hardship or responsibility disappears.'],
+            paragraphs: ['Christ walks beside a burdened man through a crowded modern street, placing a steadying hand on his shoulder. The surrounding movement makes their quiet companionship the center of the scene.', 'Psalm 46 speaks of God as refuge and strength amid upheaval before giving the invitation to be still and know Him. Christ’s presence can give us strength to meet hardship and carry our responsibilities.'],
             source: 'https://www.churchofjesuschrist.org/study/scriptures/ot/ps/46?lang=eng', sourceLabel: 'Read Psalm 46', study: 'art-study/be-still.html#psalm-context', studyLabel: 'Begin the Scripture Study'
         }
     };
@@ -125,7 +125,7 @@
         "title": "A neighbor receives a meal",
         "paragraphs": [
             "A young woman hands a covered meal to an older man in a community kitchen.",
-            "Their shared attention gives an ordinary act of care its warmth. In John 13:34–35, Jesus teaches His disciples to love one another. This modern scene invites reflection on following Him through service."
+            "Their shared attention gives an ordinary act of care its warmth. In John 13:34–35, Jesus teaches His disciples to love one another. We follow Him as we serve others."
         ],
         "source": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/13?lang=eng",
         "sourceLabel": "Read John 13:34–35",
@@ -262,7 +262,7 @@
         "title": "Build on the rock",
         "paragraphs": [
             "A reader stands on solid rock with a closed scripture book as the clouds begin to clear.",
-            "The landscape offers a modern visual reflection on Helaman 5:12 and the invitation to build on Jesus Christ. Let the image lead into the questions and original sources explored in Stand Forever."
+            "Helaman 5:12 invites us to build our lives on Jesus Christ. Explore the questions and original sources in Stand Forever."
         ],
         "source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/5?lang=eng",
         "sourceLabel": "Read Helaman 5:12",
