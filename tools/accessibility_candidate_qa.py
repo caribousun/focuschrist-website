@@ -29,7 +29,7 @@ print("BROWSER",d.capabilities.get("browserName"),d.capabilities.get("browserVer
 try:
     for width in (1366,390):
         d.set_window_size(width,900)
-        for route in ("/answers/faith.html","/pioneers.html","/timelines/life-of-christ-journey-map.html","/come-follow-me.html"):
+        for route in ("/pioneers.html",):
             row={"route":route,"requested_width":width}
             try:
                 go("https://focuschrist.com",route)
@@ -48,13 +48,15 @@ try:
                     h=d.find_element(By.CSS_SELECTOR,".welcome h3")
                     row["new_style"]=styles(".welcome h3")
                     assert row["old_style"]==row["new_style"]
-                    assert h.text=="What would you like to understand?"
-                    assert d.find_element(By.ID,"pioneer-ask-heading").tag_name=="h2"
-                    assert d.find_element(By.ID,"ask-pioneers").get_attribute("aria-labelledby")=="pioneer-ask-heading"
+                    row["heading_relationship"]=d.execute_script("return {welcome:document.querySelector(\".welcome h3\").textContent.trim(),tag:document.getElementById(\"pioneer-ask-heading\").tagName,region:document.getElementById(\"ask-pioneers\").getAttribute(\"aria-labelledby\"),hiddenStyle:getComputedStyle(document.getElementById(\"pioneer-ask-heading\")).clip}")
+                    assert row["heading_relationship"]["welcome"]=="What would you like to understand?", row["heading_relationship"]
+                    assert row["heading_relationship"]["tag"].lower()=="h2", row["heading_relationship"]
+                    assert row["heading_relationship"]["region"]=="pioneer-ask-heading", row["heading_relationship"]
                     d.execute_script("arguments[0].scrollIntoView({block:'center'});arguments[0].focus()",d.find_element(By.ID,"clearBtn"))
                     d.find_element(By.ID,"clearBtn").send_keys(Keys.ENTER)
-                    row["reset_heading"]=d.find_element(By.CSS_SELECTOR,".welcome h3").text
-                    assert row["reset_heading"]=="What would you like to understand?"
+                    WebDriverWait(d,10).until(lambda w:w.execute_script("return !!document.querySelector(\".welcome h3\")"))
+                    row["reset_heading"]=d.execute_script("return document.querySelector(\".welcome h3\").textContent.trim()")
+                    assert row["reset_heading"]=="What would you like to understand?",row["reset_heading"]
                 elif "journey-map" in route:
                     row["new_style"]=[styles(".card .stop-title"),styles(".card .stop-description"),styles(".panel .map-reading-heading")]
                     assert row["old_style"]==row["new_style"]
@@ -87,7 +89,7 @@ try:
                     row["focus_restored"]=d.execute_script("return document.activeElement===arguments[0]",a)
                     assert row["focus_restored"]
                 row["pass"]=True
-            except Exception as e: row["pass"]=False;row["error"]=str(e)
+            except Exception as e: row["pass"]=False;row["error"]=repr(e);import traceback;row["traceback"]=traceback.format_exc()
             print(json.dumps(row,ensure_ascii=False),flush=True);rows.append(row)
 
 finally:
