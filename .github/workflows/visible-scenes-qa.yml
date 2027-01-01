@@ -1,0 +1,27 @@
+name: Visual background acceptance for Emma and devotional
+on:
+  push:
+    branches: [qa/visible-scenes-20261231]
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow && playwright install chromium
+      - run: python tools/visible_scenes_qa.py ${{ matrix.lane }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visible-scenes-${{ matrix.lane }}
+          path: visible-scenes-receipt/
+          retention-days: 1
