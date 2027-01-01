@@ -1,0 +1,81 @@
+name: Native parable candidate QA (non-deploy)
+on:
+  push:
+    branches:
+      - 'qa/parable-native-*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Exact candidate identity
+        run: |
+          C=$(git rev-parse HEAD^)
+          T=$(git rev-parse "$C^{tree}")
+          echo "C=$C" >> "$GITHUB_ENV"
+          echo "T=$T" >> "$GITHUB_ENV"
+          git diff --name-only "$C" HEAD
+      - name: Build exact search preview (no publish)
+        run: python tools/build_site_search.py
+      - name: Native opening and complete visual/expanded/action replay
+        run: python tools/parable_native_qa.py --candidate "$C" --tree "$T" --baseline-map tools/hero-approved-baselines.json --lane ${{ matrix.lane }} --lanes 23 --out native-evidence
+      - name: Actual broad user-like actions
+        if: always()
+        run: python tools/hero_r4_functional.py --candidate "$C" --lane ${{ matrix.lane }} --lanes 23 --out functional-evidence
+      - name: Actual source interactions
+        if: always()
+        run: python tools/hero_r4_source_functional.py --candidate "$C" --lane ${{ matrix.lane }} --lanes 23 --out source-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parable-native-${{ matrix.lane }}
+          path: |
+            native-evidence
+            functional-evidence
+            source-evidence
+          if-no-files-found: error
+          retention-days: 7
+  gallery_search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/build_site_search.py
+      - name: Native Gallery and Search exact candidate proof
+        run: |
+          C=$(git rev-parse HEAD^)
+          T=$(git rev-parse "$C^{tree}")
+          python tools/parable_gallery_search_qa.py --candidate "$C" --tree "$T" --width ${{ matrix.width }} --out gallery-proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parable-gallery-search-${{ matrix.width }}
+          path: gallery-proof
+          if-no-files-found: error
+          retention-days: 7
