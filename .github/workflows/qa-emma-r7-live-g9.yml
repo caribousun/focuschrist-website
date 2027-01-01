@@ -1,0 +1,116 @@
+name: Emma exact public G9 replay
+on:
+  push:
+    branches: ['qa/emma-r7-live-g9-20270101']
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import concurrent.futures,hashlib,json,subprocess,time,urllib.request
+          from pathlib import Path
+          c='510f0f14b4b29d0ef1582bce4a72b9a1dfa08976'; p='5c2aa6671d45d323f9e67c8097d6bcd112f567e9'
+          permit=json.loads(subprocess.check_output(['git','show',p+':docs/release-gate-permit.json']))
+          paths=subprocess.check_output(['git','diff','--name-only',permit['deployed_baseline'],c],text=True).splitlines()
+          paths=[x for x in paths if not x.startswith(('tools/','groq-proxy/','.github/','docs/'))]+['site-search-index.json','art-gallery.html','search.html','site-common.js','full-image-viewer.js','topic-artwork-details.js','art-gallery.js','site-search.js']
+          paths=list(dict.fromkeys(paths))
+          def row(path):
+              expectation=permit['expected_search_index_sha256'] if path=='site-search-index.json' else hashlib.sha256(subprocess.check_output(['git','show',c+':'+path])).hexdigest()
+              status=0; actual=''; plain=''; age=None; cache_age=None; err=''
+              for i in range(15):
+                  try:
+                      u='https://focuschrist.com/'+path
+                      with urllib.request.urlopen(urllib.request.Request(u+'?fcverify='+p[:12],headers={'Cache-Control':'no-cache','User-Agent':'Mozilla/5.0'}),timeout=20) as r:status=r.status;actual=hashlib.sha256(r.read()).hexdigest();age=r.headers.get('Age')
+                      if actual==expectation:
+                          with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as r:plain=hashlib.sha256(r.read()).hexdigest();cache_age=r.headers.get('Age')
+                          if plain==expectation:break
+                  except Exception as e:err=str(e)
+                  time.sleep(10)
+              return dict(path=path,expected=expectation,actual=actual,normal_cache=plain,status=status,cache_bust_age=age,normal_cache_age=cache_age,pass_=status==200 and expectation==actual==plain,error=err)
+          rows=list(concurrent.futures.ThreadPoolExecutor(max_workers=12).map(row,paths))
+          (Path('evidence')/'parity.json').write_text(json.dumps(dict(candidate=c,permit=p,base=permit['deployed_baseline'],rows=rows),indent=2))
+          assert all(r['pass_'] for r in rows),[r for r in rows if not r['pass_']]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-r7-live-parity
+          path: evidence
+  replay:
+    needs: parity
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import json,hashlib,os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          w=int('${{ matrix.width }}'); h={390:844,1366:900,1920:1080}[w]
+          root='https://focuschrist.com';out=Path('evidence');receipt=dict(base_url=root,width=w,height=h,checks=[],screenshots=[],errors=[],http_errors=[])
+          def screenshot(page,label):
+              page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+              path=out/(label+'.png');page.screenshot(path=str(path));receipt['screenshots'].append(dict(label=label,sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+          def record(name,passed,**details):
+              receipt['checks'].append(dict(name=name,passed=bool(passed),**details));assert passed,name
+          def img(page,locator):
+              locator.scroll_into_view_if_needed()
+              locator.evaluate("x => x.decode()")
+              return locator.evaluate("x => ({width:x.naturalWidth,height:x.naturalHeight,src:x.currentSrc,complete:x.complete,visible:!!(x.offsetWidth&&x.offsetHeight)})")
+          def go(page,path):
+              response=page.goto(root+path,wait_until='domcontentloaded',timeout=60000)
+              page.locator('body').wait_for();page.wait_for_timeout(300);record('HTTP '+path,response.status==200,status=response.status,url=page.url)
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              context=browser.new_context(viewport=dict(width=w,height=h),device_scale_factor=1)
+              page=context.new_page();page.on('pageerror',lambda err:receipt['errors'].append(str(err)))
+              page.on('response',lambda r:receipt['http_errors'].append(dict(url=r.url,status=r.status)) if r.status>=400 and r.url.startswith(root) else None)
+              try:
+                  go(page,'/history/emma-hale-smith.html')
+                  page.locator('.fc-life-hero img').evaluate("x=>x.decode()");screenshot(page,'emma-opening')
+                  record('opening title',page.locator('h1').is_visible(),title=page.locator('h1').inner_text(),hero=page.locator('.fc-life-hero').bounding_box())
+                  teacher=page.locator('#picture-emma-rhythm-teacher img');d=img(page,teacher);record('teacher foreground decoded',d['width']>0 and d['visible'] and 'emma-teacher' in d['src'],image=d);screenshot(page,'emma-teacher')
+                  detail=page.locator('#emma-first-meeting-details');detail.locator('summary').click();record('expanded first meeting',detail.evaluate('x=>x.open'))
+                  art=page.locator('#picture-emma-rhythm-first-meeting-record img');d=img(page,art);record('first meeting foreground decoded',d['width']>0 and 'first-meeting-record' in d['src'] and d['visible'],image=d);screenshot(page,'emma-first-meeting')
+                  trigger=page.locator('#picture-emma-rhythm-first-meeting-record a');trigger.click();panel=page.locator('#topicArtworkDetailDialog[open]');panel.wait_for(timeout=15000)
+                  d=img(page,panel.locator('img'));record('first meeting artwork detail',d['width']>0 and d['visible'] and 'first-meeting-record' in d['src'],image=d);screenshot(page,'emma-detail')
+                  panel.locator('[data-full-image-viewer]').click();viewer=page.locator('.fc-full-image-viewer[open]');viewer.wait_for();d=img(page,viewer.locator('img'));record('full artwork viewer',d['width']>0 and d['visible'] and 'first-meeting-record' in d['src'],image=d);screenshot(page,'emma-full')
+                  viewer.locator('.fc-full-image-close').click();viewer.wait_for(state='hidden');panel.locator('[data-topic-art-close]').click();panel.wait_for(state='hidden');record('viewer and detail closed',not viewer.is_visible() and not panel.is_visible(),focus=page.evaluate('document.activeElement.outerHTML.slice(0,200)'));screenshot(page,'emma-restored')
+                  detail.locator('summary').click();record('first meeting closes',not detail.evaluate('x=>x.open'))
+                  go(page,'/art-gallery.html');page.locator('[data-gallery-card]').first.wait_for(timeout=20000);screenshot(page,'gallery-opening')
+                  page.locator('#artGallerySearch').fill('Practical questions and serious care')
+                  card=page.locator('[data-gallery-card="art-a01c50135e5c"]');card.wait_for(timeout=20000);card.scroll_into_view_if_needed();d=img(page,card.locator('img'));record('gallery exact new Emma card',d['width']>0 and 'first-meeting-record' in d['src'],image=d);screenshot(page,'gallery-filtered')
+                  card.locator('a').first.click();iframe=page.locator('#artGalleryDialog[open] iframe:visible');iframe.wait_for(timeout=30000);frame=iframe.content_frame
+                  embed=frame.locator('#topicArtworkDetailDialog[open] img');embed.wait_for(timeout=20000);d=embed.evaluate("async x=>{await x.decode();return {width:x.naturalWidth,height:x.naturalHeight,src:x.currentSrc}}")
+                  record('gallery embedded official original study detail',d['width']>0 and 'first-meeting-record' in d['src'],img=d,iframe=iframe.get_attribute('src'));screenshot(page,'gallery-artwork')
+                  # Escape closes embedding via original topic control (not a synthetic open state).
+                  frame.locator('[data-topic-art-close]').click();page.locator('#artGalleryDialog').wait_for(state='hidden',timeout=20000);record('gallery closes',not page.locator('#artGalleryDialog').is_visible());screenshot(page,'gallery-restored')
+                  go(page,'/search.html');screenshot(page,'search-opening');page.locator('#fc-results-query').fill('Emma Hale Smith');page.locator('#fc-results-query').press('Enter');page.wait_for_load_state('domcontentloaded')
+                  hit=page.locator('a[href*="history/emma-hale-smith.html"]').filter(has_text='Emma Hale Smith').first;hit.wait_for(timeout=20000);hit.scroll_into_view_if_needed();record('search discovers Emma',hit.is_visible(),href=hit.get_attribute('href'));screenshot(page,'search-result')
+                  record('zero browser exceptions',not receipt['errors']);record('zero first-party response failures',not receipt['http_errors'])
+              finally:
+                  (out/'result.json').write_text(json.dumps(receipt,indent=2));context.close();browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-r7-live-native-${{ matrix.width }}
+          path: evidence
