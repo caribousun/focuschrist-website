@@ -1,0 +1,27 @@
+name: Exact individual Emma reading panel visual acceptance
+on:
+  push:
+    branches: [qa/individual-emma-scenes-r11-20261231]
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [4,5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/emma_individual_r11_qa.py ${{ matrix.lane }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-individual-r11-${{ matrix.lane }}
+          path: emma-individual-r11/
+          retention-days: 1
