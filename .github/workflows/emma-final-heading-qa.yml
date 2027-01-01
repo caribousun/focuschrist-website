@@ -1,0 +1,39 @@
+name: Final exact Emma headings and hero opening composition
+on:
+  push:
+    branches: [qa/emma-final-heading-centering-20261231]
+permissions:
+  contents: read
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/emma_final_hero_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-final-hero
+          path: emma-hero-receipt/
+          retention-days: 1
+  headings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/emma_final_heading_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-final-headings
+          path: emma-heading-receipt/
+          retention-days: 1
