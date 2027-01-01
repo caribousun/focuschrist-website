@@ -1,0 +1,29 @@
+name: Hero R5 supplementary nonparable actual native controls
+on:
+  push:
+    branches: ['qa/hero-r5-nonparable-controls-20270101']
+permissions:
+  contents: read
+jobs:
+  repeat:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ['/history/john-tanner.html','/jesus-christ/doctrine-of-christ.html']
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: python tools/native_interaction_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate 3fd10dc9dc8e27802ec5f95f94805b5e9757d2d2 --out supplementary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-r5-supplementary-${{ strategy.job-index }}
+          path: supplementary
