@@ -1,0 +1,39 @@
+name: History R3 search and metadata proof
+on:
+  push:
+    branches: [qa/history-r3-search-gallery-20270101]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Actual exact candidate and baseline search build
+        run: |
+          mkdir -p evidence
+          python tools/build_site_search.py
+          cp site-search-index.json evidence/site-search-index.json
+          python tools/build_site_search.py --check
+          python - <<'PY'
+          import hashlib,json,subprocess,pathlib
+          C="a8022cb3c51a8328f51151761469f18ef26aa428"
+          get=lambda p:json.loads(subprocess.check_output(["git","show",C+":"+p]))
+          g=get("art-gallery.json"); old=json.loads(subprocess.check_output(["git","show","5c2aa6671d45d323f9e67c8097d6bcd112f567e9:art-gallery.json"]))
+          a={x["id"]:x for x in g["artworks"]};o={x["id"]:x for x in old["artworks"]};assert all(a[k]==v for k,v in o.items());new=[a[k] for k in a.keys()-o.keys()];assert len(new)==122
+          for x in new:
+           for field in ("fullImage","thumbnail"):assert pathlib.Path(x[field].lstrip("/")).is_file(),x[field]
+          b=pathlib.Path("evidence/site-search-index.json").read_bytes()
+          j=json.loads(b);out={"candidate":C,"index_sha256":hashlib.sha256(b).hexdigest(),"index_top_keys":list(j),"old_gallery":len(o),"new_gallery":len(a),"new_ids":sorted(set(a)-set(o)),"all_new_files_exist":True}
+          pathlib.Path("evidence/result.json").write_text(json.dumps(out,indent=2));print(json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-r3-search-metadata
+          path: evidence
