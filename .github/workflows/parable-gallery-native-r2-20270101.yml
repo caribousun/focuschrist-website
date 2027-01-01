@@ -1,0 +1,37 @@
+name: Native parable Gallery and Search R2 (non-deploy)
+on:
+  push:
+    branches:
+      - 'qa/parable-gallery-native-*'
+permissions:
+  contents: read
+jobs:
+  gallery_search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/build_site_search.py
+      - name: Native original study and standalone Gallery plus Search
+        run: |
+          C=$(git rev-parse HEAD^)
+          T=$(git rev-parse "$C^{tree}")
+          python tools/parable_gallery_search_qa.py --candidate "$C" --tree "$T" --width ${{ matrix.width }} --out gallery-proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parable-gallery-search-r2-${{ matrix.width }}
+          path: gallery-proof
+          if-no-files-found: error
+          retention-days: 7
