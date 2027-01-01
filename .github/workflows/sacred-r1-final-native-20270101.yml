@@ -1,0 +1,127 @@
+name: Sacred Stories final all-width opened-state R1 census
+on:
+  push:
+    branches: [qa/sacred-r1-final-20270101]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - name: Capture actual native opened story states, not synthetic
+        env:
+          CANDIDATE: 8684a270f5272c1b5e4b864f5f78ae56e28e3abd
+          TREE: 943571b215e7567d814bd7d1165f86103d81dbb4
+          LANE: ${{ matrix.lane }}
+          WIDTH: ${{ matrix.width }}
+        run: |
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = "$TREE"
+          test "$(git diff --name-only "$CANDIDATE" HEAD)" = ".github/workflows/sacred-r1-final-native-20270101.yml"
+          cat > /tmp/sacred-r1-native.py <<'PY'
+          import argparse,hashlib,json,subprocess,threading,http.server,urllib.parse,re
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          ap=argparse.ArgumentParser();ap.add_argument('--candidate',required=True);ap.add_argument('--tree',required=True);ap.add_argument('--lane',type=int,required=True);ap.add_argument('--lanes',type=int,default=15);ap.add_argument('--width',type=int,required=True);args=ap.parse_args()
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==args.candidate
+          assert subprocess.check_output(['git','rev-parse',args.candidate+'^{tree}'],text=True).strip()==args.tree
+          out=Path('sacred-r1');out.mkdir(exist_ok=True)
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=server.serve_forever,daemon=True).start()
+          url=f'http://127.0.0.1:{server.server_port}/art-study/sacred-stories.html'
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          with sync_playwright() as p:
+           browser=p.chromium.launch(args=['--no-sandbox'])
+           page=browser.new_page(viewport={'width':args.width,'height':844 if args.width==390 else 1080 if args.width==1920 else 768},device_scale_factor=1)
+           page.goto(url,wait_until='networkidle',timeout=60000)
+           ids=page.locator('article.fc-sacred-retelling').evaluate_all("(a)=>a.map(x=>x.getAttribute('aria-labelledby')).sort()")
+           assert len(ids)==len(set(ids))==141, len(ids)
+           assigned=ids[args.lane-1::args.lanes]
+           for sid in assigned:
+            prior=page.locator('dialog.fc-story-reader[open]')
+            if prior.count():prior.locator('[data-reader-close]').first.click()
+            page.goto(url+'#'+sid,wait_until='domcontentloaded',timeout=60000)
+            reader=page.locator('dialog.fc-story-reader[open]')
+            reader.wait_for(state='visible',timeout=15000)
+            page.evaluate('document.fonts.ready')
+            source=page.locator('article.fc-sacred-retelling[aria-labelledby="'+sid+'"]')
+            assert reader.locator('h2').inner_text()==source.locator('h3').inner_text(),sid
+            source_p=source.locator(':scope > p:not(.fc-sacred-retelling-source)').all_text_contents()
+            body=reader.locator('[data-reader-body]')
+            body.locator('img').evaluate_all("""async a=>await Promise.all(a.map(async e=>{e.loading='eager';try{await e.decode()}catch{}}))""")
+            original=source.locator(':scope > figure[data-story-art-original]').first.get_attribute('data-story-art-original')
+            rows=body.evaluate("""e=>{let items=[...e.children],pane=e.closest('.fc-story-reader__words'),pr=pane.getBoundingClientRect();const line=p=>{let ys=[];const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);for(const b of r.getClientRects())if(b.width>0&&b.height>0&&!ys.some(y=>Math.abs(y-b.top)<3))ys.push(b.top)}return ys.length};return items.map((x,i)=>{let im=x.querySelector('img'),r=(im||x).getBoundingClientRect();let visible=r.width>0&&r.height>0&&getComputedStyle(x).visibility!=='hidden'&&getComputedStyle(x).display!=='none'&&!x.closest('[hidden],[aria-hidden="true"]');return {index:i,kind:x.tagName==='P'?'p':im?'foreground-candidate':'utility',text:x.textContent.trim(),words:x.textContent.trim().split(/\\s+/).filter(Boolean).length,phone_text_lines:x.tagName==='P'?line(x):null,phone_text_height:r.height,box:{x:r.x,y:r.y-pr.y+pane.scrollTop,w:r.width,h:r.height},visible,src:im?.currentSrc||null,natural_width:im?.naturalWidth||null,natural_height:im?.naturalHeight||null,source_original:x.getAttribute('data-story-art-original'),full_href:x.querySelector('a[href]')?.getAttribute('href')||null}})}""")
+            storydir=out/sid;storydir.mkdir()
+            for row in rows:
+             if row['kind']=='foreground-candidate' and row['src']:
+              row['asset_sha256']=sha(page.request.get(row['src']).body())
+            # Capture actual normal-size phone screenshots through every reading-scroll position, not a synthetic full-page mosaic.
+            pane=reader.locator('.fc-story-reader__words')
+            scrollinfo=pane.evaluate('e=>({h:e.clientHeight,sh:e.scrollHeight})')
+            step=max(150,scrollinfo['h']-120)
+            stops=sorted(set([0,*range(0,max(1,scrollinfo['sh']-scrollinfo['h']),step),max(0,scrollinfo['sh']-scrollinfo['h'])]))
+            shots=[]
+            for idx,y in enumerate(stops):
+             pane.evaluate('(e,y)=>e.scrollTop=y',y);page.wait_for_timeout(70)
+             f=storydir/f'frame-{idx:03d}.jpg';page.screenshot(path=str(f),type='jpeg',quality=78);shots.append({'scrollTop':pane.evaluate('e=>e.scrollTop'),'file':f.name,'sha256':sha(f.read_bytes())})
+            source_norm=[' '.join(t.split()) for t in source_p]
+            body_norm=[' '.join(r['text'].split()) for r in rows if r['kind']=='p']
+            pending=[];due=False;defects=[]
+            for row in rows:
+             if row['kind']=='p':
+              if due:defects.append({'after':pending[-1],'before':row['index']});pending=[];due=False
+              pending.append(row['index']);due=len(pending)>=2 or row['words']>=75 or row['phone_text_lines']>=8 or row['phone_text_height']>=240
+             elif row['kind']=='foreground-candidate' and row['visible'] and row['natural_width'] and row['asset_sha256']:
+              pending=[];due=False
+            if due:defects.append({'after':pending[-1],'before':'END'})
+            interactions=[]
+            for row in rows:
+             if row['kind']!='foreground-candidate' or not row['visible']:continue
+             link=body.locator(':scope > *').nth(row['index']).locator('a[data-full-image-viewer]')
+             if not link.count():
+              interactions.append({'index':row['index'],'issue':'NO_VIEWER_LINK'});continue
+             try:
+              link.scroll_into_view_if_needed();link.focus();link.click(timeout=5000)
+              viewer=page.locator('dialog[open]:not(.fc-story-reader)').last
+              viewer.wait_for(state='visible',timeout=5000)
+              im=viewer.locator('img:visible').first
+              im.evaluate("async e=>{try{await e.decode()}catch{}}")
+              result=im.evaluate("e=>({src:e.currentSrc,w:e.naturalWidth,h:e.naturalHeight})")
+              result['full_href']=row['full_href']
+              result['asset_sha256']=sha(page.request.get(result['src']).body())
+              result['source_match']=urllib.parse.urlparse(result['src']).path==row['full_href']
+              page.keyboard.press('Escape');viewer.wait_for(state='hidden',timeout=5000)
+              page.wait_for_timeout(100)
+              result['focus_return']=link.evaluate('e=>document.activeElement===e')
+              result['reader_open']=reader.count()>0
+              result['index']=row['index'];interactions.append(result)
+             except Exception as e:
+              interactions.append({'index':row['index'],'issue':str(e)[:300]})
+              try:page.keyboard.press('Escape')
+              except:pass
+            upper=reader.locator('.fc-story-reader__art img').evaluate("e=>({src:e.currentSrc,visible:e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0,w:e.naturalWidth,h:e.naturalHeight})")
+            raw={'interactions':interactions,'upper_original':upper,'cadence_candidates':defects,'candidate_commit':args.candidate,'candidate_tree':args.tree,'route':'/art-study/sacred-stories.html','state_id':'#'+sid,'width':args.width,'actual_opened':True,'title':reader.locator('h2').inner_text(),'paragraphs_exact':source_norm==body_norm,'source_paragraphs':source_norm,'original_art_source':original,'ordered_census':rows,'screenshots':shots}
+            (storydir/'native.json').write_text(json.dumps(raw,indent=2))
+            print(sid,len(source_norm),len(body_norm),sum(r['kind']=='foreground-candidate' for r in rows),len(shots),flush=True)
+           browser.close()
+          PY
+          python /tmp/sacred-r1-native.py --candidate "$CANDIDATE" --tree "$TREE" --lane "$LANE" --width "$WIDTH"
+          git rev-parse HEAD HEAD^ "$CANDIDATE^{tree}" > sacred-r1/exact-git.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sacred-r1-final-${{ matrix.width }}-lane-${{ matrix.lane }}
+          path: sacred-r1
+          retention-days: 5
