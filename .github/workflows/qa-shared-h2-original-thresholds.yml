@@ -1,0 +1,51 @@
+name: Approved original opening geometry adaptive threshold census
+on:
+  push:
+    branches: [qa/shared-h2-original-thresholds-20270101]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ["art-study/be-still.html","art-study/suffer-the-little-children.html","art-study/the-good-shepherd.html","history/lives-of-faith-and-service.html","joseph-smith-portrait-research.html","timelines/adams-1881-introduction.html","timelines/latter-day-saint-church-history-timeline.html","timelines/life-of-christ-journey-map.html","timelines/willie-and-martin-handcart-map.html"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5c2aa6671d45d323f9e67c8097d6bcd112f567e9
+      - run: |
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/server.log 2>&1 &
+          sleep 2
+          ROUTE='${{ matrix.route }}' python - <<'PY'
+          import os,json,pathlib
+          from playwright.sync_api import sync_playwright
+          route=os.environ['ROUTE'];out=pathlib.Path('grid');out.mkdir()
+          widths=[360,390,650,700,701,844,1020,1021,1366,1920]
+          heights=[300,360,390,450,500,550,600,650,700,750,800,844,900,1000,1200]
+          rows=[]
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox'])
+           for w in widths:
+            page=b.new_page(viewport={'width':w,'height':1200},device_scale_factor=1)
+            page.goto('http://127.0.0.1:8765/'+route,wait_until='domcontentloaded')
+            page.evaluate('document.fonts.ready')
+            page.wait_for_timeout(500)
+            for h in heights:
+             page.set_viewport_size({'width':w,'height':h})
+             page.wait_for_timeout(160)
+             s=page.evaluate("""()=>{const opening=document.querySelector('[data-unified-opening]');const p=opening?.querySelector('.fc-page-intro-copy');const ret=document.querySelector('#fc-opening-retained');const cue=opening?.querySelector('.fc-unified-continue,.timeline-opening-continue');const hero=document.querySelector('.fc-visual-hero,.fc-life-hero');const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).display!=='none';return {inside:!!vis(p),insideText:vis(p)?p.innerText:null,retained:ret?.innerText||null,cue:cue?.getAttribute('href'),hero:hero?.getBoundingClientRect().height,intro:opening?.getBoundingClientRect().height,cueBottom:cue?.getBoundingClientRect().bottom,viewport:[innerWidth,innerHeight]}}""")
+             rows.append(s)
+            page.close()
+           b.close()
+          (out/'grid.json').write_text(json.dumps({'route':route,'baseline':'5c2aa6671d45d323f9e67c8097d6bcd112f567e9','rows':rows},indent=2))
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-h2-threshold-${{ strategy.job-index }}
+          path: grid
