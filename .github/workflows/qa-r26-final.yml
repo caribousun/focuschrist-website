@@ -1,0 +1,155 @@
+name: Exact R26 release evidence
+on:
+  push:
+    branches: ['qa/emma-settle-r26-modal-final-20261231']
+permissions:
+  contents: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: |
+          printf '%s\n' '["/history/emma-hale-smith.html","/answers/settle-this-in-your-hearts.html","/art-gallery.html","/search.html"]' > tools/r26-routes.json
+          python tools/collect_visual_evidence.py --candidate bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0 --routes tools/r26-routes.json --lanes 4 --lane ${{ matrix.lane }} --out native-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r26-walk-${{ matrix.lane }}
+          path: native-evidence
+  precise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import threading,http.server,json,hashlib,subprocess
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler)
+          threading.Thread(target=s.serve_forever,daemon=True).start()
+          p=Path('precise-evidence');p.mkdir();rows=[]
+          with sync_playwright() as pw:
+            br=pw.chromium.launch()
+            for w,h in [(390,844),(1366,848),(1920,1000)]:
+              page=br.new_page(viewport={'width':w,'height':h})
+              page.goto(f'http://127.0.0.1:{s.server_port}/answers/settle-this-in-your-hearts.html')
+              page.evaluate('document.fonts.ready');page.wait_for_timeout(500)
+              d=page.evaluate("""()=>{let p=document.querySelector('.fc-page-intro-copy'),a=document.querySelector('.fc-topic-opening .fc-unified-continue'),hero=document.querySelector('.fc-topic-opening .fc-visual-hero');return {gap:a.getBoundingClientRect().top-p.getBoundingClientRect().bottom,hero:hero.getBoundingClientRect().toJSON(),button:a.getBoundingClientRect().toJSON(),after_gap:document.querySelector('main>p').getBoundingClientRect().top-a.getBoundingClientRect().bottom,overflow:document.documentElement.scrollWidth>innerWidth}}""")
+              page.screenshot(path=str(p/f'settle-opening-{w}.jpg'))
+              a=page.locator('.fc-topic-opening .fc-unified-continue')
+              a.click();page.wait_for_timeout(500)
+              d['continue_destination']=page.evaluate("location.hash");d['width']=w
+              assert not d['overflow'] and d['continue_destination']=='#fc-opening-retained',d
+              if w==390:assert 0<=d['gap']<=50 and 0<=d['after_gap']<=65,d
+              rows.append(d);page.close()
+          (p/'precise.json').write_text(json.dumps({'candidate':{'commit':'bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0','tree':'ef9287d3a7826efe8a1e359bf441b0f10ba3b920','parent':'3b6f38b79f66d9f522f14376d628b1e0aa35773d'},'rows':rows},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r26-precise
+          path: precise-evidence
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python tools/build_site_search.py
+          mkdir -p exact-build
+          cp site-search-index.json exact-build/
+          git show -s --format='%H%n%T%n%P' bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0 > exact-build/git.txt
+          git diff --name-status 7fab1c5cd8758b23fbc01d25c64b1bcc1690323d bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0 > exact-build/cumulative.txt
+          git diff --name-status 4af446749298ec98f5725fc12838034732ea422f bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0 > exact-build/delta-r22.txt
+          sha256sum exact-build/site-search-index.json > exact-build/index-sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r26-final-build
+          path: exact-build
+
+  modal:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import threading,http.server,json
+          from pathlib import Path
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start()
+          w=${{ matrix.width }}; h={390:844,1366:848,1920:1000}[w];out=Path('art-modal');out.mkdir()
+          c={'commit':'bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0','tree':'ef9287d3a7826efe8a1e359bf441b0f10ba3b920','parent':'3b6f38b79f66d9f522f14376d628b1e0aa35773d'}
+          results=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch();pg=b.new_page(viewport={'width':w,'height':h});pg.goto(f'http://127.0.0.1:{s.server_port}/answers/settle-this-in-your-hearts.html');pg.wait_for_timeout(400)
+            anchors=pg.locator('main figure > a[aria-haspopup="dialog"]')
+            print('art controls',anchors.count())
+            for i in range(anchors.count()):
+              a=anchors.nth(i);href=a.get_attribute('href');name=href.split('/')[-1];label='lazy artwork modal and full-size '+name
+              row={'label':label,'href':href,'status':'FAIL'}
+              try:
+                if not a.is_visible():
+                  de=a.locator('xpath=ancestor::details[not(@open)][1]')
+                  if de.count():de.locator(':scope>summary').click();pg.wait_for_timeout(200)
+                a.scroll_into_view_if_needed();pg.wait_for_timeout(250);a.focus();a.press('Enter')
+                d=pg.locator('#topicArtworkDetailDialog[open]');d.wait_for(state='visible',timeout=5000);pic=d.locator('.fc-artwork-detail-media img');pic.wait_for(state='visible',timeout=5000)
+                pg.wait_for_function("(name)=>{let i=document.querySelector('#topicArtworkDetailDialog[open] img');return i&&i.naturalWidth>0&&i.currentSrc.includes(name)}",arg=name,timeout=5000)
+                m=pic.evaluate("i=>({src:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight],box:i.getBoundingClientRect().toJSON()})");assert m['box']['height']>=100 and m['box']['width']>=120,m
+                pg.screenshot(path=str(out/f'{i}-open.jpg'))
+                full=d.locator('[data-full-image-viewer]').first;full.scroll_into_view_if_needed();full.focus();full.press('Enter')
+                fv=pg.locator('dialog.fc-full-image-viewer[open]');fv.wait_for(state='visible',timeout=5000)
+                assert fv.locator('img').first.evaluate("i=>i.naturalWidth>0"),name
+                pg.screenshot(path=str(out/f'{i}-full.jpg'))
+                for _ in range(4):
+                  if not pg.locator('dialog[open]').count():break
+                  pg.keyboard.press('Escape');pg.wait_for_timeout(150)
+                assert pg.locator('dialog[open]').count()==0 and a.evaluate('e=>document.activeElement===e'),name
+                row.update(status='PASS',actual_art=m,focus_return=True,full_dialog=True)
+              except Exception as e:
+                row['error']=repr(e);pg.screenshot(path=str(out/f'{i}-FAIL.jpg'))
+                for _ in range(4):
+                  if not pg.locator('dialog[open]').count():break
+                  pg.keyboard.press('Escape');pg.wait_for_timeout(150)
+              results.append(row)
+              (out/'lazy-results.json').write_text(json.dumps({'candidate':c,'route':'/answers/settle-this-in-your-hearts.html','width':w,'results':results},indent=2))
+            assert results and all(x['status']=='PASS' for x in results),[(x['label'],x.get('error')) for x in results if x['status']!='PASS']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r26-modal-${{ matrix.width }}
+          path: art-modal
