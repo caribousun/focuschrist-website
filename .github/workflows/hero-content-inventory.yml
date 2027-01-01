@@ -1,0 +1,27 @@
+name: Whole-site actual hero and original artwork comparison
+on:
+  push:
+    branches: [qa/hero-content-inventory-20261231]
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/hero_content_inventory.py ${{ matrix.lane }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-content-evidence-${{ matrix.lane }}
+          path: hero-crop-evidence/
+          retention-days: 1
