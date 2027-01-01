@@ -18,6 +18,37 @@ def check(ok,err):
     if not ok:raise ValueError(err)
 def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
 GUARD_ONLY={'tools/release_permit.py','tools/hero_preservation.py','tools/story_coverage.py','tools/likeness_evidence.py'}
+# These two generated Worker source files are not browser route dependencies.
+# They remain in the cumulative Pages diff/permit. Only a separately deployed,
+# unchanged Worker carry-forward may narrow browser route impact.
+WORKER_ONLY={'groq-proxy/src/church-source-index-review.json','groq-proxy/src/church-source-index.js'}
+WORKER_TRIGGER={'scripture-library.js','tools/build_church_source_index.py','tools/live_ai_response_matrix.js','tools/live_ai_capacity_contract.js','tools/live_ai_capacity_contract.test.js','tools/conversation_followup_live_qa.mjs','tools/pioneer_disclosure_live_qa.js','.github/workflows/deploy-worker.yml'}
+def worker_trigger(path):
+    return path in WORKER_TRIGGER or path.startswith(('groq-proxy/','scripture-data/'))
+def browser_worker_references(commit):
+    patterns=['-e','groq-proxy/']
+    for path in sorted(WORKER_ONLY):
+        patterns.extend(['-e',path,'-e',Path(path).name])
+    q=subprocess.run(['git','grep','-I','-l','-F',*patterns,commit,'--','*.html','*.js','*.mjs','*.css','*.ts','*.json'],text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    check(q.returncode in (0,1),'cannot verify Worker/browser dependency isolation')
+    paths={x.split(':',1)[1] for x in q.stdout.splitlines() if ':' in x}
+    return {p for p in paths if not p.startswith(('groq-proxy/','tools/','docs/','.github/'))}
+def worker_carryforward(receipt,c,paths,live_worker):
+    inherited=paths & WORKER_ONLY
+    if receipt is None:return set()  # ordinary broad scope still applies
+    check(inherited and isinstance(receipt,dict),'unexpected Worker carry-forward proof')
+    check(set(receipt)=={'deployed_sha','run_id','run_attempt','completed_at','blobs'},'invalid Worker proof schema')
+    check(sha(receipt['deployed_sha'],40) and type(receipt['run_id']) is int and receipt['run_id']>0 and type(receipt['run_attempt']) is int and receipt['run_attempt']>0 and isinstance(receipt['completed_at'],str),'invalid Worker deployment identity')
+    check(isinstance(receipt['blobs'],dict) and set(receipt['blobs'])==inherited and all(sha(v,40) for v in receipt['blobs'].values()),'Worker carry-forward must name exact inherited blobs')
+    check(isinstance(live_worker,dict) and all(live_worker.get(k)==receipt[k] for k in ('deployed_sha','run_id','run_attempt','completed_at')),'last actual successful Worker deployment differs from carry-forward proof')
+    deployed=receipt['deployed_sha']
+    check(git('merge-base',deployed,c['parent'])==deployed,'deployed Worker is not ancestor of release lease')
+    delta=set(git('diff','--name-only',c['parent'],c['commit']).splitlines())
+    check(not any(worker_trigger(p) for p in delta),'candidate changes Worker deployment input; carry-forward unavailable')
+    for path,blob in receipt['blobs'].items():
+        check(all(git('rev-parse',s+':'+path)==blob for s in (deployed,c['parent'],c['commit'])),'Worker blob mismatch: '+path)
+    check(not browser_worker_references(c['commit']) and not browser_worker_references(c['parent']),'Worker source has public browser references')
+    return inherited
 def current_routes(commit):
     import xml.etree.ElementTree as ET, urllib.parse
     raw=subprocess.check_output(['git','show',commit+':sitemap.xml'])
@@ -33,7 +64,8 @@ def current_routes(commit):
 def affected_paths(baseline,commit):
     paths=set(git('diff','--name-only',baseline,commit).splitlines())
     return paths
-def affected_routes(paths,baseline,commit):
+def affected_routes(paths,baseline,commit,worker_exempt=None):
+    check(not worker_exempt or worker_exempt<=WORKER_ONLY,'unrecognized Worker-only path exemption')
     routes=current_routes(commit)
     previous=current_routes(baseline)
     unknown={p for p in paths if p.endswith('.html') and not p.startswith(('docs/','tools/','.github/')) and p not in routes}
@@ -45,7 +77,7 @@ def affected_routes(paths,baseline,commit):
     changed=git('diff','--name-status',baseline,commit).splitlines()
     for row in changed:
         status,path=row.split('	')[:2]
-        if path in GUARD_ONLY or path.startswith(('docs/','tools/','.github/')):continue
+        if path in GUARD_ONLY or path in (worker_exempt or set()) or path.startswith(('docs/','tools/','.github/')):continue
         if path.endswith(('.css','.js')) or path=='sitemap.xml' or ('answer-bank' in path):return routes
         if path.startswith('assets/') and status!='A':return routes
         if path in ('art-gallery.json','art-gallery-books.json'):direct.update(r for r in ('art-gallery.html','search.html') if r in routes)
@@ -83,7 +115,7 @@ def likeness_proof(l,c):
     check(l.get('reviewer')=='likeness_gate' and l.get('unresolved_likeness')==0 and sha(l.get('manifest_sha256'),64) and sha(l.get('reviewer_receipt_sha256'),64),'missing actual identity comparison evidence')
     ap=l.get('artwork_paths');check(isinstance(ap,list) and ap==sorted(set(ap)) and l.get('artwork_count')==len(ap),'incomplete unique artwork scope')
     return set(ap)
-def special_gate_scope(r,c,paths=None):
+def special_gate_scope(r,c,paths=None,live_worker=None):
     if r.get('scope_kind')=='guard-only':
         check(r.get('route_count')==0,'guard-only must explicitly have zero changed public pages')
         if paths is not None:check(paths and paths<=GUARD_ONLY,'guard-only release contains changed site/content path')
@@ -91,7 +123,8 @@ def special_gate_scope(r,c,paths=None):
     h=hero_proof(r.get('hero_preservation'),c);s=story_proof(r.get('story_coverage'),c);a=likeness_proof(r.get('likeness'),c)
     check(h==s and r.get('route_count')==len(h),'hero and reading gates scope mismatch')
     if paths is not None:
-        affected=affected_routes(paths,r['deployed_baseline'],c['commit'])
+        worker_exempt=worker_carryforward(r.get('worker_carryforward'),c,paths,live_worker)
+        affected=affected_routes(paths,r['deployed_baseline'],c['commit'],worker_exempt)
         actual_art={p for p in paths if p.startswith('assets/') and p.lower().endswith(('.png','.jpg','.jpeg','.webp','.avif','.gif','.svg'))}
         check(a==actual_art,'unreviewed new/modified art paths')
         check(affected<=h and h<=current_routes(c['commit']),'unreviewed affected public routes')
@@ -104,9 +137,9 @@ def make(report_path,out):
     rs=r['gate_receipts'];check([z['gate'] for z in rs]==GATES and [z['owner'] for z in rs]==OWNERS and all(z['verdict']=='PASS' and sha(z['receipt_sha256'],64) for z in rs),'missing or wrong ordered independent gate receipt')
     check(sha(r.get('deployed_baseline'),40) and sha(r.get('cumulative_diff_sha256'),64),'missing cumulative public baseline evidence')
     check(sha(r['expected_search_index_sha256'],64) and sha(r['manifest_sha256'],64) and r['route_count']>=0,'search/manifest proof missing')
-    p={'policy':POLICY,'candidate':c,'deployed_baseline':r['deployed_baseline'],'cumulative_diff_sha256':r['cumulative_diff_sha256'],'manifest_sha256':r['manifest_sha256'],'report_sha256':hashlib.sha256(raw).hexdigest(),'expected_search_index_sha256':r['expected_search_index_sha256'],'route_count':r['route_count'],'scope_kind':r.get('scope_kind','public-content'),'hero_preservation':r.get('hero_preservation'),'story_coverage':r.get('story_coverage'),'likeness':r.get('likeness'),'gates':[{k:z[k] for k in ['gate','owner','verdict','receipt_sha256']} for z in rs]}
+    p={'policy':POLICY,'candidate':c,'deployed_baseline':r['deployed_baseline'],'cumulative_diff_sha256':r['cumulative_diff_sha256'],'manifest_sha256':r['manifest_sha256'],'report_sha256':hashlib.sha256(raw).hexdigest(),'expected_search_index_sha256':r['expected_search_index_sha256'],'route_count':r['route_count'],'scope_kind':r.get('scope_kind','public-content'),'hero_preservation':r.get('hero_preservation'),'story_coverage':r.get('story_coverage'),'likeness':r.get('likeness'),'worker_carryforward':r.get('worker_carryforward'),'gates':[{k:z[k] for k in ['gate','owner','verdict','receipt_sha256']} for z in rs]}
     out.write_text(json.dumps(p,indent=2,sort_keys=True)+'\n');return p
-def validate(p,head=None,index=None):
+def validate(p,head=None,index=None,live_worker=None):
     check(p.get('policy')==POLICY,'no current release permit');c=p['candidate'];check(all(sha(c.get(k),40) for k in ['commit','tree','parent']),'invalid permit candidate')
     special_gate_scope(p,c)
     rs=p['gates'];check([z.get('gate') for z in rs]==GATES and [z.get('owner') for z in rs]==OWNERS and all(z.get('verdict')=='PASS' and sha(z.get('receipt_sha256'),64) for z in rs),'gate chain incomplete')
@@ -118,7 +151,7 @@ def validate(p,head=None,index=None):
     check(git('merge-base',baseline,c['parent'])==baseline,'deployed baseline not ancestor of lease')
     paths=sorted(git('diff','--name-only',baseline,actual_parent).splitlines())
     check(hashlib.sha256(('\n'.join(paths)+'\n').encode()).hexdigest()==p['cumulative_diff_sha256'],'unreviewed accumulated public-to-candidate paths')
-    special_gate_scope(p,c,set(paths))
+    special_gate_scope(p,c,set(paths),live_worker)
     files=git('diff','--name-only',actual_parent,head).splitlines();check(files==[PERMIT],'unreviewed paths changed after approval: '+', '.join(files))
     if index:
         check(hashlib.sha256(index.read_bytes()).hexdigest()==p['expected_search_index_sha256'],'generated public search index differs from reviewed exact build')
@@ -129,7 +162,7 @@ def main():
     a=ap.parse_args()
     try:
         check(a.prebuild or a.index is not None,'final deployment requires reviewed rebuilt search index')
-        p=json.loads(a.permit.read_text()); check(a.live_actions,'actual Actions deployment baseline verification is required'); from deployed_baseline import resolve; live=resolve(); check(live['deployed_sha']==p.get('deployed_baseline'),'permit public baseline differs from last actual successful deployment'); validate(p,a.head,a.index)
+        p=json.loads(a.permit.read_text()); check(a.live_actions,'actual Actions deployment baseline verification is required'); from deployed_baseline import resolve,resolve_worker; live=resolve(); check(live['deployed_sha']==p.get('deployed_baseline'),'permit public baseline differs from last actual successful deployment'); worker=resolve_worker() if p.get('worker_carryforward') is not None else None; validate(p,a.head,a.index,worker)
         print('RELEASE PERMIT PASS');return 0
     except Exception as e:print('RELEASE BLOCKED: '+str(e),file=sys.stderr);return 1
 if __name__=='__main__':sys.exit(main())
