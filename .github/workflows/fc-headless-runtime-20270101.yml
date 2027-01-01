@@ -1,0 +1,30 @@
+name: Prepare isolated Chromium visual QA runtime
+on:
+  push:
+    branches: [qa/fc-headless-runtime-20270101]
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install matching public headless Chromium
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/fc-browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install chromium --only-shell
+          find "$PLAYWRIGHT_BROWSERS_PATH" -maxdepth 2 -type d
+          mkdir -p runtime
+          tar -C "$PLAYWRIGHT_BROWSERS_PATH" -czf runtime/chromium-headless.tar.gz .
+          sha256sum runtime/chromium-headless.tar.gz > runtime/sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-headless-chromium-runtime
+          path: runtime/
+          retention-days: 1
+          compression-level: 0
