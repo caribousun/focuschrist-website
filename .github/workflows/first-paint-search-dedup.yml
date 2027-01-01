@@ -1,0 +1,56 @@
+name: First-paint search authored duplicate exact G7 proof
+on:
+  push:
+    branches: [qa/first-paint-search-dedup-20270101]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild exact search index and run existing/search-placement QA
+        run: |
+          test "$(git rev-parse HEAD^)" = "4b894025ca96e3580b02499bf1c3a6baf3266516"
+          test "$(git rev-parse "4b894025ca96e3580b02499bf1c3a6baf3266516^{tree}")" = "69429e766c09595833af5558adcac9404ece08c2"
+          test "$(git rev-parse "4b894025ca96e3580b02499bf1c3a6baf3266516^")" = "bc18333167f669fe07979507fe6bc958a32ddf22"
+          python tools/build_site_search.py
+          python tools/build_site_search.py --check
+          python tools/site_search_qa.py
+          mkdir -p search-proof
+          cp site-search-index.json search-proof/site-search-index.json
+          python - <<'PY'
+          import sys,json,subprocess,hashlib
+          from pathlib import Path
+          sys.path.insert(0,str(Path('tools').resolve()))
+          from answer_study_qa import Document
+          from build_site_search import visible,clean
+          old_source=subprocess.check_output(['git','show','bc18333167f669fe07979507fe6bc958a32ddf22:tools/build_site_search.py'],text=True)
+          ns={'__name__':'baseline_builder','__file__':str(Path('tools/build_site_search.py').resolve())}
+          exec(compile(old_source,ns['__file__'],'exec'),ns)
+          old=ns['build']()
+          p=Path('site-search-index.json');new=json.loads(p.read_text())
+          a={r['url']:r for r in old['records']};b={r['url']:r for r in new['records']};assert a.keys()==b.keys()
+          routes=['/history/emma-hale-smith.html','/timelines/adams-1881-introduction.html','/timelines/latter-day-saint-church-history-timeline.html','/timelines/life-of-christ-journey-map.html','/timelines/willie-and-martin-handcart-map.html']
+          changed=[url for url in a if a[url]!=b[url]]
+          assert all(url.split('#')[0] in routes and {k for k in a[url] if a[url].get(k)!=b[url].get(k)}=={'text'} for url in changed),changed
+          occurrences=[]
+          for route in routes:
+              d=Document();d.feed(Path(route.lstrip('/')).read_text());wide=[n for n in d.root.walk() if n.tag=='p' and n.attrs.get('data-fc-opening-placement')=='wide'];assert len(wide)==1
+              phrase=clean(visible(wide[0]));before=a[route]['text'].count(phrase);after=b[route]['text'].count(phrase)
+              assert before==2 and after==1,(route,before,after)
+              occurrences.append({'route':route,'before':before,'after':after,'phrase':phrase})
+          receipt={'candidate':'4b894025ca96e3580b02499bf1c3a6baf3266516','tree':'69429e766c09595833af5558adcac9404ece08c2','parent':'bc18333167f669fe07979507fe6bc958a32ddf22','index_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'index_bytes':p.stat().st_size,'old_count':len(a),'new_count':len(b),'changed_text_only_destinations':changed,'occurrences':occurrences}
+          Path('search-proof/receipt.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-paint-search-dedup-proof
+          path: search-proof/
