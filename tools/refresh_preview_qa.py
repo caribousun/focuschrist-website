@@ -39,6 +39,27 @@ try:
                 shot(f"{short}-{w}-navigation","#fc-opening-retained" if short=="emma" else nav)
                 shot(f"{short}-{w}-start",target)
                 shot(f"{short}-{w}-stage",stage)
+                sections=driver.execute_script("return [...document.querySelectorAll(\"main>section[id]\")].filter(x=>x.getBoundingClientRect().height>300).map(x=>x.id)")
+                for index,sid in enumerate(sections):
+                    shot(f"{short}-{w}-section-{index:02d}","#"+sid)
+                row["section_ids"]=sections
+                first=driver.find_element(By.CSS_SELECTOR,nav+" .fc-refresh-nav-image")
+                href=first.get_attribute("href")
+                driver.execute_script("arguments[0].scrollIntoView({block:\"center\"})",first)
+                first.click()
+                row["nav_hash_correct"]=driver.execute_script("return location.hash")==href[href.index("#"):]
+                if short=="emma":
+                    a=driver.find_element(By.CSS_SELECTOR,"#emma-beginnings figure a")
+                else:
+                    a=driver.find_element(By.CSS_SELECTOR,"#settle-03-help-my-belief figcaption .fc-study-visual-sources a")
+                driver.execute_script("arguments[0].scrollIntoView({block:\"center\"})",a)
+                a.click()
+                WebDriverWait(driver,12).until(lambda w:len(modal())>0) if False else time.sleep(2)
+                row["dialog_open"]=len(read_modal())>0
+                if row["dialog_open"]:
+                    driver.switch_to.active_element.send_keys(Keys.ESCAPE)
+                    row["dialog_closed"]=len(read_modal())==0
+                    row["focus_return"]=driver.execute_script("return document.activeElement===arguments[0]",a)
                 if short=="emma":
                     row["pairs"]=driver.execute_script("return [...document.querySelectorAll('.fc-emma-reading-pair')].map(e=>({display:getComputedStyle(e).display,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}))")
                     row["begin"]=driver.execute_script("return document.querySelector('#heading-emma-beginnings').textContent")
@@ -46,7 +67,7 @@ try:
                     row["recording_at_top"]=driver.execute_script("return document.querySelector('#the-invitation #devotional-recording')!==null")
                     row["moments"]=driver.execute_script("return [...document.querySelectorAll('.fc-settle-moment>figure')].map(e=>({display:getComputedStyle(e).display,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}))")
                 row["no_overflow"]=row["candidate"]["scroll"]<=row["candidate"]["w"]+1
-                row["pass"]=row["no_overflow"] and row["nav_cards"]==6 and row["hero"]["naturalWidth"]>0
+                row["pass"]=row["no_overflow"] and row["nav_cards"]==6 and row["hero"]["naturalWidth"]>0 and row.get("nav_hash_correct") and row.get("dialog_open") and row.get("dialog_closed") and row.get("focus_return")
             except Exception as e:row["pass"]=False;row["error"]=repr(e);import traceback;row["traceback"]=traceback.format_exc()
             print(json.dumps(row,ensure_ascii=False),flush=True);rows.append(row)
 finally:
