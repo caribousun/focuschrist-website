@@ -1,0 +1,73 @@
+name: History R4 original modal true close controls
+on:
+  push:
+    branches: ['qa/history-r4-modal-correct-footer-20270101']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - env:
+          W: ${{ matrix.width }}
+        run: |
+          python - <<'PY'
+          import os,json,subprocess,threading,http.server,hashlib
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          c='6051e954979e79bd09d0ecbab9879dfb13c93a60';assert c in subprocess.check_output(['git','rev-list','--parents','-n1','HEAD'],text=True).split()
+          class Q(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=srv.serve_forever,daemon=True).start()
+          out=Path('evidence');out.mkdir(exist_ok=True);w=int(os.environ['W']);h={390:844,1366:900,1920:1080}[w];r=[];shots=[];errors=[]
+          def capture(page,name):
+           page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+           p=out/(name+'.jpg');page.screenshot(path=str(p),type='jpeg',quality=83);shots.append(dict(path=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+          def read_image(loc):
+           loc.evaluate("async e=>{let start=performance.now();while(!(e.complete&&e.naturalWidth>0)){if(performance.now()-start>10000)throw new Error('image did not decode '+e.src);await new Promise(r=>setTimeout(r,50));}await e.decode();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}")
+           return loc.evaluate("e=>{let r=e.getBoundingClientRect(),cs=getComputedStyle(e); return {w:e.naturalWidth,h:e.naturalHeight,src:e.currentSrc,box:[r.x,r.y,r.width,r.height],intersect:[Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0)),Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))],display:cs.display,visibility:cs.visibility}}")
+          with sync_playwright() as p:
+           b=p.chromium.launch(headless=True);page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1);page.on('pageerror',lambda e:errors.append(str(e)))
+           page.goto(f'http://127.0.0.1:{srv.server_port}/pioneers.html',wait_until='domcontentloaded');triggers=page.locator('a[data-artwork-detail]');keys=triggers.evaluate_all('es=>es.map(e=>e.dataset.artworkDetail)');print('keys',len(keys),keys,flush=True)
+           for key in keys:
+            row={'key':key,'status':'FAIL'}
+            try:
+             tr=page.locator('a[data-artwork-detail="'+key+'"]').first;row['href']=tr.get_attribute('href')
+             ids=tr.evaluate("x=>{let a=[];for(let e=x.parentElement;e;e=e.parentElement)if(e.tagName==='DETAILS'&&!e.open)a.unshift([...document.querySelectorAll('details')].indexOf(e));return a}")
+             for i in ids:page.locator('details').nth(i).locator('summary').first.click()
+             tr.scroll_into_view_if_needed();tr.focus();tr.press('Enter');panel=page.locator('#artworkDetailDialog[open]');panel.wait_for(timeout=10000)
+             image=panel.locator('#artworkDetailImage');d=read_image(image);row['detail']=d;row['title']=panel.locator('#artworkDetailTitle').inner_text();row['copy']=panel.locator('#artworkDetailCopy').inner_text()
+             capture(page,key+'-detail')
+             assert d['w']>0 and d['h']>0 and d['box'][2]>=60 and d['box'][3]>=60 and min(d['intersect'])>=40 and d['display']!='none' and d['visibility']=='visible',d
+             v=panel.locator('#artworkDetailFullImage');v.scroll_into_view_if_needed();expected=v.evaluate('e=>e.href');v.click();full=page.locator('.fc-full-image-viewer[open]');full.wait_for();fd=read_image(full.locator('img'));row['full']=fd;capture(page,key+'-full')
+             assert fd['w']>0 and fd['h']>0 and min(fd['intersect'])>=40 and fd['src']==expected,fd
+             full.locator('.fc-full-image-close').click();full.wait_for(state='hidden');assert panel.is_visible()
+             footer=panel.locator('.fc-artwork-viewer-close-pill:visible').last
+             if not footer.count():footer=panel.locator('[data-artwork-detail-close]:visible').last
+             footer.scroll_into_view_if_needed();footer.click(timeout=5000);panel.wait_for(state='hidden');assert tr.evaluate('e=>document.activeElement===e')
+             tr.focus();tr.press('Enter');panel.wait_for(state='visible');panel.locator('[data-artwork-detail-close]:visible').first.click(timeout=5000);panel.wait_for(state='hidden');assert tr.evaluate('e=>document.activeElement===e')
+             row['status']='PASS';row['focus_restored']=True
+            except Exception as e:
+             row['error']=repr(e);capture(page,key+'-failure')
+             page.keyboard.press('Escape');page.keyboard.press('Escape')
+            r.append(row);print(row['status'],key,row.get('error',''),flush=True)
+           (out/'result.json').write_text(json.dumps(dict(candidate=c,width=w,keys=keys,rows=r,screenshots=shots,pageerrors=errors),indent=2));b.close()
+          assert all(x['status']=='PASS' for x in r) and not errors and len(r)==len(keys)
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-r4-modal-correct-footer-${{ matrix.width }}
+          path: evidence
