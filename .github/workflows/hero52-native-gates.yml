@@ -1,0 +1,49 @@
+name: Hero52 actual responsive original and viewer comparisons
+on:
+  push:
+    branches: [qa/hero52-native-gates-20261231]
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/hero52_native.py ${{ matrix.lane }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero52-focal-${{ matrix.lane }}
+          path: hero52-visual/
+          retention-days: 2
+  walk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/collect_visual_evidence.py --lane ${{ matrix.lane }} --lanes 18 --routes tools/hero52-routes.json --candidate cd760685cbfa1677f5548820ea263f26edf377cd --out native-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero52-walk-${{ matrix.lane }}
+          path: native-evidence/
+          retention-days: 2
