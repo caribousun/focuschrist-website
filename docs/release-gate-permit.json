@@ -1,0 +1,70 @@
+{
+  "candidate": {
+    "commit": "bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0",
+    "parent": "3b6f38b79f66d9f522f14376d628b1e0aa35773d",
+    "tree": "ef9287d3a7826efe8a1e359bf441b0f10ba3b920"
+  },
+  "cumulative_diff_sha256": "97c2852eae1e1c66a342d10801849242f8bb16a2a653928abe09f1661a354c94",
+  "deployed_baseline": "7fab1c5cd8758b23fbc01d25c64b1bcc1690323d",
+  "expected_search_index_sha256": "dc8720ed65c2bb56b8f0644377b9f2318a81333f43a3cb820feb319dff13956a",
+  "gates": [
+    {
+      "gate": "G0",
+      "owner": "visual_core",
+      "receipt_sha256": "97643f43fbb1676c6a57c226605b4dc1c44cee469da46b5a20e918d39488332a",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "G1",
+      "owner": "visual_doctrine",
+      "receipt_sha256": "29fcc39284fe344439f79b0c4c4ea1b3f33f3eac03061076cbf951253bf13f38",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "G2",
+      "owner": "visual_art",
+      "receipt_sha256": "dce8c5782df232d50bc02b0055936d90f4920e050b55380ec10e312d7ecca0d8",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "G3",
+      "owner": "visual_answers",
+      "receipt_sha256": "dbf60717681b8ca5eb77012bb8c6271d63f92d5b6e6a27068b6b76e6412e0dee",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "G4",
+      "owner": "visual_history",
+      "receipt_sha256": "841c4d49cf2c73e8097fb4f6d3994d98965c3c748aeb252a53dce3c74604e7c5",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "G5",
+      "owner": "visual_doctrine",
+      "receipt_sha256": "99a3348880b42627a17353aaed240412c58b055be90fd63c9aad824155d90a26",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "G6",
+      "owner": "visual_doctrine",
+      "receipt_sha256": "758f7bbc470fc85f352823d7d1bfc33965bc1a73619217a65703ae17150bf25c",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "G7",
+      "owner": "visual_core",
+      "receipt_sha256": "cd78772a1bc0ac985f6949b5a19b1b8fffc4c7cee2d8f57dec16390845ac83b8",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "G8",
+      "owner": "visual_core",
+      "receipt_sha256": "8a3c5ce84af2f3e4ddde50767e0e3f89cbe354233c9b8742965f3e52e0a41e3d",
+      "verdict": "PASS"
+    }
+  ],
+  "manifest_sha256": "d5b6ee25b3aac047ab413c79b3f43f8141709fd519ff006124babc35927cfb92",
+  "policy": "FC-GATES-20261231-v1",
+  "report_sha256": "05f6e146203d5f6e7ee18670c2a65262a1b300995920075a2a3a8d7c340eebaf",
+  "route_count": 4
+}
