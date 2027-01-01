@@ -1,0 +1,57 @@
+name: Hero R4 all66 Gallery actual new work and directory controls
+on:
+  push:
+    branches: ['qa/hero-r4-gallery-all-new-20270101']
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: |
+          python - <<'PY'
+          import subprocess,json,threading,http.server
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          old={a['id'] for a in json.loads(subprocess.check_output(['git','show','2c6443146a8e5c9f2ef8779823151d2ca0fc55ca:art-gallery.json'],text=True))['artworks']};now=json.loads(Path('art-gallery.json').read_text());added=[x for x in now['artworks'] if x['id'] not in old];assert len(added)==66
+          class H(http.server.SimpleHTTPRequestHandler):
+            def log_message(self,*a):pass
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=s.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{s.server_port}';w=${{ matrix.width }};h={390:844,1366:848,1920:1000}[w];out=Path('gallery-evidence');out.mkdir();rows=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch();pg=b.new_page(viewport={'width':w,'height':h})
+            for i,a in enumerate(added):
+              row={'id':a['id'],'status':'FAIL','expected':a['fullImage']}
+              try:
+                pg.goto(base+'/art-gallery.html?picture='+a['id'],wait_until='domcontentloaded');d=pg.locator('#artGalleryDialog[open]');d.wait_for(state='visible',timeout=10000);img=d.locator('#artGalleryStandaloneImage');img.wait_for(state='visible',timeout=10000);img.evaluate('i=>i.decode()');n=img.evaluate('i=>({src:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight]})');assert n['natural'][0]>0 and n['src']==base+a['fullImage'],n
+                pg.screenshot(path=str(out/f'{i:02d}-open.jpg'));full=d.locator('#artGalleryStandaloneFull');study=d.locator('#artGalleryStandaloneStudy');study_href=study.get_attribute('href');assert study_href and pg.request.get(study_href).ok
+                full.scroll_into_view_if_needed();full.focus()
+                with pg.expect_popup(timeout=10000) as q:full.press('Enter')
+                pop=q.value;pop.wait_for_load_state('domcontentloaded');assert pop.url==base+a['fullImage'],pop.url;im=pop.locator('img');im.wait_for(state='visible');im.evaluate('i=>i.decode()');assert im.evaluate('i=>i.naturalWidth>0');pop.close()
+                pg.keyboard.press('Escape');d.wait_for(state='hidden',timeout=5000);row.update(status='PASS',actual=n,study_href=study_href,actual_full_destination=base+a['fullImage'])
+              except Exception as e:
+                row['error']=repr(e);pg.screenshot(path=str(out/f'{i:02d}-FAIL.jpg'))
+                try:pg.keyboard.press('Escape')
+                except:pass
+              rows.append(row);(out/'gallery-results.json').write_text(json.dumps({'candidate':'00cb7f31fc6f253b69a7677d35b6bd39dc5b2276','route':'/art-gallery.html','width':w,'results':rows},indent=2))
+            pg.goto(base+'/art-gallery.html');pg.wait_for_selector('#artGalleryPageInput');pg.locator('[data-gallery-direction="1"]').last.click();assert pg.locator('#artGalleryPageInput').input_value()=='2';pg.locator('[data-gallery-direction="-1"]').last.click();assert pg.locator('#artGalleryPageInput').input_value()=='1'
+            pg.locator('#artGallerySearch').fill('Ten Virgins');pg.wait_for_timeout(300);assert pg.locator('.fc-gallery-picture').count()>0
+            pg.goto(base+'/search.html');pg.locator('#fc-results-query').fill('Ten Virgins');pg.locator('form:has(#fc-results-query) button[type=submit]').click();pg.wait_for_timeout(400);assert pg.locator('a[href*="ten-virgins"]').count()>0
+            pg.screenshot(path=str(out/'search-ten-virgins.jpg'))
+            (out/'dynamic-controls.json').write_text(json.dumps({'candidate':'00cb7f31fc6f253b69a7677d35b6bd39dc5b2276','width':w,'gallery_pager':True,'gallery_search':True,'site_search':True,'status':'PASS'}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-r4-gallery-${{ matrix.width }}
+          path: gallery-evidence
