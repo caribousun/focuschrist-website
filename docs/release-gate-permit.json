@@ -1,74 +1,198 @@
 {
   "candidate": {
-    "commit": "b959c8c9d80c50db52a06b31b4d820eca922d059",
-    "parent": "f53acfc05bc3c18b6cf19f4ddada19e858530441",
-    "tree": "36ba1bedc01de4bf177bd795978d5d71af720ed1"
+    "commit": "510f0f14b4b29d0ef1582bce4a72b9a1dfa08976",
+    "parent": "16775ef5a8305940748c8a2bea579a456869e2d6",
+    "tree": "415ed9d114c0572bf9a893b6fbc5bf548cc3574a"
   },
-  "cumulative_diff_sha256": "fbecbd221c1be3aa746b2c1c7933f863ec0921bcb0ede0a422cbbfb0aee9cd0d",
-  "deployed_baseline": "f53acfc05bc3c18b6cf19f4ddada19e858530441",
-  "expected_search_index_sha256": "dc8720ed65c2bb56b8f0644377b9f2318a81333f43a3cb820feb319dff13956a",
+  "cumulative_diff_sha256": "7b886db664e28237933659132b07d97b568704f0451f1e40c6e0ab6ff6d3902b",
+  "deployed_baseline": "e7e07a5a064a2f0265bc24530a01702c5e0db6d6",
+  "expected_search_index_sha256": "b7f0469603b8551f4a185dfb5986de3645fd2042ea5337dd65ae611519a309bc",
   "gates": [
     {
       "gate": "G0",
       "owner": "visual_core",
-      "receipt_sha256": "bf0f5eae088ca21cfd1544c365ba81fe5809afb74d66bb3176a40b57daee252e",
+      "receipt_sha256": "c2c701a7b9c41871a82b4e331700e8a69ecc324256152ca69589769a6bea44ba",
       "verdict": "PASS"
     },
     {
       "gate": "G1",
       "owner": "visual_doctrine",
-      "receipt_sha256": "cada404fd178c37049405bccd22da6efaac6e158ea5f29d914746d9f5ec91ac1",
+      "receipt_sha256": "51b6c3a4f48c765de9a52fbfc366f1e13e617064800137e0a86f01497b54eb76",
       "verdict": "PASS"
     },
     {
       "gate": "G2",
       "owner": "visual_art",
-      "receipt_sha256": "d28e6427fdbb313a7a13affa5eb8aaaeda2c4bb135e7a31d603a83c7f1d34284",
+      "receipt_sha256": "6f90bbda1878f5644e9f98c0e45f58823b07c8788746beaaa62c4192355dc49b",
       "verdict": "PASS"
     },
     {
       "gate": "G3",
       "owner": "visual_answers",
-      "receipt_sha256": "58a188d391657f8966ac49374f2f0ba86738690a2fe3c394abbeb180fa555e5f",
+      "receipt_sha256": "5f2ac99255fa8c6f5d3209846a2159d044e1b3f509b6340029762d4d7922c2fe",
       "verdict": "PASS"
     },
     {
       "gate": "G4",
       "owner": "visual_history",
-      "receipt_sha256": "2e9a0c279d6e20a1e67d0edd445d7606cc3678b827f9e693ddc6dcf7667238bf",
+      "receipt_sha256": "518f3868ee9b6327352a819e1a4949907012d8610e17989d03a33087a369ed4c",
       "verdict": "PASS"
     },
     {
       "gate": "G5",
       "owner": "visual_doctrine",
-      "receipt_sha256": "43e2b7084d78e0cbc03ab4e0caed941a19d39d2cc405e469936916f876ff2561",
+      "receipt_sha256": "ab977b8838149f655cf4bd3963fa62c89ccb2b3c200f4583fc82898d6dc16ab1",
       "verdict": "PASS"
     },
     {
       "gate": "G6",
       "owner": "visual_doctrine",
-      "receipt_sha256": "da3d1d78b08c6b24883d56fc746e99bf39e44497c2e9ee9b22b3c4ec8ca52be7",
+      "receipt_sha256": "fa86a6911ef0b1e3881e4cdaca62c4b556dc76f13b359d74d883c3ed5aa2d282",
       "verdict": "PASS"
     },
     {
       "gate": "G7",
       "owner": "visual_core",
-      "receipt_sha256": "e42e6bfe689a531c3b90035ce2ff6b4ebcdb35b35900d9d42ea2967c9cd2e05a",
+      "receipt_sha256": "5646aeed117f1b1bdda995d358c5b47a80045a4e44d8ff661dd001114a200a40",
       "verdict": "PASS"
     },
     {
       "gate": "G8",
       "owner": "visual_core",
-      "receipt_sha256": "dcf501b4ab76e376e99e195e30c92f914fc3dd084d7213ab1aecd6fcddfbd7ac",
+      "receipt_sha256": "de19e1f277bc4121f127fbb501dff064c2dd35246126e7bd460b11d7c038fba9",
       "verdict": "PASS"
     }
   ],
-  "hero_preservation": null,
-  "likeness": null,
-  "manifest_sha256": "b1fe2aed1e928394d4fff00ff7e97ba667d712f0d33af0de4649d7f9ab854f51",
+  "hero_preservation": {
+    "approved_baseline_sha256": "6fc2fb1a316a6e8cc6d6554b038b1ae2e19e9f1897f665435bc1704285ae009a",
+    "candidate_commit": "510f0f14b4b29d0ef1582bce4a72b9a1dfa08976",
+    "candidate_native_sha256": "cb8c8b5397091bf158c326af61d853dd745283fdf43c3bd0c5fe63efaca65964",
+    "candidate_tree": "415ed9d114c0572bf9a893b6fbc5bf548cc3574a",
+    "cold_native_sha256": "696980b4d11497eaebcd4efdf143805d3aeb90d3b7f49e7277fb35ca8d6ae043",
+    "first_paint_reviewer": "visual_core",
+    "first_paint_unresolved": 0,
+    "focal_clipping_unresolved": 0,
+    "geometry_unauthorized": 0,
+    "manifest_sha256": "04e411a3e1fc2333c65e8778bdcd63440ad40d7e0eb66e08da032670ef1e7aaf",
+    "policy": "FC-HERO-PRESERVATION-v1",
+    "result": "PASS",
+    "reviewer": "visual_art",
+    "reviewer_receipt_sha256": "04e411a3e1fc2333c65e8778bdcd63440ad40d7e0eb66e08da032670ef1e7aaf",
+    "route_count": 3,
+    "route_keys": [
+      "art-gallery.html",
+      "history/emma-hale-smith.html",
+      "search.html"
+    ],
+    "viewport_rows": 9
+  },
+  "likeness": {
+    "artwork_count": 62,
+    "artwork_paths": [
+      "assets/page-art/emma-cadence/emma-bereavement-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-bereavement-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-calling-words-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-comfort-calling-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-comfort-calling-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-congregation-hymns-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-cradle-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-cradle-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-david-concern-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-david-concern-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-emma-summary-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-emma-summary-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-family-joseph-three-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-family-joseph-three-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-family-witness-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-family-witness-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-first-meeting-record-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-first-meeting-record-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-hymn-family-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-hymn-family-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-hymn-reading-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-hymn-reading-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-hymns-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-hymns-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-ice-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-ice-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-later-home-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-later-home-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-marriage-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-marriage-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-minute-book-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-minute-book-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-nauvoo-later-life-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-petition-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-petition-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-plates-box-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-pouch-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-pouch-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-practical-charity-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-relief-closed-chapter-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-relief-organizing-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-relief-revelation-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-relief-teaching-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-relief-teaching-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-reunion-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-reunion-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-separated-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-separated-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-sewing-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-sewing-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-symbol-hymn-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-symbol-hymn-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-symbol-letter-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-symbol-letter-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-symbol-winter-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-symbol-winter-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-teacher-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-teacher-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-wagon-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-wagon-20270101-full.webp",
+      "assets/page-art/emma-cadence/emma-window-reflection-20270101-960.webp",
+      "assets/page-art/emma-cadence/emma-window-reflection-20270101-full.webp"
+    ],
+    "candidate_commit": "510f0f14b4b29d0ef1582bce4a72b9a1dfa08976",
+    "candidate_tree": "415ed9d114c0572bf9a893b6fbc5bf548cc3574a",
+    "manifest_sha256": "27b119dfabb6d2abe8ff7d08dac12ea63278004805b1681f04e69e47e02eec7c",
+    "policy": "FC-LIKENESS-v1",
+    "result": "PASS",
+    "reviewer": "likeness_gate",
+    "reviewer_receipt_sha256": "6c65b6431749ab430130e139c14c26cc622417b3b5037f660b7a49b3c68e4cff",
+    "unresolved_likeness": 0
+  },
+  "manifest_sha256": "86af82968823de4653f8215db6042ec828ca76a0ed931a946e396933516cf16c",
   "policy": "FC-GATES-20261231-v1",
-  "report_sha256": "2db50e4657ad560607c58f2c350439ae7a17d271804fd4ca6f0ab647c3bc02b7",
-  "route_count": 0,
-  "scope_kind": "guard-only",
-  "story_coverage": null
+  "report_sha256": "dfcb6993328c43d705580903e6ee1c96c06380d4f05840d6116fdaeb55ba92d7",
+  "route_count": 3,
+  "scope_kind": "public-content",
+  "story_coverage": {
+    "candidate_commit": "510f0f14b4b29d0ef1582bce4a72b9a1dfa08976",
+    "candidate_tree": "415ed9d114c0572bf9a893b6fbc5bf548cc3574a",
+    "manifest_sha256": "2ac65f669f534d74071e7467617eea4d89f036f38abb29f1f63281491a1f086b",
+    "native_event_census_sha256": "2ac65f669f534d74071e7467617eea4d89f036f38abb29f1f63281491a1f086b",
+    "policy": "FC-READING-RHYTHM-v1",
+    "result": "PASS",
+    "reviewer": "reading_rhythm_gate",
+    "reviewer_receipt_sha256": "148a9e0ada39de88c967d542e24118b2fb71ca8c8ad03a5086bd3b685f829d62",
+    "route_count": 3,
+    "route_keys": [
+      "art-gallery.html",
+      "history/emma-hale-smith.html",
+      "search.html"
+    ],
+    "unresolved_cadence_deficits": 0,
+    "unreviewed_expanded_readings": 0,
+    "unreviewed_paragraphs": 0
+  },
+  "worker_carryforward": {
+    "blobs": {
+      "groq-proxy/src/church-source-index-review.json": "d0cc8ff2617dc859c4f56708ab8147ea76990306",
+      "groq-proxy/src/church-source-index.js": "c903109a64bbfc365ca5bdb9835519351c5d7e2d"
+    },
+    "completed_at": "2027-01-01T06:30:57+00:00",
+    "deployed_sha": "16775ef5a8305940748c8a2bea579a456869e2d6",
+    "run_attempt": 1,
+    "run_id": 53100774357
+  }
 }
