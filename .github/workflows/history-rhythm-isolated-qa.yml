@@ -1,0 +1,111 @@
+name: History rhythm isolated exact QA
+on:
+  push:
+    branches: ['qa/history-rhythm-20270101']
+permissions:
+  contents: read
+env:
+  CANDIDATE: '8a3f08ac636b88c2ecc62346f9b9cda03ae41981'
+  TREE: 'e1475a29c8e2a97aa2a23aa55ba9dbe5e6d6389c'
+  APPROVED: '7fab1c5cd8758b23fbc01d25c64b1bcc1690323d'
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ["/history/john-rowe-moyle.html","/history/john-tanner.html","/history/elizabeth-crook-panting.html","/pioneers.html","/art-gallery.html","/search.html"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow && playwright install --with-deps chromium
+      - run: |
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = "$TREE"
+          python -c 'import json,os;open("qa-route.json","w").write(json.dumps([os.environ["ROUTE"]]))'
+          python tools/history_qa_walk.py --routes qa-route.json --candidate "$CANDIDATE" --out history-base
+          python tools/history_qa_opening.py --route "$ROUTE" --commit "$CANDIDATE" --out history-opening
+          if [[ "$ROUTE" == /history/* || "$ROUTE" == /pioneers.html ]]; then
+            python tools/history_qa_walk.py --routes qa-route.json --candidate "$CANDIDATE" --expanded --out history-expanded
+            python tools/history_qa_census.py --lane 1 --lanes 1 --routes qa-route.json --candidate "$CANDIDATE" --tree "$TREE" --out history-census
+          fi
+        env:
+          ROUTE: ${{ matrix.route }}
+      - uses: actions/checkout@v4
+        with:
+          ref: '${{ env.APPROVED }}'
+          path: approved
+          fetch-depth: 1
+      - run: |
+          cd approved
+          python ../tools/history_qa_opening.py --route "$ROUTE" --commit "$APPROVED" --out ../history-approved-opening
+        env:
+          ROUTE: ${{ matrix.route }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-native-${{ strategy.job-index }}
+          path: |
+            history-base
+            history-opening
+            history-expanded
+            history-census
+            history-approved-opening
+  functional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ["/history/john-rowe-moyle.html","/history/john-tanner.html","/history/elizabeth-crook-panting.html","/pioneers.html","/art-gallery.html","/search.html"]
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow && playwright install --with-deps chromium
+      - run: |
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = "$TREE"
+          if [[ "$ROUTE" == /search.html ]]; then python tools/build_site_search.py; sha256sum site-search-index.json > search-index.sha256; fi
+          python tools/history_qa_interaction.py --route "$ROUTE" --width "$WIDTH" --candidate "$CANDIDATE" --out history-interaction
+          python tools/history_qa_specific.py --route "$ROUTE" --width "$WIDTH" --candidate "$CANDIDATE" --out history-specific
+        env:
+          ROUTE: ${{ matrix.route }}
+          WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-functional-${{ strategy.job-index }}
+          path: |
+            history-interaction
+            history-specific
+            search-index.sha256
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = "$TREE"
+          python tools/build_site_search.py
+          sha256sum site-search-index.json > search-index.sha256
+          printf '%s\n%s\n' "$CANDIDATE" "$TREE" > candidate.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-build-exact
+          path: |
+            site-search-index.json
+            search-index.sha256
+            candidate.txt
