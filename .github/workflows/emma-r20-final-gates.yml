@@ -1,0 +1,99 @@
+name: R20 exact candidate visual, functionality and final build gate evidence
+on:
+  push:
+    branches: [qa/emma-r20-final-gates-20261231]
+permissions:
+  contents: read
+jobs:
+  pointed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/emma_r20_targeted.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-r20-targeted
+          path: emma-r20-targeted/
+          retention-days: 2
+  walk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: python tools/collect_visual_evidence.py --lane ${{ matrix.lane }} --lanes 4 --routes tools/emma-r20-routes.json --candidate 1ff49d38fb7f9ccbd7b0b90ff0c7672059e5bef9 --out native-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-r20-walk-${{ matrix.lane }}
+          path: native-evidence/
+          retention-days: 2
+  interaction:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [/history/emma-hale-smith.html,/answers/settle-this-in-your-hearts.html,/art-gallery.html,/search.html]
+        width: [390,1366,1920]
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: python tools/native_interaction_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate 1ff49d38fb7f9ccbd7b0b90ff0c7672059e5bef9 --out interaction-evidence
+      - run: python tools/specific_interaction_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate 1ff49d38fb7f9ccbd7b0b90ff0c7672059e5bef9 --out interaction-specific
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r20-interaction-base-${{ strategy.job-index }}
+          path: interaction-evidence/
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r20-interaction-specific-${{ strategy.job-index }}
+          path: interaction-specific/
+          retention-days: 2
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git rev-parse 1ff49d38fb7f9ccbd7b0b90ff0c7672059e5bef9^{tree}
+          git rev-list --parents -n1 1ff49d38fb7f9ccbd7b0b90ff0c7672059e5bef9
+          python tools/build_site_search.py
+          mkdir -p final-build
+          cp site-search-index.json final-build/site-search-index.json
+          sha256sum final-build/site-search-index.json > final-build/search-sha256.txt
+          python -m json.tool final-build/site-search-index.json >/dev/null
+          git diff --name-only 7fab1c5cd8758b23fbc01d25c64b1bcc1690323d 1ff49d38fb7f9ccbd7b0b90ff0c7672059e5bef9 > final-build/public-paths.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r20-final-build
+          path: final-build/
+          retention-days: 2
