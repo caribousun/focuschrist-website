@@ -57,6 +57,7 @@ for route in ('/history/emma-hale-smith.html','/timelines/adams-1881-introductio
     assert len(wide)==len(compact)==1,route
     phrase=' '.join(visible(wide[0]).split())
     assert phrase and not visible(compact[0]),route
+    assert ' '.join(visible(doc.root).split()).count(phrase)==1,route
     page=next(r for r in data['records'] if r['url']==route)
     assert page['text'].count(phrase)==1,(route,phrase)
 

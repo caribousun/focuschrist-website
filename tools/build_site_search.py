@@ -62,6 +62,25 @@ def category(path):
     if path == '/watch.html': return 'Watch'
     return 'Study'
 
+# These two route documents intentionally have a client-populated event-pane
+# <main>; their authored heading and overview sit outside it. Only index that
+# existing public HTML, never the dynamic event payload or a new answer source.
+_AUTHORED_TIMELINE_OVERVIEWS = {
+    '/timelines/latter-day-saint-church-history-timeline.html': 'history-journey-overview',
+    '/timelines/life-of-christ-journey-map.html': 'life-journey-overview',
+}
+
+def page_search_text(path, main, nodes):
+    if path not in _AUTHORED_TIMELINE_OVERVIEWS:
+        return clean(visible(main))
+    headers = [n for n in nodes if n.tag == 'header' and
+               {'fc-page-intro', 'timeline-life-intro'} <= set(n.attrs.get('class', '').split())]
+    overviews = [n for n in nodes if n.tag == 'section' and
+                 n.attrs.get('id') == _AUTHORED_TIMELINE_OVERVIEWS[path]]
+    if len(headers) != 1 or len(overviews) != 1:
+        raise ValueError('Authored timeline heading/overview changed: ' + path)
+    return clean(' '.join((visible(headers[0]), visible(overviews[0]), visible(main))))
+
 def build():
     pages = sorted({('/index.html' if urlsplit(x.text).path in {'','/'} else urlsplit(x.text).path) for x in ET.parse(ROOT/'sitemap.xml').getroot().findall('{*}url/{*}loc')})
     pages = [p for p in pages if p != '/search.html']
@@ -102,7 +121,7 @@ def build():
                     search_keywords += ' ' + m.group(2) + ' ' + m.group(1).replace('-',' ') + ' schedule'
                     break
         base = {'url':path, 'title':title, 'pageTitle':title, 'category':category(path), 'keywords':clean(Path(path).stem.replace('-',' ') + ' ' + search_keywords)}
-        records.append(dict(base, text=clean(visible(main)), excerpt=clean(meta)))
+        records.append(dict(base, text=page_search_text(path, main, nodes), excerpt=clean(meta)))
         used = set()
         for heading in nodes:
             if heading.tag not in {'h2','h3'}: continue
