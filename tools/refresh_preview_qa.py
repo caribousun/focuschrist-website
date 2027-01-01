@@ -25,7 +25,7 @@ def read_modal():
 try:
     for w in (1366,390):
         driver.set_window_size(w,900)
-        for path,short,nav,target,stage in [("/history/emma-hale-smith.html","emma",".fc-refresh-emma-directory","#emma-beginnings","#emma-pen-family"),("/answers/settle-this-in-your-hearts.html","settle",".fc-refresh-settle-nav","#the-invitation","#new-testament")]:
+        for path,short,nav,target,stage in [("/answers/settle-this-in-your-hearts.html","settle",".fc-refresh-settle-nav","#the-invitation","#new-testament")]:
             row={"page":short,"requested_width":w}
             try:
                 driver.get("https://focuschrist.com"+path);ready();time.sleep(.5)
@@ -40,7 +40,7 @@ try:
                 shot(f"{short}-{w}-start",target)
                 shot(f"{short}-{w}-stage",stage)
                 sections=driver.execute_script("return [...document.querySelectorAll(\"main>section[id]\")].filter(x=>x.getBoundingClientRect().height>300).map(x=>x.id)")
-                for index,sid in enumerate(sections):
+                for index,sid in enumerate(sections[:2]):
                     shot(f"{short}-{w}-section-{index:02d}","#"+sid)
                 row["section_ids"]=sections
                 first=driver.find_element(By.CSS_SELECTOR,nav+" .fc-refresh-nav-image")
@@ -51,7 +51,7 @@ try:
                 if short=="emma":
                     a=driver.find_element(By.CSS_SELECTOR,"#emma-beginnings figure a")
                 else:
-                    a=driver.find_element(By.CSS_SELECTOR,"#settle-03-help-my-belief figcaption .fc-study-visual-sources a")
+                    a=driver.find_element(By.CSS_SELECTOR,"#settle-03-help-my-belief figcaption a.fc-inline-scripture")
                 driver.execute_script("arguments[0].scrollIntoView({block:\"center\"})",a)
                 a.click()
                 WebDriverWait(driver,12).until(lambda w:len(modal())>0) if False else time.sleep(2)
@@ -65,6 +65,13 @@ try:
                     row["begin"]=driver.execute_script("return document.querySelector('#heading-emma-beginnings').textContent")
                 else:
                     row["recording_at_top"]=driver.execute_script("return document.querySelector('#the-invitation #devotional-recording')!==null")
+                    audio=driver.execute_script("const a=document.querySelector('#devotional-recording audio'); return {source:a.querySelector('source').src,preload:a.preload}")
+                    row["recording_source"]=audio
+                    driver.execute_script("const a=document.querySelector('#devotional-recording audio');a.preload='metadata';a.load()")
+                    try:
+                        WebDriverWait(driver,15).until(lambda w:w.execute_script("const a=document.querySelector('#devotional-recording audio');return Number.isFinite(a.duration)&&a.duration>0||!!a.error"))
+                    except Exception: pass
+                    row["recording_metadata"]=driver.execute_script("const a=document.querySelector('#devotional-recording audio');return {duration:Number.isFinite(a.duration)?a.duration:null,error:a.error?a.error.code:null,readyState:a.readyState}")
                     row["moments"]=driver.execute_script("return [...document.querySelectorAll('.fc-settle-moment>figure')].map(e=>({display:getComputedStyle(e).display,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}))")
                 row["no_overflow"]=row["candidate"]["scroll"]<=row["candidate"]["w"]+1
                 row["pass"]=row["no_overflow"] and row["nav_cards"]==6 and row["hero"]["naturalWidth"]>0 and row.get("nav_hash_correct") and row.get("dialog_open") and row.get("dialog_closed") and row.get("focus_return")
