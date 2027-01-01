@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -34,7 +34,8 @@ jobs:
           C='3c1a6cba5b7c87dacbad41c62e75dab139f28788'
           P='f53acfc05bc3c18b6cf19f4ddada19e858530441'
           def git(*args): return subprocess.check_output(['git',*args])
-          assert git('rev-parse','HEAD^').decode().strip()==C
+          assert git('merge-base','--is-ancestor',C,'HEAD')==b''
+          assert set(git('diff','--name-only',C,'HEAD').decode().splitlines())=={'.github/workflows/whole-site-cold-opening-visual-core.yml'}
           assert git('rev-parse',C+'^').decode().strip()==P
           changed=git('diff','--name-only',P,C).decode().splitlines()
           assert set(changed)=={'art-study/suffer-the-little-children.html','history/lives-of-faith-and-service.html','joseph-smith-portrait-research.html','site-common.js'}
