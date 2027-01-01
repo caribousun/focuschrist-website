@@ -1,0 +1,27 @@
+name: Wave two scoped background appearance QA
+on:
+  push:
+    branches: [qa/visible-scenes-wave2-r2-20261231]
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/background_wave2_r2_qa.py ${{ matrix.lane }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave2-r2-scenes-${{ matrix.lane }}
+          path: wave2-receipt/
+          retention-days: 1
