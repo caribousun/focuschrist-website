@@ -1,0 +1,21 @@
+name: Diagnose exact duplicate print event
+on:
+  push:
+    branches: [qa/emma-r20-print-debug-20261231]
+permissions:
+  contents: read
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/print_exact_debug.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-print-debug
+          path: print-debug/
+          retention-days: 2
