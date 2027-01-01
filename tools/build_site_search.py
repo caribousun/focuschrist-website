@@ -12,10 +12,42 @@ from answer_study_qa import Document
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {'script', 'style', 'nav', 'footer', 'dialog', 'template', 'noscript', 'form', 'button'}
 
-def hidden(n):
+def source_hidden(n):
     return (n.tag in EXCLUDED or 'hidden' in n.attrs or n.attrs.get('aria-hidden') == 'true'
             or re.search(r'display\s*:\s*none', n.attrs.get('style', ''))
             or any(k in n.attrs for k in ('data-artwork-detail-content', 'data-missionary-detail-content')))
+
+def _authored_source_text(n):
+    if source_hidden(n): return ''
+    return ' '.join(c if isinstance(c, str) else _authored_source_text(c) for c in n.content)
+
+def _identical_authored_compact_paragraph(n):
+    """A CSS-responsive placement copy is not a second search passage.
+    Only suppress an explicitly marked compact paragraph when this same document
+    contains its identical, visible-in-source wide counterpart. Distinct compact
+    wording, unpaired paragraphs, hidden wide text and ordinary content remain.
+    """
+    if n.tag != 'p' or n.attrs.get('data-fc-opening-placement') != 'compact':
+        return False
+    text = clean(_authored_source_text(n))
+    if not text:
+        return False
+    root = n
+    while root.parent is not None:
+        root = root.parent
+    for wide in root.walk():
+        if (wide.tag != 'p' or wide.attrs.get('data-fc-opening-placement') != 'wide'
+                or clean(_authored_source_text(wide)) != text):
+            continue
+        ancestor = wide
+        while ancestor is not None and not source_hidden(ancestor):
+            ancestor = ancestor.parent
+        if ancestor is None:
+            return True
+    return False
+
+def hidden(n):
+    return source_hidden(n) or _identical_authored_compact_paragraph(n)
 
 def visible(n):
     if hidden(n): return ''
