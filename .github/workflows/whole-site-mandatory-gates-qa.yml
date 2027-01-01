@@ -1,0 +1,27 @@
+name: Whole-page release-gate native evidence re-audit
+on:
+  push:
+    branches: [qa/whole-site-mandatory-gates-20261231]
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/collect_visual_evidence.py --lane ${{ matrix.lane }} --lanes 24 --public-url https://focuschrist.com --candidate 7fab1c5cd8758b23fbc01d25c64b1bcc1690323d --out native-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-gate-walk-${{ matrix.lane }}
+          path: native-evidence/
+          retention-days: 2
