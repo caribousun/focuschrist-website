@@ -559,6 +559,28 @@
       ]
     },
     {
+      "title": "A call to comfort",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-comfort-calling-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-comfort-calling-20270101-full.webp",
+      "alt": "An illustrative private conversation between Emma and Joseph reflecting the calling in Doctrine and Covenants 25.",
+      "id": "art-ec71aff38fe5",
+      "occurrences": [
+        {
+          "id": "source-c71057e232bc",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-comfort-calling-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-comfort-calling-20270101-960.webp\"])",
+          "title": "A call to comfort"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "A call to serve - Study background",
       "category": "Church History",
       "thumbnail": "/assets/page-art/church-history/emma-study-bg/elect-lady-called-bg-20261231.webp",
@@ -655,6 +677,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "A chapter comes to a close",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-relief-closed-chapter-20270101-full.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-relief-closed-chapter-20270101-full.webp",
+      "alt": "A quiet empty room has chairs set aside and closed shutters.",
+      "id": "art-d489bd743ab7",
+      "occurrences": [
+        {
+          "id": "source-8533ab1496f8",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-relief-closed-chapter-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-relief-closed-chapter-20270101-full.webp\"])",
+          "title": "A chapter comes to a close"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -868,6 +912,28 @@
           "kind": "topic",
           "selector": "a[href=\"../assets/page-art/history-stories/moyle-deck-gathering-1856-full.webp\"]:has(img[src=\"../assets/page-art/history-stories/moyle-deck-gathering-1856-960.webp\"])",
           "title": "A community aboard ship"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
+      "title": "A complicated and faithful life",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-window-reflection-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-window-reflection-20270101-full.webp",
+      "alt": "Emma looks quietly from a window in an interpretive 1840s scene.",
+      "id": "art-87e8081dff97",
+      "occurrences": [
+        {
+          "id": "source-945998293ba9",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-window-reflection-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-window-reflection-20270101-960.webp\"])",
+          "title": "A complicated and faithful life"
         }
       ],
       "categories": [
@@ -2486,6 +2552,28 @@
       ]
     },
     {
+      "title": "A later bereavement",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-bereavement-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-bereavement-20270101-full.webp",
+      "alt": "An illustrative scene of Emma at home reflecting on family loss in her later life.",
+      "id": "art-f64ba51acb31",
+      "occurrences": [
+        {
+          "id": "source-ccf3dc5655cb",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-bereavement-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-bereavement-20270101-960.webp\"])",
+          "title": "A later bereavement"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "A leafy fig tree",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/jesus-journey/budding-fig-02-960.webp",
@@ -2775,6 +2863,28 @@
       "categories": [
         "Church History",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "A lifetime of service",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-emma-summary-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-emma-summary-20270101-full.webp",
+      "alt": "A quiet river porch symbolizes Emma’s later years.",
+      "id": "art-eab803f4dff2",
+      "occurrences": [
+        {
+          "id": "source-0b77145e28bc",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-emma-summary-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-emma-summary-20270101-960.webp\"])",
+          "title": "A lifetime of service"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -5178,6 +5288,28 @@
       ]
     },
     {
+      "title": "A small work of care",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-pouch-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-pouch-20270101-full.webp",
+      "alt": "Emma sews a plain pouch, illustrating her practical assistance with the translation work.",
+      "id": "art-caf63fa1f08b",
+      "occurrences": [
+        {
+          "id": "source-71563fb3a928",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-pouch-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-pouch-20270101-960.webp\"])",
+          "title": "A small work of care"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "A society ready to serve",
       "category": "Church History",
       "thumbnail": "/assets/page-art/church-history/relief-society-identity-v4-960.webp",
@@ -5807,6 +5939,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "A visit during imprisonment",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-separated-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-separated-20270101-full.webp",
+      "alt": "Emma and Joseph during his imprisonment at Liberty Jail, illustrated from the historical account.",
+      "id": "art-20f9c281e8d9",
+      "occurrences": [
+        {
+          "id": "source-366b969f719d",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-separated-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-separated-20270101-960.webp\"])",
+          "title": "A visit during imprisonment"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -6513,6 +6667,28 @@
       ]
     },
     {
+      "title": "A young teacher",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-teacher-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-teacher-20270101-full.webp",
+      "alt": "A young Emma teaches children in an illustrative rural schoolroom.",
+      "id": "art-c5b59ddabe95",
+      "occurrences": [
+        {
+          "id": "source-17df8019f426",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-teacher-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-teacher-20270101-960.webp\"])",
+          "title": "A young teacher"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "A young tree in the wind - Study background",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/spiritual-whirlwinds/bg/panel-bg-03.webp",
@@ -6688,6 +6864,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Across the ice",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-ice-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-ice-20270101-full.webp",
+      "alt": "Emma carries the two younger children as the two older children walk beside her on the frozen Mississippi River.",
+      "id": "art-d7d8b2d833cf",
+      "occurrences": [
+        {
+          "id": "source-e945e0865026",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-ice-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-ice-20270101-960.webp\"])",
+          "title": "Across the ice"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -7956,6 +8154,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Another loss in Nauvoo",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-cradle-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-cradle-20270101-full.webp",
+      "alt": "Emma beside an empty cradle, an interpretive illustration of family bereavement.",
+      "id": "art-c43fadaaad48",
+      "occurrences": [
+        {
+          "id": "source-97e71627b82d",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-cradle-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-cradle-20270101-960.webp\"])",
+          "title": "Another loss in Nauvoo"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -10696,6 +10916,28 @@
       ]
     },
     {
+      "title": "Care put into practice",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-practical-charity-20270101-full.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-practical-charity-20270101-full.webp",
+      "alt": "A basket of provisions and folded cloth sits at a modest home doorway.",
+      "id": "art-0bf3f22fd9fe",
+      "occurrences": [
+        {
+          "id": "source-72f6401d3d7b",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-practical-charity-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-practical-charity-20270101-full.webp\"])",
+          "title": "Care put into practice"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Care Takes Shape in Ordinary Hands",
       "category": "Church History",
       "thumbnail": "/assets/page-art/sitewide-community/history-relief-practical-care-20260919-800.webp",
@@ -10982,6 +11224,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Carrying concern into public view",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-petition-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-petition-20270101-full.webp",
+      "alt": "Emma carries the folded petition among women, an illustration of the Relief Society’s concern for the community.",
+      "id": "art-e2a99ef52a46",
+      "occurrences": [
+        {
+          "id": "source-f33de00dd378",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-petition-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-petition-20270101-960.webp\"])",
+          "title": "Carrying concern into public view"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -12891,6 +13155,28 @@
       ]
     },
     {
+      "title": "Continuing concern for family",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-david-concern-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-david-concern-20270101-full.webp",
+      "alt": "Older Emma reflects with folded paper, an interpretive scene of ongoing family concern, not a particular historical letter.",
+      "id": "art-9c53d0b9ca38",
+      "occurrences": [
+        {
+          "id": "source-c84ee991a697",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-david-concern-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-david-concern-20270101-960.webp\"])",
+          "title": "Continuing concern for family"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Continuing in missionary service",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/optimized-previews/original-elijah-mission-b6854a128e-960.webp",
@@ -14485,6 +14771,28 @@
       ]
     },
     {
+      "title": "Endurance in separation",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-symbol-letter-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-symbol-letter-20270101-full.webp",
+      "alt": "A symbolic folded letter and shawl, not a purported historical document.",
+      "id": "art-feb5e0f1a050",
+      "occurrences": [
+        {
+          "id": "source-e7d08c74d069",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-symbol-letter-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-symbol-letter-20270101-960.webp\"])",
+          "title": "Endurance in separation"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Endure the changing seasons",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/faith-study/rebuild-weathered-tree-960.webp",
@@ -15077,6 +15385,28 @@
           "kind": "topic",
           "selector": "a[href=\"assets/page-art/church-history/kirtland-bank.webp\"]:has(img[src=\"assets/page-art/church-history/kirtland-bank-960.webp\"])",
           "title": "Faith amid financial loss"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
+      "title": "Faith amid hardship",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-symbol-winter-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-symbol-winter-20270101-full.webp",
+      "alt": "A symbolic hymnal and candle in a quiet winter home.",
+      "id": "art-d7f6e58b5eb4",
+      "occurrences": [
+        {
+          "id": "source-c989fc8e118b",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-symbol-winter-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-symbol-winter-20270101-960.webp\"])",
+          "title": "Faith amid hardship"
         }
       ],
       "categories": [
@@ -16289,6 +16619,28 @@
       ],
       "categories": [
         "Art & Study"
+      ]
+    },
+    {
+      "title": "Gathering the words of hymns",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-hymns-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-hymns-20270101-full.webp",
+      "alt": "Emma considers written hymn texts in an illustrative 1830s setting.",
+      "id": "art-f16cc6e45a10",
+      "occurrences": [
+        {
+          "id": "source-e987c6612e7c",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-hymns-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-hymns-20270101-960.webp\"])",
+          "title": "Gathering the words of hymns"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -24737,6 +25089,28 @@
       ]
     },
     {
+      "title": "Making a home in Nauvoo",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-marriage-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-marriage-20270101-full.webp",
+      "alt": "An illustrative later household scene of Emma caring for her family.",
+      "id": "art-e7c1dad6439f",
+      "occurrences": [
+        {
+          "id": "source-c813325b8196",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-marriage-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-marriage-20270101-960.webp\"])",
+          "title": "Making a home in Nauvoo"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Making a new home",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/joseph-smith-likeness/family/journey-to-harmony-1827-warm-companionship-v4-1536.webp",
@@ -27133,6 +27507,28 @@
       ]
     },
     {
+      "title": "Organizing the women",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-relief-organizing-20270101-full.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-relief-organizing-20270101-full.webp",
+      "alt": "Empty wooden chairs and tables suggest an early Nauvoo meeting room.",
+      "id": "art-eb0cdad61661",
+      "occurrences": [
+        {
+          "id": "source-cce57c3abcb6",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-relief-organizing-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-relief-organizing-20270101-full.webp\"])",
+          "title": "Organizing the women"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Original devotional sources - Study background",
       "alt": "Atmospheric illustration: Open scriptures, a notebook and headphones beside a warm desk lamp",
       "category": "Gospel Studies",
@@ -28049,6 +28445,28 @@
       ]
     },
     {
+      "title": "Practical questions and serious care",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-first-meeting-record-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-first-meeting-record-20270101-full.webp",
+      "alt": "An unmarked minute notebook and quill rest on a period tabletop beside a candle.",
+      "id": "art-a01c50135e5c",
+      "occurrences": [
+        {
+          "id": "source-0525ab9e628a",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-first-meeting-record-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-first-meeting-record-20270101-960.webp\"])",
+          "title": "Practical questions and serious care"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Practical relief - Study background",
       "category": "Church History",
       "thumbnail": "/assets/page-art/church-history/emma-study-bg/emma-reflect-concrete-help-bg-20261231.webp",
@@ -28092,6 +28510,28 @@
       "categories": [
         "Church History",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Practical service",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-sewing-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-sewing-20270101-full.webp",
+      "alt": "An illustrative scene of Relief Society women sewing and serving, not a depiction of the initiating meeting.",
+      "id": "art-e8b1c4159522",
+      "occurrences": [
+        {
+          "id": "source-41e91777879f",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-sewing-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-sewing-20270101-960.webp\"])",
+          "title": "Practical service"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -28774,6 +29214,28 @@
       "categories": [
         "Gospel Studies",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Protecting the record",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-plates-box-20270101-full.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-plates-box-20270101-full.webp",
+      "alt": "A plain wooden box rests beneath a period bed.",
+      "id": "art-4d80c2c22248",
+      "occurrences": [
+        {
+          "id": "source-3559f95bec25",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-plates-box-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-plates-box-20270101-full.webp\"])",
+          "title": "Protecting the record"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -29979,6 +30441,28 @@
       ]
     },
     {
+      "title": "Remaining in Nauvoo",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-nauvoo-later-life-20270101-full.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-nauvoo-later-life-20270101-full.webp",
+      "alt": "Modest nineteenth-century homes line a tree-shaded dirt street.",
+      "id": "art-1157a2b0d4cc",
+      "occurrences": [
+        {
+          "id": "source-39e90d2e636a",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-nauvoo-later-life-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-nauvoo-later-life-20270101-full.webp\"])",
+          "title": "Remaining in Nauvoo"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Remaining with the sheep",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/jesus-journey/good-shepherd-04-960.webp",
@@ -30422,6 +30906,28 @@
         "Church History",
         "Pioneers",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Remembering the work",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-family-witness-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-family-witness-20270101-full.webp",
+      "alt": "Two empty chairs and an unmarked book recall Emma’s late-life conversations with her sons.",
+      "id": "art-7478d65ed651",
+      "occurrences": [
+        {
+          "id": "source-aa6f38b2b336",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-family-witness-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-family-witness-20270101-960.webp\"])",
+          "title": "Remembering the work"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -30908,6 +31414,50 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Returning to the words",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-hymn-reading-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-hymn-reading-20270101-full.webp",
+      "alt": "Emma reads hymn words in an illustrative 1830s setting.",
+      "id": "art-0d67fd92ca5e",
+      "occurrences": [
+        {
+          "id": "source-202407228474",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-hymn-reading-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-hymn-reading-20270101-960.webp\"])",
+          "title": "Returning to the words"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
+      "title": "Reunited in Illinois",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-reunion-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-reunion-20270101-full.webp",
+      "alt": "Emma recognizes Joseph when he returns to his family in Illinois, illustrated from the historical account.",
+      "id": "art-c2ae7c8586a1",
+      "occurrences": [
+        {
+          "id": "source-02d7deef3cf5",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-reunion-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-reunion-20270101-960.webp\"])",
+          "title": "Reunited in Illinois"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -32256,6 +32806,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Singing together",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-hymn-family-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-hymn-family-20270101-full.webp",
+      "alt": "Emma and unnamed women singing together in an illustrative domestic setting.",
+      "id": "art-70ee1673b819",
+      "occurrences": [
+        {
+          "id": "source-35ca75c7302c",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-hymn-family-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-hymn-family-20270101-960.webp\"])",
+          "title": "Singing together"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -33634,6 +34206,50 @@
       ]
     },
     {
+      "title": "Teaching and leading",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-relief-teaching-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-relief-teaching-20270101-full.webp",
+      "alt": "Emma teaches and leads the women of the Relief Society, illustrated in a period meeting room.",
+      "id": "art-67d15730bf07",
+      "occurrences": [
+        {
+          "id": "source-36fde5216f04",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-relief-teaching-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-relief-teaching-20270101-960.webp\"])",
+          "title": "Teaching and leading"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
+      "title": "Teaching from revelation",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-relief-revelation-20270101-full.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-relief-revelation-20270101-full.webp",
+      "alt": "An open bound book and papers lie on a simple period table.",
+      "id": "art-1ac7ab241904",
+      "occurrences": [
+        {
+          "id": "source-a162f65dc496",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-relief-revelation-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-relief-revelation-20270101-full.webp\"])",
+          "title": "Teaching from revelation"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Tell the truth and make things right",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/jesus-journey/collection-mercy-03-960.webp",
@@ -33948,6 +34564,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "The calling given to Emma",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-calling-words-20270101-full.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-calling-words-20270101-full.webp",
+      "alt": "An open book and folded paper rest beside a candle.",
+      "id": "art-66eaf5d9bca9",
+      "occurrences": [
+        {
+          "id": "source-938c1b48e56a",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-calling-words-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-calling-words-20270101-full.webp\"])",
+          "title": "The calling given to Emma"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -36935,6 +37573,28 @@
       ]
     },
     {
+      "title": "The record preserved",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-minute-book-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-minute-book-20270101-full.webp",
+      "alt": "An illustrative unmarked book being wrapped, recalling the preservation of Relief Society minutes by Eliza R. Snow; not the actual record or her depicted hands.",
+      "id": "art-885fcbe7cf91",
+      "occurrences": [
+        {
+          "id": "source-8d9e081019a5",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-minute-book-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-minute-book-20270101-960.webp\"])",
+          "title": "The record preserved"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "The rescue began at home",
       "category": "Pioneers",
       "thumbnail": "/assets/pioneers/story/14-relief-supplies-800.webp",
@@ -38388,6 +39048,28 @@
       ]
     },
     {
+      "title": "The words carried into homes",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-congregation-hymns-20270101-full.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-congregation-hymns-20270101-full.webp",
+      "alt": "Plain handwritten lyric sheets and a small book lie beside a quill.",
+      "id": "art-031c09fa2ce7",
+      "occurrences": [
+        {
+          "id": "source-ca455ba6c607",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-congregation-hymns-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-congregation-hymns-20270101-full.webp\"])",
+          "title": "The words carried into homes"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "The work of a welcoming home",
       "category": "Church History",
       "thumbnail": "/assets/page-art/emma-life/emma-h5-review-960.webp",
@@ -38541,6 +39223,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "The years by the river",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-later-home-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-later-home-20270101-full.webp",
+      "alt": "A symbolic nineteenth-century room overlooks the Mississippi River.",
+      "id": "art-c8b4f958f21d",
+      "occurrences": [
+        {
+          "id": "source-239796f0da08",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-later-home-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-later-home-20270101-960.webp\"])",
+          "title": "The years by the river"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -39838,6 +40542,28 @@
       ]
     },
     {
+      "title": "Waiting in the wagon",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-wagon-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-wagon-20270101-full.webp",
+      "alt": "Emma waits in a wagon on the wooded road, an illustration of her role on September 22, 1827.",
+      "id": "art-ca8e98107821",
+      "occurrences": [
+        {
+          "id": "source-b609c243b92f",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-wagon-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-wagon-20270101-960.webp\"])",
+          "title": "Waiting in the wagon"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Waiting through the night",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/joseph-family/lucy-lucy-night-prayer-20261004-v2-960.webp",
@@ -40314,6 +41040,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Welcoming a newborn",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-family-joseph-three-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-family-joseph-three-20270101-full.webp",
+      "alt": "An illustrative sleeping infant in a simple wooden cradle recalls the family’s welcome of another child.",
+      "id": "art-c879cff04dc5",
+      "occurrences": [
+        {
+          "id": "source-6d4ff9c79ce0",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-family-joseph-three-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-family-joseph-three-20270101-960.webp\"])",
+          "title": "Welcoming a newborn"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -41661,6 +42409,28 @@
       ]
     },
     {
+      "title": "Words for the Saints",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/emma-cadence/emma-symbol-hymn-20270101-960.webp",
+      "fullImage": "/assets/page-art/emma-cadence/emma-symbol-hymn-20270101-full.webp",
+      "alt": "A symbolic nineteenth-century hymnbook and papers, not the original volume.",
+      "id": "art-8840de3770c9",
+      "occurrences": [
+        {
+          "id": "source-e297a496cdd1",
+          "page": "/history/emma-hale-smith.html",
+          "pageTitle": "Emma Hale Smith: a life of faith, work, and care",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/emma-cadence/emma-symbol-hymn-20270101-full.webp\"]:has(img[src=\"/assets/page-art/emma-cadence/emma-symbol-hymn-20270101-960.webp\"])",
+          "title": "Words for the Saints"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Words kept for a future reader",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/book-of-mormon-stories/26-moroni-record-960.webp",
@@ -42051,15 +42821,15 @@
     }
   ],
   "stats": {
-    "artworks": 1838,
-    "occurrences": 1929,
+    "artworks": 1873,
+    "occurrences": 1964,
     "byKind": {
       "artwork": 65,
       "gallery-only": 567,
       "hero": 131,
       "legacy": 27,
       "missionary": 13,
-      "topic": 1126
+      "topic": 1161
     }
   }
 }
