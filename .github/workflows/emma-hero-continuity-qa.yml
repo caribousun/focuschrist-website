@@ -1,0 +1,23 @@
+name: Emma full-width opening composition
+on:
+  push:
+    branches: [qa/emma-hero-continuity-20261231]
+permissions:
+  contents: read
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/emma_companion_continuity_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-hero-continuity
+          path: emma-hero-receipt/
+          retention-days: 1
