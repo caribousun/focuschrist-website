@@ -20,6 +20,8 @@ with sync_playwright() as p:
     page.screenshot(path=str(out/(x['page'].split('/')[-1]+f'-{w}.png')))
     row['opening']=page.evaluate("""()=>{let e=document.querySelector('main > section');let r=e.getBoundingClientRect();let h=e.querySelector('h1');return {width:r.width,viewport:document.documentElement.clientWidth,image:getComputedStyle(e).backgroundImage,titleWidth:h?.getBoundingClientRect().width,openingWidth:e.querySelector('.fc-life-opening').getBoundingClientRect().width}}""")
     row['pass']=row['pass'] and abs(row['opening']['width']-row['opening']['viewport'])<3 and 'url(' in row['opening']['image'] and row['opening']['openingWidth']<=860.1
+    row['retained']=page.locator('#fc-opening-retained').evaluate("""e=>{let r=e.getBoundingClientRect();let a=e.querySelector('a.fc-button--primary');return {left:r.left,right:innerWidth-r.right,width:r.width,primary:a?getComputedStyle(a).color:null,background:getComputedStyle(e).backgroundImage}}""")
+    row['pass']=row['pass'] and abs(row['retained']['left']-row['retained']['right'])<3 and min(row['retained']['left'],row['retained']['right'])>=15 and row['retained']['primary']=='rgb(39, 32, 25)'
     page.locator('main > section').first.evaluate("e=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-65)");page.wait_for_timeout(350);page.screenshot(path=str(out/(x['page'].split('/')[-1]+f'-{w}-opening.png')))
     a.click(timeout=10000);page.wait_for_timeout(500)
     row['dialog']=page.locator('dialog[open]').count()
