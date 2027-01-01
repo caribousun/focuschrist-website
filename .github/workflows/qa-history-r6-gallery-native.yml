@@ -1,0 +1,95 @@
+name: History R6 exact Gallery Search native
+on:
+  push:
+    branches: [qa/history-r6-gallery-native-20270101]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c4b56a680a117a4882a299eec2cd430ab0c61d02
+          fetch-depth: 4
+      - run: |
+          test "$(git rev-parse HEAD^{tree})" = "d7831caf0528e8431ca526e1bd6e95475d015abb"
+          python tools/build_site_search.py
+          python tools/build_site_search.py --check
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/server.log 2>&1 &
+          sleep 2
+          WIDTH=${{ matrix.width }} python - <<'PY'
+          import json,pathlib,subprocess,os
+          from urllib.parse import urlsplit,parse_qs
+          from playwright.sync_api import sync_playwright
+          out=pathlib.Path('proof');out.mkdir(exist_ok=True)
+          old=json.loads(subprocess.check_output(['git','show','5c2aa6671d45d323f9e67c8097d6bcd112f567e9:art-gallery.json']))['artworks']
+          gallery=json.load(open('art-gallery.json'))['artworks']
+          oldids={a['id'] for a in old};new=[a for a in gallery if a['id'] not in oldids]
+          assert len(old)==1873 and len(new)==122 and len(gallery)==1995
+          assert {a['id']:a for a in gallery if a['id'] in oldids}=={a['id']:a for a in old}
+          w=int(os.environ['WIDTH']);h={390:844,1366:900,1920:1080}[w]
+          rows=[];queries=[]
+          def image(l,paths):
+           l.wait_for(state='visible',timeout=15000)
+           l.evaluate("(i)=>i.decode()")
+           a=l.evaluate("(i)=>({natural:[i.naturalWidth,i.naturalHeight],box:[i.getBoundingClientRect().width,i.getBoundingClientRect().height],src:new URL(i.currentSrc).pathname})")
+           assert min(a['natural']+a['box'])>0 and a['src'] in paths,a
+           return a
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox'])
+           page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1)
+           base='http://127.0.0.1:8765'
+           for i,a in enumerate(new):
+            s=a['occurrences'][0];page.goto(base+'/art-gallery.html?picture='+a['id'],wait_until='domcontentloaded')
+            d=page.locator('#artGalleryDialog[open]');d.wait_for(state='visible',timeout=20000)
+            if s['kind']=='gallery-only':
+             l=d.locator('#artGalleryStandaloneImage');v=image(l,[a['fullImage']])
+             study=d.locator('#artGalleryStandaloneStudy');href=study.get_attribute('href')
+             u=urlsplit(href);surl=urlsplit(s['sourceHref']);assert (u.path,u.fragment)==(surl.path,surl.fragment),(a['id'],href,s)
+             full=d.locator('#artGalleryStandaloneFull').get_attribute('href');assert urlsplit(full).path==a['fullImage']
+             if i<2 or i%20==0:page.screenshot(path=str(out/(a['id']+'-standalone.png')))
+             if w==390:
+              study.click();page.wait_for_url('**'+s['sourceHref'],timeout=15000)
+              target=page.locator('[id='+json.dumps(surl.fragment)+']');assert target.count()==1,(href,target.count())
+              # Actual fragment must reach its location, including native detail expansion.
+              target.scroll_into_view_if_needed(timeout=8000)
+              assert target.is_visible(),(href,'target hidden')
+             else:
+              page.keyboard.press('Escape');d.wait_for(state='hidden',timeout=8000)
+             rows.append({'id':a['id'],'kind':s['kind'],'detail':v,'original':href,'source_click':w==390})
+            else:
+             iframe=page.frame_locator('#artGalleryFrame');inner=iframe.locator('#topicArtworkDetailDialog[open]');inner.wait_for(state='visible',timeout=15000)
+             assert iframe.locator('html').get_attribute('data-gallery-artwork-ready')==s['id']
+             v=image(inner.locator('.fc-artwork-detail-media img'),[a['thumbnail'],a['fullImage']])
+             href=inner.locator('[data-gallery-original]').get_attribute('href');u=urlsplit(href);assert u.path==s['page'] and parse_qs(u.query).get('gallery-art')==[s['id']]
+             inner.locator('[data-full-image-viewer]').first.click();full=iframe.locator('.fc-full-image-viewer:visible img');f=image(full,[a['thumbnail'],a['fullImage']])
+             if i%3==0:page.screenshot(path=str(out/(a['id']+'-full.png')))
+             page.keyboard.press('Escape');full.wait_for(state='hidden',timeout=8000)
+             page.keyboard.press('Escape')
+             rows.append({'id':a['id'],'kind':s['kind'],'detail':v,'full':f,'original':href})
+            (out/'gallery.json').write_text(json.dumps(rows,indent=2))
+           for query,destination in [('Elizabeth Crook Panting','/history/elizabeth-crook-panting.html'),('John Rowe Moyle','/history/john-rowe-moyle.html'),('John Tanner','/history/john-tanner.html'),('Pioneer Faith History','/pioneers.html')]:
+            page.goto(base+'/search.html',wait_until='domcontentloaded');inp=page.locator('#fc-results-query');inp.fill(query);inp.press('Enter');page.wait_for_timeout(1000)
+            links=page.locator('.fc-search-result h2 a').evaluate_all("(a)=>a.map(x=>({title:x.innerText,href:x.getAttribute('href')}))")
+            rank=next((i+1 for i,x in enumerate(links) if x['href']==destination),None);assert rank,(query,links)
+            queries.append({'query':query,'rank':rank,'destination':destination})
+            page.screenshot(path=str(out/('search-'+str(len(queries))+'.png')))
+            page.locator('.fc-search-result h2 a[href='+json.dumps(destination)+']').first.click()
+            page.wait_for_url('**'+destination,timeout=15000)
+           (out/'result.json').write_text(json.dumps({'candidate':'c4b56a680a117a4882a299eec2cd430ab0c61d02','width':w,'gallery':rows,'queries':queries,'result':'PASS'},indent=2))
+           b.close()
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-r6-gallery-native-${{ matrix.width }}
+          path: proof
