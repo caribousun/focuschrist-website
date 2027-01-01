@@ -1,0 +1,29 @@
+name: R24 exact initial controls replay
+on:
+  push:
+    branches: ['qa/r24-generic-interactions-20261231']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ['/history/emma-hale-smith.html','/answers/settle-this-in-your-hearts.html','/art-gallery.html','/search.html']
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: python tools/native_interaction_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate bde9f38871621044c321dfb74d0c443ee5daaa47 --out interaction-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r24-interaction-${{ strategy.job-index }}
+          path: interaction-evidence
