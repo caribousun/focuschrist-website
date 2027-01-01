@@ -1,0 +1,60 @@
+name: Split native gate evidence into inspectable archives
+on:
+  push:
+    branches: [qa/split-mandatory-gate-evidence-20261231]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-gate-walk-${{ matrix.lane }}
+          run-id: 53080117916
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: evidence
+      - name: Split by complete viewport folder and preserve original evidence
+        run: |
+          python - <<'PY'
+          import pathlib,shutil
+          src=pathlib.Path('evidence');chunks=[pathlib.Path('split-'+str(i)) for i in range(1,6)]
+          for d in chunks:d.mkdir()
+          totals=[0]*len(chunks)
+          for p in sorted(src.iterdir()):
+            if p.is_file():
+              shutil.copy2(p,chunks[0]/p.name);totals[0]+=p.stat().st_size;continue
+            n=sum(x.stat().st_size for x in p.rglob('*') if x.is_file())
+            i=min(range(len(chunks)),key=lambda x:totals[x]);shutil.copytree(p,chunks[i]/p.name);totals[i]+=n
+          print(totals)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-walk-${{ matrix.lane }}-a
+          path: split-1
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-walk-${{ matrix.lane }}-b
+          path: split-2
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-walk-${{ matrix.lane }}-c
+          path: split-3
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-walk-${{ matrix.lane }}-d
+          path: split-4
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-walk-${{ matrix.lane }}-e
+          path: split-5
+          if-no-files-found: ignore
