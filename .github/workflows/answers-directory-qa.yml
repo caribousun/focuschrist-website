@@ -1,0 +1,23 @@
+name: Answers topic directory exact visual and link checks
+on:
+  push:
+    branches: [qa/answers-directory-20261231]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/answers_directory_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: answers-directory-receipt
+          path: directory-receipt/
+          retention-days: 1
