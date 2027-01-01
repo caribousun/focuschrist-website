@@ -1,0 +1,27 @@
+name: Hero R4 actual source controls handler-aware
+on:
+  push:
+    branches: ['qa/hero-r4-source-handler-20270101']
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/hero_r4_source_functional.py --candidate 00cb7f31fc6f253b69a7677d35b6bd39dc5b2276 --lane ${{ matrix.lane }} --lanes 23 --out hero-source-functional
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-r4-source-actions-${{ matrix.lane }}
+          path: hero-source-functional
