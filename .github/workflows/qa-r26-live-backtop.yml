@@ -1,0 +1,38 @@
+name: R26 G9 real live Back to top settlement
+on:
+  push:
+    branches: ['qa/r26-live-backtop-settled-20270101']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ['/history/emma-hale-smith.html','/search.html']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json
+          route='${{ matrix.route }}';out=Path('backtop');out.mkdir()
+          with sync_playwright() as p:
+            b=p.chromium.launch();pg=b.new_page(viewport={'width':1366,'height':848});pg.goto('https://focuschrist.com'+route);pg.evaluate('document.fonts.ready');pg.wait_for_timeout(400);a=pg.get_by_role('link',name='Back to top').first
+            if not a.count():a=pg.get_by_role('button',name='Back to top').first
+            a.scroll_into_view_if_needed();before=pg.evaluate('scrollY');assert before>500
+            a.focus();a.press('Enter');pg.wait_for_function('()=>scrollY<=4',timeout=12000);pg.wait_for_timeout(350);after=pg.evaluate('scrollY');assert after<=4
+            pg.screenshot(path=str(out/'settled.jpg'))
+            (out/'result.json').write_text(json.dumps({'candidate':'bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0','permit_commit':'2c6443146a8e5c9f2ef8779823151d2ca0fc55ca','route':route,'width':1366,'status':'PASS','before':before,'after':after,'action':'live footer Back to top keyboard activation'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r26-live-backtop-${{ strategy.job-index }}
+          path: backtop
