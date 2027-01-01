@@ -1,0 +1,33 @@
+name: R18 actual interaction evidence (not automatic release clearance)
+on:
+  push:
+    branches: [qa/emma-r18-interactions-20261231]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [/history/emma-hale-smith.html,/answers/settle-this-in-your-hearts.html,/art-gallery.html,/search.html]
+        width: [390,1366,1920]
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/native_interaction_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate a3d7aeabc748643a6544dc7fc1c28b49f20ab084 --out interaction-evidence
+      - run: python tools/specific_interaction_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate a3d7aeabc748643a6544dc7fc1c28b49f20ab084 --out interaction-specific
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interaction-${{ strategy.job-index }}-${{ matrix.width }}
+          path: |
+            interaction-evidence/
+            interaction-specific/
+          retention-days: 2
