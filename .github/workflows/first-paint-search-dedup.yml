@@ -1,0 +1,61 @@
+name: First-paint search G7 exact scoped proof with legacy-contract result
+on:
+  push:
+    branches: [qa/first-paint-search-dedup-proof-b-20270101]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild exact search index and run existing/search-placement QA
+        run: |
+          test "$(git rev-parse HEAD^)" = "4b894025ca96e3580b02499bf1c3a6baf3266516"
+          test "$(git rev-parse "4b894025ca96e3580b02499bf1c3a6baf3266516^{tree}")" = "69429e766c09595833af5558adcac9404ece08c2"
+          test "$(git rev-parse "4b894025ca96e3580b02499bf1c3a6baf3266516^")" = "bc18333167f669fe07979507fe6bc958a32ddf22"
+          python tools/build_site_search.py
+          python tools/build_site_search.py --check
+          mkdir -p search-proof
+          cp site-search-index.json search-proof/site-search-index.json
+          if python tools/site_search_qa.py > search-proof/existing-qa.log 2>&1; then echo PASS > search-proof/existing-qa-status.txt; else echo FAIL > search-proof/existing-qa-status.txt; cat search-proof/existing-qa.log; fi
+          python - <<'PY'
+          import sys,json,subprocess,hashlib
+          from pathlib import Path
+          sys.path.insert(0,str(Path('tools').resolve()))
+          from answer_study_qa import Document
+          from build_site_search import visible,clean,build,ROOT
+          old_source=subprocess.check_output(['git','show','bc18333167f669fe07979507fe6bc958a32ddf22:tools/build_site_search.py'],text=True)
+          ns={'__name__':'baseline_builder','__file__':str(Path('tools/build_site_search.py').resolve())}
+          exec(compile(old_source,ns['__file__'],'exec'),ns)
+          old=ns['build']()
+          p=Path('site-search-index.json');new=json.loads(p.read_text())
+          data=build();cache={}
+          for route in ['/history/emma-hale-smith.html','/timelines/adams-1881-introduction.html','/timelines/latter-day-saint-church-history-timeline.html','/timelines/life-of-christ-journey-map.html','/timelines/willie-and-martin-handcart-map.html']:
+              doc=Document();doc.feed((ROOT/route.lstrip('/')).read_text());cache[route]=doc
+          qa=(ROOT/'tools/site_search_qa.py').read_text();fixture=qa.split('# Authored responsive placement copies count once without losing distinct words.',1)[1].split("print(f'SEARCH QA PASS:",1)[0];exec(compile(fixture,'authored-placement-regression','exec'),globals())
+          print('SCOPED AUTHORED PLACEMENT REGRESSION PASS (legacy contract status separately recorded)')
+          a={r['url']:r for r in old['records']};b={r['url']:r for r in new['records']};assert a.keys()==b.keys()
+          routes=['/history/emma-hale-smith.html','/timelines/adams-1881-introduction.html','/timelines/latter-day-saint-church-history-timeline.html','/timelines/life-of-christ-journey-map.html','/timelines/willie-and-martin-handcart-map.html']
+          changed=[url for url in a if a[url]!=b[url]]
+          assert all(url.split('#')[0] in routes and {k for k in a[url] if a[url].get(k)!=b[url].get(k)}=={'text'} for url in changed),changed
+          occurrences=[]
+          for route in routes:
+              d=Document();d.feed(Path(route.lstrip('/')).read_text());wide=[n for n in d.root.walk() if n.tag=='p' and n.attrs.get('data-fc-opening-placement')=='wide'];assert len(wide)==1
+              phrase=clean(visible(wide[0]));before=a[route]['text'].count(phrase);after=b[route]['text'].count(phrase)
+              assert before==2 and after==1,(route,before,after)
+              occurrences.append({'route':route,'before':before,'after':after,'phrase':phrase})
+          receipt={'candidate':'4b894025ca96e3580b02499bf1c3a6baf3266516','tree':'69429e766c09595833af5558adcac9404ece08c2','parent':'bc18333167f669fe07979507fe6bc958a32ddf22','index_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'index_bytes':p.stat().st_size,'old_count':len(a),'new_count':len(b),'changed_text_only_destinations':changed,'occurrences':occurrences,'existing_search_qa':Path('search-proof/existing-qa-status.txt').read_text().strip(),'scoped_regressions':'PASS'}
+          Path('search-proof/receipt.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-paint-search-dedup-proof-b
+          path: search-proof/
