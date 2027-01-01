@@ -1,0 +1,74 @@
+name: R26 live all artwork settled full-size
+on:
+  push:
+    branches: ['qa/r26-live-all-art-settled-20261231']
+permissions:
+  contents: read
+jobs:
+  modal:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import threading,http.server,json
+          from pathlib import Path
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start()
+          w=${{ matrix.width }}; h={390:844,1366:848,1920:1000}[w];out=Path('art-modal');out.mkdir()
+          c={'commit':'bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0','tree':'ef9287d3a7826efe8a1e359bf441b0f10ba3b920','parent':'3b6f38b79f66d9f522f14376d628b1e0aa35773d'}
+          results=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch();pg=b.new_page(viewport={'width':w,'height':h});pg.goto('https://focuschrist.com/answers/settle-this-in-your-hearts.html');pg.wait_for_timeout(400)
+            anchors=pg.locator('main figure > a[aria-haspopup="dialog"]')
+            print('art controls',anchors.count())
+            for i in range(anchors.count()):
+              a=anchors.nth(i);href=a.get_attribute('href');name=href.split('/')[-1];label='lazy artwork modal and full-size '+name
+              row={'label':label,'href':href,'status':'FAIL'}
+              try:
+                if not a.is_visible():
+                  de=a.locator('xpath=ancestor::details[not(@open)][1]')
+                  if de.count():de.locator(':scope>summary').click();pg.wait_for_timeout(200)
+                a.scroll_into_view_if_needed();pg.wait_for_timeout(250);a.focus();a.press('Enter')
+                d=pg.locator('#topicArtworkDetailDialog[open]');d.wait_for(state='visible',timeout=5000);pic=d.locator('.fc-artwork-detail-media img');pic.wait_for(state='visible',timeout=5000)
+                pg.wait_for_function("(name)=>{let i=document.querySelector('#topicArtworkDetailDialog[open] img');return i&&i.naturalWidth>0&&i.currentSrc.includes(name)}",arg=name,timeout=5000)
+                m=pic.evaluate("i=>({src:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight],box:i.getBoundingClientRect().toJSON()})");assert m['box']['height']>=100 and m['box']['width']>=120,m
+                pg.screenshot(path=str(out/f'{i}-open.jpg'))
+                full=d.locator('[data-full-image-viewer]').first;full.scroll_into_view_if_needed();full.focus();full.press('Enter')
+                fv=pg.locator('dialog.fc-full-image-viewer[open]');fv.wait_for(state='visible',timeout=5000)
+                pg.wait_for_function("""(name)=>{let d=document.querySelector('dialog.fc-full-image-viewer[open]'),i=d?.querySelector('img'),f=d?.querySelector('.fc-full-image-feedback'),status=d?.querySelector('.fc-full-image-status');return i&&i.complete&&i.naturalWidth>0&&!i.hidden&&i.currentSrc.includes(name)&&f?.hidden&&status?.textContent==='Full-size artwork loaded.'}""",arg=name,timeout=10000)
+                fv.locator('img').first.evaluate("i=>i.decode()")
+                pg.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+                full_art=fv.locator('img').first.evaluate("i=>({source:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight],visible:!i.hidden,feedback_hidden:i.closest('dialog').querySelector('.fc-full-image-feedback').hidden})")
+                assert full_art['visible'] and full_art['feedback_hidden'] and full_art['natural'][0]>0,full_art
+                pg.screenshot(path=str(out/f'{i}-full.jpg'))
+                for _ in range(4):
+                  if not pg.locator('dialog[open]').count():break
+                  pg.keyboard.press('Escape');pg.wait_for_timeout(150)
+                assert pg.locator('dialog[open]').count()==0 and a.evaluate('e=>document.activeElement===e'),name
+                row.update(status='PASS',actual_art=m,focus_return=True,full_dialog=True,full_art=full_art)
+              except Exception as e:
+                row['error']=repr(e);pg.screenshot(path=str(out/f'{i}-FAIL.jpg'))
+                for _ in range(4):
+                  if not pg.locator('dialog[open]').count():break
+                  pg.keyboard.press('Escape');pg.wait_for_timeout(150)
+              results.append(row)
+              (out/'lazy-results.json').write_text(json.dumps({'candidate':c,'route':'/answers/settle-this-in-your-hearts.html','width':w,'results':results},indent=2))
+            assert results and all(x['status']=='PASS' for x in results),[(x['label'],x.get('error')) for x in results if x['status']!='PASS']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r26-live-full-settled-${{ matrix.width }}
+          path: art-modal
