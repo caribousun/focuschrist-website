@@ -8662,6 +8662,69 @@
         "sourceHref": "/atonement.html#atonement-scene-continue-study-1"
       },
       "retainedArtId": null
+    },
+    {
+      "title": "Winter road - Study background",
+      "alt": "A snow-covered rural road and split-rail fence under a cold winter sky.",
+      "fullImage": "/assets/page-art/church-history/bg/emma-winter-road-20261231.webp",
+      "thumbnail": "/assets/page-art/church-history/bg/emma-winter-road-20261231.webp",
+      "category": "Church History",
+      "categories": [
+        "Church History",
+        "Study Backgrounds"
+      ],
+      "occurrence": {
+        "id": "source-c66069591128",
+        "page": "/history/emma-winter-crossing.html",
+        "pageTitle": "The Winter Crossing: Emma Leads Her Children to Quincy",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Winter road - Study background",
+        "sourceHref": "/history/emma-winter-crossing.html#crossing-separated"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Frozen river - Study background",
+      "alt": "A broad, partly frozen river with snowy banks and bare cottonwood trees.",
+      "fullImage": "/assets/page-art/church-history/bg/emma-winter-mississippi-20261231.webp",
+      "thumbnail": "/assets/page-art/church-history/bg/emma-winter-mississippi-20261231.webp",
+      "category": "Church History",
+      "categories": [
+        "Church History",
+        "Study Backgrounds"
+      ],
+      "occurrence": {
+        "id": "source-0f0a239e4a3e",
+        "page": "/history/emma-winter-crossing.html",
+        "pageTitle": "The Winter Crossing: Emma Leads Her Children to Quincy",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Frozen river - Study background",
+        "sourceHref": "/history/emma-winter-crossing.html#crossing-ice"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Ancient stone courtyard - Study background",
+      "alt": "Ancient stone steps, olive trees, and a sunlit stone courtyard in a Judean-style setting.",
+      "fullImage": "/assets/page-art/art-study/bg/children-ancient-stone-courtyard-20261231.webp",
+      "thumbnail": "/assets/page-art/art-study/bg/children-ancient-stone-courtyard-20261231.webp",
+      "category": "Art & Study",
+      "categories": [
+        "Art & Study",
+        "Study Backgrounds"
+      ],
+      "occurrence": {
+        "id": "source-00764b85fe5c",
+        "page": "/art-study/suffer-the-little-children.html",
+        "pageTitle": "Suffer the Little Children",
+        "category": "Art & Study",
+        "kind": "gallery-only",
+        "title": "Ancient stone courtyard - Study background",
+        "sourceHref": "/art-study/suffer-the-little-children.html#children-temple-praise-20261004-study"
+      },
+      "retainedArtId": null
     }
   ],
   "identityMigrations": [
