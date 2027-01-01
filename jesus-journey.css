@@ -1572,3 +1572,9 @@ html body main#main-content .jj-chapter-controls[data-jj-jump] > .jj-chapter-pic
 html body main#main-content .jj-chapter-controls[data-jj-jump] > .jj-chapter-picker:not([open]) > .jj-local-nav {display:none!important}
 html body main#main-content .jj-chapter-controls[data-jj-jump] > .jj-chapter-picker[open] > .jj-local-nav {max-width:100%;margin:0!important}
 html body main#main-content .jj-chapter-controls[data-jj-jump] > .jj-chapter-picker .jj-local-nav a[hidden] {display:none!important}
+
+/* Presentation polish: equal priority related-study cards on wide parable pages. */
+@media (min-width:1000px){
+  body[data-parable-refinement] #continue-study .jj-directory:has(> .jj-card:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  body[data-parable-refinement] #continue-study .jj-directory:has(> .jj-card:nth-child(3):last-child) > .jj-card:last-child{grid-column:auto!important;}
+}
