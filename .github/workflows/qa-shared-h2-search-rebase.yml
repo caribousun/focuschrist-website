@@ -1,0 +1,59 @@
+name: Exact shared H2 search source delta
+on:
+  push:
+    branches: [qa/shared-h2-search-rebase-20270101]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 067c50859704dba715cfc4df532e9da3d1ae76ac
+          fetch-depth: 4
+      - run: |
+          test "$(git rev-parse HEAD^{tree})" = "b611d479e212b5fbeca4a0faf842c1f29f075443"
+          mkdir -p proof
+          python - <<'PY'
+          import pathlib,subprocess,sys,json,hashlib,re
+          sys.path.insert(0,'tools')
+          import build_site_search as b
+          from answer_study_qa import Document
+          c='067c50859704dba715cfc4df532e9da3d1ae76ac';p='5c2aa6671d45d323f9e67c8097d6bcd112f567e9'
+          def git(*args):return subprocess.check_output(['git',*args])
+          paths=git('diff','--name-only',p,c).decode().splitlines()
+          files={x:pathlib.Path(x).read_bytes() for x in paths}
+          try:
+           for x in paths:pathlib.Path(x).write_bytes(git('show',p+':'+x))
+           old=b.build()
+          finally:
+           for x,v in files.items():pathlib.Path(x).write_bytes(v)
+          new=b.build()
+          assert old['pages']==new['pages']
+          om={x['url']:x for x in old['records']};nm={x['url']:x for x in new['records']}
+          changes=[{'url':x,'old':om[x],'new':nm[x]} for x in sorted(om.keys()&nm.keys()) if om[x]!=nm[x]]
+          removed=[om[x] for x in sorted(om.keys()-nm.keys())];added=[nm[x] for x in sorted(nm.keys()-om.keys())]
+          # Existing Emma and 4 timeline authored placement copies appear exactly once.
+          for route in ['history/emma-hale-smith.html','timelines/adams-1881-introduction.html','timelines/latter-day-saint-church-history-timeline.html','timelines/life-of-christ-journey-map.html','timelines/willie-and-martin-handcart-map.html']:
+           doc=Document();doc.feed(pathlib.Path(route).read_text())
+           nodes=list(doc.root.walk());wide=[n for n in nodes if n.tag=='p' and n.attrs.get('data-fc-opening-placement')=='wide'];compact=[n for n in nodes if n.tag=='p' and n.attrs.get('data-fc-opening-placement')=='compact']
+           assert len(wide)==len(compact)==1,route
+           phrase=b.clean(b.visible(wide[0]));assert phrase and not b.visible(compact[0]),route
+           assert nm['/'+route]['text'].count(phrase)==1,(route,phrase)
+          result={'candidate':c,'parent':p,'old_records':len(om),'new_records':len(nm),'pages':len(new['pages']),'changed_urls':[x['url'] for x in changes],'added_urls':[x['url'] for x in added],'removed_urls':[x['url'] for x in removed],'changes':changes,'added':added,'removed':removed,'authored_placement_dedup':'5 exact paths pass'}
+          out=pathlib.Path('proof');out.mkdir(exist_ok=True)
+          (out/'delta.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps({k:v for k,v in result.items() if k not in ('changes','added','removed')},indent=2))
+          
+          PY
+          python tools/build_site_search.py
+          python tools/build_site_search.py --check
+          cp site-search-index.json proof/
+          sha256sum site-search-index.json > proof/index-sha256.txt
+          python tools/site_search_qa.py > proof/legacy-search-qa.txt 2>&1 || echo "LEGACY_EXIT=$?" >> proof/legacy-search-qa.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-h2-search-rebased
+          path: proof
