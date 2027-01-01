@@ -1,0 +1,36 @@
+name: Parable Gallery focus R3 (non-deploy)
+on:
+  push:
+    branches:
+      - 'qa/parable-gallery-focus-*'
+permissions:
+  contents: read
+jobs:
+  gallery_focus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Targeted actual settled card focus replay
+        run: |
+          C=$(git rev-parse HEAD^)
+          T=$(git rev-parse "$C^{tree}")
+          python tools/parable_gallery_focus_qa.py --candidate "$C" --tree "$T" --width ${{ matrix.width }} --out gallery-proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parable-gallery-focus-r3-${{ matrix.width }}
+          path: gallery-proof
+          if-no-files-found: error
+          retention-days: 7
