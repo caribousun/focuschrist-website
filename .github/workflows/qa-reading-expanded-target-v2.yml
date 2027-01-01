@@ -1,0 +1,28 @@
+name: Reading expanded actual 45 targeted scene proof
+on:
+  push:
+    branches: ['qa/reading-expanded-target-fix-20270101']
+permissions:
+  contents: read
+jobs:
+  target:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: python tools/reading_expanded_target.py --width ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reading-expanded-target-v2-${{ matrix.width }}
+          path: targeted
