@@ -1,0 +1,89 @@
+name: Exact Emma Worker carried-forward scope test
+on:
+  push:
+    branches: [qa/emma-worker-scope-r6-20270101]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2a456b4420c3aedbb69593b0d1a7fe9257633faa
+          fetch-depth: 0
+      - run: |
+          python tools/build_site_search.py
+          python tools/build_site_search.py --check
+          python - <<'PY'
+          import hashlib,json,pathlib,sys,subprocess,copy
+          from unittest.mock import patch
+          sys.path.insert(0,'tools')
+          import release_permit as p
+          from deployed_baseline import resolve,resolve_worker,select_worker_deploy
+          c={'commit':'2a456b4420c3aedbb69593b0d1a7fe9257633faa','tree':'e6224996bad388533458ab42357fe5ac1a42d3b4','parent':'16775ef5a8305940748c8a2bea579a456869e2d6'}
+          base=resolve();live=resolve_worker()
+          assert base['deployed_sha']=='e7e07a5a064a2f0265bc24530a01702c5e0db6d6',base
+          assert live['deployed_sha']==c['parent'] and live['run_id']==53100774357,live
+          paths=p.affected_paths(base['deployed_sha'],c['commit'])
+          receipt={**live,'blobs':{x:p.git('rev-parse',c['parent']+':'+x) for x in sorted(p.WORKER_ONLY)}}
+          assert len(paths)==71,paths
+          assert p.git('rev-parse',c['commit']+'^{tree}')==c['tree']
+          assert p.git('rev-list','--parents','-n1',c['commit']).split()==[c['commit'],c['parent']]
+          assert not p.browser_worker_references(c['commit'])
+          exempt=p.worker_carryforward(receipt,c,paths,live)
+          assert exempt==p.WORKER_ONLY
+          routes=p.affected_routes(paths,base['deployed_sha'],c['commit'],exempt)
+          assert routes=={'history/emma-hale-smith.html','art-gallery.html','search.html'},routes
+          assert len(p.affected_routes(paths,base['deployed_sha'],c['commit']))==149
+          assert p.worker_carryforward(None,c,paths,None)==set()
+          tests=['actual latest Worker and Pages deployments','exact unchanged Worker blobs','no actual browser source references','exact browser route impact3','no receipt retains 149']
+          def reject(label,fn):
+           try:fn()
+           except ValueError:tests.append(label)
+           else:raise AssertionError('FAIL OPEN: '+label)
+          reject('wrong live Worker deployment',lambda:p.worker_carryforward(receipt,c,paths,dict(live,run_id=1)))
+          reject('missing live verification',lambda:p.worker_carryforward(receipt,c,paths,None))
+          bad=copy.deepcopy(receipt);bad['blobs'][next(iter(bad['blobs']))]='0'*40
+          reject('altered Worker blob',lambda:p.worker_carryforward(bad,c,paths,live))
+          bad=copy.deepcopy(receipt);bad['blobs']['groq-proxy/src/other.js']='0'*40
+          reject('unverified Worker path',lambda:p.worker_carryforward(bad,c,paths,live))
+          actual_git=p.git
+          def fake_delta(*a):
+           if a==('diff','--name-only',c['parent'],c['commit']):return actual_git(*a)+'\ngroq-proxy/src/index.js'
+           return actual_git(*a)
+          with patch.object(p,'git',side_effect=fake_delta):
+           reject('new candidate Worker input change',lambda:p.worker_carryforward(receipt,c,paths,live))
+          with patch.object(p,'browser_worker_references',return_value={'index.html'}):
+           reject('public browser Worker reference',lambda:p.worker_carryforward(receipt,c,paths,live))
+          def fake_changed(*a):
+           if a==('diff','--name-status',base['deployed_sha'],c['commit']):return actual_git(*a)+'\nM\tsite-common.js'
+           return actual_git(*a)
+          with patch.object(p,'git',side_effect=fake_changed):
+           assert len(p.affected_routes(paths|{'site-common.js'},base['deployed_sha'],c['commit'],exempt))==149
+           tests.append('other shared JS retains all149 routes')
+          reject('arbitrary path direct exemption',lambda:p.affected_routes(paths,base['deployed_sha'],c['commit'],{'site-common.js'}))
+          rr=[{'head_branch':'main','status':'completed','head_sha':'a'*40,'id':100,'run_attempt':2},{'head_branch':'main','status':'completed','head_sha':'b'*40,'id':101,'run_attempt':1}]
+          def jobs(run):
+           if run['id']==100:return [{'name':'verify-and-deploy','_attempt':1,'steps':[{'name':'Deploy hardened Worker','conclusion':'success','completed_at':'2026-12-31T23:59:00Z'}]},{'name':'verify-and-deploy','_attempt':2,'steps':[{'name':'Deploy hardened Worker','conclusion':'failure','completed_at':'2027-01-01T00:02:00Z'}]}]
+           return [{'name':'verify-and-deploy','_attempt':1,'steps':[{'name':'Deploy hardened Worker','conclusion':'skipped','completed_at':'2027-01-01T00:03:00Z'}]}]
+          assert select_worker_deploy(rr,jobs)['run_id']==100 and select_worker_deploy(rr,jobs)['run_attempt']==1
+          tests.append('failed/skipped later deployment cannot displace actual success')
+          reject('workflow without actual deploy step',lambda:select_worker_deploy(rr[1:],jobs))
+          raw=pathlib.Path('site-search-index.json').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='b7f0469603b8551f4a185dfb5986de3645fd2042ea5337dd65ae611519a309bc'
+          report={'candidate':c,'pages':base,'worker':receipt,'cumulative_paths':sorted(paths),'cumulative_diff_sha256':hashlib.sha256(('\n'.join(sorted(paths))+'\n').encode()).hexdigest(),'raw_diff_sha256':hashlib.sha256(subprocess.check_output(['git','diff','--raw','--no-abbrev',base['deployed_sha'],c['commit']])).hexdigest(),'affected_routes':sorted(routes),'tests':tests,'result':'PASS','search_sha256':hashlib.sha256(raw).hexdigest()}
+          pathlib.Path('worker-proof').mkdir(exist_ok=True)
+          pathlib.Path('worker-proof/result.json').write_text(json.dumps(report,indent=2))
+          pathlib.Path('worker-proof/site-search-index.json').write_bytes(raw)
+          print(json.dumps({k:v for k,v in report.items() if k!='cumulative_paths'},indent=2))
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-worker-r6-scope
+          path: worker-proof
