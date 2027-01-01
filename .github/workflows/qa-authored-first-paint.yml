@@ -1,0 +1,53 @@
+name: First paint authored responsive text before and after scripts
+on:
+  push:
+    branches: ['qa/first-paint-authored-variants-20270101']
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,360,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: |
+          python - <<'PY'
+          import subprocess,threading,http.server,json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image,ImageChops
+          w=${{ matrix.width }};h={360:650,390:844,1366:848,1920:1000}[w];routes=['joseph-smith-portrait-research.html','history/lives-of-faith-and-service.html','art-study/suffer-the-little-children.html'];out=Path('first-paint');out.mkdir();s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{s.server_port}/';rows=[];orig={r:Path(r).read_bytes() for r in routes+['site-common.js']}
+          def snap(p,b,r,variant,label,js):
+            c=b.new_context(viewport={'width':w,'height':h},java_script_enabled=js,device_scale_factor=1);pg=c.new_page();pg.goto(url+r,wait_until='networkidle')
+            if js:pg.evaluate('document.fonts.ready');pg.wait_for_timeout(600)
+            # Text actually rendered, irrespective of hidden wide/compact spans.
+            x=pg.locator('.research-opening,.fc-topic-opening,.fc-page-intro').first
+            if 'suffer-' in r:x=pg.locator('.fc-topic-opening,.fc-page-intro').first
+            data=x.evaluate("""e=>{let t=e.querySelector('h1'),p=e.querySelector('.fc-page-intro-copy'),c=e.querySelector('.fc-unified-continue'),h=document.querySelector('.fc-visual-hero');const r=x=>x?x.getBoundingClientRect().toJSON():null;return {title:t?.innerText,copy:p?.innerText,hero:r(h),cta:r(c),title_box:r(t),copy_box:r(p),note:document.querySelector('.fc-mobile-opening-notes')?.innerText||null}}""")
+            path=out/(Path(r).stem+'-'+variant+'-'+label+'.png');pg.screenshot(path=str(path));data['image']=str(path);c.close();return data
+          with sync_playwright() as p:
+            b=p.chromium.launch(args=['--no-sandbox'])
+            for r in routes:
+              Path(r).write_bytes(subprocess.check_output(['git','show','f53acfc05bc3c18b6cf19f4ddada19e858530441:'+r]));Path('site-common.js').write_bytes(subprocess.check_output(['git','show','f53acfc05bc3c18b6cf19f4ddada19e858530441:site-common.js']))
+              old_cold=snap(p,b,r,'original','before-js',False);old=snap(p,b,r,'original','settled',True)
+              Path(r).write_bytes(orig[r]);Path('site-common.js').write_bytes(orig['site-common.js'])
+              cold=snap(p,b,r,'candidate','before-js',False);new=snap(p,b,r,'candidate','settled',True)
+              equal_text=(cold['title']==new['title'] and cold['copy']==new['copy'] and new['title']==old['title'] and new['copy']==old['copy']);geom=all(new[k]==old[k] for k in ['hero','cta','title_box','copy_box'])
+              rows.append({'route':r,'width':w,'prior_cold':old_cold,'prior_settled':old,'candidate_cold':cold,'candidate_settled':new,'text_equal':equal_text,'geometry_equal':geom,'pass':equal_text and geom})
+            b.close()
+          (out/'results.json').write_text(json.dumps({'candidate':'3c1a6cba5b7c87dacbad41c62e75dab139f28788','parent':'f53acfc05bc3c18b6cf19f4ddada19e858530441','rows':rows},indent=2));print(json.dumps(rows));assert all(x['pass'] for x in rows)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-paint-proof-${{ matrix.width }}
+          path: first-paint
