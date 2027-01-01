@@ -1,0 +1,156 @@
+name: History R3 exact native G5
+on:
+  push:
+    branches: ['qa/history-r3-g5-20270101']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+        lane: [direct-moyle,direct-tanner,direct-panting,direct-pioneer,chronology,gallery-0,gallery-1,gallery-2,gallery-3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - env:
+          QA_WIDTH: ${{ matrix.width }}
+          QA_LANE: ${{ matrix.lane }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,threading,http.server,os,hashlib,time
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          W=int(os.environ['QA_WIDTH']); MODE=os.environ['QA_LANE'];H={390:844,1366:900,1920:1080}[W]
+          C='a8022cb3c51a8328f51151761469f18ef26aa428'; BASE='510f0f14b4b29d0ef1582bce4a72b9a1dfa08976'
+          assert C in subprocess.check_output(['git','rev-list','--parents','-n1','HEAD'],text=True).split()
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=server.serve_forever,daemon=True).start();ROOT='http://127.0.0.1:'+str(server.server_port)
+          out=Path('evidence');out.mkdir(exist_ok=True);rows=[];shots=[];errors=[];http_errors=[];external=[]
+          allart=json.loads(Path('art-gallery.json').read_text())['artworks'];old=json.loads(subprocess.check_output(['git','show',BASE+':art-gallery.json']))['artworks'];oldids={a['id'] for a in old};new=[a for a in allart if a['id'] not in oldids];assert len(new)==122
+          direct=[a for a in new if a['occurrences'][0]['kind']=='topic' or '#picture' in a['occurrences'][0].get('sourceHref','')];assert len(direct)==66
+          def screen(page,label):
+           page.evaluate("() => new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)))")
+           p=out/(label+'.jpg');page.screenshot(path=str(p),type='jpeg',quality=78);shots.append(dict(path=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+          def checked(name,fn):
+           r={'name':name,'status':'FAIL'}
+           try:r.update(fn() or {});r['status']='PASS'
+           except Exception as e:r['error']=repr(e)
+           rows.append(r);print(r['status'],name,r.get('error',''),flush=True)
+          def decode(loc):
+           loc.wait_for(state='visible',timeout=15000)
+           return loc.evaluate("async x=>{await x.decode();let r=x.getBoundingClientRect();return {src:x.currentSrc,w:x.naturalWidth,h:x.naturalHeight,box:[r.x,r.y,r.width,r.height]}}")
+          def loaded(d,art):
+           return d['w']>0 and d['h']>0 and d['box'][2]>1 and d['box'][3]>1 and (d['src'].split('?')[0].endswith(art['fullImage']) or d['src'].split('?')[0].endswith(art['thumbnail']))
+          def ancestors(page,tr):
+           # Actual summary activation for all closed ancestors, outermost first.
+           ids=tr.evaluate("x=>{let a=[];for(let e=x.parentElement;e;e=e.parentElement)if(e.tagName==='DETAILS'&&!e.open)a.unshift([...document.querySelectorAll('details')].indexOf(e));return a}")
+           for i in ids:
+            d=page.locator('details').nth(i);d.locator('summary').first.click();assert d.evaluate('e=>e.open')
+           return ids
+          def close(page,panel):
+           # Real interactive close, use Escape as universal native input.
+           page.keyboard.press('Escape');panel.wait_for(state='hidden',timeout=10000)
+          def go(page,path):
+           response=page.goto(ROOT+path,wait_until='domcontentloaded',timeout=60000);assert response.status==200
+           page.wait_for_timeout(100)
+          def art_direct(page,a):
+           s=a['occurrences'][0];go(page,s['page']);tr=page.locator(s['selector']) if s['kind']=='topic' else page.locator('#'+s['sourceHref'].split('#')[1]+' > a')
+           assert tr.count()==1,(s,tr.count())
+           opened=ancestors(page,tr);tr.scroll_into_view_if_needed();d0=decode(tr.locator('img'));assert loaded(d0,a),d0
+           tr.focus();tr.press('Enter');panel=page.locator('dialog[open]').last;panel.wait_for(state='visible',timeout=12000);d=decode(panel.locator('img:visible').first);assert loaded(d,a),d
+           screen(page,'direct-'+a['id'])
+           full_already=panel.evaluate("e=>e.classList.contains('fc-full-image-viewer')")
+           if not full_already:
+            v=panel.locator('[data-full-image-viewer]').first;assert v.count()==1
+            v.scroll_into_view_if_needed();v.click();full=page.locator('.fc-full-image-viewer[open]');full.wait_for(state='visible');fd=decode(full.locator('img:visible').first);assert loaded(fd,a) and fd['src'].split('?')[0].endswith(a['fullImage']),fd;screen(page,'full-'+a['id']);close(page,full)
+           else:fd=d;assert d['src'].split('?')[0].endswith(a['fullImage']),d
+           close(page,panel);assert tr.evaluate('e=>document.activeElement===e'), 'focus did not restore to original trigger'
+           return dict(route=s['page'],source=s['id'],kind=s['kind'],opened_ancestor_count=len(opened),thumbnail=d0,detail=d,full=fd,focus_restored=True)
+          def gallery_record(page,a):
+           go(page,'/art-gallery.html?picture='+a['id']);panel=page.locator('#artGalleryDialog[open]');panel.wait_for(state='visible',timeout=25000);s=a['occurrences'][0]
+           if s['kind']=='gallery-only':
+            d=decode(panel.locator('img:visible').first);assert loaded(d,a) and d['src'].split('?')[0].endswith(a['fullImage']),d
+            button=panel.locator('[data-gallery-close]:visible').first;button.click();panel.wait_for(state='hidden');frame_src=None
+           else:
+            iframe=panel.locator('iframe:visible');iframe.wait_for(timeout=20000);frame_src=iframe.get_attribute('src');fr=iframe.content_frame;dp=fr.locator('dialog[open]').last;d=decode(dp.locator('img:visible').first);assert loaded(d,a),d
+            screen(page,'gallery-'+a['id'])
+            x=dp.locator('[data-topic-art-close]:visible').first
+            if x.count():x.click()
+            else:fr.locator('body').press('Escape')
+            panel.wait_for(state='hidden',timeout=10000)
+           if s['kind']=='gallery-only': # Capture actual open viewer in an independent direct reopen for visual proof.
+            go(page,'/art-gallery.html?picture='+a['id']);panel=page.locator('#artGalleryDialog[open]');panel.wait_for(state='visible',timeout=15000);decode(panel.locator('img:visible').first);screen(page,'gallery-'+a['id']);panel.locator('[data-gallery-close]:visible').first.click();panel.wait_for(state='hidden')
+           return dict(id=a['id'],kind=s['kind'],image=d,iframe=frame_src,closed=True)
+          def source_destination(page,loc):
+           href=loc.evaluate('a=>a.href');assert href.startswith('https://')
+           seen=[];context=page.context
+           def route(rt):seen.append(rt.request.url);rt.fulfill(status=200,content_type='text/plain',body='Controlled destination navigation check')
+           context.route(href,route)
+           try:
+            with context.expect_page(timeout=8000) as p: loc.click()
+            tab=p.value;tab.wait_for_load_state('domcontentloaded');assert seen and seen[0].split('#')[0]==href.split('#')[0],(seen,href);tab.close()
+           finally:context.unroute(href,route)
+           return href
+          def chrono(page,k):
+           if not page.url.endswith('/pioneers.html'):go(page,'/pioneers.html')
+           tr=page.locator('[data-focus-expand]').nth(k);opened=ancestors(page,tr);tr.scroll_into_view_if_needed();tr.focus();tr.press('Enter');response=tr.locator('.ai-response');response.wait_for(state='visible');page.wait_for_function("e=>e.dataset.focuschristResearchState==='complete'",arg=response.element_handle(),timeout=12000)
+           assert tr.get_attribute('aria-expanded')=='true';mode=tr.get_attribute('data-focuschrist-disclosure-mode');assert mode in ['reviewed-bank','local-miss'],mode
+           text=response.inner_text();assert len(text)>25 and 'Collapse' in text
+           sources=response.locator('a[href^="https://"]').count()
+           if mode=='reviewed-bank':assert sources>0
+           screen(page,'chronology-%02d'%k)
+           if k==0 and sources: source_destination(page,response.locator('a[href^="https://"]').first)
+           response.get_by_role('button',name='Collapse',exact=True).click();response.wait_for(state='hidden');assert tr.get_attribute('aria-expanded')=='false'
+           tr.click();response.wait_for(state='visible');assert response.inner_text()==text
+           tr.focus();tr.press('Space');response.wait_for(state='hidden');assert tr.get_attribute('aria-expanded')=='false'
+           return dict(id=tr.get_attribute('id'),mode=mode,sources=sources,opened=len(opened),pointer_reopened=True,keyboard_collapsed=True)
+          def panting(page):
+           go(page,'/history/elizabeth-crook-panting.html');d=page.locator('.fc-panting-directory');sm=d.locator('summary');sm.focus();sm.press('Enter');assert d.evaluate('e=>e.open')
+           links=d.locator('a[href^="#"]');assert links.count()>=6;href=links.first.get_attribute('href');links.first.focus();links.first.press('Enter');page.wait_for_timeout(400);assert page.locator(href).count();screen(page,'panting-keyboard-chapter')
+           records=page.locator('details.fc-panting-records');i=0
+           for i in range(records.count()):
+            r=records.nth(i);s=r.locator('summary');s.scroll_into_view_if_needed();s.focus();s.press('Enter');assert r.evaluate('e=>e.open');a=r.locator('a[href^="https://"]').first;assert a.count()
+            if i==0:source_destination(page,a);screen(page,'panting-source-open')
+            s.focus();s.press('Space');assert not r.evaluate('e=>e.open')
+           return dict(chapter_links=links.count(),records_keyboard_open_close=records.count(),source_destination=True)
+          with sync_playwright() as p:
+           browser=p.chromium.launch(headless=True)
+           context=browser.new_context(viewport={'width':W,'height':H},device_scale_factor=1)
+           # No calls to paid/remote research services; primary source navigation is verified separately.
+           def guarded(rt):
+            if rt.request.url.startswith(ROOT):rt.continue_()
+            elif rt.request.resource_type in ['image','font']:rt.continue_()
+            else:external.append(rt.request.url);rt.abort()
+           context.route('**/*',guarded)
+           page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('response',lambda r:http_errors.append(dict(url=r.url,status=r.status)) if r.status>=400 and r.url.startswith(ROOT) else None)
+           try:
+            if MODE.startswith('direct-'):
+             route={'direct-moyle':'/history/john-rowe-moyle.html','direct-tanner':'/history/john-tanner.html','direct-panting':'/history/elizabeth-crook-panting.html','direct-pioneer':'/pioneers.html'}[MODE]
+             for a in direct:
+              if a['occurrences'][0]['page']==route:checked(a['id']+' '+a['title'],lambda a=a:art_direct(page,a))
+            elif MODE=='chronology':
+             go(page,'/pioneers.html');n=page.locator('[data-focus-expand]').count();assert n==29
+             for i in range(n):checked('chronology-%02d'%i,lambda i=i:chrono(page,i))
+             checked('Panting keyboard chapter and all source details',lambda:panting(page))
+            elif MODE.startswith('gallery-'):
+             index=int(MODE.split('-')[-1]);items=new[index::4]
+             for a in items:checked(a['id']+' '+a['title'],lambda a=a:gallery_record(page,a))
+           finally:
+            (out/'result.json').write_text(json.dumps(dict(candidate=C,width=W,lane=MODE,rows=rows,screenshots=shots,pageerrors=errors,first_party_errors=http_errors,blocked_external=external),indent=2));context.close();browser.close()
+          assert rows and all(r['status']=='PASS' for r in rows) and not errors and not http_errors,(len(rows),[r for r in rows if r['status']!='PASS'],errors,http_errors)
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-r3-g5-${{ matrix.width }}-${{ matrix.lane }}
+          path: evidence
