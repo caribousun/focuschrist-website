@@ -1,0 +1,29 @@
+name: Reading101 exact candidate native whole viewport evidence
+on:
+  push:
+    branches: [qa/reading101-native-20261231]
+permissions:
+  contents: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/collect_visual_evidence.py --lane ${{ matrix.lane }} --lanes 18 --routes tools/reading101-routes.json --candidate cb2dab0b22b76a9e270bea960b50e503a90f91bb --out native-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reading101-walk-${{ matrix.lane }}
+          path: native-evidence/
+          retention-days: 2
