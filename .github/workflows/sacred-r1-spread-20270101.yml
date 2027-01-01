@@ -1,0 +1,81 @@
+name: Sacred Stories preserved spread and full-size interaction sample
+on:
+  push:
+    branches: [qa/sacred-r1-spread-20270101]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - name: Exact native observations
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          test "$(git rev-parse HEAD^)" = "0bf24785957be3a859a27292df733b88b6e0d950"
+          test "$(git rev-parse "0bf24785957be3a859a27292df733b88b6e0d950^{tree}")" = "216c86fc07d806ca6764fe2d40d0c9d5f497b8fd"
+          cat > /tmp/sacred-spread.py <<'PY'
+          import argparse,hashlib,json,subprocess,threading,http.server
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          ap=argparse.ArgumentParser();ap.add_argument('--width',type=int,required=True);args=ap.parse_args()
+          width=args.width;height=844 if width==390 else 900
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()=='0bf24785957be3a859a27292df733b88b6e0d950'
+          assert subprocess.check_output(['git','rev-parse','HEAD^^{tree}'],text=True).strip()=='216c86fc07d806ca6764fe2d40d0c9d5f497b8fd'
+          out=Path('sacred-spread');out.mkdir(exist_ok=True)
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=server.serve_forever,daemon=True).start()
+          url=f'http://127.0.0.1:{server.server_port}/art-study/sacred-stories.html'
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox'])
+           pg=b.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
+           pg.goto(url,wait_until='networkidle')
+           outrows=[]
+           for sid in ['story-ot-06','story-nt-07','story-bom-11','story-dc-18','story-pgp-02','story-his-20','story-pio-18']:
+            prev=pg.locator('dialog.fc-story-reader[open]')
+            if prev.count():prev.locator('[data-reader-close]').first.click()
+            pg.goto(url+'#'+sid,wait_until='domcontentloaded')
+            r=pg.locator('dialog.fc-story-reader[open]');r.wait_for(state='visible')
+            pg.evaluate('document.fonts.ready')
+            r.locator('[data-reader-body] img').evaluate_all("async a=>Promise.all(a.map(async e=>{e.loading='eager';try{await e.decode()}catch{}}))")
+            info=r.evaluate("""r=>{const v=e=>e&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden';let upper=r.querySelector('.fc-story-reader__art'),p=r.querySelector('.fc-story-reader__words'),f=r.querySelector('[data-reader-body] figure[data-story-art-original]');let br=e=>{let b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height}};return {upper_visible:v(upper),inline_original_visible:v(f),reader:br(r),upper:br(upper),words:br(p),scrollable:p.scrollHeight>p.clientHeight,close_top:br(r.querySelector('.fc-story-reader__x')),close_bottom:br(r.querySelector('.fc-story-reader__foot button'))}}""")
+            info['sid']=sid; info['width']=width;info['exact_one_original']=info['upper_visible']!=info['inline_original_visible']
+            pg.screenshot(path=str(out/(sid+'-top.jpg')),type='jpeg',quality=82)
+            if width==390:
+             a=r.locator('[data-reader-body] figure[data-story-art-original] a').first
+             href=a.get_attribute('href')
+             a.click()
+             d=pg.locator('dialog.fc-full-image-viewer[open]')
+             d.wait_for(state='visible',timeout=10000)
+             pg.wait_for_function("()=>{let i=document.querySelector('dialog.fc-full-image-viewer[open] img');return i&&i.complete&&i.naturalWidth>0&&!i.hidden}")
+             img=d.locator('img').evaluate("e=>({src:e.currentSrc,w:e.naturalWidth,h:e.naturalHeight})")
+             pg.screenshot(path=str(out/(sid+'-viewer.jpg')),type='jpeg',quality=82)
+             d.locator('.fc-full-image-corner-x').click()
+             info['full_viewer']={'expected':href,**img,'story_retained':r.is_visible(),'focus_returned':a.evaluate('e=>e===document.activeElement')}
+            pane=r.locator('.fc-story-reader__words')
+            pane.evaluate('e=>e.scrollTop=e.scrollHeight')
+            pg.screenshot(path=str(out/(sid+'-end.jpg')),type='jpeg',quality=82)
+            r.locator('[data-reader-close]').first.click()
+            info['closed']=not r.count()
+            outrows.append(info);print(json.dumps(info),flush=True)
+           (out/'native.json').write_text(json.dumps(outrows,indent=2))
+           b.close()
+          PY
+          python /tmp/sacred-spread.py --width "$WIDTH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sacred-spread-${{ matrix.width }}
+          path: sacred-spread
+          retention-days: 5
