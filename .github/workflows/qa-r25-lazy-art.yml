@@ -1,0 +1,57 @@
+name: R25 native lazy artwork action closure
+on:
+  push:
+    branches: ['qa/r25-lazy-art-actions-20261231']
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import threading,http.server,json,hashlib
+          from pathlib import Path
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start()
+          w=${{ matrix.width }}; h={390:844,1366:848,1920:1000}[w];out=Path('lazy-art');out.mkdir()
+          c={'commit':'54f1d67e8241c175f8c879e276a7ace440629148','tree':'4ec8cc9f4adf11b1149a42ed78aa46f93cf2b9b6','parent':'3b6f38b79f66d9f522f14376d628b1e0aa35773d'}
+          names=['03-help-my-belief-full.webp','04-lifted-upright-full.webp','07-rise-and-walk-full.webp','06-but-if-not-full.webp','08-smile-upon-prayer-full.webp','09-children-speak-full.webp','11-joseph-seeks-full.webp','13-liberty-prayer-full.webp','15-love-in-action-full.webp']
+          results=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch();pg=b.new_page(viewport={'width':w,'height':h});pg.goto(f'http://127.0.0.1:{s.server_port}/answers/settle-this-in-your-hearts.html');pg.wait_for_timeout(400)
+            for i,name in enumerate(names):
+              a=pg.locator(f'main figure > a[href$="{name}"]').first
+              assert a.count(),name
+              a.scroll_into_view_if_needed();pg.wait_for_timeout(250);a.focus();a.press('Enter')
+              pg.wait_for_selector('#topicArtworkDetailDialog[open]',timeout=6000);d=pg.locator('#topicArtworkDetailDialog[open]')
+              pic=d.locator('img').first;pic.wait_for(state='visible')
+              pg.wait_for_function("(name)=>{let i=document.querySelector('#topicArtworkDetailDialog[open] img');return i&&i.naturalWidth>0&&i.currentSrc.includes(name)}",arg=name)
+              m=pic.evaluate("i=>({src:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight],box:i.getBoundingClientRect().toJSON()})");assert m['box']['height']>1,m
+              pg.screenshot(path=str(out/f'{i}-open.jpg'))
+              full=d.locator('[data-full-image-viewer]').first;full.scroll_into_view_if_needed();full.focus();full.press('Enter');pg.wait_for_timeout(400)
+              assert pg.locator('dialog[open]').count()>=1
+              pg.screenshot(path=str(out/f'{i}-full.jpg'))
+              for _ in range(4):
+                if not pg.locator('dialog[open]').count():break
+                pg.keyboard.press('Escape');pg.wait_for_timeout(150)
+              assert pg.locator('dialog[open]').count()==0 and a.evaluate('e=>document.activeElement===e'),name
+              results.append({'label':'lazy artwork modal and full-size '+name,'status':'PASS','href':a.get_attribute('href'),'actual_art':m,'focus_return':True})
+          (out/'lazy-results.json').write_text(json.dumps({'candidate':c,'route':'/answers/settle-this-in-your-hearts.html','width':w,'results':results},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r25-lazy-art-${{ matrix.width }}
+          path: lazy-art
