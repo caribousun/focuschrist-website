@@ -1,0 +1,40 @@
+name: R26 live Gallery card settled cold asset
+on:
+  push:
+    branches: ['qa/r26-live-gallery-settled-20270101']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json
+          w=${{ matrix.width }};h={1366:848,1920:1000}[w];out=Path('gallery-settled');out.mkdir()
+          with sync_playwright() as p:
+            b=p.chromium.launch();pg=b.new_page(viewport={'width':w,'height':h});pg.goto('https://focuschrist.com/art-gallery.html');pg.wait_for_selector('#artGallerySearch');pg.locator('#artGallerySearch').fill('Emma');pg.wait_for_timeout(500)
+            card=pg.locator('.fc-gallery-picture:visible').nth(2);card.scroll_into_view_if_needed();label=card.get_attribute('aria-label');card.focus();card.press('Enter')
+            d=pg.locator('#artGalleryDialog[open]');d.wait_for(state='visible',timeout=30000)
+            i=d.locator('#artGalleryStandaloneImage');i.wait_for(state='visible',timeout=30000);pg.wait_for_function("()=>{let i=document.querySelector('#artGalleryDialog[open] #artGalleryStandaloneImage');return i&&i.complete&&i.naturalWidth>0&&!i.hidden}",timeout=30000)
+            m=i.evaluate("i=>({src:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight],rect:i.getBoundingClientRect().toJSON()})")
+            assert 'emma-journey-11-1536.webp' in m['src'] and m['natural']==[1536,1024],m
+            pg.screenshot(path=str(out/'actual-card-open.jpg'));pg.keyboard.press('Escape');d.wait_for(state='hidden',timeout=5000);assert card.evaluate('e=>e===document.activeElement')
+            (out/'result.json').write_text(json.dumps({'candidate':'bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0','permit_commit':'2c6443146a8e5c9f2ef8779823151d2ca0fc55ca','route':'/art-gallery.html','width':w,'status':'PASS','actual_art':m,'focus_return':True,'label':label},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r26-live-gallery-settled-${{ matrix.width }}
+          path: gallery-settled
