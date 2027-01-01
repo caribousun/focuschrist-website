@@ -60,6 +60,18 @@
     const words=reader.querySelector('[data-reader-body]');
     words.replaceChildren();
     const inline = article.querySelector(':scope > figure.fc-sacred-story-inline');
+    const originalLink = article.querySelector(':scope > figure[data-story-art-original] > a[data-full-image-viewer]');
+    const previousOriginalLink = img.closest('.fc-story-reader__original-link');
+    if (originalLink) {
+      const link = originalLink.cloneNode(false);
+      link.className = 'fc-story-reader__original-link';
+      link.removeAttribute('id');
+      if (previousOriginalLink) previousOriginalLink.replaceWith(link);
+      else img.replaceWith(link);
+      link.append(img);
+    } else if (previousOriginalLink) {
+      previousOriginalLink.replaceWith(img);
+    }
     if (inline) reader.dataset.inlineStory = '';
     else delete reader.dataset.inlineStory;
     for(const node of article.querySelectorAll(':scope > p:not(.fc-sacred-retelling-source), :scope > figure.fc-sacred-story-inline')){

@@ -193,3 +193,9 @@
  }
  .fc-story-reader__words:focus-visible {outline:2px solid #826136;outline-offset:-3px}
 }
+
+/* Reader's original illustrated leaf remains the same size; make it independently viewable. */
+@media(min-width:721px){
+ .fc-story-reader__art > .fc-story-reader__original-link {display:block;align-self:center;width:min(100%,max(0px,calc((100cqh - 2.4rem) * 1.5)));line-height:0}
+ .fc-story-reader__art > .fc-story-reader__original-link img {width:100%}
+}
