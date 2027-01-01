@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "scope": "Explicit reviewed current Adams chart and authored introduction only; original historical manifest and inverse remain unchanged; not publication approval.",
+  "files": {
+    "timelines/adams-1881-chart.html": {
+      "before_sha256": "43f19fc23f4fd17e1c9fdb54003feab2885565c97b1a98abc6aefb092ec06944",
+      "after_sha256": "447f3943b42ac24f416b5718e57dacdc02d903d2dd4c0e6ee67eba53b2b89c60",
+      "prior_commit": "43e1bd6944c5fbd0921ab0913f24b6ce9b79c9fa",
+      "current_source_commit": "6afe4740b2b3f48db45dc637cd3baf606a19419e",
+      "evidence": [
+        "Dec3 signed credits exact d31f4e3e; direct owner controls approval Sentinel_6a6b778b31ec819198d0cc0dafc9b906; Dec30 published production checks including Adams share preview Sentinel_bf92f78b2a288191974fda14bc712804; Dec31 approved accuracy release exact public files Sentinel_3bf0e5e275f48191a3b852a28bf5ba6c"
+      ],
+      "changes": [
+        {
+          "current_line": 0,
+          "before": [
+            "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><title>Adams 1881 · Gold Edition Interactive Chart</title>"
+          ],
+          "after": [
+            "<!doctype html><html lang=\"en\"><head><link rel=\"preload\" href=\"/assets/fonts/InterVariable.woff2?v=sha256-693b77d4f32ee9b8bfc9\" as=\"font\" type=\"font/woff2\" crossorigin><link rel=\"stylesheet\" href=\"/typography-fonts.css?v=sha256-23863df7b1e21d07c990\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><title>Adams 1881 · Gold Edition Interactive Chart</title>"
+          ]
+        },
+        {
+          "current_line": 2,
+          "before": [
+            "<meta name=\"description\" content=\"This nineteenth century chart sets the history of the Bible and the history of the nations side by side across one long timeline, inviting the reader to follow both together.\">"
+          ],
+          "after": [
+            "<meta name=\"description\" content=\"This nineteenth century chart sets the history of the Bible and the history of the nations side by side across one long timeline, so readers can follow both together.\">"
+          ]
+        },
+        {
+          "current_line": 4,
+          "before": [
+            "<meta property=\"og:description\" content=\"This nineteenth century chart sets the history of the Bible and the history of the nations side by side across one long timeline, inviting the reader to follow both together.\">"
+          ],
+          "after": [
+            "<meta property=\"og:description\" content=\"This nineteenth century chart sets the history of the Bible and the history of the nations side by side across one long timeline, so readers can follow both together.\">"
+          ]
+        },
+        {
+          "current_line": 6,
+          "before": [
+            "<meta property=\"og:image\" content=\"https://focuschrist.com/assets/adams-chart/adams-64-0-0.jpg\">"
+          ],
+          "after": [
+            "<meta property=\"og:image\" content=\"https://focuschrist.com/assets/adams-chart/adams-1881-share-preview.jpg\">",
+            "  <meta property=\"og:image:width\" content=\"1200\">",
+            "  <meta property=\"og:image:height\" content=\"630\">",
+            "  <meta property=\"og:image:alt\" content=\"Opening detail of Adams’ 1881 chart of history with map, timelines, and historic illustrations.\">"
+          ]
+        },
+        {
+          "current_line": 12,
+          "before": [
+            ":root{color-scheme:dark;--gold:#eac06b;--subgold:#b78a40;--ink:#071723;--safe:env(safe-area-inset-bottom,0px);font-family:system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#06131b;color:#f6edda}button,input{font:inherit}button{touch-action:none;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}"
+          ],
+          "after": [
+            ":root{color-scheme:dark;--gold:#eac06b;--subgold:#b78a40;--ink:#071723;--safe:env(safe-area-inset-bottom,0px);font-family:InterVariable, Verdana, sans-serif}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#06131b;color:#f6edda}button,input{font:inherit}button{touch-action:none;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}"
+          ]
+        },
+        {
+          "current_line": 18,
+          "before": [
+            ".touchDock{position:absolute;bottom:calc(8px + var(--safe));left:50%;transform:translateX(-50%);z-index:38;pointer-events:none;width:max-content;max-width:calc(100vw - 12px)}.touchWrap{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 11px;background:linear-gradient(180deg,#0a2130f2,#081923f5);border:1px solid #9c7a44;border-radius:21px;box-shadow:0 8px 24px #0009;backdrop-filter:blur(10px)}.navGroup{display:flex;align-items:center;gap:5px}.navBtn{height:44px;width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.7px solid #e3b55c;color:#edc16b;font-size:27px;font-weight:800;line-height:1;box-shadow:inset 0 0 7px #f5c46a22;background:radial-gradient(circle at 40% 35%,#1e3849,#071a27)}.navBtn svg{width:23px;height:23px;stroke:var(--gold);stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.fastBtn{width:37px;height:37px}.fastBtn svg{width:20px;height:20px}.upDown{display:flex;flex-direction:column;gap:3px;align-items:center}.upDown .navBtn{width:39px;height:39px}.navActions{border-left:1px solid #ab844c88;padding-left:9px;display:flex;gap:5px}.navActions .btn{padding:6px 9px;height:43px;min-height:43px}.sr{position:absolute;left:-9999px}"
+          ],
+          "after": [
+            ".touchDock{position:absolute;bottom:calc(8px + var(--safe));left:0;right:0;margin-inline:auto;transform:none;z-index:38;pointer-events:none;width:max-content;max-width:calc(100vw - 12px)}.touchWrap{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 11px;background:linear-gradient(180deg,#0a2130,#081923);border:1px solid #9c7a44;border-radius:21px;box-shadow:0 8px 24px #0009;backdrop-filter:none}.navGroup{display:flex;align-items:center;gap:5px}.navBtn{height:44px;width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.7px solid #e3b55c;color:#edc16b;font-size:27px;font-weight:800;line-height:1;box-shadow:inset 0 0 7px #f5c46a22;background:radial-gradient(circle at 40% 35%,#1e3849,#071a27)}.navBtn svg{width:23px;height:23px;stroke:var(--gold);stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.fastBtn{width:37px;height:37px}.fastBtn svg{width:20px;height:20px}.upDown{display:flex;flex-direction:column;gap:3px;align-items:center}.upDown .navBtn{width:39px;height:39px}.navActions{border-left:1px solid #ab844c88;padding-left:9px;display:flex;gap:5px}.navActions .btn{padding:6px 9px;height:43px;min-height:43px}.sr{position:absolute;left:-9999px}"
+          ]
+        },
+        {
+          "current_line": 35,
+          "before": [],
+          "after": [
+            ".navBtn.sectionBtn:disabled{opacity:.52;cursor:default}"
+          ]
+        },
+        {
+          "current_line": 43,
+          "before": [
+            ".zoomBox #in,.zoomBox #out{display:flex!important;align-items:center!important;justify-content:center!important;place-content:center!important;text-align:center!important;box-sizing:border-box!important;width:40px!important;min-width:40px!important;height:34px!important;min-height:34px!important;padding:0!important;line-height:1!important;font-family:Arial,sans-serif!important;font-size:22px!important;font-weight:400!important}"
+          ],
+          "after": [
+            ".zoomBox #in,.zoomBox #out{display:flex!important;align-items:center!important;justify-content:center!important;place-content:center!important;text-align:center!important;box-sizing:border-box!important;width:40px!important;min-width:40px!important;height:34px!important;min-height:34px!important;padding:0!important;line-height:1!important;font-family:InterVariable, Verdana, sans-serif!important;font-size:22px!important;font-weight:400!important}"
+          ]
+        },
+        {
+          "current_line": 51,
+          "before": [
+            ".navClose .closeGlyph{display:block!important;position:relative!important;top:-1px;font-family:Arial,sans-serif!important;font-size:19px!important;font-weight:400!important;line-height:1!important;text-align:center!important;width:100%!important}"
+          ],
+          "after": [
+            ".navClose .closeGlyph{display:block!important;position:relative!important;top:-1px;font-family:InterVariable, Verdana, sans-serif!important;font-size:19px!important;font-weight:400!important;line-height:1!important;text-align:center!important;width:100%!important}"
+          ]
+        },
+        {
+          "current_line": 68,
+          "before": [
+            ".zoomGlyph{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;font-family:Arial,sans-serif!important;font-size:23px!important;line-height:1!important;transform:translateY(-1px)}"
+          ],
+          "after": [
+            ".zoomGlyph{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;font-family:InterVariable, Verdana, sans-serif!important;font-size:23px!important;line-height:1!important;transform:translateY(-1px)}"
+          ]
+        },
+        {
+          "current_line": 136,
+          "before": [
+            "<link rel=\"stylesheet\" href=\"../site-system.css?v=20261005-mobile-study-rows-1\"><link rel=\"stylesheet\" href=\"../site-header.css?v=20260926-toolbar-readability-1\"><link rel=\"stylesheet\" href=\"../site-search.css?v=20260929-result-hitbox-1\"><link rel=\"stylesheet\" href=\"../adams-integration.css?v=20261027-integrated-1\">",
+            "<script src=\"../site-common.js?v=20261021-continue-motion-1\" defer></script><script src=\"../site-search.js?v=20260919-focused-answers-1\" defer></script><script src=\"../adams-integration.js?v=20261027-integrated-1\" defer></script>"
+          ],
+          "after": [
+            "<link rel=\"stylesheet\" href=\"../site-system.css?v=sha256-0ccb6509b7d972479358\"><link rel=\"stylesheet\" href=\"../site-header.css?v=sha256-567fb0a885711d7717d7\"><link rel=\"stylesheet\" href=\"../site-search.css?v=sha256-301417b64e275206cb18\"><link rel=\"stylesheet\" href=\"../adams-integration.css?v=20261027-integrated-1\">",
+            "<script src=\"../site-common.js?v=sha256-739035ad140c37a328ad\" defer></script><script src=\"../site-search.js?v=20260919-focused-answers-1\" defer></script><script src=\"../adams-integration.js?v=20261027-integrated-1\" defer></script>",
+            "<meta name=\"twitter:image\" content=\"https://focuschrist.com/assets/adams-chart/adams-1881-share-preview.jpg\">",
+            "  <meta name=\"twitter:image:alt\" content=\"Opening detail of Adams’ 1881 chart of history with map, timelines, and historic illustrations.\">",
+            "<link rel=\"stylesheet\" href=\"/footer-navigation.css?v=sha256-b607988bb61caef09576\" data-focuschrist-footer-navigation><link rel=\"stylesheet\" href=\"/section-rhythm.css?v=sha256-5cfe8319c82120d371\">"
+          ]
+        },
+        {
+          "current_line": 144,
+          "before": [
+            "<div id=\"toolbar\" class=\"bar\"><div class=\"toprow\"><h1 class=\"title\">Adams’ Chart · 1881</h1><div class=\"tip\" style=\"color:#b8a887;font-size:11px\">Mouse: drag to move · Wheel: zoom · Shift+wheel: horizontal pan · Ctrl+wheel: zoom</div></div><div class=\"controls\"><button class=\"btn\" id=\"fit\" aria-pressed=\"false\">Full View</button><button class=\"btn\" id=\"fillScreen\" aria-pressed=\"false\">Fill Screen</button><button class=\"btn\" id=\"full\" aria-pressed=\"false\">Fullscreen</button><button class=\"btn\" id=\"toggleMini\" aria-pressed=\"true\">Hide Map</button><div class=\"zoomBox\"><button class=\"btn\" id=\"out\" aria-label=\"Zoom out\"><span class=\"zoomGlyph\">−</span></button><input id=\"slider\" class=\"range\" type=\"range\" min=\"-8.5\" max=\"2\" step=\".01\" value=\"-6\" aria-label=\"Zoom\"><button class=\"btn\" id=\"in\" aria-label=\"Zoom in\"><span class=\"zoomGlyph\">+</span></button><span class=\"zoom\" id=\"zoom\">Fit</span></div></div><span class=\"sr\" id=\"status\"></span></div>"
+          ],
+          "after": [
+            "<div id=\"toolbar\" class=\"bar\"><div class=\"toprow\"><h1 class=\"title\">Adams’ Chart · 1881</h1><div class=\"tip\" style=\"color:#b8a887;font-size:11px\">Mouse: drag to move · Wheel: zoom · Shift+wheel: horizontal pan · Ctrl+wheel: zoom</div></div><p class=\"tip\" style=\"color:#e5d6b5;margin:5px 0 8px;font-size:13px;line-height:1.45\">Read this as a historical artifact of its time, not as a modern chronology or an official Church teaching resource.</p><div class=\"controls\"><button class=\"btn\" id=\"fit\" aria-pressed=\"false\">Full View</button><button class=\"btn\" id=\"fillScreen\" aria-pressed=\"false\">Fill Screen</button><button class=\"btn\" id=\"full\" aria-pressed=\"false\">Fullscreen</button><button class=\"btn\" id=\"toggleMini\" aria-pressed=\"true\">Hide Map</button><div class=\"zoomBox\"><button class=\"btn\" id=\"out\" aria-label=\"Zoom out\"><span class=\"zoomGlyph\">−</span></button><input id=\"slider\" class=\"range\" type=\"range\" min=\"-8.5\" max=\"2\" step=\".01\" value=\"-6\" aria-label=\"Zoom\"><button class=\"btn\" id=\"in\" aria-label=\"Zoom in\"><span class=\"zoomGlyph\">+</span></button><span class=\"zoom\" id=\"zoom\">Fit</span></div></div><span class=\"sr\" id=\"status\"></span></div>"
+          ]
+        },
+        {
+          "current_line": 504,
+          "before": [
+            "function render(){clamp();if(frame!==null)return;frame=requestAnimationFrame(draw);}"
+          ],
+          "after": [
+            "function syncSectionButtons(){const minX=Math.min(0,vp.clientWidth-W*zoom),epsilon=.5,canPan=minX < -epsilon;const previous=document.getElementById(\"sectionLeft\"),next=document.getElementById(\"sectionRight\");if(previous)previous.disabled=!canPan||-x<=epsilon;if(next)next.disabled=!canPan||x-minX<=epsilon;}",
+            "function render(){clamp();syncSectionButtons();if(frame!==null)return;frame=requestAnimationFrame(draw);}"
+          ]
+        },
+        {
+          "current_line": 579,
+          "before": [],
+          "after": [
+            "syncSectionButtons();"
+          ]
+        },
+        {
+          "current_line": 633,
+          "before": [
+            "</script><script>if(window.matchMedia&&matchMedia('(pointer: coarse)').matches){var fcTip=document.querySelector('.tip');if(fcTip){fcTip.textContent='Touch: drag to pan · Pinch to zoom';}}</script><footer class=\"fc-footer\" data-focuschrist-footer=\"standard\"><p>© 2026 focusChrist. All are welcome here.</p><p><a href=\"https://www.youtube.com/@theRisen636\" target=\"_blank\" rel=\"noopener noreferrer\">@theRisen636</a></p><p data-focuschrist-independence=\"footer\">focusChrist is an independent faith-based website and is not an official website of, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints. For official Church information, visit <a href=\"https://www.churchofjesuschrist.org/\" target=\"_blank\" rel=\"noopener noreferrer\">ChurchofJesusChrist.org</a>.</p><p data-focuschrist-artwork-disclosure=\"footer\">Artwork on focusChrist includes AI-generated artistic interpretations. Illustrative and reconstructed details are not photographs or eyewitness records of the people or events shown.</p><p class=\"fc-adams-footer-links\"><a href=\"adams-1881-introduction.html\">About this chart</a><a href=\"../timeline.html#adams-1881\">All timelines</a></p><p class=\"fc-adams-credit\">Sebastian C. Adams, <i>Synchronological Chart</i> (1881). Chart image from <a href=\"https://commons.wikimedia.org/wiki/File:Adams_Synchronological_Chart,_1881.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a>, courtesy of the David Rumsey Map Collection. The image is in the public domain.</p></footer>"
+          ],
+          "after": [
+            "</script><script>if(window.matchMedia&&matchMedia('(pointer: coarse)').matches){var fcTip=document.querySelector('.tip');if(fcTip){fcTip.textContent='Touch: drag to pan · Pinch to zoom';}}</script><footer class=\"fc-footer\" data-focuschrist-footer=\"standard\"><p data-focuschrist-footer-identity=\"true\">© 2026 focusChrist. All are welcome here.</p><p data-focuschrist-independence=\"footer\">focusChrist is independent and is not an official website of, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints. Official&nbsp;information: <a href=\"https://www.churchofjesuschrist.org/\" target=\"_blank\" rel=\"noopener noreferrer\">ChurchofJesusChrist.org</a>.</p><p data-focuschrist-artwork-disclosure=\"footer\">AI-generated artwork is interpretive, not a photograph or eyewitness record.</p><p class=\"fc-adams-footer-links\"><a href=\"adams-1881-introduction.html\">About this chart</a><a href=\"../timeline.html#adams-1881\">All timelines</a></p><p class=\"fc-adams-credit\">Sebastian C. Adams, <i>Synchronological Chart</i> (1881). Chart image from <a href=\"https://commons.wikimedia.org/wiki/File:Adams_Synchronological_Chart,_1881.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a>, courtesy of the David Rumsey Map Collection, David Rumsey Map Center, Stanford University Libraries. Public domain in the United States.</p></footer>"
+          ]
+        }
+      ]
+    },
+    "timelines/adams-1881-introduction.html": {
+      "before_sha256": "742d429e6a674ce5d47889aab964a6bde60f3509bd9518e159499be6616112be",
+      "after_sha256": "fb61d6926e282b516079231c9aff7f658bb16374530ae089650b0ab316b78109",
+      "prior_commit": "39dea8439653aefbf0be3ffe803492feffac91a5",
+      "current_source_commit": "bc18333167f669fe07979507fe6bc958a32ddf22",
+      "evidence": [
+        "Dec3 signed credits exact6d7e475f; Dec31 approved accuracy release; owner-mandated authored first-paint correction, actual596/596 geometry/source/href parity native run53104504632; intro exact phone/desktop proof"
+      ],
+      "changes": [
+        {
+          "current_line": 1,
+          "before": [
+            "<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+            "<title>Adams' 1881 Chart of History | focusChrist</title>"
+          ],
+          "after": [
+            "<html lang=\"en\"><head><link rel=\"preload\" href=\"/assets/fonts/InterVariable.woff2?v=sha256-693b77d4f32ee9b8bfc9\" as=\"font\" type=\"font/woff2\" crossorigin><link rel=\"stylesheet\" href=\"/typography-fonts.css?v=sha256-23863df7b1e21d07c990\"><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+            "<title>Adams’ 1881 Chart of History | focusChrist</title>"
+          ]
+        },
+        {
+          "current_line": 4,
+          "before": [
+            "<meta property=\"og:title\" content=\"Adams' 1881 Chart of History\"><meta property=\"og:description\" content=\"A nineteenth-century view of Bible history and the nations, presented as a historical artifact.\"><meta property=\"og:url\" content=\"https://focuschrist.com/timelines/adams-1881-introduction.html\"><meta property=\"og:image\" content=\"https://focuschrist.com/assets/adams-chart/adams-64-0-0.jpg\"><meta name=\"twitter:card\" content=\"summary_large_image\">",
+            "<link rel=\"stylesheet\" href=\"../site-system.css?v=20261005-mobile-study-rows-1\"><link rel=\"stylesheet\" href=\"../site-header.css?v=20260926-toolbar-readability-1\"><link rel=\"stylesheet\" href=\"../site-search.css?v=20260929-result-hitbox-1\"><link rel=\"stylesheet\" href=\"../timeline-experiences.css?v=20261020-navigation-polish-1\"><link rel=\"stylesheet\" href=\"../timeline-mobile-study.css?v=20261004-terrain-recovery-1\"><link rel=\"stylesheet\" href=\"../adams-integration.css?v=20261027-integrated-1\">",
+            "<script src=\"../site-common.js?v=20261021-continue-motion-1\" defer></script><script src=\"../site-search.js?v=20260919-focused-answers-1\" defer></script><script src=\"../adams-integration.js?v=20261027-integrated-1\" defer></script>",
+            "</head><body class=\"fc-site fc-timeline-experience fc-adams-intro-page\">"
+          ],
+          "after": [
+            "<meta property=\"og:title\" content=\"Adams’ 1881 Chart of History\"><meta property=\"og:description\" content=\"A nineteenth-century view of Bible history and the nations, presented as a historical artifact.\"><meta property=\"og:url\" content=\"https://focuschrist.com/timelines/adams-1881-introduction.html\"><meta property=\"og:image\" content=\"https://focuschrist.com/assets/adams-chart/adams-1881-share-preview.jpg\">",
+            "  <meta property=\"og:image:width\" content=\"1200\">",
+            "  <meta property=\"og:image:height\" content=\"630\">",
+            "  <meta property=\"og:image:alt\" content=\"Opening detail of Adams’ 1881 chart of history with map, timelines, and historic illustrations.\"><meta name=\"twitter:card\" content=\"summary_large_image\">",
+            "<link rel=\"stylesheet\" href=\"../site-system.css?v=sha256-0ccb6509b7d972479358\"><link rel=\"stylesheet\" href=\"../site-header.css?v=sha256-567fb0a885711d7717d7\"><link rel=\"stylesheet\" href=\"../site-search.css?v=sha256-301417b64e275206cb18\"><link rel=\"stylesheet\" href=\"../timeline-experiences.css?v=sha256-c376bae6e52dc72711f6\"><link rel=\"stylesheet\" href=\"../timeline-mobile-study.css?v=sha256-1c54968c283a1a8d26f8\"><link rel=\"stylesheet\" href=\"../adams-integration.css?v=20261027-integrated-1\">",
+            "<script src=\"../site-common.js?v=sha256-f3afa1b75abf4245f52f\" defer></script><script src=\"../site-search.js?v=20260919-focused-answers-1\" defer></script><script src=\"../adams-integration.js?v=20261027-integrated-1\" defer></script>",
+            "<link rel=\"stylesheet\" href=\"/timeline-presentation-refinement.css?v=20261229-r1\">",
+            "<meta name=\"twitter:image\" content=\"https://focuschrist.com/assets/adams-chart/adams-1881-share-preview.jpg\">",
+            "  <meta name=\"twitter:image:alt\" content=\"Opening detail of Adams’ 1881 chart of history with map, timelines, and historic illustrations.\">",
+            "<link rel=\"stylesheet\" href=\"/footer-navigation.css?v=sha256-b607988bb61caef09576\" data-focuschrist-footer-navigation><link rel=\"stylesheet\" href=\"/section-rhythm.css?v=sha256-5cfe8319c82120d371\">",
+            "<style id=\"fc-presentation-visual-polish-20261231\">",
+            "html body.fc-adams-intro-page footer.fc-footer .fc-adams-footer-links{display:flex!important;flex-wrap:wrap;gap:8px 16px;align-items:center}",
+            "</style>",
+            "<link rel=\"stylesheet\" href=\"../unified-opening.css?v=sha256-91edb82aad0cf1b301f9\"><style id=\"fc-authored-retention-placement\">[data-fc-authored-retention-opening] .fc-mobile-scroll-cue{display:none!important} [data-fc-opening-placement=\"compact\"],section[data-fc-retention-responsive-only]{display:none!important} @media (max-width:700px){[data-fc-opening-placement=\"wide\"]{display:none!important}[data-fc-opening-placement=\"compact\"]{display:block!important}section[data-fc-retention-responsive-only]:not([hidden]){display:flex!important}}</style></head><body class=\"fc-site fc-timeline-experience fc-adams-intro-page\">"
+          ]
+        },
+        {
+          "current_line": 20,
+          "before": [
+            "<a class=\"fc-visual-hero timeline-life-hero timeline-history-hero fc-adams-intro-hero\" href=\"adams-1881-chart.html\" aria-label=\"Open the complete Adams 1881 chart for panning and zooming\"><img src=\"../assets/adams-chart/adams-16-0-0.jpg\" width=\"1024\" height=\"335\" alt=\"Detail from the opening portion of Adams' 1881 chart, with branching timelines, a world map, and historical illustrations\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\"></a>",
+            "<div class=\"wrap\"><header class=\"hero fc-page-intro timeline-life-intro timeline-history-intro fc-adams-opening\"><p class=\"kicker\">A nineteenth-century illustrated chart of Bible and world history</p><h1>Adams' 1881 Chart of History</h1><p class=\"lede\">An illustrated journey through a nineteenth-century view of history.</p><p class=\"fc-page-intro-copy\">Follow the chart's long sweep of history, then look closely at the people, places, and connections its nineteenth-century author chose to show.</p><a class=\"fc-scroll-cue timeline-opening-continue\" href=\"#adams-overview\">Continue <span aria-hidden=\"true\">&#8595;</span></a></header>",
+            "<section id=\"adams-overview\" class=\"timeline-life-overview fc-adams-overview\" aria-labelledby=\"adams-overview-title\"><h2 id=\"adams-overview-title\">A whole chart, ready to explore</h2><img class=\"fc-adams-overview-image\" src=\"../assets/adams-chart/adams-64-0-0.jpg\" width=\"785\" height=\"84\" alt=\"Complete overview of Adams' long historical chart\" loading=\"lazy\" decoding=\"async\"><p>This nineteenth century chart sets the history of the Bible and the history of the nations side by side across one long timeline, inviting the reader to follow both together.</p><p>Open the viewer to move across the original chart and zoom into its details. Full View shows the complete sheet; Fill Screen, the zoom controls, and the directional controls help you choose where to look next.</p><p>Read this as a historical artifact of its time, not as a modern chronology or an official Church teaching resource.</p><nav class=\"fc-actions timeline-navigation\" aria-label=\"Adams chart study options\"><a id=\"adams-open-chart\" class=\"fc-button fc-button--primary\" href=\"adams-1881-chart.html\">Explore the chart</a><a class=\"fc-button\" href=\"../timeline.html#adams-1881\">All timelines</a></nav></section></div>"
+          ],
+          "after": [
+            "<a class=\"fc-visual-hero timeline-life-hero timeline-history-hero fc-adams-intro-hero\" href=\"adams-1881-chart.html\" aria-label=\"Open the complete Adams 1881 chart for panning and zooming\"><img src=\"../assets/adams-chart/adams-16-0-0.jpg\" width=\"1024\" height=\"335\" alt=\"Detail from the opening portion of Adams’ 1881 chart, with branching timelines, a world map, and historical illustrations\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\"></a>",
+            "<div class=\"wrap\"><header class=\"hero fc-page-intro timeline-life-intro timeline-history-intro fc-adams-opening\" data-unified-opening=\"\" data-fc-authored-retention-opening=\"\"><p class=\"kicker\">A nineteenth-century illustrated chart of Bible and world history</p><h1>Adams’ 1881 Chart of History</h1><p class=\"lede\">An illustrated journey through a nineteenth-century view of history.</p><p data-fc-opening-placement=\"wide\" data-fc-authored-responsive-copy=\"\" class=\"fc-page-intro-copy\">Follow the chart’s long sweep of history, then look closely at the people, places, and connections its nineteenth-century author chose to show.</p><a class=\"fc-scroll-cue timeline-opening-continue\" href=\"#adams-overview\">Continue <span aria-hidden=\"true\">&#8595;</span></a></header><section class=\"fc-unified-opening-continuation\" id=\"fc-opening-retained\" aria-label=\"Continue the introduction\" data-fc-authored-retention=\"\" data-fc-retention-responsive-only=\"\"><p data-fc-opening-placement=\"compact\" data-fc-authored-responsive-copy=\"\" class=\"fc-page-intro-copy\">Follow the chart’s long sweep of history, then look closely at the people, places, and connections its nineteenth-century author chose to show.</p></section><script id=\"fc-authored-opening-metrics\">(()=>{const e=document.querySelector('[data-fc-authored-retention-opening]');if(!e)return;const measure=()=>{e.style.setProperty('--unified-opening-top',e.getBoundingClientRect().top+scrollY+'px');e.style.setProperty('--unified-opening-border',getComputedStyle(e).borderBottomWidth)};measure();if(document.fonts)document.fonts.ready.then(measure)})();</script>",
+            "<section id=\"adams-overview\" class=\"timeline-life-overview fc-adams-overview\" aria-labelledby=\"adams-overview-title\" data-timeline-reading style=\"--timeline-reading-scene:url('/assets/page-art/church-history/bg/journey-archive-letters.webp')\"><h2 id=\"adams-overview-title\">A whole chart, ready to explore</h2><img class=\"fc-adams-overview-image\" src=\"../assets/adams-chart/adams-64-0-0.jpg\" width=\"785\" height=\"84\" alt=\"Complete overview of Adams’ long historical chart\" loading=\"lazy\" decoding=\"async\"><p>This nineteenth-century chart sets the history of the Bible and the history of the nations side by side across one long timeline, so readers can follow both together.</p><p>Open the viewer to move across the original chart and zoom into its details. Full View shows the complete sheet; Fill Screen, the zoom controls, and the directional controls help you choose where to look next.</p><p>Read this as a historical artifact of its time, not as a modern chronology or an official Church teaching resource.</p><nav class=\"fc-actions timeline-navigation\" aria-label=\"Adams chart study options\"><a id=\"adams-open-chart\" class=\"fc-button fc-button--primary\" href=\"adams-1881-chart.html\">Explore the chart</a><a class=\"fc-button\" href=\"../timeline.html#adams-1881\">All timelines</a></nav></section></div>"
+          ]
+        },
+        {
+          "current_line": 24,
+          "before": [
+            "<footer class=\"fc-footer\" data-focuschrist-footer=\"standard\"><p>© 2026 focusChrist. All are welcome here.</p><p><a href=\"https://www.youtube.com/@theRisen636\" target=\"_blank\" rel=\"noopener noreferrer\">@theRisen636</a></p><p data-focuschrist-independence=\"footer\">focusChrist is an independent faith-based website and is not an official website of, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints. For official Church information, visit <a href=\"https://www.churchofjesuschrist.org/\" target=\"_blank\" rel=\"noopener noreferrer\">ChurchofJesusChrist.org</a>.</p><p data-focuschrist-artwork-disclosure=\"footer\">Artwork on focusChrist includes AI-generated artistic interpretations. Illustrative and reconstructed details are not photographs or eyewitness records of the people or events shown.</p><p class=\"fc-adams-footer-links\"><a href=\"adams-1881-introduction.html\">About this chart</a><a href=\"../timeline.html#adams-1881\">All timelines</a></p><p class=\"fc-adams-credit\">Sebastian C. Adams, <i>Synchronological Chart</i> (1881). Chart image from <a href=\"https://commons.wikimedia.org/wiki/File:Adams_Synchronological_Chart,_1881.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a>, courtesy of the David Rumsey Map Collection. The image is in the public domain.</p></footer>"
+          ],
+          "after": [
+            "<footer class=\"fc-footer\" data-focuschrist-footer=\"standard\"><p data-focuschrist-footer-identity=\"true\">© 2026 focusChrist. All are welcome here.</p><p data-focuschrist-independence=\"footer\">focusChrist is independent and is not an official website of, sponsored by, or endorsed by The Church of Jesus Christ of Latter-day Saints. Official&nbsp;information: <a href=\"https://www.churchofjesuschrist.org/\" target=\"_blank\" rel=\"noopener noreferrer\">ChurchofJesusChrist.org</a>.</p><p data-focuschrist-artwork-disclosure=\"footer\">AI-generated artwork is interpretive, not a photograph or eyewitness record.</p><p class=\"fc-adams-footer-links\"><a href=\"adams-1881-introduction.html\">About this chart</a><a href=\"../timeline.html#adams-1881\">All timelines</a></p><p class=\"fc-adams-credit\">Sebastian C. Adams, <i>Synchronological Chart</i> (1881). Chart image from <a href=\"https://commons.wikimedia.org/wiki/File:Adams_Synchronological_Chart,_1881.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a>, courtesy of the David Rumsey Map Collection, David Rumsey Map Center, Stanford University Libraries. Public domain in the United States.</p></footer>"
+          ]
+        }
+      ]
+    }
+  }
+}

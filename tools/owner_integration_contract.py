@@ -107,7 +107,7 @@ def standard_chrome(nodes):
     require(independence.parent is disclosure.parent and independence.parent.children.index(disclosure) == independence.parent.children.index(independence) + 1, 'Footer notices must remain adjacent')
 
 
-def assert_adams_semantics(route, text):
+def assert_adams_semantics(route, text, system_ref=SYSTEM_REF):
     require(route in ADAMS_ROUTES, 'Unknown integrated Adams owner')
     nodes = list(Document(text).root.walk())
     ids = [n.attrs['id'] for n in nodes if 'id' in n.attrs]
@@ -117,7 +117,7 @@ def assert_adams_semantics(route, text):
     canonical = one(nodes, lambda n: n.tag == 'link' and n.attrs.get('rel') == 'canonical', 'canonical URL')
     require(canonical.attrs.get('href') == 'https://focuschrist.com/' + route, 'Canonical owner changed')
     system = [n.attrs.get('href') for n in nodes if n.tag == 'link' and 'site-system.css' in n.attrs.get('href', '')]
-    require(system == [SYSTEM_REF], 'Current shared stylesheet binding changed')
+    require(system == [system_ref], 'Current shared stylesheet binding changed')
     require(not any('fc-adams-strip' in n.classes() for n in nodes), 'Rejected top strip returned')
     if route == CHART:
         require(h1.attrs.get('class') == 'title' and h1.text() == 'Adams’ Chart · 1881', 'Chart title changed')
@@ -195,10 +195,17 @@ def validate_file(route, raw, root=ROOT):
         return {'bytes':len(raw), 'sha256':sha(raw), 'validation':'current semantics'}
     item = manifest(root)['files'].get(route)
     require(item is not None, 'Unknown integration source')
-    if route == CHART:
-        from timeline_adams_diagnostic_successor import restore
-        previous = restore(raw, root)
-        require(len(previous) == item['bytes'] and sha(previous) == item['sha256'], 'Historical chart source drift')
+    if route in ADAMS_ROUTES:
+        from timeline_adams_reviewed_current_successor import restore as restore_current
+        reviewed_previous = restore_current(route, raw, root)
+        # Retain the historical exact semantic test and earlier immutable inverse.
+        assert_adams_semantics(route, reviewed_previous.decode('utf-8'))
+        if route == CHART:
+            from timeline_adams_diagnostic_successor import restore
+            previous = restore(reviewed_previous, root)
+        else:
+            previous = reviewed_previous
+        require(len(previous) == item['bytes'] and sha(previous) == item['sha256'], 'Historical Adams source drift')
         item = dict(item, bytes=len(raw), sha256=sha(raw))
     elif route == 'adams-integration.css':
         # Exact current CSS-only successor. Recover historical bytes solely to
@@ -212,7 +219,8 @@ def validate_file(route, raw, root=ROOT):
     else:
         require(len(raw) == item['bytes'] and sha(raw) == item['sha256'], 'Current integration source drift: ' + route)
     if route in ADAMS_ROUTES:
-        assert_adams_semantics(route, raw.decode('utf-8'))
+        from timeline_adams_reviewed_current_successor import CURRENT_SYSTEM_REF
+        assert_adams_semantics(route, raw.decode('utf-8'), CURRENT_SYSTEM_REF)
     elif route == HUB or route in STORIES:
         assert_emma_semantics(route, raw.decode('utf-8'))
     return item
@@ -241,8 +249,9 @@ def historical_bytes(route, current, root=ROOT):
     else:
         item = validate_file(route, current, root)
         if route == CHART:
+            from timeline_adams_reviewed_current_successor import restore as restore_current
             from timeline_adams_diagnostic_successor import restore
-            current = restore(current, root)
+            current = restore(restore_current(route, current, root), root)
     history = item.get('historical')
     require(history is not None, 'New route has no invented predecessor')
     raw = current
