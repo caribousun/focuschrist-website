@@ -1,0 +1,42 @@
+name: Restored original hero actual actions
+on:
+  push:
+    branches: ['qa/restore-original-hero-actions-20270101']
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,threading,http.server
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          out=Path('hero-action');out.mkdir();s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start();w=${{ matrix.width }};h={390:844,1366:848,1920:1000}[w];rows=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch(args=['--no-sandbox'])
+            for route in ['/history/emma-hale-smith.html','/answers/settle-this-in-your-hearts.html']:
+              pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1);pg.goto(f'http://127.0.0.1:{s.server_port}'+route,wait_until='networkidle');pg.evaluate('document.fonts.ready')
+              hero=pg.locator('.fc-life-hero .fc-visual-hero,.fc-topic-opening .fc-visual-hero').first;href=hero.get_attribute('href');hero.click();dlg=pg.locator('dialog[open],[role=dialog][aria-modal=true]:visible').first;dlg.wait_for(state='visible');pg.wait_for_timeout(500)
+              actual=dlg.evaluate("""d=>[...d.querySelectorAll('img')].filter(x=>x.naturalWidth>0&&x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0).map(x=>({src:x.currentSrc,natural:x.naturalWidth,box:x.getBoundingClientRect().toJSON()}))""")
+              pg.screenshot(path=str(out/(Path(route).stem+'-open.png')));pg.keyboard.press('Escape');dlg.wait_for(state='hidden');focus=hero.evaluate('el=>document.activeElement===el')
+              cont=pg.locator('.fc-unified-continue').first;dest=cont.get_attribute('href');cont.click();pg.wait_for_timeout(1000);scroll=pg.evaluate('scrollY');actual_hash=pg.evaluate('location.hash');pg.screenshot(path=str(out/(Path(route).stem+'-continue.png')))
+              rows.append({'route':route,'width':w,'href':href,'actual_images':actual,'focus_return':focus,'continue_target':dest,'actual_hash':actual_hash,'scroll_y':scroll,'pass':bool(actual) and focus and scroll>100 and actual_hash==dest})
+            b.close()
+          (out/'results.json').write_text(json.dumps({'candidate':'e229f7d1c9c8b7dc667579c8cd81285bb71a0172','rows':rows},indent=2));print(json.dumps(rows));assert all(x['pass'] for x in rows)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restored-hero-actions-${{ matrix.width }}
+          path: hero-action
