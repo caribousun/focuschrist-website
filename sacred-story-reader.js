@@ -59,10 +59,21 @@
     reader.querySelector('figcaption').textContent=source.textContent;
     const words=reader.querySelector('[data-reader-body]');
     words.replaceChildren();
-    for(const p of article.querySelectorAll(':scope > p:not(.fc-sacred-retelling-source)')){
-      const para=document.createElement('p');
-      para.textContent=p.textContent;
-      words.append(para);
+    const inline = article.querySelector(':scope > figure.fc-sacred-story-inline');
+    if (inline) reader.dataset.inlineStory = '';
+    else delete reader.dataset.inlineStory;
+    for(const node of article.querySelectorAll(':scope > p:not(.fc-sacred-retelling-source), :scope > figure.fc-sacred-story-inline')){
+      if (node.matches('p')) {
+        const para=document.createElement('p');
+        para.textContent=node.textContent;
+        words.append(para);
+      } else {
+        const scene=node.cloneNode(true);
+        scene.dataset.storyReaderFigure=node.id || node.dataset.storyArtOriginal || '';
+        scene.removeAttribute('id');
+        scene.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+        words.append(scene);
+      }
     }
     const actions=reader.querySelector('[data-reader-actions]');
     actions.replaceChildren();
