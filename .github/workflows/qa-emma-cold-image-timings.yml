@@ -1,0 +1,73 @@
+name: Emma actual cold image timings
+on:
+  push:
+    branches: [qa/emma-cold-image-timings-20270101]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5960e223eb348ebf31d46fdb5a42c739e6b228e4
+          fetch-depth: 20
+      - run: |
+          test "$(git rev-parse HEAD^{tree})" = "e17f669c0431accfb6e05ea1a61483ac65035226"
+          git fetch --no-tags --depth=1 origin f53acfc05bc3c18b6cf19f4ddada19e858530441
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/emma-server.log 2>&1 &
+          sleep 2
+          WIDTH=${{ matrix.width }} python - <<'PY'
+          import json, pathlib, subprocess, time, base64, re, os
+          from playwright.sync_api import sync_playwright
+          p=pathlib.Path('history/emma-hale-smith.html'); raw=p.read_text()
+          out=pathlib.Path('timing-proof');out.mkdir()
+          prior=subprocess.check_output(['git','show','f53acfc05bc3c18b6cf19f4ddada19e858530441:history/emma-hale-smith.html']).decode()
+          targets=['emma-journey-origin-960.webp','emma-teacher-20270101-960.webp','emma-journey-03-960.webp','emma-story1-ride-review-960.webp']
+          def change(m):
+              s=m.group(0)
+              if 'loading="eager"' in s and ('alt=""' in s or any(t in s for t in targets)):
+                  return s.replace('decoding="async"','decoding="sync"')
+              return s
+          sync=re.sub(r'<img[^>]+>',change,raw)
+          assert sync.count('decoding="sync"')-raw.count('decoding="sync"')==10
+          width=int(os.environ['WIDTH']); height={390:844,1366:848}[width]
+          records=[]
+          with sync_playwright() as pw:
+            browser=pw.chromium.launch(args=['--no-sandbox'])
+            for variant, html in [('prior',prior),('eager',raw),('sync-experiment',sync)]:
+              p.write_text(html)
+              for target in (['directory'] if width==390 else ['origin','ride']):
+                for fresh in range(2):
+                  page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
+                  cdp=page.context.new_cdp_session(page)
+                  cdp.send('Network.enable');cdp.send('Network.setCacheDisabled',{'cacheDisabled':True})
+                  page.goto('http://127.0.0.1:8765/history/emma-hale-smith.html',wait_until='domcontentloaded')
+                  # Observe human fast-scroll directly after HTML parsed (not after wait for every image).
+                  y=page.evaluate("""(target)=>{let a=target==='directory'?document.querySelector('.fc-refresh-stage-grid'):document.querySelector(target==='origin'?'#picture-emma-journey-origin':'img[src*="emma-story1-ride-review-960.webp"]');let r=a.getBoundingClientRect();let y=Math.max(0,r.top+scrollY-100);window.scrollTo({top:y,behavior:'instant'});return y}""",target)
+                  start=time.perf_counter()
+                  for ms in [0,80,160,250,500]:
+                    time.sleep(max(0,ms/1000-(time.perf_counter()-start)))
+                    t=round((time.perf_counter()-start)*1000,1)
+                    snap=page.evaluate("""()=>Array.from(document.querySelectorAll('.fc-refresh-stage-grid img, .fc-life-picture img')).map(i=>{const r=i.getBoundingClientRect(), c=getComputedStyle(i);let a=i;const ancestors=[];while(a){const s=getComputedStyle(a);if(s.contentVisibility!=='visible')ancestors.push([a.id||a.className,s.contentVisibility,s.containIntrinsicSize]);a=a.parentElement}return {src:i.getAttribute('src'),current:i.currentSrc,complete:i.complete,natural:i.naturalWidth,rect:[r.x,r.y,r.width,r.height],visible:r.bottom>0&&r.top<innerHeight&&r.width>0&&r.height>0,display:c.display,visibility:c.visibility,opacity:c.opacity,loading:i.loading,decoding:i.decoding,ancestors,resource:performance.getEntriesByName(i.currentSrc).map(r=>[r.startTime,r.responseEnd,r.decodedBodySize])}}).filter(x=>x.visible)""")
+                    s=cdp.send('Page.captureScreenshot',{'format':'png','captureBeyondViewport':False})['data']
+                    actual=round((time.perf_counter()-start)*1000,1)
+                    name=f'{variant}-{target}-{fresh}-{ms}.png';(out/name).write_bytes(base64.b64decode(s))
+                    records.append({'variant':variant,'target':target,'fresh':fresh,'requested_ms':ms,'observed_ms':t,'screenshot_end_ms':actual,'y':y,'images':snap,'screenshot':name})
+                  page.close()
+            browser.close()
+          p.write_text(raw)
+          (out/'timings.json').write_text(json.dumps(records,indent=2))
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-cold-timing-${{ matrix.width }}
+          path: timing-proof
