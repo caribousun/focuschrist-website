@@ -1,0 +1,27 @@
+name: Actual 149 route reading flow and expanded control census V4
+on:
+  push:
+    branches: ['qa/whole-site-actual-reading-rhythm-v4-20270101']
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/native_reading_census.py --candidate f53acfc05bc3c18b6cf19f4ddada19e858530441 --tree 4925cffae53bba4d542b4cf6d2fceb7d1408e79c --lane ${{ matrix.lane }} --lanes 15
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reading-census-v4-${{ matrix.lane }}
+          path: reading-census
