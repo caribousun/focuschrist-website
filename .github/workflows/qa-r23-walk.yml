@@ -1,0 +1,30 @@
+name: Exact R23 base walks
+on:
+  push:
+    branches: ['qa/emma-settle-r23-walk-20261231']
+permissions:
+  contents: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: |
+          printf '%s\n' '["/history/emma-hale-smith.html","/answers/settle-this-in-your-hearts.html","/art-gallery.html","/search.html"]' > tools/r23-routes.json
+          python tools/collect_visual_evidence.py --candidate 7530390d176d0a9d914970910fb5de4e6dd0cefc --routes tools/r23-routes.json --lanes 4 --lane ${{ matrix.lane }} --out native-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r23-walk-${{ matrix.lane }}
+          path: native-evidence
