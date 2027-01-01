@@ -17,19 +17,87 @@ def sha(s,n):return isinstance(s,str) and bool(re.fullmatch(r'[0-9a-f]{'+str(n)+
 def check(ok,err):
     if not ok:raise ValueError(err)
 def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
+GUARD_ONLY={'tools/release_permit.py','tools/hero_preservation.py','tools/story_coverage.py'}
+def current_routes(commit):
+    import xml.etree.ElementTree as ET, urllib.parse
+    raw=subprocess.check_output(['git','show',commit+':sitemap.xml'])
+    paths=set()
+    for node in ET.fromstring(raw).iter():
+        if node.tag.rsplit('}',1)[-1]!='loc' or not node.text:continue
+        u=urllib.parse.urlsplit(node.text)
+        if u.hostname not in ('focuschrist.com','www.focuschrist.com'):continue
+        path=u.path.lstrip('/') or 'index.html'
+        if path.endswith('.html'):paths.add(path)
+    check(len(paths)>0,'canonical sitemap route census absent')
+    return paths
+def affected_paths(baseline,commit):
+    paths=set(git('diff','--name-only',baseline,commit).splitlines())
+    return paths
+def affected_routes(paths,baseline,commit):
+    routes=current_routes(commit)
+    direct={p for p in paths if p in routes}
+    # Existing shared code/asset mutations can affect every route. Added assets
+    # without prior content may only enter through exact referring HTML or Gallery.
+    changed=git('diff','--name-status',baseline,commit).splitlines()
+    for row in changed:
+        status,path=row.split('	')[:2]
+        if path in GUARD_ONLY or path.startswith(('docs/','tools/','.github/')):continue
+        if path.endswith(('.css','.js')) or path=='sitemap.xml' or ('answer-bank' in path):return routes
+        if path.startswith('assets/') and status!='A':return routes
+        if path in ('art-gallery.json','art-gallery-books.json'):direct.update(r for r in ('art-gallery.html','search.html') if r in routes)
+    if any(p.startswith('assets/') for p in paths):
+        # Every added public art path needs a changed owning page or an explicit
+        # Gallery registry change. Existing shared unchanged HTML cannot refer to
+        # brand new paths; fail closed if no owning route or Gallery entry.
+        check(bool(direct),'added art has no reviewed public scope')
+    check(direct,'no canonical public route in visual/content release')
+    return direct
+def proof_scope(r,c):
+    check(isinstance(r,dict),'gate proof missing')
+    check(r.get('candidate_commit')==c['commit'] and r.get('candidate_tree')==c['tree'],'stale exact gate evidence')
+    vals=r.get('route_keys')
+    check(isinstance(vals,list) and vals==sorted(set(vals)) and vals and all(isinstance(x,str) and x.endswith('.html') for x in vals),'invalid exact route keys')
+    check(r.get('route_count')==len(vals) and sha(r.get('manifest_sha256'),64) and sha(r.get('reviewer_receipt_sha256'),64),'incomplete gate source/evidence digests')
+    return set(vals)
+def hero_proof(h,c):
+    keys=proof_scope(h,c)
+    check(h.get('policy')=='FC-HERO-PRESERVATION-v1' and h.get('result')=='PASS','mandatory approved hero preservation gate failed or missing')
+    check(sha(h.get('approved_baseline_sha256'),64) and sha(h.get('candidate_native_sha256'),64),'missing hero source/native visual comparison digests')
+    check(h.get('viewport_rows')==len(keys)*3,'missing complete desktop/mobile approved hero comparisons')
+    check(h.get('geometry_unauthorized')==0 and h.get('focal_clipping_unresolved')==0 and h.get('reviewer')=='visual_art','hero gate unresolved or wrong independent reviewer')
+    return keys
+def story_proof(s,c):
+    keys=proof_scope(s,c)
+    check(s.get('policy')=='FC-READING-RHYTHM-v1' and s.get('result')=='PASS','mandatory foreground reading rhythm gate failed or missing')
+    check(sha(s.get('native_event_census_sha256'),64) and s.get('reviewer')=='reading_rhythm_gate','missing independent narrative event proof')
+    check(s.get('unresolved_cadence_deficits')==0 and s.get('unreviewed_paragraphs')==0 and s.get('unreviewed_expanded_readings')==0,'unresolved reading rhythm or incomplete narrative census')
+    return keys
+def special_gate_scope(r,c,paths=None):
+    if r.get('scope_kind')=='guard-only':
+        check(r.get('route_count')==0,'guard-only must explicitly have zero changed public pages')
+        if paths is not None:check(paths and paths<=GUARD_ONLY,'guard-only release contains changed site/content path')
+        return True
+    h=hero_proof(r.get('hero_preservation'),c);s=story_proof(r.get('story_coverage'),c)
+    check(h==s and r.get('route_count')==len(h),'hero and reading gates scope mismatch')
+    if paths is not None:
+        affected=affected_routes(paths,r['deployed_baseline'],c['commit'])
+        check(affected<=h and h<=current_routes(c['commit']),'unreviewed affected public routes')
+    return True
 def make(report_path,out):
     raw=report_path.read_bytes();r=json.loads(raw)
     check(r.get('policy')==POLICY and r.get('mode')=='prepublish' and r.get('result')=='PASS' and r.get('may_publish_exact_candidate') is True,'no actual prepublish PASS; fixture/audit cannot authorize')
     c=r['candidate'];check(all(sha(c.get(k),40) for k in ['commit','tree','parent']),'invalid exact candidate')
+    special_gate_scope(r,c)
     rs=r['gate_receipts'];check([z['gate'] for z in rs]==GATES and [z['owner'] for z in rs]==OWNERS and all(z['verdict']=='PASS' and sha(z['receipt_sha256'],64) for z in rs),'missing or wrong ordered independent gate receipt')
     check(sha(r.get('deployed_baseline'),40) and sha(r.get('cumulative_diff_sha256'),64),'missing cumulative public baseline evidence')
-    check(sha(r['expected_search_index_sha256'],64) and sha(r['manifest_sha256'],64) and r['route_count']>0,'search/manifest proof missing')
-    p={'policy':POLICY,'candidate':c,'deployed_baseline':r['deployed_baseline'],'cumulative_diff_sha256':r['cumulative_diff_sha256'],'manifest_sha256':r['manifest_sha256'],'report_sha256':hashlib.sha256(raw).hexdigest(),'expected_search_index_sha256':r['expected_search_index_sha256'],'route_count':r['route_count'],'gates':[{k:z[k] for k in ['gate','owner','verdict','receipt_sha256']} for z in rs]}
+    check(sha(r['expected_search_index_sha256'],64) and sha(r['manifest_sha256'],64) and r['route_count']>=0,'search/manifest proof missing')
+    p={'policy':POLICY,'candidate':c,'deployed_baseline':r['deployed_baseline'],'cumulative_diff_sha256':r['cumulative_diff_sha256'],'manifest_sha256':r['manifest_sha256'],'report_sha256':hashlib.sha256(raw).hexdigest(),'expected_search_index_sha256':r['expected_search_index_sha256'],'route_count':r['route_count'],'scope_kind':r.get('scope_kind','public-content'),'hero_preservation':r.get('hero_preservation'),'story_coverage':r.get('story_coverage'),'gates':[{k:z[k] for k in ['gate','owner','verdict','receipt_sha256']} for z in rs]}
     out.write_text(json.dumps(p,indent=2,sort_keys=True)+'\n');return p
 def validate(p,head=None,index=None):
     check(p.get('policy')==POLICY,'no current release permit');c=p['candidate'];check(all(sha(c.get(k),40) for k in ['commit','tree','parent']),'invalid permit candidate')
+    special_gate_scope(p,c)
     rs=p['gates'];check([z.get('gate') for z in rs]==GATES and [z.get('owner') for z in rs]==OWNERS and all(z.get('verdict')=='PASS' and sha(z.get('receipt_sha256'),64) for z in rs),'gate chain incomplete')
-    check(sha(p.get('manifest_sha256'),64) and sha(p.get('report_sha256'),64) and sha(p.get('expected_search_index_sha256'),64) and p.get('route_count',0)>0,'missing proof digests')
+    check(sha(p.get('manifest_sha256'),64) and sha(p.get('report_sha256'),64) and sha(p.get('expected_search_index_sha256'),64) and p.get('route_count',-1)>=0,'missing proof digests')
     head=head or git('rev-parse','HEAD');check(git('rev-list','--parents','-n1',head).split()==[head,c['commit']],'HEAD must have the exact reviewed candidate as its sole parent');actual_parent=c['commit']
     check(git('rev-parse',actual_parent+'^{tree}')==c['tree'],'reviewed candidate tree mismatch')
     check(git('rev-list','--parents','-n1',actual_parent).split()==[actual_parent,c['parent']],'reviewed candidate must have exact single baseline parent')
@@ -37,6 +105,7 @@ def validate(p,head=None,index=None):
     check(git('merge-base',baseline,c['parent'])==baseline,'deployed baseline not ancestor of lease')
     paths=sorted(git('diff','--name-only',baseline,actual_parent).splitlines())
     check(hashlib.sha256(('\n'.join(paths)+'\n').encode()).hexdigest()==p['cumulative_diff_sha256'],'unreviewed accumulated public-to-candidate paths')
+    special_gate_scope(p,c,set(paths))
     files=git('diff','--name-only',actual_parent,head).splitlines();check(files==[PERMIT],'unreviewed paths changed after approval: '+', '.join(files))
     if index:
         check(hashlib.sha256(index.read_bytes()).hexdigest()==p['expected_search_index_sha256'],'generated public search index differs from reviewed exact build')
