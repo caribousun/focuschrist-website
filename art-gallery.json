@@ -1106,6 +1106,28 @@
       ]
     },
     {
+      "title": "A devotional companion",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-redeemer-devotional-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-redeemer-devotional-full.webp",
+      "alt": "A closed hymnbook and lit lamp rest on a table.",
+      "id": "art-e9ec2e18893e",
+      "occurrences": [
+        {
+          "id": "source-d154af92243e",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-redeemer-devotional-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-redeemer-devotional-full.webp\"])",
+          "title": "A devotional companion"
+        }
+      ],
+      "categories": [
+        "Pioneers"
+      ]
+    },
+    {
       "title": "A devotional portrait of Jesus Christ on a rocky hillside path with one hand over His heart.",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/optimized-previews/look-unto-full-b9f388e058-1440.webp",
@@ -1357,6 +1379,28 @@
       "categories": [
         "Gospel Studies",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "A family on the road",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-stories/moyle-family-20270101-960.webp",
+      "fullImage": "/assets/page-art/history-stories/moyle-family-20270101-full.webp",
+      "alt": "Seven travelers, seen from behind, guide a wooden handcart across summer plains.",
+      "id": "art-0d0b82531d5d",
+      "occurrences": [
+        {
+          "id": "source-09e44a973e88",
+          "page": "/history/john-rowe-moyle.html",
+          "pageTitle": "John Rowe Moyle: the stonecutter and the wooden leg",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"../assets/page-art/history-stories/moyle-family-20270101-full.webp\"]:has(img[src=\"../assets/page-art/history-stories/moyle-family-20270101-960.webp\"])",
+          "title": "A family on the road"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -2376,6 +2420,28 @@
       ]
     },
     {
+      "title": "A journey that began with faith",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/tanner-baptism-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/tanner-baptism-full.webp",
+      "alt": "A quiet lake shore and simple wooden dock.",
+      "id": "art-83737e44635e",
+      "occurrences": [
+        {
+          "id": "source-68f47b6d31a6",
+          "page": "/history/john-tanner.html",
+          "pageTitle": "John Tanner: receiving, giving, and remembering",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/tanner-baptism-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/tanner-baptism-full.webp\"])",
+          "title": "A journey that began with faith"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "A journey to Fulton",
       "category": "Church History",
       "thumbnail": "/assets/page-art/emma-journey/emma-journey-10-960.webp",
@@ -3063,6 +3129,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "A memory shared years later",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-unnamed-survivor-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-unnamed-survivor-full.webp",
+      "alt": "Anonymous older worshippers sit together in a modest meeting room.",
+      "id": "art-313f24d4771d",
+      "occurrences": [
+        {
+          "id": "source-ebbf4a1d11aa",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-unnamed-survivor-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-unnamed-survivor-full.webp\"])",
+          "title": "A memory shared years later"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -4433,6 +4521,28 @@
       ]
     },
     {
+      "title": "A quiet place for baptism",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-family-conversion-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-family-conversion-full.webp",
+      "alt": "A tranquil English farm pond with trees and grassy banks.",
+      "id": "art-16eb57091564",
+      "occurrences": [
+        {
+          "id": "source-daccc100fab1",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-family-conversion-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-family-conversion-full.webp\"])",
+          "title": "A quiet place for baptism"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "A quiet room",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/grief-and-faith/paragraph-12-quiet-room-960.webp",
@@ -4680,6 +4790,28 @@
       "categories": [
         "Church History",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "A remembered kindness",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-jane-memory-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-jane-memory-full.webp",
+      "alt": "Two anonymous older adults sit together in a modest meeting room.",
+      "id": "art-0e86c548df94",
+      "occurrences": [
+        {
+          "id": "source-fac5c5a3177d",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-jane-memory-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-jane-memory-full.webp\"])",
+          "title": "A remembered kindness"
+        }
+      ],
+      "categories": [
+        "Pioneers"
       ]
     },
     {
@@ -7755,6 +7887,28 @@
       ]
     },
     {
+      "title": "An unexpected gift",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-rocky-shelter-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-rocky-shelter-full.webp",
+      "alt": "A natural rock overhang and dried strips of meat evoke a family recollection.",
+      "id": "art-df319d1b86a0",
+      "occurrences": [
+        {
+          "id": "source-a74601a3f3cd",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-rocky-shelter-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-rocky-shelter-full.webp\"])",
+          "title": "An unexpected gift"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "An unlettered book beside a warm lamp - Study background",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/atonement/flagship/bg-healing-03.webp",
@@ -8093,6 +8247,29 @@
       ]
     },
     {
+      "title": "Ash Hollow valley - Study background",
+      "alt": "Atmospheric trail illustration: Ash Hollow valley",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-13-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-13-20261231.webp",
+      "id": "art-bc25ed9c2d3a",
+      "occurrences": [
+        {
+          "id": "source-554081b17e3b",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Ash Hollow valley - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-13"
+        }
+      ]
+    },
+    {
       "title": "Ask Church History: historical research desk - Study background",
       "category": "Church History",
       "thumbnail": "/assets/page-art/church-history/bg/caption-history-ask-reading-1280.webp",
@@ -8135,6 +8312,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Ask what help would be welcome",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-compassion-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-compassion-full.webp",
+      "alt": "A visitor speaks gently with an older neighbor at a doorway.",
+      "id": "art-a1e271e88b07",
+      "occurrences": [
+        {
+          "id": "source-6e5aad8dbb29",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-compassion-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-compassion-full.webp\"])",
+          "title": "Ask what help would be welcome"
+        }
+      ],
+      "categories": [
+        "Pioneers"
       ]
     },
     {
@@ -8591,6 +8790,29 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Bear River mountain valley - Study background",
+      "alt": "Atmospheric trail illustration: Bear River mountain valley",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-28-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-28-20261231.webp",
+      "id": "art-c0f908e5b35c",
+      "occurrences": [
+        {
+          "id": "source-c810a6791936",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Bear River mountain valley - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-28"
+        }
       ]
     },
     {
@@ -9110,6 +9332,28 @@
       ]
     },
     {
+      "title": "Beginning again",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/tanner-displacement-context-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/tanner-displacement-context-full.webp",
+      "alt": "An anonymous family seen from behind tends a camp beside a wagon.",
+      "id": "art-9190d41cff3d",
+      "occurrences": [
+        {
+          "id": "source-1e6a0df6e30e",
+          "page": "/history/john-tanner.html",
+          "pageTitle": "John Tanner: receiving, giving, and remembering",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/tanner-displacement-context-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/tanner-displacement-context-full.webp\"])",
+          "title": "Beginning again"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Beginning again - Study background",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/answers-study/guided-beginning-again-bg-1280.webp",
@@ -9274,6 +9518,29 @@
       "categories": [
         "Gospel Studies",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Big Mountain Wasatch pass - Study background",
+      "alt": "Atmospheric trail illustration: Big Mountain Wasatch pass",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-31-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-31-20261231.webp",
+      "id": "art-002279b19e91",
+      "occurrences": [
+        {
+          "id": "source-5f8d560fd9b5",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Big Mountain Wasatch pass - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-31"
+        }
       ]
     },
     {
@@ -9529,6 +9796,29 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Boston railway and harbor - Study background",
+      "alt": "Atmospheric trail illustration: Boston railway and harbor",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-3-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-3-20261231.webp",
+      "id": "art-d997d4e0e36e",
+      "occurrences": [
+        {
+          "id": "source-1164063712aa",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Boston railway and harbor - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-3"
+        }
       ]
     },
     {
@@ -10195,6 +10485,29 @@
       ]
     },
     {
+      "title": "Buffalo Lake Erie waterfront - Study background",
+      "alt": "Atmospheric trail illustration: Buffalo Lake Erie waterfront",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-5-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-5-20261231.webp",
+      "id": "art-71f8543d8483",
+      "occurrences": [
+        {
+          "id": "source-57d087700d34",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Buffalo Lake Erie waterfront - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-5"
+        }
+      ]
+    },
+    {
       "title": "Build on the rock of our Redeemer - Study background",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/spiritual-whirlwinds/bg/panel-bg-04.webp",
@@ -10696,6 +11009,28 @@
       ]
     },
     {
+      "title": "Care on the way to the valley",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-bridger-relief-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-bridger-relief-full.webp",
+      "alt": "A wagon travels west with bundled passengers through a cold landscape.",
+      "id": "art-f51fa2fa4a1e",
+      "occurrences": [
+        {
+          "id": "source-701518861adc",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-bridger-relief-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-bridger-relief-full.webp\"])",
+          "title": "Care on the way to the valley"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Care Takes Shape in Ordinary Hands",
       "category": "Church History",
       "thumbnail": "/assets/page-art/sitewide-community/history-relief-practical-care-20260919-800.webp",
@@ -10804,6 +11139,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Caring for one another at sea",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-belowdeck-worship-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-belowdeck-worship-full.webp",
+      "alt": "Passengers shelter together in the cramped timber interior of a ship.",
+      "id": "art-494ab374fdb2",
+      "occurrences": [
+        {
+          "id": "source-1a0d487e8eef",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-belowdeck-worship-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-belowdeck-worship-full.webp\"])",
+          "title": "Caring for one another at sea"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -11060,6 +11417,28 @@
       ]
     },
     {
+      "title": "Children on the road",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/moyle-children-on-road-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/moyle-children-on-road-full.webp",
+      "alt": "Three anonymous young travelers walk beside a wooden handcart on open plains.",
+      "id": "art-32cc5729784b",
+      "occurrences": [
+        {
+          "id": "source-f13f6d3f9aad",
+          "page": "/history/john-rowe-moyle.html",
+          "pageTitle": "John Rowe Moyle: the stonecutter and the wooden leg",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/moyle-children-on-road-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/moyle-children-on-road-full.webp\"])",
+          "title": "Children on the road"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Children who will not join",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/jesus-journey/children-marketplace-01-960.webp",
@@ -11088,6 +11467,29 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Chimney Rock spire - Study background",
+      "alt": "Atmospheric trail illustration: Chimney Rock spire",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-14-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-14-20261231.webp",
+      "id": "art-4b9de859dfe1",
+      "occurrences": [
+        {
+          "id": "source-7cd7ca5bd794",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Chimney Rock spire - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-14"
+        }
       ]
     },
     {
@@ -13469,6 +13871,28 @@
       ]
     },
     {
+      "title": "Decisions on the journey",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-florence-decision-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-florence-decision-full.webp",
+      "alt": "Wooden handcarts and canvas shelters stand in a summer emigrant camp.",
+      "id": "art-0f48e852caef",
+      "occurrences": [
+        {
+          "id": "source-ac3d55cff729",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-florence-decision-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-florence-decision-full.webp\"])",
+          "title": "Decisions on the journey"
+        }
+      ],
+      "categories": [
+        "Pioneers"
+      ]
+    },
+    {
       "title": "Deeper study",
       "category": "Come, Follow Me",
       "thumbnail": "/assets/page-art/come-follow-me/old-testament-journey-2026.webp",
@@ -13535,6 +13959,29 @@
       "categories": [
         "Gospel Studies",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Devil’s Gate river cleft - Study background",
+      "alt": "Atmospheric trail illustration: Devil’s Gate river cleft",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-20-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-20-20261231.webp",
+      "id": "art-f2673e4a6b68",
+      "occurrences": [
+        {
+          "id": "source-560b6c44ce4c",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Devil’s Gate river cleft - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-20"
+        }
       ]
     },
     {
@@ -13921,6 +14368,29 @@
       ]
     },
     {
+      "title": "Echo Canyon sandstone bluffs - Study background",
+      "alt": "Atmospheric trail illustration: Echo Canyon sandstone bluffs",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-30-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-30-20261231.webp",
+      "id": "art-976de4d7e96d",
+      "occurrences": [
+        {
+          "id": "source-a25113b7939c",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Echo Canyon sandstone bluffs - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-30"
+        }
+      ]
+    },
+    {
       "title": "Education and opportunity - Study background",
       "category": "Church History",
       "thumbnail": "/assets/page-art/church-history/emma-study-bg/emma-reading-moment-02-bg-20261231.webp",
@@ -14145,6 +14615,52 @@
       "categories": [
         "Church History",
         "Pioneers"
+      ]
+    },
+    {
+      "title": "Elkhorn River prairie - Study background",
+      "alt": "Atmospheric trail illustration: Elkhorn River prairie",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-8-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-8-20261231.webp",
+      "id": "art-777b7a4e38ed",
+      "occurrences": [
+        {
+          "id": "source-04e20a3174a0",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Elkhorn River prairie - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-8"
+        }
+      ]
+    },
+    {
+      "title": "Emigration Canyon toward the valley - Study background",
+      "alt": "Atmospheric trail illustration: Emigration Canyon toward the valley",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-32-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-32-20261231.webp",
+      "id": "art-8925617d8369",
+      "occurrences": [
+        {
+          "id": "source-425d63a36365",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Emigration Canyon toward the valley - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-32"
+        }
       ]
     },
     {
@@ -15222,6 +15738,28 @@
       ]
     },
     {
+      "title": "Faith enters the home",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-woodruff-preaching-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-woodruff-preaching-full.webp",
+      "alt": "A child and adult read together inside a modest English cottage, viewed from behind.",
+      "id": "art-fdda549315de",
+      "occurrences": [
+        {
+          "id": "source-400a863f1e84",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-woodruff-preaching-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-woodruff-preaching-full.webp\"])",
+          "title": "Faith enters the home"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Faith Is a Path We Keep Walking",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/optimized-previews/answers-christ-walking-c4a1b020e8-960.webp",
@@ -15739,6 +16277,28 @@
       ]
     },
     {
+      "title": "Finding shelter and relief",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-martin-shelter-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-martin-shelter-full.webp",
+      "alt": "A covered wagon and sheltered camp sit beside low rocks in open snowy country.",
+      "id": "art-eeff8f4f0c3a",
+      "occurrences": [
+        {
+          "id": "source-fae1a9a41a10",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-martin-shelter-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-martin-shelter-full.webp\"])",
+          "title": "Finding shelter and relief"
+        }
+      ],
+      "categories": [
+        "Pioneers"
+      ]
+    },
+    {
       "title": "First View of the Valley, 1847",
       "category": "Pioneers",
       "thumbnail": "/assets/pioneers/first-view-valley-800.webp",
@@ -16011,6 +16571,75 @@
       ],
       "categories": [
         "Art & Study"
+      ]
+    },
+    {
+      "title": "Fort Bridger valley and cobblestone enclosure - Study background",
+      "alt": "Atmospheric trail illustration: Cottonwoods, creek and a low cobblestone enclosure near Fort Bridger",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-27-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-27-20261231.webp",
+      "id": "art-7a99e07420ce",
+      "occurrences": [
+        {
+          "id": "source-40b2472984d8",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Fort Bridger valley and cobblestone enclosure - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-27"
+        }
+      ]
+    },
+    {
+      "title": "Fort Kearny plains post - Study background",
+      "alt": "Atmospheric trail illustration: Fort Kearny plains post",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-11-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-11-20261231.webp",
+      "id": "art-0a1814489453",
+      "occurrences": [
+        {
+          "id": "source-cc0cabd7a661",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Fort Kearny plains post - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-11"
+        }
+      ]
+    },
+    {
+      "title": "Fort Laramie frontier post - Study background",
+      "alt": "Atmospheric trail illustration: Fort Laramie frontier post",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-16-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-16-20261231.webp",
+      "id": "art-d371da891f24",
+      "occurrences": [
+        {
+          "id": "source-5e0a09a43ac1",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Fort Laramie frontier post - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-16"
+        }
       ]
     },
     {
@@ -16292,6 +16921,28 @@
       ]
     },
     {
+      "title": "Gathering provisions",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-rescue-call-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-rescue-call-full.webp",
+      "alt": "Folded blankets, stockings and food supplies rest on a wooden table.",
+      "id": "art-4797a2c18436",
+      "occurrences": [
+        {
+          "id": "source-53fab3ef3354",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-rescue-call-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-rescue-call-full.webp\"])",
+          "title": "Gathering provisions"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Gathering to listen",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/joseph-family/lucy-family-evening-circle-20261004-v2-960.webp",
@@ -16421,6 +17072,28 @@
       ],
       "categories": [
         "Art & Study"
+      ]
+    },
+    {
+      "title": "Gifts that became practical help",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/tanner-temple-giving-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/tanner-temple-giving-full.webp",
+      "alt": "Hands set coins beside a leather pouch and account book.",
+      "id": "art-698dc872802c",
+      "occurrences": [
+        {
+          "id": "source-f8d0b1025675",
+          "page": "/history/john-tanner.html",
+          "pageTitle": "John Tanner: receiving, giving, and remembering",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/tanner-temple-giving-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/tanner-temple-giving-full.webp\"])",
+          "title": "Gifts that became practical help"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -17208,6 +17881,28 @@
       ]
     },
     {
+      "title": "Gratitude put into action",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-redeemer-kindness-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-redeemer-kindness-full.webp",
+      "alt": "Two people gather food and a folded blanket for a neighbor.",
+      "id": "art-3555fd4a20bc",
+      "occurrences": [
+        {
+          "id": "source-a637b6f6238f",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-redeemer-kindness-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-redeemer-kindness-full.webp\"])",
+          "title": "Gratitude put into action"
+        }
+      ],
+      "categories": [
+        "Pioneers"
+      ]
+    },
+    {
       "title": "Green Flake on the westward trail",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/optimized-previews/original-green-flake-journey-383c20e6be-960.webp",
@@ -17227,6 +17922,29 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Green River crossing - Study background",
+      "alt": "Atmospheric trail illustration: Green River crossing",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-26-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-26-20261231.webp",
+      "id": "art-6efc35e4e40b",
+      "occurrences": [
+        {
+          "id": "source-2d284813aa3b",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Green River crossing - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-26"
+        }
       ]
     },
     {
@@ -19419,6 +20137,29 @@
       ]
     },
     {
+      "title": "Hudson River rail landing - Study background",
+      "alt": "Atmospheric trail illustration: Hudson River rail landing",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-4-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-4-20261231.webp",
+      "id": "art-a46a301a21b7",
+      "occurrences": [
+        {
+          "id": "source-eb3fc8f39da9",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Hudson River rail landing - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-4"
+        }
+      ]
+    },
+    {
       "title": "Hymn room",
       "category": "Church History",
       "thumbnail": "/assets/page-art/church-history/emma-study-bg/emma-hymns-reflect-2-bg-20261231.webp",
@@ -19907,6 +20648,29 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Independence Rock granite dome - Study background",
+      "alt": "Atmospheric trail illustration: Independence Rock granite dome",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-19-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-19-20261231.webp",
+      "id": "art-a0cb7297dadc",
+      "occurrences": [
+        {
+          "id": "source-54a3131b1817",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Independence Rock granite dome - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-19"
+        }
       ]
     },
     {
@@ -22535,6 +23299,50 @@
       ]
     },
     {
+      "title": "Leaving an established home",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/tanner-estate-sale-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/tanner-estate-sale-full.webp",
+      "alt": "A covered wagon travels a snowy eastern road.",
+      "id": "art-b7e426416d09",
+      "occurrences": [
+        {
+          "id": "source-89d4040b7cbc",
+          "page": "/history/john-tanner.html",
+          "pageTitle": "John Tanner: receiving, giving, and remembering",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/tanner-estate-sale-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/tanner-estate-sale-full.webp\"])",
+          "title": "Leaving an established home"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
+      "title": "Leaving for Liverpool",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-train-search-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-train-search-full.webp",
+      "alt": "A wooden side-entry railway carriage stands at a period platform.",
+      "id": "art-70e5b955daa1",
+      "occurrences": [
+        {
+          "id": "source-82839185753f",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-train-search-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-train-search-full.webp\"])",
+          "title": "Leaving for Liverpool"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Leaving for the far country",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/jesus-journey/prodigal-son-02-960.webp",
@@ -24313,6 +25121,29 @@
       ]
     },
     {
+      "title": "Loup Fork sandbars - Study background",
+      "alt": "Atmospheric trail illustration: Loup Fork sandbars",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-9-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-9-20261231.webp",
+      "id": "art-6c8f4cc4cf64",
+      "occurrences": [
+        {
+          "id": "source-c5eed024885b",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Loup Fork sandbars - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-9"
+        }
+      ]
+    },
+    {
       "title": "Love becomes action",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/faith-study/v7-reading-james-2-works-thumb.webp",
@@ -25064,6 +25895,29 @@
       "categories": [
         "Gospel Studies",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Martin’s Cove in early winter - Study background",
+      "alt": "Atmospheric trail illustration: Martin’s Cove in early winter",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-21-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-21-20261231.webp",
+      "id": "art-342273e1d612",
+      "occurrences": [
+        {
+          "id": "source-79ad5ea1c9b6",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Martin’s Cove in early winter - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-21"
+        }
       ]
     },
     {
@@ -26466,6 +27320,29 @@
       ]
     },
     {
+      "title": "New York waterfront - Study background",
+      "alt": "Atmospheric trail illustration: New York waterfront",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-2-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-2-20261231.webp",
+      "id": "art-88cb8e0ecd87",
+      "occurrences": [
+        {
+          "id": "source-9fe436a0006e",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "New York waterfront - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-2"
+        }
+      ]
+    },
+    {
       "title": "Ninety-five cents in the record",
       "category": "Church History",
       "thumbnail": "/assets/page-art/history-stories/miller-relief-donation-960.webp",
@@ -26729,6 +27606,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Offering food and care",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-kingsford-rescue-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-kingsford-rescue-full.webp",
+      "alt": "Hands pass a bowl of food beside a blanket in a cold rescue camp.",
+      "id": "art-55e7d53d135c",
+      "occurrences": [
+        {
+          "id": "source-b75c936ae431",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-kingsford-rescue-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-kingsford-rescue-full.webp\"])",
+          "title": "Offering food and care"
+        }
+      ],
+      "categories": [
+        "Pioneers"
       ]
     },
     {
@@ -27219,6 +28118,29 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Pacific Springs marshy swale - Study background",
+      "alt": "Atmospheric trail illustration: Pacific Springs marshy swale",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-25-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-25-20261231.webp",
+      "id": "art-17e15b594888",
+      "occurrences": [
+        {
+          "id": "source-190d74067492",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Pacific Springs marshy swale - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-25"
+        }
       ]
     },
     {
@@ -27959,6 +28881,29 @@
       ]
     },
     {
+      "title": "Platte river confluence - Study background",
+      "alt": "Atmospheric trail illustration: Platte river confluence",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-12-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-12-20261231.webp",
+      "id": "art-2296f75c757c",
+      "occurrences": [
+        {
+          "id": "source-02119c2bd6b6",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Platte river confluence - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-12"
+        }
+      ]
+    },
+    {
       "title": "Portrait research studio - Study background",
       "alt": "Atmospheric illustration: A quiet nineteenth-century artist’s studio with blank paper, drawing tools and window light",
       "category": "Church History",
@@ -28485,6 +29430,28 @@
       ]
     },
     {
+      "title": "Preparing for those who follow",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-planting-future-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-planting-future-full.webp",
+      "alt": "Hands place seed into freshly turned soil.",
+      "id": "art-e9001ff660a8",
+      "occurrences": [
+        {
+          "id": "source-d4f6333cc7e3",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-planting-future-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-planting-future-full.webp\"])",
+          "title": "Preparing for those who follow"
+        }
+      ],
+      "categories": [
+        "Pioneers"
+      ]
+    },
+    {
       "title": "Preparing hymns - Study background",
       "category": "Church History",
       "thumbnail": "/assets/page-art/church-history/emma-study-bg/hymns-charge-bg-20261231.webp",
@@ -28640,6 +29607,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Preparing to sail",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-port-register-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-port-register-full.webp",
+      "alt": "Ropes and a gangway stand beside a wooden sailing ship at a dock.",
+      "id": "art-9499bbbcb49d",
+      "occurrences": [
+        {
+          "id": "source-ad557d73ac9d",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-port-register-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-port-register-full.webp\"])",
+          "title": "Preparing to sail"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -29256,6 +30245,28 @@
       ]
     },
     {
+      "title": "Read the records alongside the route",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-source-reading-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-source-reading-full.webp",
+      "alt": "Books, a family album and papers sit together on a study table.",
+      "id": "art-23afaddf62ca",
+      "occurrences": [
+        {
+          "id": "source-e217aaa1b6c6",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-source-reading-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-source-reading-full.webp\"])",
+          "title": "Read the records alongside the route"
+        }
+      ],
+      "categories": [
+        "Pioneers"
+      ]
+    },
+    {
       "title": "Read the witnesses carefully",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/focused-answers/melchizedek-records-960.webp",
@@ -29592,6 +30603,29 @@
       ]
     },
     {
+      "title": "Red Butte bluff and river - Study background",
+      "alt": "Atmospheric trail illustration: Red Butte bluff and river",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-18-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-18-20261231.webp",
+      "id": "art-fbe04f3708f9",
+      "occurrences": [
+        {
+          "id": "source-4fc76eae8c04",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Red Butte bluff and river - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-18"
+        }
+      ]
+    },
+    {
       "title": "Redemption reaches beyond the grave",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/atonement/flagship/joseph-f-smith-redemption-960.webp",
@@ -29907,6 +30941,28 @@
       "categories": [
         "Church History",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Relief reaches the travelers",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-relief-wagons-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-relief-wagons-full.webp",
+      "alt": "A covered wagon with bundled travelers moves through snowy plains.",
+      "id": "art-21549ef4ed72",
+      "occurrences": [
+        {
+          "id": "source-028ad6fbcaf9",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-relief-wagons-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-relief-wagons-full.webp\"])",
+          "title": "Relief reaches the travelers"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -30288,6 +31344,28 @@
       ]
     },
     {
+      "title": "Remembering each traveler",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-rocky-ridge-care-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-rocky-ridge-care-full.webp",
+      "alt": "Bundled travelers move along a snowy, open sagebrush ridge beside a handcart.",
+      "id": "art-eba1c9e6d3c5",
+      "occurrences": [
+        {
+          "id": "source-116eb6cc6a22",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-rocky-ridge-care-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-rocky-ridge-care-full.webp\"])",
+          "title": "Remembering each traveler"
+        }
+      ],
+      "categories": [
+        "Pioneers"
+      ]
+    },
+    {
       "title": "Remembering Green Flake",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/optimized-previews/original-green-flake-portrait-6e2420097b-960.webp",
@@ -30467,6 +31545,28 @@
       "categories": [
         "Church History",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Remembering through records",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/panting-memory-service-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/panting-memory-service-full.webp",
+      "alt": "A family journal, papers and folded map lie on a wooden table.",
+      "id": "art-0eea611d161f",
+      "occurrences": [
+        {
+          "id": "source-5fe64addb98a",
+          "page": "/history/elizabeth-crook-panting.html",
+          "pageTitle": "Elizabeth Crook Panting and the Willie Handcart Company",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/panting-memory-service-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/panting-memory-service-full.webp\"])",
+          "title": "Remembering through records"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -30908,6 +32008,28 @@
       ],
       "categories": [
         "Gospel Studies"
+      ]
+    },
+    {
+      "title": "Riding toward those in need",
+      "category": "Pioneers",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-hanks-care-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-hanks-care-full.webp",
+      "alt": "An anonymous relief rider leads a horse through snowy open country.",
+      "id": "art-b8139504a3c0",
+      "occurrences": [
+        {
+          "id": "source-c1e0d02f1f14",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneer Faith & History",
+          "category": "Pioneers",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/pioneer-hanks-care-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/pioneer-hanks-care-full.webp\"])",
+          "title": "Riding toward those in need"
+        }
+      ],
+      "categories": [
+        "Pioneers"
       ]
     },
     {
@@ -31415,6 +32537,29 @@
       ],
       "categories": [
         "Pioneers"
+      ]
+    },
+    {
+      "title": "Scotts Bluff rock outcrop - Study background",
+      "alt": "Atmospheric trail illustration: Scotts Bluff rock outcrop",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-15-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-15-20261231.webp",
+      "id": "art-f13bf2bccf7a",
+      "occurrences": [
+        {
+          "id": "source-1427cb43d704",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Scotts Bluff rock outcrop - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-15"
+        }
       ]
     },
     {
@@ -31981,6 +33126,28 @@
       ]
     },
     {
+      "title": "Service at home and at the temple",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-stories/moyle-farm-20270101-960.webp",
+      "fullImage": "/assets/page-art/history-stories/moyle-farm-20270101-full.webp",
+      "alt": "A harnessed horse stands by an Alpine-area stone farm, with a traveler walking away in the distance.",
+      "id": "art-15793da7aaa3",
+      "occurrences": [
+        {
+          "id": "source-8a4c293ff8ee",
+          "page": "/history/john-rowe-moyle.html",
+          "pageTitle": "John Rowe Moyle: the stonecutter and the wooden leg",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"../assets/page-art/history-stories/moyle-farm-20270101-full.webp\"]:has(img[src=\"../assets/page-art/history-stories/moyle-farm-20270101-960.webp\"])",
+          "title": "Service at home and at the temple"
+        }
+      ],
+      "categories": [
+        "Church History"
+      ]
+    },
+    {
       "title": "Serving the meal",
       "category": "Gospel Studies",
       "thumbnail": "/assets/page-art/jesus-journey/servant-duty-02-960.webp",
@@ -32325,6 +33492,29 @@
       ]
     },
     {
+      "title": "Sixth Crossing of the Sweetwater - Study background",
+      "alt": "Atmospheric trail illustration: Sixth Crossing of the Sweetwater",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-22-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-22-20261231.webp",
+      "id": "art-231312332e0f",
+      "occurrences": [
+        {
+          "id": "source-218c251ecfa7",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Sixth Crossing of the Sweetwater - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-22"
+        }
+      ]
+    },
+    {
       "title": "Slow Enough to Hear",
       "category": "Art & Study",
       "thumbnail": "/assets/page-art/art-study/thumbs/still-listen-workshop-20261004.webp",
@@ -32593,6 +33783,29 @@
       "categories": [
         "Gospel Studies",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "South Pass prairie saddle - Study background",
+      "alt": "Atmospheric trail illustration: South Pass prairie saddle",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-24-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-24-20261231.webp",
+      "id": "art-b307941955ef",
+      "occurrences": [
+        {
+          "id": "source-6b10cf079ed4",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "South Pass prairie saddle - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-24"
+        }
       ]
     },
     {
@@ -36478,6 +37691,28 @@
       "categories": [
         "Gospel Studies",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "The offered hand",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-stories/tanner-help-20270101-960.webp",
+      "fullImage": "/assets/page-art/history-stories/tanner-help-20270101-full.webp",
+      "alt": "Two men clasp hands as one rises from a chair, their faces outside the picture.",
+      "id": "art-f8b593a478b3",
+      "occurrences": [
+        {
+          "id": "source-c39c2a0e6fe7",
+          "page": "/history/john-tanner.html",
+          "pageTitle": "John Tanner: receiving, giving, and remembering",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"../assets/page-art/history-stories/tanner-help-20270101-full.webp\"]:has(img[src=\"../assets/page-art/history-stories/tanner-help-20270101-960.webp\"])",
+          "title": "The offered hand"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -41572,6 +42807,29 @@
       ]
     },
     {
+      "title": "Wood River cottonwoods - Study background",
+      "alt": "Atmospheric trail illustration: Wood River cottonwoods",
+      "category": "Pioneers",
+      "categories": [
+        "Pioneers",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/pioneer-waypoint-scenes/waypoint-10-20261231.webp",
+      "thumbnail": "/assets/page-art/pioneer-waypoint-scenes/waypoint-10-20261231.webp",
+      "id": "art-9f286d59b8da",
+      "occurrences": [
+        {
+          "id": "source-682c3deae7a2",
+          "page": "/pioneers.html",
+          "pageTitle": "Pioneers",
+          "category": "Pioneers",
+          "kind": "gallery-only",
+          "title": "Wood River cottonwoods - Study background",
+          "sourceHref": "/pioneers.html#timeline-handcart-10"
+        }
+      ]
+    },
+    {
       "title": "Words by lamplight",
       "category": "Church History",
       "thumbnail": "/assets/page-art/church-history/emma-study-bg/emma-winter-crossing-reflect-2-bg-20261231.webp",
@@ -41770,6 +43028,28 @@
       "categories": [
         "Gospel Studies",
         "Study Backgrounds"
+      ]
+    },
+    {
+      "title": "Work given to the Lord",
+      "category": "Church History",
+      "thumbnail": "/assets/page-art/history-rhythm/moyle-inscription-detail-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/moyle-inscription-detail-full.webp",
+      "alt": "A hammer and metal chisel rest on a rough block of granite.",
+      "id": "art-c26e6979e136",
+      "occurrences": [
+        {
+          "id": "source-e530b7af8b4a",
+          "page": "/history/john-rowe-moyle.html",
+          "pageTitle": "John Rowe Moyle: the stonecutter and the wooden leg",
+          "category": "Church History",
+          "kind": "topic",
+          "selector": "a[href=\"/assets/page-art/history-rhythm/moyle-inscription-detail-full.webp\"]:has(img[src=\"/assets/page-art/history-rhythm/moyle-inscription-detail-full.webp\"])",
+          "title": "Work given to the Lord"
+        }
+      ],
+      "categories": [
+        "Church History"
       ]
     },
     {
@@ -42051,15 +43331,15 @@
     }
   ],
   "stats": {
-    "artworks": 1838,
-    "occurrences": 1929,
+    "artworks": 1895,
+    "occurrences": 1986,
     "byKind": {
       "artwork": 65,
-      "gallery-only": 567,
+      "gallery-only": 593,
       "hero": 131,
       "legacy": 27,
       "missionary": 13,
-      "topic": 1126
+      "topic": 1157
     }
   }
 }
