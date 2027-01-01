@@ -1,0 +1,143 @@
+name: Emma focused exact G7 native
+on:
+  push:
+    branches: [qa/emma-focused-final-r2-g7-20270101]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+      - run: |
+          git checkout --detach 70d58d6f3f82a38a4ed4e23a7d631193b3a96da7
+          test "$(git rev-parse HEAD^{tree})" = "3d7f7959f806deeb0e7c599fd6094d3e90c14b61"
+          test "$(git rev-parse HEAD^)" = "16775ef5a8305940748c8a2bea579a456869e2d6"
+          python tools/build_site_search.py
+          python tools/build_site_search.py --check
+          mkdir -p proof
+          python tools/site_search_qa.py > proof/legacy-search-qa.txt 2>&1 || echo "LEGACY_EXIT=$?" >> proof/legacy-search-qa.txt
+          python - <<'PY'
+          import pathlib,json,subprocess,sys,hashlib
+          sys.path.insert(0,'tools')
+          import build_site_search as b
+          from answer_study_qa import Document
+          p=pathlib.Path('tools/build_site_search.py').resolve()
+          old={'__name__':'prior_builder','__file__':str(p)}
+          exec(compile(subprocess.check_output(['git','show','16775ef5a8305940748c8a2bea579a456869e2d6:tools/build_site_search.py']),str(p),'exec'),old)
+          a=old['build']();z=b.build()
+          assert a['pages']==z['pages']
+          am={r['url']:r for r in a['records']}; zm={r['url']:r for r in z['records']}
+          assert set(am)==set(zm)
+          diff=[k for k in am if am[k]!=zm[k]]
+          phrase='Follow her from Pennsylvania to Nauvoo through a young family, songs of faith, organized relief, and the work of carrying on after loss.'
+          route='/history/emma-hale-smith.html'
+          assert diff==[route],diff
+          assert am[route]['text'].count(phrase)==2 and zm[route]['text'].count(phrase)==1
+          assert all(am[route][k]==zm[route][k] for k in am[route] if k!='text')
+          fixture=Document();fixture.feed('<main><p data-fc-opening-placement="wide">Same exact authored teaching.</p><p data-fc-opening-placement="compact">Same exact authored teaching.</p><p data-fc-opening-placement="compact">Distinct retained compact teaching.</p><div hidden><p data-fc-opening-placement="wide">Only hidden wide teaching.</p></div><p data-fc-opening-placement="compact">Only hidden wide teaching.</p><p><span data-fc-wide-copy>Full title wording</span><span data-fc-compact-copy>Distinct compact title wording</span></p></main>')
+          v=b.visible(fixture.root)
+          assert v.count('Same exact authored teaching.')==1 and 'Distinct retained compact teaching.' in v and v.count('Only hidden wide teaching.')==1 and 'Full title wording' in v and 'Distinct compact title wording' in v
+          pathlib.Path('proof').mkdir(exist_ok=True)
+          pathlib.Path('proof/build.json').write_text(json.dumps({'candidate':'70d58d6f3f82a38a4ed4e23a7d631193b3a96da7','tree':'3d7f7959f806deeb0e7c599fd6094d3e90c14b61','parent':'16775ef5a8305940748c8a2bea579a456869e2d6','count':len(zm),'pages':len(z['pages']),'changed':diff,'old_count':2,'new_count':1,'index_sha256':hashlib.sha256(pathlib.Path('site-search-index.json').read_bytes()).hexdigest()},indent=2))
+          
+          PY
+          cp site-search-index.json proof/
+          git diff --name-status 16775ef5a8305940748c8a2bea579a456869e2d6 70d58d6f3f82a38a4ed4e23a7d631193b3a96da7 > proof/diff.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-final-r2-build
+          path: proof
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 70d58d6f3f82a38a4ed4e23a7d631193b3a96da7
+      - run: |
+          test "$(git rev-parse HEAD^{tree})" = "3d7f7959f806deeb0e7c599fd6094d3e90c14b61"
+          python tools/build_site_search.py
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/emma-server.log 2>&1 &
+          sleep 2
+          WIDTH=${{ matrix.width }} python - <<'PY'
+          import json, hashlib, pathlib, subprocess, sys, os
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urlsplit,parse_qs
+          root=pathlib.Path.cwd()
+          out=pathlib.Path('proof');out.mkdir(exist_ok=True)
+          ids=["art-ec71aff38fe5","art-d489bd743ab7","art-87e8081dff97","art-f64ba51acb31","art-eab803f4dff2","art-caf63fa1f08b","art-20f9c281e8d9","art-c5b59ddabe95","art-d7d8b2d833cf","art-c43fadaaad48","art-0bf3f22fd9fe","art-e2a99ef52a46","art-9c53d0b9ca38","art-feb5e0f1a050","art-d7f6e58b5eb4","art-f16cc6e45a10","art-e7c1dad6439f","art-eb0cdad61661","art-a01c50135e5c","art-e8b1c4159522","art-4d80c2c22248","art-1157a2b0d4cc","art-7478d65ed651","art-0d67fd92ca5e","art-c2ae7c8586a1","art-70ee1673b819","art-67d15730bf07","art-1ac7ab241904","art-66eaf5d9bca9","art-885fcbe7cf91","art-031c09fa2ce7","art-c8b4f958f21d","art-ca8e98107821","art-c879cff04dc5","art-8840de3770c9"]
+          arts={a['id']:a for a in json.load(open('art-gallery.json'))['artworks']}
+          w=int(os.environ['WIDTH'])
+          h={390:844,1366:900,1920:1080}[w]
+          rows=[]
+          def size(l):
+              return l.evaluate("(i)=>({natural:[i.naturalWidth,i.naturalHeight],box:[i.getBoundingClientRect().width,i.getBoundingClientRect().height],src:new URL(i.currentSrc).pathname})")
+          def assert_img(l,paths):
+              l.wait_for(state='visible',timeout=12000)
+              l.evaluate("(i)=>i.decode()")
+              v=size(l)
+              assert min(v['natural']+v['box'])>0 and v['src'] in paths,v
+              return v
+          with sync_playwright() as p:
+            browser=p.chromium.launch(args=['--no-sandbox'])
+            page=browser.new_page(viewport={'width':w,'height':h},device_scale_factor=1)
+            base='http://127.0.0.1:8765'
+            page.goto(base+'/history/emma-hale-smith.html',wait_until='domcontentloaded')
+            thumbs=page.locator('.fc-refresh-stage-grid img')
+            assert thumbs.count()==6
+            page.locator('.fc-refresh-stage-grid').scroll_into_view_if_needed()
+            eager=thumbs.evaluate_all("(a)=>a.map(i=>({loading:i.loading,complete:i.complete,natural:i.naturalWidth,src:i.currentSrc}))")
+            assert all(x['loading']=='eager' for x in eager),eager
+            thumbs.evaluate_all("(a)=>Promise.all(a.map(i=>i.decode()))")
+            after=thumbs.evaluate_all("(a)=>a.map(i=>({loading:i.loading,complete:i.complete,natural:i.naturalWidth,src:i.currentSrc}))")
+            assert all(x['complete'] and x['natural']>0 for x in after)
+            page.screenshot(path=str(out/'directory-first-scroll.png'))
+            for artid in ids:
+              a=arts[artid];s=a['occurrences'][0]
+              page.goto(base+'/art-gallery.html?picture='+artid,wait_until='domcontentloaded')
+              iframe=page.frame_locator('#artGalleryFrame')
+              d=iframe.locator('#topicArtworkDetailDialog[open]')
+              d.wait_for(state='visible',timeout=15000)
+              ready=iframe.locator('html').get_attribute('data-gallery-artwork-ready')
+              assert ready==s['id'],(artid,ready,s['id'])
+              imgs=[a['thumbnail'],a['fullImage']]
+              detail=assert_img(d.locator('.fc-artwork-detail-media img'),imgs)
+              link=d.locator('[data-gallery-original]')
+              href=link.get_attribute('href'); u=urlsplit(href)
+              assert u.path==s['page'] and parse_qs(u.query).get('gallery-art')==[s['id']],href
+              page.screenshot(path=str(out/(artid+'-detail.png')))
+              d.locator('[data-full-image-viewer]').first.click()
+              f=iframe.locator('.fc-full-image-viewer:visible img')
+              full=assert_img(f,imgs)
+              page.screenshot(path=str(out/(artid+'-full.png')))
+              page.keyboard.press('Escape')
+              f.wait_for(state='hidden',timeout=8000)
+              rows.append({'art':artid,'source':s['id'],'detail':detail,'full':full,'original':href})
+              (out/'gallery.json').write_text(json.dumps(rows,indent=2))
+            search=[]
+            for q in ['Emma Hale Smith','Follow her from Pennsylvania to Nauvoo','A call to comfort']:
+              page.goto(base+'/search.html',wait_until='domcontentloaded')
+              inp=page.locator('#fc-results-query');inp.fill(q);inp.press('Enter')
+              page.wait_for_timeout(1200)
+              links=page.locator('.fc-search-result h2 a').evaluate_all("(a)=>a.map(x=>({title:x.innerText,href:x.getAttribute('href')}))")
+              assert any('/history/emma-hale-smith.html' in a['href'] or '/art-gallery.html?picture='+ids[0] in a['href'] for a in links),(q,links)
+              search.append({'query':q,'links':links})
+              page.screenshot(path=str(out/('search-'+str(len(search))+'.png')))
+            (out/'native.json').write_text(json.dumps({'candidate':'70d58d6f3f82a38a4ed4e23a7d631193b3a96da7','width':w,'height':h,'earliest':eager,'decoded':after,'gallery':rows,'search':search},indent=2))
+            browser.close()
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-final-r2-native-${{ matrix.width }}
+          path: proof
