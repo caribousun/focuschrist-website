@@ -1503,7 +1503,7 @@
             // Measure only after the opening stylesheet is ready. A failed stylesheet
             // leaves the established page opening intact instead of applying half a layout.
             openingStyle.addEventListener('load', function () {
-                appendScript(relativeAssetHref(['/joseph-smith-portrait-research.html','/joseph-smith-likeness.html','/history/lives-of-faith-and-service.html'].includes(window.location.pathname) ? 'unified-opening.js?v=20261229-compact-openings-2' : 'unified-opening.js?v=20261006-introductions-1'), 'data-focuschrist-unified-opening');
+                appendScript(relativeAssetHref(['/joseph-smith-portrait-research.html','/joseph-smith-likeness.html','/history/lives-of-faith-and-service.html'].includes(window.location.pathname) ? 'unified-opening.js?v=20270101-authored-retention-1' : 'unified-opening.js?v=20270101-authored-retention-1'), 'data-focuschrist-unified-opening');
             }, { once: true });
             document.head.appendChild(openingStyle);
         }
