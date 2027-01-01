@@ -1,0 +1,23 @@
+name: Actual Ten Virgins hero and responsive artwork viewer
+on:
+  push:
+    branches: [qa/ten-virgins-panorama-20261231]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/ten_hero_visual.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ten-hero-visual
+          path: ten-hero-visual/
+          retention-days: 1
