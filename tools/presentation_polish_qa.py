@@ -2,9 +2,9 @@ import os,json,time,http.server,threading,io,re,math,pathlib
 from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from PIL import Image,ImageDraw
-paths=["answers/aaronic-priesthood-restoration.html","answers/death-of-a-child.html","answers/divorce-and-faith.html","answers/are-latter-day-saints-christian.html","answers/faith-in-jesus-christ-during-trials.html","answers/restored-church-of-jesus-christ.html","answers/what-is-eternal-marriage.html","answers/melchizedek-priesthood-restoration.html","answers/prayer-and-personal-revelation.html","answers/stand-forever.html","answers/why-families-are-important.html","answers/why-latter-day-saints-build-temples.html","art.html","ask.html","timelines/adams-1881-introduction.html","history/emma-hymns.html","history/emma-winter-crossing.html","history/emma-relief-society.html","history/emma-last-testimony.html","jesus-christ/restoration-and-today.html","book-of-mormon-evidences.html","come-follow-me-2026-12-07.html","be-still-and-know.html","spiritual-whirlwinds.html"]
+paths=["answers/aaronic-priesthood-restoration.html","answers/death-of-a-child.html","answers/divorce-and-faith.html","answers/are-latter-day-saints-christian.html","answers/faith-in-jesus-christ-during-trials.html","answers/restored-church-of-jesus-christ.html","answers/what-is-eternal-marriage.html","answers/melchizedek-priesthood-restoration.html","answers/prayer-and-personal-revelation.html","answers/stand-forever.html","answers/why-families-are-important.html","answers/why-latter-day-saints-build-temples.html","art.html","ask.html","timelines/adams-1881-introduction.html","history/emma-hymns.html","history/emma-winter-crossing.html","history/emma-relief-society.html","history/emma-last-testimony.html","jesus-christ/restoration-and-today.html","book-of-mormon-evidences.html","come-follow-me-2026-12-07.html","be-still-and-know.html","spiritual-whirlwinds.html","answers.html","missionary.html","watch.html"]
 lane=int(os.environ["LANE"])
-paths=paths[(lane-1)*8:lane*8]
+paths=paths[(lane-1)*9:lane*9]
 public="https://focuschrist.com"
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -19,7 +19,7 @@ def ready():
 def target_for(path):
     if path.startswith("answers/"):return "nav.fc-study-nav"
     if path=="art.html":return ".fc-gallery-entry[aria-label='Related studies']"
-    if path=="ask.html":return "p.fc-resource-next"
+    if path in ("ask.html","answers.html","missionary.html","watch.html"):return "p.fc-resource-next"
     if path.startswith("history/emma-"):return ".fc-life-opening"
     if path=="timelines/adams-1881-introduction.html":return ".fc-adams-footer-links"
     if path=="jesus-christ/restoration-and-today.html":return "#first-vision .jj-card"
@@ -35,7 +35,7 @@ def inspect(path):
     const base={found:!!e,w:innerWidth,scroll:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,main:style(e)};
     if(p.startsWith('answers/')){base.links=[...e.querySelectorAll(':scope>a')].map(a=>({label:a.innerText,href:a.getAttribute('href'),...style(a)})); let extra=document.querySelector('#christ-food-pantry figure figcaption>p:not([class])>a.fc-inline-scripture,#christ-homecoming-celebration figure figcaption>p:not([class])>a.fc-inline-scripture');base.inline=style(extra);}
     if(p==='art.html'){let prev=document.querySelector('main.fc-art-curation');base.previousGap=e&&prev?e.getBoundingClientRect().top-prev.getBoundingClientRect().bottom:null;}
-    if(p==='ask.html')base.button=style(e&&e.querySelector('a'));
+    if(['ask.html','answers.html','missionary.html','watch.html'].includes(p))base.button=style(e&&e.querySelector('a'));
     if(p.startsWith('history/')){base.heading=style(e&&e.querySelector('h1'));base.primary=style(e&&e.querySelector('.fc-actions>a.fc-button--primary'));}
     if(p.includes('adams-')){let a=e&&e.querySelectorAll('a');base.linkGap=a&&a.length===2?a[1].getBoundingClientRect().left-a[0].getBoundingClientRect().right:null;}
     if(p.includes('restoration-and-today')){let im=e&&e.querySelector('img');base.image=style(im);base.intrinsic=im?[im.naturalWidth,im.naturalHeight]:[];}
@@ -51,14 +51,14 @@ def evaluate(path,w,old,new):
     desktop=["restored-church-of-jesus-christ","what-is-eternal-marriage","melchizedek-priesthood-restoration","prayer-and-personal-revelation","stand-forever","why-families-are-important","why-latter-day-saints-build-temples"]
     if path.startswith("answers/"):
         slug=path.split("/")[-1].replace(".html","")
-        if w<700 and slug in compact:
+        if w<700 and slug in compact+desktop:
             if len(new["main"]["cols"].split())!=2 or not all(x["h"]>=43.8 for x in new["links"]):return False
         if slug in desktop and w>700 and new["main"]["display"]!="flex":return False
         for a in new["links"]:
-            if slug in desktop and a["href"]=="#continue-study" and "rgb(255, 240, 186)" not in a["bg"]:return False
+            if slug in compact+desktop and a["href"]=="#continue-study" and "rgb(255, 240, 186)" not in a["bg"]:return False
         if slug in ("are-latter-day-saints-christian","faith-in-jesus-christ-during-trials") and (not new.get("inline") or new["inline"]["display"]!="inline"):return False
     if path=="art.html":return float(new["main"]["marginTop"].replace("px",""))>=19
-    if path=="ask.html":return new.get("button") is not None and "999" in new["button"]["radius"]
+    if path in ("ask.html","answers.html","missionary.html","watch.html"):return new.get("button") is not None and "999" in new["button"]["radius"]
     if "adams-" in path:return new["main"]["display"]=="flex" and new["main"]["gap"]=="8px 16px"
     if path.startswith("history/"):return new["heading"] is not None and new["primary"] is not None and "rgb(255, 240, 196)" in new["primary"]["bg"]
     if path=="jesus-christ/restoration-and-today.html":
@@ -74,7 +74,13 @@ try:
             try:
                 d.execute_cdp_cmd("Emulation.setDeviceMetricsOverride",{"width":w,"height":h,"deviceScaleFactor":1,"mobile":False})
                 d.get(public+"/"+path);ready();old,im1=inspect(path)
+                inlineSel="#christ-food-pantry figcaption>p:not([class])>a.fc-inline-scripture,#christ-homecoming-celebration figcaption>p:not([class])>a.fc-inline-scripture"
+                inline1=None
+                if old.get("inline"):
+                    d.execute_script("document.querySelector(arguments[0]).scrollIntoView({block:'center'})",inlineSel);time.sleep(.6);inline1=Image.open(io.BytesIO(d.get_screenshot_as_png())).convert("RGB")
                 d.get(candidate+"/"+path);ready();new,im2=inspect(path)
+                if inline1 and new.get("inline"):
+                    d.execute_script("document.querySelector(arguments[0]).scrollIntoView({block:'center'})",inlineSel);time.sleep(.6); inline2=Image.open(io.BytesIO(d.get_screenshot_as_png())).convert("RGB"); inline1.thumbnail((700,600));inline2.thumbnail((700,600));sht=Image.new("RGB",(inline1.width+inline2.width+12,max(inline1.height,inline2.height)),(18,31,38));sht.paste(inline1,(0,0));sht.paste(inline2,(inline1.width+12,0));sht.save(out/(re.sub(r'[^A-Za-z0-9_-]','_',path)+f"-inline-{w}.jpg"),quality=85)
                 row.update({"old":old,"new":new,"pass":evaluate(path,w,old,new)})
                 if w>700:im1.thumbnail((700,600));im2.thumbnail((700,600))
                 sheet=Image.new("RGB",(im1.width+im2.width+14,max(im1.height,im2.height)+28),(18,31,38));dr=ImageDraw.Draw(sheet);dr.text((6,5),"LIVE BEFORE",fill=(255,230,170));dr.text((im1.width+20,5),"CANDIDATE",fill=(255,230,170));sheet.paste(im1,(0,25));sheet.paste(im2,(im1.width+14,25));sheet.save(out/(re.sub(r'[^A-Za-z0-9_-]','_',path)+f"-{w}.jpg"),quality=85)
