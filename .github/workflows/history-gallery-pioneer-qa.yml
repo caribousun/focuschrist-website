@@ -1,0 +1,36 @@
+name: History Gallery topic and Pioneer controls exact replay
+on:
+  push:
+    branches: ['qa/history-gallery-pioneer-replay-20270101']
+permissions:
+  contents: read
+env:
+  CANDIDATE: '8a3f08ac636b88c2ecc62346f9b9cda03ae41981'
+  TREE: 'e1475a29c8e2a97aa2a23aa55ba9dbe5e6d6389c'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ["/art-gallery.html","/pioneers.html"]
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: |
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = "$TREE"
+          python tools/history_qa_gallery_pioneer.py --route "$ROUTE" --width "$WIDTH" --candidate "$CANDIDATE" --out exact-history-replay
+        env:
+          ROUTE: ${{ matrix.route }}
+          WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-gallery-pioneer-${{ strategy.job-index }}
+          path: exact-history-replay
