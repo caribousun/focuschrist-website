@@ -1,0 +1,56 @@
+name: History R4 exact Gallery handshake diagnostic
+on:
+  push:
+    branches: ['qa/history-r4-gallery-diagnose-20270101']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ['/pioneers.html','/history/john-rowe-moyle.html','/history/john-tanner.html']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - env:
+          ROUTE: ${{ matrix.route }}
+        run: |
+          python - <<'PY'
+          import json,subprocess,threading,http.server,os,time
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          class Q(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=s.serve_forever,daemon=True).start();root=f'http://127.0.0.1:{s.server_port}'
+          old={x['id'] for x in json.loads(subprocess.check_output(['git','show','510f0f14b4b29d0ef1582bce4a72b9a1dfa08976:art-gallery.json']))['artworks']}
+          a=[x for x in json.loads(Path('art-gallery.json').read_text())['artworks'] if x['id'] not in old and x['occurrences'][0]['kind']=='topic' and x['occurrences'][0]['page']==os.environ['ROUTE']]
+          rows=[];out=Path('evidence');out.mkdir(exist_ok=True)
+          with sync_playwright() as p:
+           b=p.chromium.launch();page=b.new_page(viewport={'width':390,'height':844})
+           for art in a:
+            q=art['occurrences'][0];page.goto(root+'/art-gallery.html?picture='+art['id'],wait_until='domcontentloaded');start=time.monotonic();obs={}
+            while time.monotonic()-start<18:
+             frames=[f for f in page.frames if 'gallery-embed=1' in f.url]
+             if frames:
+              try:
+               obs=frames[0].evaluate("""sel=>{let t=document.querySelector(sel),root=document.documentElement;return {error:root.dataset.galleryArtworkError,ready:root.dataset.galleryArtworkReady,trigger:t?.outerHTML,topic:t?.hasAttribute('data-topic-artwork-detail'),dialogs:[...document.querySelectorAll('dialog')].map(x=>[x.id,x.className,x.open]),body:document.body.className}}""",q['selector'])
+               if obs.get('error') or obs.get('ready'):break
+              except Exception as e:obs={'exception':repr(e)}
+             page.wait_for_timeout(250)
+            row=dict(id=art['id'],title=art['title'],source=q,observed=obs,seconds=round(time.monotonic()-start,2));rows.append(row);print(row,flush=True)
+            page.screenshot(path=str(out/(art['id']+'.jpg')),type='jpeg',quality=75)
+           (out/'result.json').write_text(json.dumps(rows,indent=2));b.close()
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-r4-gallery-diagnostic-${{ strategy.job-index }}
+          path: evidence
