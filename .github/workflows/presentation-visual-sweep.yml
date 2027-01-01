@@ -1,0 +1,32 @@
+name: Presentation supplementary visual coverage
+on:
+  push:
+    branches: ['qa/presentation-visual-extra-20261231']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6]
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/presentation_visual_sweep.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          python3 -m venv /tmp/visualqa
+          /tmp/visualqa/bin/pip install selenium==4.27.1 pillow==11.0.0
+          /tmp/visualqa/bin/python tools/presentation_visual_sweep.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-extra-${{ matrix.lane }}
+          path: visual-extra-${{ matrix.lane }}
+          retention-days: 1
