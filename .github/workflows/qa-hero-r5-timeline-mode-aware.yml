@@ -1,7 +1,7 @@
 name: Hero R5 timeline actual visitor controls
 on:
   push:
-    branches: ['qa/hero-r5-world-timeline-controls-20270101']
+    branches: ['qa/hero-r5-timeline-mode-aware-20270101']
 permissions:
   contents: read
 jobs:
