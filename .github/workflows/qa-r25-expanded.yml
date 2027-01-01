@@ -1,0 +1,29 @@
+name: R25 exact expanded regions
+on:
+  push:
+    branches: ['qa/r25-expanded-final-20261231']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ['/history/emma-hale-smith.html','/answers/settle-this-in-your-hearts.html']
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: python tools/expanded_modal_exact_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate 54f1d67e8241c175f8c879e276a7ace440629148 --out expanded-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r25-expanded-${{ strategy.job-index }}
+          path: expanded-evidence
