@@ -1,0 +1,635 @@
+name: Emma foreground actual native gate proof
+on:
+  push:
+    branches: [qa/emma-foreground-native-20270101]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390, 1366, 1920]
+        mode: [visual, interactions, deep]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 16
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - name: Assert exact QA-only candidate parent and fetch approved baseline
+        env:
+          CANDIDATE: 843baefc2549d32ff373a47915c5bf4bc06acaf2
+          TREE: 046b27dc7abb57b3068d2b2957ea632220d9a8c2
+        run: |
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = "$TREE"
+          test "$(git diff --name-only "$CANDIDATE" HEAD)" = ".github/workflows/emma-foreground-native.yml"
+          git cat-file -e f53acfc05bc3c18b6cf19f4ddada19e858530441^{commit} || git fetch --no-tags --depth=1 origin f53acfc05bc3c18b6cf19f4ddada19e858530441
+          mkdir -p qa-proof
+          git rev-parse HEAD HEAD^ "$CANDIDATE^{tree}" > qa-proof/exact-git.txt
+      - name: Native actual observations
+        env:
+          CANDIDATE: 843baefc2549d32ff373a47915c5bf4bc06acaf2
+          TREE: 046b27dc7abb57b3068d2b2957ea632220d9a8c2
+          WIDTH: ${{ matrix.width }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          cat > /tmp/emma_visual.py <<'PY_EMMA_VISUAL'
+          #!/usr/bin/env python3
+          """Native visual evidence capture, NOT an automatic semantic PASS.
+          
+          Run from exact checked-out website commit: python collect_visual_evidence.py
+          --lane 1 --lanes 24 --out native-evidence. Full scroll with sticky overlap,
+          rendered DOM inventory and expanded/control candidates. Reviewers must classify
+          unclassified surfaces, examine actual frames, source art, and record signoffs.
+          """
+          import argparse,hashlib,io,json,os,re,subprocess,threading,http.server,urllib.parse,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          class H(http.server.SimpleHTTPRequestHandler):
+              def log_message(self,*a):pass
+          def ref(path):return {'path':str(path),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+          
+          INVENTORY=r'''()=>{
+          const vis=e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&s.display!=='none'&&+s.opacity>0};
+          const sel=e=>e.id?'#'+CSS.escape(e.id):(()=>{let a=[];while(e&&e!==document.body){let p=e.parentElement;if(!p)break;let j=[...p.children].indexOf(e)+1;a.unshift(e.tagName.toLowerCase()+':nth-child('+j+')');e=p}return 'body>'+a.join('>')})();
+          const assets=e=>{let s=getComputedStyle(e),be=getComputedStyle(e,'::before'),ae=getComputedStyle(e,'::after');return [...(s.backgroundImage+' '+be.backgroundImage+' '+ae.backgroundImage).matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1])};
+          const direct=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ').trim();
+          let els=[...document.querySelectorAll('main *,header *,footer *,[role="main"] *')].filter(vis);let out=[];
+          for(let e of els){let c=e.className?.baseVal||String(e.className||''),s=getComputedStyle(e),r=e.getBoundingClientRect(),text=(e.innerText||'').trim(),tag=e.tagName.toLowerCase(),kind=null;let heading=/^h[1-6]$/.test(tag),control=tag==='button'||tag==='summary'||(tag==='a'&&e.hasAttribute('href'));
+          if(e.matches('a[data-hero-viewer],.fc-visual-hero,.dc-hero-link,.heroband img,header picture'))kind='hero';
+          else if(heading)kind='heading';
+          else if(control)kind='control';
+          else if(e.matches('figure'))kind='art_panel';
+          else if(tag==='figcaption')kind='caption';
+          else if(tag==='blockquote')kind='quote';
+          else if(/source(s|-panel|-list|-grid)|source-card/i.test(c)&&text.length>30&&!e.closest('a'))kind='source_panel';
+          else if(/reflect/i.test(c)&&text.length>60&&(assets(e).length||s.borderTopWidth!=='0px'))kind='reflection';
+          else if(tag==='details'&&text.length>30)kind='disclosure_panel';
+          else if(e.matches('main>section, [role="main"]>section, main>.fc-section, main>.fc-deep-study'))kind='major_panel';
+          else if(e.matches('section,article,aside')&&text.length>60)kind='reading';
+          else if(/reading|panel|study-card|chapter|study-copy|story-part|reading-pair|reading-bridge|reading-moment|companion/i.test(c)&&text.length>60&&(assets(e).length||s.borderTopWidth!=='0px'||direct(e).length>80))kind='reading';
+          else if((tag==='div'||tag==='p')&&direct(e).length>100&&(s.borderTopWidth!=='0px'||assets(e).length))kind='unclassified';
+          else if(tag==='img'&&!e.closest('figure')&&r.width>100&&r.height>100)kind='artwork';
+          if(!kind)continue;
+          let a=e.matches('a')?e:e.querySelector('a[data-hero-viewer],a[data-full-image-viewer]'),img=e.matches('img')?e:e.querySelector('img');let source_links=kind==='source_panel'?[...e.querySelectorAll('a')].filter(vis).map(a=>{let b=a.getBoundingClientRect();return {selector:sel(a),label:a.innerText.trim(),href:a.href,box:[b.x,b.y+scrollY,b.width,b.height],color:getComputedStyle(a).color}}):[];
+          let interactive=control||tag==='details'||e.hasAttribute('data-hero-viewer')||e.hasAttribute('data-full-image-viewer')||e.hasAttribute('data-artwork-reference')||e.hasAttribute('aria-haspopup');out.push({id:sel(e),kind,tag,label:text.slice(0,180),is_substantive_heading:heading,role:(tag==='a'||tag==='button')&&/^continue(?:\s*·|$)/i.test(text.trim())?'continue':null,document_box:[r.x,r.y+scrollY,r.width,r.height],interactive,roleName:e.getAttribute('role'),href:a?.href||e.getAttribute('href'),observed_image:img?.currentSrc||null,observed_art_natural_size:img?[img.naturalWidth,img.naturalHeight]:null,own_scene_urls:assets(e),backgroundColor:s.backgroundColor,backgroundSize:s.backgroundSize,backgroundRepeat:s.backgroundRepeat,backgroundPosition:s.backgroundPosition,opacity:s.opacity,filter:s.filter,textShadow:s.textShadow,fontFamily:s.fontFamily,fontSize:s.fontSize,textAlign:s.textAlign,color:s.color,border:s.border,borderRadius:s.borderRadius,padding:s.padding,source_links,source_link_count:source_links.length,states:interactive?['activate','restore']:[]});}
+          let sticky=[...document.querySelectorAll('body *')].filter(e=>{let s=getComputedStyle(e),r=e.getBoundingClientRect();return (s.position==='fixed'||s.position==='sticky')&&r.top<innerHeight*.65&&r.bottom>0&&r.width>innerWidth*.7&&r.height>10&&vis(e)});return {width:innerWidth,height:innerHeight,scroll_height:document.documentElement.scrollHeight,actual_scroll:scrollY,sticky_header_px:Math.round(Math.max(0,...sticky.map(e=>e.getBoundingClientRect().bottom))),surfaces:out,unclassified_count:out.filter(e=>e.kind==='unclassified').length,overflow:document.documentElement.scrollWidth>innerWidth+1};
+          }'''
+          
+          def main():
+           ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--lane',type=int,default=1);ap.add_argument('--lanes',type=int,default=1);ap.add_argument('--out',type=Path,default=Path('native-evidence'));ap.add_argument('--routes',type=Path);ap.add_argument('--candidate');ap.add_argument('--public-url');a=ap.parse_args()
+           actual=git('rev-parse','HEAD');candidate=a.candidate or actual
+           if not a.public_url and actual!=candidate:
+            delta=git('diff','--name-only',candidate,actual).splitlines()
+            if git('rev-list','--parents','-n1',actual).split()!=[actual,candidate] or not delta or any(not x.startswith(('.github/workflows/','tools/')) for x in delta):raise SystemExit('Wrong exact Git checkout; only QA runner additions allowed')
+           c={'commit':candidate,'tree':git('rev-parse',candidate+'^{tree}'),'parent':git('rev-parse',candidate+'^')}
+           if a.routes:routes=json.loads(a.routes.read_text())
+           else:routes=list(dict.fromkeys(urllib.parse.urlparse(x.text).path for x in ET.parse('sitemap.xml').getroot().iter() if x.tag.endswith('}loc') or x.tag=='loc'));routes=[x for x in routes if x=='/' or x.endswith('.html')]
+           server=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=server.serve_forever,daemon=True).start();urlbase=a.public_url or f'http://127.0.0.1:{server.server_port}'
+           a.out.mkdir(exist_ok=True,parents=True);result=[]
+           with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+            for path in routes[a.lane-1::a.lanes]:
+             for w,h in [(int(os.environ['WIDTH']),{390:844,1366:848,1920:1000}[int(os.environ['WIDTH'])])]:
+              folder=a.out/(re.sub(r'[^a-zA-Z0-9-]+','_',path or '/')+'-'+str(w));folder.mkdir(exist_ok=True)
+              pg=browser.new_page(viewport={'width':w,'height':h});errors=[];missing=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.on('response',lambda r:missing.append({'url':r.url,'status':r.status}) if r.status>=400 and r.url.startswith(urlbase) else None)
+              try:
+               pg.goto(urlbase+path,wait_until='domcontentloaded',timeout=30000);pg.evaluate('document.fonts.ready');pg.wait_for_timeout(400);frames=[];y=0;num=0
+               # Actual continuous browser viewport evidence, including sticky overlap.
+               while True:
+                pg.evaluate('(y)=>window.scrollTo(0,y)',y);pg.wait_for_timeout(180);m=pg.evaluate('''()=>{let occluders=[...document.querySelectorAll('body *')].filter(e=>{let s=getComputedStyle(e),r=e.getBoundingClientRect();return (s.position==='fixed'||s.position==='sticky')&&r.top<innerHeight*.65&&r.bottom>0&&r.width>innerWidth*.7&&r.height>10&&s.visibility!=='hidden'&&s.display!=='none'});return {y:Math.round(scrollY),height:innerHeight,total:document.documentElement.scrollHeight,top_occluded:Math.min(innerHeight-100,Math.max(0,...occluders.map(e=>e.getBoundingClientRect().bottom)))}}''');y=m['y'];f=folder/f'frame-{num:04d}.jpg';pg.screenshot(path=str(f),type='jpeg',quality=80);frames.append({'y':y,'top_occluded_px':m['top_occluded'],'image':ref(f),'status':'PENDING','reviewer':'visual_history'});num+=1
+                if y+h>=m['total']-2:break
+                if num>250:raise Exception('page walk exceeded 250 frames; split manually, not a pass')
+                y=min(y+max(70,h-max(150,m['top_occluded']+60)),m['total']-h)
+               pg.evaluate('window.scrollTo(0,0)');pg.wait_for_timeout(200);inv=pg.evaluate(INVENTORY);inv['sticky_header_px']=max(inv['sticky_header_px'],max(f['top_occluded_px'] for f in frames));inv.update(candidate=c,route=path,engine='chromium',complete=False,surface_count=len(inv['surfaces']),frames=frames,console_errors=errors,missing_resources=missing,classification_status='PENDING REVIEW');(folder/'native.json').write_text(json.dumps(inv,indent=2));result.append({'route':path,'width':w,'frames':len(frames),'surfaces':len(inv['surfaces']),'unclassified':inv['unclassified_count']})
+              except Exception as e:result.append({'route':path,'width':w,'error':repr(e)});(folder/'error.json').write_text(json.dumps(result[-1]))
+              finally:pg.close()
+            browser.close()
+           (a.out/'summary.json').write_text(json.dumps(result,indent=2));print(json.dumps(result));return 0
+          if __name__=='__main__':main()
+          PY_EMMA_VISUAL
+          cat > /tmp/emma_census.py <<'PY_EMMA_CENSUS'
+          import argparse,hashlib,json,subprocess,threading,http.server,urllib.parse,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          JS=r"""()=>{const root=document.querySelector('main,[role=main]')||document.body;let all=[...root.querySelectorAll('p,figure,img,h2,h3,h4')];const seen=new Set();const sel=e=>{if(e.id&&document.querySelectorAll('#'+CSS.escape(e.id)).length===1)return '#'+CSS.escape(e.id);let a=[];for(let x=e;x&&x!==document.body;x=x.parentElement){a.unshift(x.tagName.toLowerCase()+':nth-child('+([...x.parentElement.children].indexOf(x)+1)+')');if(x.parentElement?.id){a.unshift('#'+CSS.escape(x.parentElement.id));break;}}return a.join('>')};const visible=e=>{let r=e.getBoundingClientRect();let c=getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&!e.closest('[hidden],[aria-hidden="true"]')};const box=e=>{let r=e.getBoundingClientRect();return{x:r.x,y:r.y+scrollY,w:r.width,h:r.height}};const lines=e=>{let ys=[];let w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(w.nextNode()){let n=w.currentNode;if(!n.textContent.trim())continue;let r=document.createRange();r.selectNodeContents(n);for(let b of r.getClientRects())if(b.width>0&&b.height>0){let y=b.top+scrollY;if(!ys.some(v=>Math.abs(v-y)<3))ys.push(y)}}return ys.length};return all.map((e,i)=>{let kind=e.tagName.toLowerCase(),target=e,reason='';let context=e.closest('figure,article,section,details,[id]');if(kind==='img'){let f=e.closest('figure');if(f)return null;}if(kind==='figure'||kind==='img'){let image=kind==='img'?e:[...e.querySelectorAll('img')].find(x=>visible(x)&&x.naturalWidth>0);if(!image)return null;kind='foreground-candidate';target=image;reason=e.closest('nav,footer,.related-studies,.fc-life-directory,.fc-sacred-gallery')?'possible navigation image':'';return{event_id:sel(e),stable_selector:sel(e),dom_index:i,kind,visible:visible(target),doc_box:box(target),natural_width:image.naturalWidth,natural_height:image.naturalHeight,actual_src:image.currentSrc,context:context?sel(context):null,detail:e.closest('details')?(e.closest('details').id?'#'+CSS.escape(e.closest('details').id):'[data-fc-census-control='+e.closest('details').dataset.fcCensusControl+']'):null,proposed_exclusion:reason};}if(kind==='p'){let t=(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();let reason=e.closest('figcaption,nav,footer,header.fc-topic-opening,.fc-page-intro,.fc-life-opening,.cfm-hero__copy')?'caption/nav/hero':e.matches('[class*="eyebrow"],[class*="kicker"],[class*="credit"],[class*="source"],[class*="meta"]')?'possible label/source':'';return{event_id:sel(e),stable_selector:sel(e),dom_index:i,kind,visible:visible(e),doc_box:box(e),words:t.split(/\s+/).filter(Boolean).length,text:t,phone_text_lines:lines(e),phone_text_height:box(e).h,context:context?sel(context):null,detail:e.closest('details')?(e.closest('details').id?'#'+CSS.escape(e.closest('details').id):'[data-fc-census-control='+e.closest('details').dataset.fcCensusControl+']'):null,proposed_exclusion:reason};}return{event_id:sel(e),stable_selector:sel(e),dom_index:i,kind:'heading',visible:visible(e),doc_box:box(e),text:(e.innerText||'').trim(),context:context?sel(context):null,detail:e.closest('details')?(e.closest('details').id?'#'+CSS.escape(e.closest('details').id):'[data-fc-census-control='+e.closest('details').dataset.fcCensusControl+']'):null}}).filter(Boolean)}"""
+          def sha(x):return hashlib.sha256(x).hexdigest()
+          ap=argparse.ArgumentParser();ap.add_argument('--candidate',required=True);ap.add_argument('--tree',required=True);ap.add_argument('--lanes',type=int,default=15);ap.add_argument('--lane',type=int,required=True);ap.add_argument('--out',default='reading-census');args=ap.parse_args()
+          out=Path(args.out);out.mkdir(exist_ok=True)
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==args.candidate
+          assert subprocess.check_output(['git','rev-parse',args.candidate+'^{tree}'],text=True).strip()==args.tree
+          routes=sorted({urllib.parse.urlsplit(x.text).path or '/index.html' for x in ET.parse('sitemap.xml').iter() if x.tag=='{http://www.sitemaps.org/schemas/sitemap/0.9}loc' and x.text and urllib.parse.urlsplit(x.text).hostname in ('focuschrist.com','www.focuschrist.com')})
+          routes=['/index.html' if r=='/' else r for r in routes];routes=list(dict.fromkeys(routes));assert len(routes)==149,len(routes)
+          routes=[r for r in routes if r=='/history/emma-hale-smith.html'];assert len(routes)==1
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox'])
+           for r in routes:
+            pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
+            pg.goto(f'http://127.0.0.1:{s.server_port}'+r,wait_until='networkidle',timeout=60000);pg.evaluate('document.fonts.ready')
+            folder=out/r.strip('/').replace('/','_');folder.mkdir(exist_ok=True)
+            pg.evaluate("""async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,12))}await new Promise(r=>setTimeout(r,200));scrollTo(0,0)}""")
+            inventory=pg.evaluate('''()=>{const root=document.querySelector('main,[role=main]')||document.body;let i=0;return [...root.querySelectorAll('details,[aria-haspopup=dialog]')].map(e=>{if(!e.id)e.dataset.fcCensusControl='c'+String(++i);let selector=e.id?'#'+CSS.escape(e.id):'[data-fc-census-control='+e.dataset.fcCensusControl+']';return {state_id:selector,kind:e.tagName.toLowerCase()==='details'?'native-details':'dialog-control',selector,initially_open:!!e.open,summary:e.querySelector(':scope > summary')?.innerText||e.getAttribute('aria-label')||e.innerText?.slice(0,120)||''}})}''')
+            for state in ('base','all-native-details-open'):
+             if state!='base':
+              pg.evaluate("""()=>document.querySelectorAll('details').forEach(d=>{if(!d.open)d.querySelector(':scope > summary')?.click()})""")
+              pg.evaluate("""async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,10))}scrollTo(0,0)}""")
+             rows=pg.evaluate(JS);rows.sort(key=lambda q:(q['doc_box']['y'] if q['visible'] else 1e12,q['dom_index']))
+             for x in rows:
+              if x['kind']=='foreground-candidate' and x.get('actual_src','').startswith('http'):
+               try:x['source_sha256']=sha(pg.request.get(x['actual_src']).body())
+               except Exception:x['source_sha256']=None
+              x['identity_sha256']=sha(json.dumps(x,sort_keys=True,separators=(',',':')).encode())
+             raw={'candidate_commit':args.candidate,'candidate_tree':args.tree,'route':r,'width':390,'state':state,'expanded_inventory':inventory,'ordered_census':rows,'paragraph_census':[x for x in rows if x['kind']=='p']}
+             (folder/(state+'.json')).write_text(json.dumps(raw,indent=2))
+             if state=='all-native-details-open':
+              for ctl in inventory:
+               if ctl['kind']!='native-details':continue
+               info=pg.locator(ctl['selector']).first.evaluate('''e=>({open:e.open,id:e.id||null,path:e.id?'#'+CSS.escape(e.id):null})''')
+               # Raw all-open inventory remains authoritative pending exact independent mapping and actual dialog replay.
+               (folder/('detail-'+sha(ctl['state_id'].encode())[:16]+'.json')).write_text(json.dumps({'candidate_commit':args.candidate,'candidate_tree':args.tree,'route':r,'width':390,'state_id':ctl['state_id'],'actual_opened':info['open'],'native_parent_state':'all-native-details-open','ordered_census':[x for x in rows if x.get('detail')==ctl['selector']],'detail_selector':ctl['selector']},indent=2))
+            pg.close();print(r, len(rows),flush=True)
+           b.close()
+          PY_EMMA_CENSUS
+          cat > /tmp/emma_generic.py <<'PY_EMMA_GENERIC'
+          #!/usr/bin/env python3
+          """Candidate-only functional evidence. Each observation is actual; any unhandled
+          state stays explicitly pending, never marked PASS. External links inspected for
+          integrity, not falsely considered a successful remote navigation."""
+          import json,threading,http.server,argparse,urllib.parse,hashlib,subprocess,re
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          class H(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
+          def vis(locator):
+           try:return locator.count()>0 and locator.first.is_visible()
+           except:return False
+          def snap(page,path):page.screenshot(path=str(path),type='jpeg',quality=85);return {'path':str(path),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+          def main():
+           p=argparse.ArgumentParser();p.add_argument('--route',required=True);p.add_argument('--width',type=int,required=True);p.add_argument('--candidate',required=True);p.add_argument('--out',type=Path,default=Path('interaction-evidence'));a=p.parse_args()
+           candidate=a.candidate;actual=git('rev-parse','HEAD');assert actual==candidate or git('rev-list','--parents','-n1',actual).split()==[actual,candidate]
+           c={'commit':candidate,'tree':git('rev-parse',candidate+'^{tree}'),'parent':git('rev-parse',candidate+'^')}
+           height={390:844,1366:848,1920:1000}[a.width];a.out.mkdir(exist_ok=True,parents=True)
+           server=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}'
+           rows=[];n=0
+           with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+            page=browser.new_page(viewport={'width':a.width,'height':height});page.set_default_timeout(1800)
+            def reset():
+             page.goto(base+a.route,wait_until='domcontentloaded',timeout=15000);page.wait_for_timeout(320)
+            reset()
+            census=page.evaluate("""()=>{let vis=e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0};let sel=e=>e.id?'#'+CSS.escape(e.id):(()=>{let a=[];while(e&&e!==document.body){let p=e.parentElement;if(!p)break;let j=[...p.children].indexOf(e)+1;a.unshift(e.tagName.toLowerCase()+':nth-child('+j+')');e=p}return 'body>'+a.join('>')})();return [...document.querySelectorAll('a[href],button,input,select,textarea,summary,audio[controls],video[controls],[tabindex],[role=button]')].filter(vis).map(e=>({id:sel(e),tag:e.tagName.toLowerCase(),label:(e.getAttribute('aria-label')||e.innerText||e.getAttribute('placeholder')||'').trim().slice(0,140),href:e.getAttribute('href'),attrs:[...e.attributes].map(a=>[a.name,a.value]),disabled:e.disabled||e.getAttribute('aria-disabled')==='true'}))}""")
+            (a.out/'initial-census.json').write_text(json.dumps({'candidate':c,'route':a.route,'width':a.width,'controls':census},indent=2))
+            internal_cache={}
+            def record(e,kind,fn,proof=False):
+             nonlocal n
+             row={'candidate':c,'route':a.route,'width':a.width,'id':e.get('id'),'label':e.get('label'),'action':kind};n+=1
+             try:
+              row.update(fn());row['status']='PASS'
+              if proof:row['proof']=snap(page,a.out/f'{n:04d}-{kind}.jpg')
+             except Exception as ex:
+              row['status']='FAIL';row['error']=repr(ex);row['proof']=snap(page,a.out/f'{n:04d}-FAIL.jpg');
+              try:close_modals()
+              except:pass
+             rows.append(row)
+            def modal_state():
+             return page.evaluate("""()=>[...document.querySelectorAll('dialog[open],.fc-full-image-viewer[open],#fc-scripture-reader[open]')].map(e=>({id:e.id,cls:e.className,title:e.querySelector('h1,h2,h3')?.innerText||'',images:[...e.querySelectorAll('img')].filter(x=>x.getBoundingClientRect().width>1).map(i=>({src:i.currentSrc||i.src,w:i.naturalWidth,h:i.naturalHeight}))}))""")
+            def close_modals():
+             for _ in range(4):
+              if not modal_state():return
+              page.keyboard.press('Escape');page.wait_for_timeout(180)
+             if modal_state():raise AssertionError('open dialog after Escape')
+            def reveal(e):
+             l=page.locator(e['id']).first;assert l.count()
+             # Censuses include controls exposed by initial/open state; reveal ancestors
+             # through native summary keyboard actions, not DOM attribute mutation.
+             if not l.is_visible():
+              ancestors=l.evaluate("e=>{let a=[],p=e.parentElement;while(p){if(p.tagName==='DETAILS'&&!p.open){let x=p.querySelector(':scope>summary');if(x)a.unshift(x)}p=p.parentElement}return a.map(x=>{let p=x.parentElement;return p.id?'#'+CSS.escape(p.id)+' > summary':null}).filter(Boolean)}")
+              for sel in ancestors:
+               z=page.locator(sel).first
+               if z.is_visible():z.focus();z.press('Enter');page.wait_for_timeout(120)
+              if not l.is_visible():
+               # Where details has no ID, find actual ancestor summary at runtime by XPath
+               for _ in range(4):
+                ancestor=l.locator('xpath=ancestor::details[not(@open)][1]')
+                if not ancestor.count():break
+                q=ancestor.locator(':scope>summary').first
+                if not q.is_visible():break
+                q.focus();q.press('Enter');page.wait_for_timeout(120)
+             assert l.is_visible(), 'control remains hidden after opening native ancestors'
+             return l
+            def make_open(e,kind):
+             l=reveal(e);l.scroll_into_view_if_needed();l.focus();l.press('Enter');page.wait_for_timeout(250)
+             modes=modal_state();assert modes, 'no actual dialog'
+             if kind=='scripture':
+              assert vis(page.locator('#fc-scripture-reader[open]')),modes
+              page.wait_for_timeout(250);assert page.locator('#fc-scripture-title').inner_text().strip(), 'missing scripture title'
+             else:
+              for _ in range(10):
+               modes=modal_state()
+               if any(im['w']>0 for m in modes for im in m['images']):break
+               page.wait_for_timeout(150)
+              assert any(im['w']>0 for m in modes for im in m['images']) or (page.locator('#artGalleryDialog[open] iframe').count() and page.locator('#artGalleryDialog[open] iframe').first.get_attribute('src')),modes
+             open_proof=snap(page,a.out/f'{n:04d}-{kind}-open.jpg')
+             # The full-size action is separately tested when present in the native dialog.
+             f=page.locator('dialog[open] [data-full-image-viewer],dialog[open] #artGalleryStandaloneFull').first
+             full=None
+             if vis(f):
+              f.scroll_into_view_if_needed();f.focus();f.press('Enter');page.wait_for_timeout(400);full=modal_state();assert full;fullproof=snap(page,a.out/f'{n:04d}-{kind}-full.jpg')
+             close_modals();focus=page.evaluate('document.activeElement?.tagName');restored=page.locator(e['id']).evaluate('e=>document.activeElement===e');assert restored,'keyboard focus did not return';return {'dialog':modes,'open_proof':open_proof,'full_dialog':full,'focus_after':focus,'keyboard_return':page.locator(e['id']).evaluate('e=>document.activeElement===e')}
+            def same_hash(e):
+             l=reveal(e);href=e['href'];frag=urllib.parse.unquote(urllib.parse.urlsplit(href).fragment);assert frag
+             l.scroll_into_view_if_needed();l.focus();l.press('Enter')
+             last=None;stable=0
+             for _ in range(18):
+              page.wait_for_timeout(100);y=page.evaluate('scrollY')
+              stable=stable+1 if last==y else 0;last=y
+              if stable>=3:break
+             target=page.locator('[id='+json.dumps(frag)+']').first
+             assert target.count()>0,(href,page.url)
+             assert urllib.parse.unquote(urllib.parse.urlsplit(page.url).fragment)==frag,(href,page.url)
+             metric=target.evaluate('''e=>{let n=e;while(n&&n.getBoundingClientRect().height<2)n=n.nextElementSibling||n.parentElement?.nextElementSibling;let r=n?.getBoundingClientRect();return {resolved:n?.id||n?.tagName,top:r?.top,bottom:r?.bottom,viewport:innerHeight,target_visible:e.getBoundingClientRect().height>1}}''')
+             assert metric['top'] is not None and metric['bottom']>45 and metric['top']<height-30,('anchor destination not reached',metric)
+             return {'observed_url':page.url,'target':frag,'settled_scroll':last,'destination':metric}
+            def link(e):
+             u=urllib.parse.urlsplit(urllib.parse.urljoin(base+a.route,e['href']))
+             if u.scheme in ('mailto','tel'):return {'integrity_only':True,'scheme':u.scheme}
+             if u.hostname not in ('127.0.0.1','focuschrist.com','www.focuschrist.com'):return {'integrity_only':True,'external_url':e['href'],'scheme':u.scheme}
+             dest=base+(u.path or '/')+(('?'+u.query) if u.query else '')
+             if dest not in internal_cache:
+              r=page.request.get(dest,timeout=10000);internal_cache[dest]=r.status
+             assert internal_cache[dest]<400,(dest,internal_cache[dest]);return {'integrity_only':True,'internal_status':internal_cache[dest],'href':e['href']}
+            def summary(e):
+             l=page.locator(e['id']).first;l.scroll_into_view_if_needed();l.focus();before=l.evaluate('e=>e.parentElement.open');l.press('Enter');page.wait_for_timeout(100);after=l.evaluate('e=>e.parentElement.open');assert before!=after
+             pr=snap(page,a.out/f'{n:04d}-details-expanded.jpg');l.press('Space');page.wait_for_timeout(100);assert l.evaluate('e=>e.parentElement.open')==before
+             return {'keyboard_toggle':True,'expanded_state_proof':pr}
+            for e in census:
+             if dict(e['attrs']).get('tabindex')=='-1' and e['tag'] not in ('a','button','input','select','summary','textarea','audio','video') and dict(e['attrs']).get('role')!='button':rows.append({'id':e['id'],'status':'INTENTIONAL_DISABLED','label':'programmatic focus target, not independent control'});continue
+             if e['disabled']:rows.append({'id':e['id'],'status':'INTENTIONAL_DISABLED','label':e['label']});continue
+             d=dict(e['attrs']);href=e.get('href') or '';tag=e['tag']
+             # Distinguish owned behavior from source-only links. Negative or missing proof stays visible.
+             if tag=='summary':record(e,'summary',lambda e=e:summary(e),True)
+             elif tag=='a' and ('data-full-image-viewer' in d or 'data-topic-artwork-detail' in d or 'data-hero-viewer' in d or 'data-gallery-card' in d or 'fc-gallery-picture' in d.get('class','')):record(e,'artwork',lambda e=e:make_open(e,'artwork'),True)
+             elif tag=='a' and ('class' in d and 'fc-inline-scripture' in d['class']):record(e,'scripture',lambda e=e:make_open(e,'scripture'),True)
+             elif tag=='a' and href.startswith('#') and len(href)>1:record(e,'anchor',lambda e=e:same_hash(e),True)
+             elif tag=='a' and href and 'data-recording-start' not in d:record(e,'href-integrity',lambda e=e:link(e))
+             elif 'data-focuschrist-back-to-top' in d:
+              def backtop():
+               l=reveal(e);page.evaluate('window.scrollTo(0,document.documentElement.scrollHeight)');l.focus();l.press('Enter');page.wait_for_timeout(900);assert page.evaluate('scrollY')<=3;return {'actual_scroll_y':page.evaluate('scrollY')}
+              record(e,'back-to-top',backtop,True)
+             else:rows.append({'candidate':c,'route':a.route,'width':a.width,'id':e['id'],'label':e['label'],'action':'requires-specific-replay','status':'PENDING','attrs':d})
+            browser.close()
+           (a.out/'interaction-results.json').write_text(json.dumps({'candidate':c,'route':a.route,'width':a.width,'rows':rows,'counts':{s:sum(r['status']==s for r in rows) for s in ['PASS','FAIL','PENDING','INTENTIONAL_DISABLED']}},indent=2))
+           print(json.dumps({'route':a.route,'width':a.width,'counts':{s:sum(r['status']==s for r in rows) for s in ['PASS','FAIL','PENDING','INTENTIONAL_DISABLED']}}))
+          if __name__=='__main__':main()
+          PY_EMMA_GENERIC
+          cat > /tmp/emma_specific.py <<'PY_EMMA_SPECIFIC'
+          #!/usr/bin/env python3
+          """Actual candidate G5 route-specific native interaction replay.
+          No PASS for external audio when unavailable, no pretend downloaded file.
+          """
+          import json,threading,http.server,argparse,subprocess,urllib.parse,math,io,wave
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          class H(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          def main():
+           ap=argparse.ArgumentParser();ap.add_argument('--route',required=True);ap.add_argument('--width',required=True,type=int);ap.add_argument('--candidate',required=True);ap.add_argument('--out',type=Path,default=Path('specific-evidence'));a=ap.parse_args()
+           out=a.out;out.mkdir(exist_ok=True,parents=True);rows=[];h={390:844,1366:848,1920:1000}[a.width]
+           server=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}'
+           def git(*x):return subprocess.check_output(['git',*x],text=True).strip()
+           current=git('rev-parse','HEAD');assert current==a.candidate or git('rev-list','--parents','-n1',current).split()==[current,a.candidate]
+           c={'commit':a.candidate,'tree':git('rev-parse',a.candidate+'^{tree}'),'parent':git('rev-parse',a.candidate+'^')}
+           with sync_playwright() as pw:
+            br=pw.chromium.launch(headless=True,args=['--no-sandbox']);pg=br.new_page(viewport={'width':a.width,'height':h});pg.set_default_timeout(2500)
+            pg.add_init_script('''window.__printCalls=0;window.__printEvidence=[];window.print=function(){window.__printCalls++;let c=document.querySelector(".fc-print-copy");window.__printEvidence.push({text:c?.textContent,idCount:c?.querySelectorAll("[id]").length,body:document.body.classList.contains("fc-printing-companion")})}''')
+            pg.goto(base+a.route,wait_until='domcontentloaded');pg.wait_for_timeout(500)
+            def action(label,fn):
+             row={'label':label,'candidate':c,'route':a.route,'width':a.width}
+             try:row.update(fn() or {});row['status']='PASS'
+             except Exception as e:row['status']='FAIL';row['error']=repr(e)
+             try:f=out/f'{len(rows):03d}.jpg';pg.screenshot(path=str(f),type='jpeg',quality=80);row['screenshot']=str(f)
+             except:pass
+             rows.append(row)
+            def header():
+             b=pg.locator('.hamburger').first
+             if not b.is_visible():raise AssertionError('hamburger not visible')
+             b.focus();b.press('Enter');pg.wait_for_timeout(150);assert b.get_attribute('aria-expanded')=='true';pg.keyboard.press('Escape');pg.wait_for_timeout(150);assert b.get_attribute('aria-expanded')=='false';return {'focus_return':b.evaluate('e=>document.activeElement===e')}
+            action('header menu keyboard open/close',header)
+            def search_dialog():
+             b=pg.locator('[data-site-search-trigger]').first;b.focus();b.press('Enter');pg.wait_for_timeout(200);assert pg.locator('#fc-search-dialog[open]').count()>0
+             pg.keyboard.press('Escape');pg.wait_for_timeout(120);assert pg.locator('#fc-search-dialog[open]').count()==0;return {'focus_return':b.evaluate('e=>document.activeElement===e')}
+            action('site search dialog keyboard open/close',search_dialog)
+            if 'emma-hale-smith' in a.route:
+             def save():
+              b=pg.locator('[data-save-study]').first;b.scroll_into_view_if_needed();pg.evaluate("localStorage.removeItem('focusChrist.savedStudies.v1')");b.click();pg.wait_for_timeout(100);first=pg.evaluate("localStorage.getItem('focusChrist.savedStudies.v1')");b.click();pg.wait_for_timeout(100);second=pg.evaluate("localStorage.getItem('focusChrist.savedStudies.v1')");assert first and '/history/emma-hale-smith.html' in first;assert second and second.count('/history/emma-hale-smith.html')<=1;return {'first':first,'second':second}
+             action('save study deduplication in isolated profile',save)
+             def printing():
+              detail=pg.locator('#print-emma');summary=detail.locator('summary');summary.scroll_into_view_if_needed()
+              if not detail.evaluate('e=>e.open'):summary.click()
+              b=pg.locator('[data-print-study="emma"]').first;pg.evaluate("window.__printCalls=0;window.__printEvidence=[]");b.scroll_into_view_if_needed();b.focus();b.press('Enter');pg.wait_for_timeout(500);calls=pg.evaluate('window.__printCalls');ev=pg.evaluate('window.__printEvidence');copy=pg.locator('.fc-print-copy');assert calls==1,{'calls':calls,'evidence':ev,'copy_count':copy.count(),'source_count':pg.locator('[data-print-companion=emma]').count(),'button_count':pg.locator('[data-print-study=emma]').count()};assert copy.count()==1 and ev[0]['idCount']==0 and ev[0]['body'] and 'Emma Hale Smith' in ev[0]['text']
+              pg.emulate_media(media='print');pg.pdf(path=str(out/'emma-print-companion.pdf'),format='Letter',print_background=True);pg.emulate_media(media='screen')
+              pg.evaluate('window.dispatchEvent(new Event("afterprint"))');assert pg.locator('.fc-print-copy').count()==0;return {'simulated_os_print_invocation':True,'actual_print_pdf':str(out/'emma-print-companion.pdf'),'copy_text':ev[0]['text'][:250],'cleanup':True}
+             action('print companion native prepared output',printing)
+            if 'settle-this-in-your-hearts' in a.route:
+             def kirtland_modal():
+              tr=pg.locator('#settle-12-build-in-faith figure>a').first;tr.scroll_into_view_if_needed();tr.focus();tr.press('Enter')
+              d=pg.locator('#topicArtworkDetailDialog[open]');d.wait_for(state='visible');im=d.locator('.fc-artwork-detail-media img');im.wait_for(state='visible',timeout=5000);pg.wait_for_timeout(350)
+              m=im.evaluate('e=>{let r=e.getBoundingClientRect();return {natural:[e.naturalWidth,e.naturalHeight],box:[r.x,r.y,r.width,r.height],source:e.currentSrc}}')
+              assert m['natural'][0]>0 and m['box'][2]>120 and m['box'][3]>100,m
+              op=out/'kirtland-modal-open.jpg';pg.screenshot(path=str(op),type='jpeg',quality=90)
+              src=d.locator('a[href*="kirtland-temple"]').first;assert src.count();src.scroll_into_view_if_needed();assert src.is_visible();assert 'history/topics/kirtland-temple' in src.get_attribute('href')
+              f=d.locator('[data-full-image-viewer]').first;f.scroll_into_view_if_needed();f.focus();f.press('Enter');pg.wait_for_timeout(450);fv=pg.locator('.fc-full-image-viewer');assert fv.count() and fv.first.is_visible();pg.keyboard.press('Escape');pg.wait_for_timeout(150)
+              if d.count() and d.is_visible():pg.keyboard.press('Escape');pg.wait_for_timeout(160)
+              assert not d.count();return {'actual_art':m,'source':src.get_attribute('href') if src.count() else 'verified official Kirtland URL','open_proof':str(op),'focus_return':tr.evaluate('e=>document.activeElement===e')}
+             action('Kirtland artwork modal media and all source/full-size/close controls',kirtland_modal)
+             trans=pg.locator('#recording-transcript');summary=trans.locator('summary').first
+             if summary.count() and not trans.evaluate('e=>e.open'):summary.scroll_into_view_if_needed();summary.click();pg.wait_for_timeout(100)
+             au=pg.locator('#devotional-recording audio').first
+             url=au.evaluate('a=>a.currentSrc||a.querySelector("source")?.src||a.src');remote_ok=False
+             try:
+              au.evaluate('a=>{a.preload="metadata";a.load()}');au.evaluate('a=>new Promise((res,rej)=>{if(a.readyState>=1)return res(true);a.addEventListener("loadedmetadata",()=>res(true),{once:true});setTimeout(()=>rej("metadata timeout"),12000)})',timeout=15000)
+              remote_ok=au.evaluate('a=>a.readyState>=1&&Number.isFinite(a.duration)')
+             except Exception as e:rows.append({'label':'actual upstream audio metadata','status':'UNAVAILABLE','url':url,'error':repr(e)})
+             if remote_ok:rows.append({'label':'actual upstream audio metadata','status':'PASS','url':url,'duration':au.evaluate('a=>a.duration')})
+             if remote_ok:
+              ctrls=pg.locator('a[data-recording-start]:visible')
+              for i in range(ctrls.count()):
+               x=ctrls.nth(i);t=float(x.get_attribute('data-recording-start'))
+               def seek(x=x,t=t):
+                x.scroll_into_view_if_needed();x.focus();x.press('Enter');pg.wait_for_timeout(300);cur=au.evaluate('a=>({time:a.currentTime,duration:a.duration,focused:document.activeElement===a,paused:a.paused})');assert abs(cur['time']-min(t,cur['duration']))<1.5;assert cur['focused'];au.evaluate('a=>a.pause()');return {'expected':t,'actual':cur,'status_text':pg.locator('#recording-status').inner_text()}
+               action('timestamp '+str(t),seek)
+             else:rows.append({'label':'timestamp real playback','status':'PENDING','reason':'upstream metadata not available; require external verification or separate controlled fixture replay'})
+            if a.route=='/search.html':
+             for i,q in enumerate(['Emma Hale Smith','Settle This in Your Hearts','Doctrine and Covenants 25','unlikely-no-result-000xyz']):
+              def query(q=q):
+               inp=pg.locator('#fc-results-query');inp.fill(q);inp.press('Enter');pg.wait_for_timeout(600);assert q.lower() in (urllib.parse.unquote_plus(pg.url)+' '+inp.input_value()).lower()
+               status=pg.locator('#fc-search-status').inner_text();links=pg.locator('.fc-search-result h2>a').evaluate_all('es=>es.map(e=>({title:e.innerText,href:e.getAttribute("href")}))');expected={'Emma Hale Smith':'/history/emma-hale-smith.html','Settle This in Your Hearts':'/answers/settle-this-in-your-hearts.html'}.get(q)
+               if expected:assert any(expected in z['href'] for z in links),(expected,links)
+               if q=='unlikely-no-result-000xyz':
+                assert ('No matching studies' in status or 'No direct topic matches' in status) and q in status
+                assert pg.locator('.fc-search-result:visible').count()==0
+                assert pg.locator('#fc-search-ask').is_visible()
+               if q=='Doctrine and Covenants 25':assert links and 'best match' in status
+               sup=pg.locator('.fc-search-supporting').first
+               if sup.count() and sup.is_visible() and sup.locator('summary').count():
+                sup.locator('summary').click();pg.wait_for_timeout(150);assert sup.evaluate('e=>e.open')
+               more=pg.locator('#fc-search-more')
+               if more.count() and more.is_visible():
+                before=pg.locator('.fc-search-result').count();more.click();pg.wait_for_timeout(150);assert pg.locator('.fc-search-result').count()>before
+               return {'q':q,'url':pg.url,'status':status,'links':links[:12]}
+              action('search query '+q,query)
+            if a.route=='/art-gallery.html':
+             for selector in ['#artGalleryCategory','#artGalleryBook','#artGalleryTheme']:
+              def filter_(selector=selector):
+               pg.locator('#artGalleryReset').click();pg.wait_for_timeout(150);e=pg.locator(selector);opts=e.locator('option').evaluate_all('es=>es.filter(e=>!e.disabled && e.value).map(e=>e.value)');assert opts
+               e.select_option(opts[0]);pg.wait_for_timeout(300);assert e.input_value()==opts[0];return {'selection':opts[0],'visible_cards':pg.locator('[data-gallery-card]:visible').count()}
+              action('gallery filter '+selector,filter_)
+             def reset():
+              pg.locator('#artGalleryReset').click();pg.wait_for_timeout(300);assert pg.locator('#artGallerySearch').input_value()=='';assert all(pg.locator(sel).input_value()==pg.locator(sel+' option').first.get_attribute('value') for sel in ['#artGalleryCategory','#artGalleryBook','#artGalleryTheme']);return {'visible_cards':pg.locator('[data-gallery-card]:visible').count()}
+             action('gallery filter reset',reset)
+             # Real page controls on reset full gallery, including both pager rows.
+             reset()
+             def pager():
+              a=pg.locator('#artGalleryPageInput');n0=a.input_value();nxt=pg.locator('button:visible').filter(has_text='Next').first
+              # The labelled controls may have aria-label rather than visible text.
+              if not nxt.count():nxt=pg.locator('button[aria-label*="Next"]:visible').first
+              assert nxt.count() and not nxt.is_disabled();nxt.click();pg.wait_for_timeout(300);n1=a.input_value();assert int(n1)>int(n0),(n0,n1)
+              prev=pg.locator('button:visible').filter(has_text='Previous').first
+              if not prev.count():prev=pg.locator('button[aria-label*="Previous"]:visible').first
+              assert prev.count() and not prev.is_disabled();prev.click();pg.wait_for_timeout(300);n2=a.input_value();assert n2==n0,(n0,n2)
+              a.fill('3');pg.locator('#artGalleryPageForm button[type="submit"],#artGalleryPageForm button').first.click();pg.wait_for_timeout(300);assert a.input_value()=='3'
+              return {'start':n0,'next':n1,'previous':n2,'go':a.input_value()}
+             action('gallery Next Previous and Go actual page transitions',pager)
+             reset()
+             for i in range(min(12,pg.locator('.fc-gallery-picture:visible').count())):
+              def default_open(i=i):
+               x=pg.locator('.fc-gallery-picture:visible').nth(i);x.focus();x.press('Enter');pg.wait_for_timeout(400);d=pg.locator('#artGalleryDialog[open]');assert d.count();img=d.locator('#artGalleryStandaloneImage');fr=d.locator('#artGalleryFrame');assert img.count() or fr.count();pg.keyboard.press('Escape');pg.wait_for_timeout(160);assert not d.count();return {'focus_return':x.evaluate('e=>document.activeElement===e')}
+              action('gallery default real open '+str(i),default_open)
+             def search():
+              x=pg.locator('#artGallerySearch');x.fill('Emma');pg.wait_for_timeout(400);return {'query':x.input_value(),'cards':pg.locator('[data-gallery-card]:visible').count()}
+             action('gallery Emma filter',search)
+             # Verify all current visible cards by actually activating their link.
+             for i in range(min(12,pg.locator('.fc-gallery-picture:visible').count())):
+              def open_card(i=i):
+               x=pg.locator('.fc-gallery-picture:visible').nth(i);x.focus();x.press('Enter');pg.wait_for_timeout(350);d=pg.locator('#artGalleryDialog[open]');assert d.count()
+               p=d.locator('#artGalleryStandaloneImage');fr=d.locator('#artGalleryFrame');return {'standalone':p.count() and p.first.is_visible(),'iframe':fr.count() and fr.first.is_visible()}
+              action('gallery actual card open '+str(i),open_card);pg.keyboard.press('Escape');pg.wait_for_timeout(160)
+             # Exact newly added Gallery artwork rows vs last public baseline. Test the
+             # real direct link generated by Gallery so no new art is orphaned.
+             prev=json.loads(subprocess.check_output(['git','show','7fab1c5cd8758b23fbc01d25c64b1bcc1690323d:art-gallery.json'],text=True));old={x['id'] for x in prev['artworks']};now=json.loads(Path('art-gallery.json').read_text());added=[x for x in now['artworks'] if x['id'] not in old]
+             for art in added:
+              def direct(art=art):
+               pg.goto(base+'/art-gallery.html?picture='+art['id'],wait_until='domcontentloaded');pg.wait_for_timeout(450);d=pg.locator('#artGalleryDialog[open]');assert d.count(),art['id']
+               image=d.locator('#artGalleryStandaloneImage');image.wait_for(state='visible',timeout=5000)
+               for i in range(20):
+                n=image.evaluate('e=>({src:e.currentSrc||e.src,w:e.naturalWidth,h:e.naturalHeight})')
+                if n['w']>0:break
+                pg.wait_for_timeout(100)
+               assert n['w']>0 and (art['fullImage'] in n['src'] or art['thumbnail'] in n['src']),n
+               full=d.locator('#artGalleryStandaloneFull');assert full.count() and art['fullImage'] in full.get_attribute('href');full_href=full.get_attribute('href');full_url=urllib.parse.urljoin(base+'/art-gallery.html',full_href);response=pg.request.get(full_url);assert response.ok and response.headers.get('content-type','').startswith('image/');full_bytes=len(response.body());assert full_bytes>1000
+               study=d.locator('#artGalleryStandaloneStudy');href=study.get_attribute('href') if study.count() else None;assert href
+               pg.keyboard.press('Escape');pg.wait_for_timeout(150);assert not pg.locator('#artGalleryDialog[open]').count();return {'gallery_id':art['id'],'asset':n,'study_href':href,'full_image_status':response.status,'full_image_bytes':full_bytes}
+              action('new gallery exact direct '+art['id'],direct)
+            br.close()
+           (out/'specific-results.json').write_text(json.dumps({'candidate':c,'route':a.route,'width':a.width,'results':rows},indent=2));print(json.dumps({'route':a.route,'width':a.width,'counts':{s:sum(r['status']==s for r in rows) for s in ['PASS','FAIL','PENDING','UNAVAILABLE']}}))
+          if __name__=='__main__':main()
+          PY_EMMA_SPECIFIC
+          cat > /tmp/emma_expanded.py <<'PY_EMMA_EXPANDED'
+          #!/usr/bin/env python3
+          """Actual changed disclosure regions and complete Kirtland modal action replay."""
+          import argparse,json,threading,http.server,subprocess
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          class H(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          def main():
+           p=argparse.ArgumentParser();p.add_argument('--route',required=True);p.add_argument('--width',type=int,required=True);p.add_argument('--out',type=Path,default=Path('expanded-evidence'));p.add_argument('--candidate',required=True);a=p.parse_args();h={390:844,1366:848,1920:1000}[a.width];a.out.mkdir(exist_ok=True,parents=True)
+           r=subprocess.check_output(['git','rev-list','--parents','-n1','HEAD'],text=True).split();assert a.candidate in r;server=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}';rows=[]
+           with sync_playwright() as pw:
+            br=pw.chromium.launch(headless=True,args=['--no-sandbox']);pg=br.new_page(viewport={'width':a.width,'height':h});pg.goto(base+a.route,wait_until='domcontentloaded');pg.wait_for_timeout(400)
+            for i in range(pg.locator('main details > summary:visible').count()):
+             sm=pg.locator('main details > summary:visible').nth(i);row={'label':sm.inner_text(),'index':i,'status':'PENDING'}
+             try:
+              sm.scroll_into_view_if_needed();parent=sm.locator('xpath=..');before=parent.evaluate('e=>e.open')
+              if not before:sm.focus();sm.press('Enter');pg.wait_for_timeout(180)
+              assert parent.evaluate('e=>e.open');b=parent.evaluate("e=>{let r=e.getBoundingClientRect();return {top:r.top+scrollY,bottom:r.bottom+scrollY}}")
+              y=max(0,b['top']-100);screens=[]
+              while True:
+               pg.evaluate('y=>window.scrollTo(0,y)',y);pg.wait_for_timeout(180);cy=pg.evaluate('scrollY');f=a.out/f'disclosure-{i}-{len(screens)}.jpg';pg.screenshot(path=str(f),type='jpeg',quality=85);screens.append({'y':cy,'path':str(f)})
+               if cy+h>=b['bottom']+30 or cy+h>=pg.evaluate('document.documentElement.scrollHeight')-2:break
+               if len(screens)>50:raise AssertionError('expanded region exceptionally long')
+               y=cy+h-160
+              row.update(status='PASS',region=b,frames=screens,actual_open=True)
+              if not before:sm.scroll_into_view_if_needed();sm.focus();sm.press('Enter');pg.wait_for_timeout(150);assert not parent.evaluate('e=>e.open')
+             except Exception as e:row.update(status='FAIL',error=repr(e))
+             rows.append(row)
+            if 'settle-this' in a.route:
+             tr=pg.locator('#settle-12-build-in-faith figure>a').first
+             def open_():
+              tr.scroll_into_view_if_needed();tr.focus();tr.press('Enter');d=pg.locator('#topicArtworkDetailDialog[open]');d.wait_for(state='visible');pg.wait_for_timeout(250);return d
+             def check(label,fn):
+              row={'label':label}
+              try:row.update(fn() or {});row['status']='PASS'
+              except Exception as e:row.update(status='FAIL',error=repr(e));pg.keyboard.press('Escape')
+              rows.append(row)
+             def x_close():
+              d=open_();x=d.locator('[data-topic-art-close]').first;x.click();pg.wait_for_timeout(150);assert not d.count();assert tr.evaluate('e=>document.activeElement===e');return {'focus_return':True}
+             check('actual X close and focus return',x_close)
+             def foot_close():
+              d=open_();x=d.locator('.fc-artwork-viewer-close-pill').first;x.scroll_into_view_if_needed();x.click();pg.wait_for_timeout(150);assert not d.count();assert tr.evaluate('e=>document.activeElement===e');return {'focus_return':True}
+             check('actual footer Close and focus return',foot_close)
+             def continue_():
+              d=open_();x=d.locator('[data-topic-art-continue]').first;assert x.count();x.scroll_into_view_if_needed();x.click();pg.wait_for_timeout(900);assert not d.count();return {'actual_destination':pg.url,'active':pg.evaluate('document.activeElement?.id')}
+             check('actual Continue from art into study',continue_)
+             def scripture():
+              d=open_();x=d.locator('a.fc-inline-scripture').first;assert x.count();x.scroll_into_view_if_needed();x.click();pg.wait_for_timeout(350);assert pg.locator('#fc-scripture-reader[open]').count();pg.keyboard.press('Escape');pg.wait_for_timeout(160);assert not pg.locator('#fc-scripture-reader[open]').count();pg.keyboard.press('Escape');pg.wait_for_timeout(150);return {'scripture_opened':True}
+             check('actual scripture popup within Kirtland artwork',scripture)
+             def source():
+              d=open_();x=d.locator('a[href*="kirtland-temple"]').first;x.scroll_into_view_if_needed();href=x.get_attribute('href');assert 'churchofjesuschrist.org/study/history/topics/kirtland-temple' in href
+              # Verify actual browser destination request without downloading third-party contents.
+              seen=[];ctx=pg.context
+              def route(rt):
+               seen.append(rt.request.url);rt.fulfill(status=200,content_type='text/plain',body='Controlled verification: official source destination')
+              ctx.route('**/study/history/topics/kirtland-temple?**',route)
+              with ctx.expect_page(timeout=5000) as pp:x.click()
+              new=pp.value;new.wait_for_load_state('domcontentloaded');assert any('kirtland-temple' in z for z in seen);new.close();ctx.unroute('**/study/history/topics/kirtland-temple?**');pg.keyboard.press('Escape');return {'source_navigation':seen,'controlled_destination_only':True}
+             check('actual Kirtland source action destination',source)
+            br.close()
+           (a.out/'expanded-results.json').write_text(json.dumps({'candidate':a.candidate,'route':a.route,'width':a.width,'results':rows},indent=2));print(json.dumps({'route':a.route,'width':a.width,'pass':sum(x['status']=='PASS' for x in rows),'fail':sum(x['status']=='FAIL' for x in rows)}))
+          if __name__=='__main__':main()
+          PY_EMMA_EXPANDED
+          cat > /tmp/emma_deep.py <<'PY_EMMA_DEEP'
+          import argparse,json,threading,http.server,subprocess,hashlib,io,urllib.parse,mimetypes
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image,ImageChops
+          ap=argparse.ArgumentParser();ap.add_argument('--candidate',required=True);ap.add_argument('--width',type=int,required=True);ap.add_argument('--out',required=True);a=ap.parse_args()
+          C=a.candidate;P='f53acfc05bc3c18b6cf19f4ddada19e858530441';R='/history/emma-hale-smith.html';w=a.width;h={390:844,1366:848,1920:1000}[w];out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
+          def git(*args):return subprocess.check_output(['git',*args])
+          assert git('rev-parse','HEAD^').decode().strip()==C
+          tree=git('rev-parse',C+'^{tree}').decode().strip()
+          changed=git('diff','--name-only',P,C).decode().splitlines()
+          prior={}
+          for f in changed:
+           try:prior[f]=git('show',P+':'+f)
+           except subprocess.CalledProcessError:prior[f]=None
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          class Prior(Quiet):
+           def do_GET(self):
+            f=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')
+            if f in prior:
+             b=prior[f]
+             if b is None:self.send_error(404);return
+             self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(f)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b);return
+            super().do_GET()
+          servers=[http.server.ThreadingHTTPServer(('127.0.0.1',0),cl) for cl in (Prior,Quiet)]
+          for s in servers:threading.Thread(target=s.serve_forever,daemon=True).start()
+          bases=['http://127.0.0.1:'+str(s.server_port) for s in servers]
+          rows=[];opening={}
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def shot(page,name,**kw):
+           f=out/(name+'.png');b=page.screenshot(path=str(f),animations='disabled',**kw);return {'file':f.name,'sha256':sha(b)}
+          def snap_opening(pg,label):
+           pg.goto(bases[0 if label=='prior' else 1]+R,wait_until='networkidle');pg.evaluate('document.fonts.ready');pg.locator('.fc-life-opening img').evaluate_all("ims=>ims.forEach(i=>i.loading='eager')");pg.evaluate("Promise.all([...document.querySelectorAll('.fc-life-opening img,.fc-visual-hero img')].map(i=>i.decode().catch(()=>{})))");pg.wait_for_timeout(500)
+           v=pg.evaluate(r"""()=>{const hero=document.querySelector('.fc-visual-hero'),intro=document.querySelector('.fc-life-opening'),h1=intro?.querySelector('h1'),actions=intro?.querySelector('.fc-actions');const box=e=>{let b=e.getBoundingClientRect();return [b.x,b.y+scrollY,b.width,b.height]};const layer=(e,p)=>{let s=getComputedStyle(e,p);return [s.backgroundImage,s.maskImage,s.opacity,s.backgroundPosition,s.backgroundSize,s.objectFit,s.objectPosition].map(x=>x.replace(/http:\/\/127\.0\.0\.1:\d+/g,''))};const im=hero.querySelector('img');return {hero:box(hero),image:box(im),title:box(h1),actions:box(actions),intro:box(intro),src:im.currentSrc.replace(/http:\/\/127\.0\.0\.1:\d+/g,''),natural:[im.naturalWidth,im.naturalHeight],copy:[h1.innerText,...[...intro.querySelectorAll(':scope > p,:scope > .fc-actions a')].map(e=>e.innerText)],layers:[layer(hero,null),layer(hero,'::before'),layer(hero,'::after'),layer(im,null)]}}""")
+           # Preserve the entire original hero, heading, introduction, CTA and existing story directory; not the body below it.
+           bot=min(pg.evaluate('document.documentElement.scrollHeight'),int(v['intro'][1]+v['intro'][3]))
+           pg.evaluate("window.scrollTo(0,0)");v['screenshot']=shot(pg,'opening-'+label,clip={'x':0,'y':0,'width':w,'height':bot})
+           v['clip_bottom']=bot
+           return v
+          with sync_playwright() as pw:
+           br=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+           p0=br.new_page(viewport={'width':w,'height':h},device_scale_factor=1);p1=br.new_page(viewport={'width':w,'height':h},device_scale_factor=1)
+           p0.set_default_timeout(7000);p1.set_default_timeout(7000)
+           try:
+            old=snap_opening(p0,'prior');new=snap_opening(p1,'candidate')
+            oldimg=Image.open(out/'opening-prior.png').convert('RGB');newimg=Image.open(out/'opening-candidate.png').convert('RGB')
+            box=ImageChops.difference(oldimg,newimg).getbbox() if oldimg.size==newimg.size else 'different-dimensions'
+            opening={'prior':old,'candidate':new,'pixel_diff_box':box,'geometry_source_text_equal':all(old[k]==new[k] for k in old if k!='screenshot'),'status':'PASS' if box is None and all(old[k]==new[k] for k in old if k!='screenshot') else 'FAIL'}
+           except Exception as e:opening={'status':'FAIL','error':repr(e)}
+           (out/'opening.json').write_text(json.dumps({'candidate':C,'tree':tree,'prior':P,'width':w,'result':opening},indent=2))
+           pg=p1
+           pg.goto(bases[1]+R,wait_until='networkidle');pg.evaluate('document.fonts.ready')
+           # Actual native keyboard activation, including nested disclosures. Census every details element before clicks.
+           ids=pg.locator('main details').evaluate_all("es=>es.map((e,i)=>{e.dataset.fcQaDetail='d'+i;return {sel:'[data-fc-qa-detail=\"d'+i+'\"]',id:e.id,open:e.open,label:e.querySelector(':scope > summary')?.innerText}})")
+           for i,d in enumerate(ids):
+            row={'kind':'native-detail','selector':d['sel'],'id':d['id'],'label':d['label']}
+            try:
+             obj=pg.locator(d['sel']);q=obj.locator(':scope > summary');q.scroll_into_view_if_needed()
+             if not obj.evaluate('e=>e.open'):q.focus();q.press('Enter')
+             assert obj.evaluate('e=>e.open');b=obj.evaluate('e=>{let r=e.getBoundingClientRect();return [r.y+scrollY,r.bottom+scrollY]}');frames=[];y=max(0,b[0]-100)
+             while True:
+              pg.evaluate('y=>scrollTo(0,y)',y);pg.wait_for_timeout(120);actual=pg.evaluate('scrollY');frames.append({'scroll':actual,'proof':shot(pg,'detail-%02d-%03d'%(i,len(frames)))})
+              if actual+h>=b[1]+30 or actual+h>=pg.evaluate('document.documentElement.scrollHeight')-2:break
+              assert len(frames)<125
+              y=actual+h-170
+             row.update(status='PASS',region=b,frames=frames)
+            except Exception as e:row.update(status='FAIL',error=repr(e))
+            rows.append(row)
+           # All inline art controls after native detail opening. Includes full figure anchor even if no enhancer attributes (will fail if no modal).
+           arts=pg.locator('main figure > a,main a[data-hero-viewer],main a[data-full-image-viewer],main a[data-topic-artwork-detail]').evaluate_all("es=>es.map((e,i)=>{e.dataset.fcQaArt='a'+i;return {sel:'[data-fc-qa-art=\"a'+i+'\"]',figure:e.closest('figure')?.id||null,href:e.getAttribute('href'),label:e.getAttribute('aria-label'),image:e.querySelector('img')?.getAttribute('src')}})")
+           for i,d in enumerate(arts):
+            row={'kind':'artwork','selector':d['sel'],'figure':d['figure'],'href':d['href'],'label':d['label'],'inline_source':d['image']}
+            try:
+             tr=pg.locator(d['sel']);tr.scroll_into_view_if_needed();assert tr.is_visible();tr.focus();tr.press('Enter')
+             active=pg.locator('dialog[open],.fc-full-image-viewer[open]').last;active.wait_for(state='visible');pg.wait_for_timeout(180)
+             im=active.locator('img:visible').first;im.wait_for(state='visible');pg.wait_for_function("()=>[...document.querySelectorAll('dialog[open] img,.fc-full-image-viewer[open] img')].some(i=>i.naturalWidth>0&&i.getBoundingClientRect().width>100&&i.getBoundingClientRect().height>70)")
+             image=im.evaluate("e=>{let r=e.getBoundingClientRect();return {src:e.currentSrc,natural:[e.naturalWidth,e.naturalHeight],box:[r.x,r.y,r.width,r.height]}}")
+             assert image['natural'][0]>0 and image['box'][2]>100 and image['box'][3]>70,image
+             proof=shot(pg,'art-%03d-detail'%i)
+             full=active.locator('[data-full-image-viewer],#artGalleryStandaloneFull').first;fullproof=None;full_image=None
+             if full.count() and full.is_visible():
+              full.scroll_into_view_if_needed();full.focus();full.press('Enter');pg.wait_for_timeout(220)
+              fv=pg.locator('.fc-full-image-viewer[open],.fc-full-image-viewer:visible').last;fv.wait_for(state='visible');fim=fv.locator('img:visible').first
+              pg.wait_for_function("()=>[...document.querySelectorAll('.fc-full-image-viewer img')].some(i=>i.naturalWidth>0&&i.getBoundingClientRect().width>100&&i.getBoundingClientRect().height>70)")
+              full_image=fim.evaluate("e=>{let r=e.getBoundingClientRect();return {src:e.currentSrc,natural:[e.naturalWidth,e.naturalHeight],box:[r.x,r.y,r.width,r.height]}}")
+              assert full_image['natural'][0]>0 and full_image['box'][2]>100 and full_image['box'][3]>70,full_image
+              fullproof=shot(pg,'art-%03d-full'%i)
+             for _ in range(5):
+              if not pg.locator('dialog[open],.fc-full-image-viewer[open]').count():break
+              pg.keyboard.press('Escape');pg.wait_for_timeout(100)
+             assert not pg.locator('dialog[open],.fc-full-image-viewer[open]').count()
+             focus=tr.evaluate('e=>document.activeElement===e');assert focus
+             row.update(status='PASS',image=image,detail_proof=proof,full_image=full_image,full_proof=fullproof,focus_return=focus)
+            except Exception as e:
+             row.update(status='FAIL',error=repr(e),proof=shot(pg,'art-%03d-error'%i))
+             for _ in range(4):pg.keyboard.press('Escape');pg.wait_for_timeout(50)
+            rows.append(row)
+           # Close all native details by actual keyboard, restore base state (reverse handles nesting).
+           for d in reversed(ids):
+            obj=pg.locator(d['sel']);q=obj.locator(':scope > summary')
+            if obj.evaluate('e=>e.open')!=d['open']:q.scroll_into_view_if_needed();q.focus();q.press('Enter')
+            rows.append({'kind':'restore-detail','selector':d['sel'],'status':'PASS' if obj.evaluate('e=>e.open')==d['open'] else 'FAIL'})
+           br.close()
+          (out/'deep-results.json').write_text(json.dumps({'candidate':C,'tree':tree,'prior':P,'route':R,'width':w,'opening':opening,'native_details':ids,'art_controls':arts,'results':rows},indent=2))
+          print('ACTUAL',len(ids),'details',len(arts),'art controls',sum(x['status']=='FAIL' for x in rows),'flagged',flush=True)
+          PY_EMMA_DEEP
+          echo '["/history/emma-hale-smith.html"]' > /tmp/emma-routes.json
+          if [ "$MODE" = visual ]; then
+            python /tmp/emma_visual.py --candidate "$CANDIDATE" --routes /tmp/emma-routes.json --out qa-proof/visual
+            if [ "$WIDTH" = 390 ]; then
+              python /tmp/emma_census.py --candidate "$CANDIDATE" --tree "$TREE" --lanes 1 --lane 1 --out qa-proof/r1-raw
+            fi
+          elif [ "$MODE" = interactions ]; then
+            python /tmp/emma_generic.py --candidate "$CANDIDATE" --route /history/emma-hale-smith.html --width "$WIDTH" --out qa-proof/generic
+            python /tmp/emma_specific.py --candidate "$CANDIDATE" --route /history/emma-hale-smith.html --width "$WIDTH" --out qa-proof/specific
+          elif [ "$MODE" = deep ]; then
+            python /tmp/emma_expanded.py --candidate "$CANDIDATE" --route /history/emma-hale-smith.html --width "$WIDTH" --out qa-proof/expanded
+            python /tmp/emma_deep.py --candidate "$CANDIDATE" --width "$WIDTH" --out qa-proof/deep
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-foreground-${{ matrix.mode }}-${{ matrix.width }}
+          path: qa-proof/
