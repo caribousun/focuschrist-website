@@ -1,0 +1,28 @@
+name: Visual polish candidates verification
+on:
+  push:
+    branches: ['qa/presentation-polish-20261231']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3]
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv /tmp/fcqa
+          /tmp/fcqa/bin/pip install selenium==4.27.1 pillow==11.0.0
+          /tmp/fcqa/bin/python tools/presentation_polish_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-polish-${{ matrix.lane }}
+          path: visual-polish-${{ matrix.lane }}
+          retention-days: 1
