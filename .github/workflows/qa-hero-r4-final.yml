@@ -1,0 +1,56 @@
+name: Hero69 R4 full responsive final delta
+on:
+  push:
+    branches: ['qa/hero69-r4-final-20261231']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: |
+          printf '%s\n' '["/jesus-christ/parables/minas.html","/jesus-christ/parables/children-marketplace.html","/jesus-christ/parables/net.html","/jesus-christ/parables/mercy.html","/jesus-christ/parables/hearing.html","/jesus-christ/parables/faithful-servant.html","/jesus-christ/parables/sheep-goats.html","/jesus-christ/parables/kingdom.html","/jesus-christ/parables/ten-virgins.html","/history/john-tanner.html","/jesus-christ/doctrine-of-christ.html","/art-gallery.html","/search.html"]' > tools/hero-r4-routes.json
+          python tools/collect_visual_evidence.py --candidate 00cb7f31fc6f253b69a7677d35b6bd39dc5b2276 --routes tools/hero-r4-routes.json --lanes 13 --lane ${{ matrix.lane }} --out native-evidence
+      - run: python tools/hero_r4_targeted.py --lane ${{ matrix.lane }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-r4-walk-${{ matrix.lane }}
+          path: native-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-r4-target-${{ matrix.lane }}
+          path: hero-r4-target
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python tools/build_site_search.py
+          mkdir -p exact-build
+          cp site-search-index.json exact-build/
+          git show -s --format='%H%n%T%n%P' 00cb7f31fc6f253b69a7677d35b6bd39dc5b2276 > exact-build/git.txt
+          git diff --name-status 2c6443146a8e5c9f2ef8779823151d2ca0fc55ca 00cb7f31fc6f253b69a7677d35b6bd39dc5b2276 > exact-build/cumulative.txt
+          sha256sum exact-build/site-search-index.json > exact-build/index-sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hero-r4-build
+          path: exact-build
