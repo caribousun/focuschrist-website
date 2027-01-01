@@ -1,0 +1,30 @@
+name: R22 actual expanded reading regions and Kirtland all modal actions
+on:
+  push:
+    branches: [qa/r22-expanded-modal-20261231]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [/history/emma-hale-smith.html,/answers/settle-this-in-your-hearts.html]
+        width: [390,1366,1920]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/expanded_modal_exact_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate 4af446749298ec98f5725fc12838034732ea422f --out expanded-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r22-expanded-${{ strategy.job-index }}
+          path: expanded-evidence/
+          retention-days: 2
