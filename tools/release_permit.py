@@ -22,8 +22,9 @@ def make(report_path,out):
     check(r.get('policy')==POLICY and r.get('mode')=='prepublish' and r.get('result')=='PASS' and r.get('may_publish_exact_candidate') is True,'no actual prepublish PASS; fixture/audit cannot authorize')
     c=r['candidate'];check(all(sha(c.get(k),40) for k in ['commit','tree','parent']),'invalid exact candidate')
     rs=r['gate_receipts'];check([z['gate'] for z in rs]==GATES and [z['owner'] for z in rs]==OWNERS and all(z['verdict']=='PASS' and sha(z['receipt_sha256'],64) for z in rs),'missing or wrong ordered independent gate receipt')
+    check(sha(r.get('deployed_baseline'),40) and sha(r.get('cumulative_diff_sha256'),64),'missing cumulative public baseline evidence')
     check(sha(r['expected_search_index_sha256'],64) and sha(r['manifest_sha256'],64) and r['route_count']>0,'search/manifest proof missing')
-    p={'policy':POLICY,'candidate':c,'manifest_sha256':r['manifest_sha256'],'report_sha256':hashlib.sha256(raw).hexdigest(),'expected_search_index_sha256':r['expected_search_index_sha256'],'route_count':r['route_count'],'gates':[{k:z[k] for k in ['gate','owner','verdict','receipt_sha256']} for z in rs]}
+    p={'policy':POLICY,'candidate':c,'deployed_baseline':r['deployed_baseline'],'cumulative_diff_sha256':r['cumulative_diff_sha256'],'manifest_sha256':r['manifest_sha256'],'report_sha256':hashlib.sha256(raw).hexdigest(),'expected_search_index_sha256':r['expected_search_index_sha256'],'route_count':r['route_count'],'gates':[{k:z[k] for k in ['gate','owner','verdict','receipt_sha256']} for z in rs]}
     out.write_text(json.dumps(p,indent=2,sort_keys=True)+'\n');return p
 def validate(p,head=None,index=None):
     check(p.get('policy')==POLICY,'no current release permit');c=p['candidate'];check(all(sha(c.get(k),40) for k in ['commit','tree','parent']),'invalid permit candidate')
@@ -32,17 +33,21 @@ def validate(p,head=None,index=None):
     head=head or git('rev-parse','HEAD');check(git('rev-list','--parents','-n1',head).split()==[head,c['commit']],'HEAD must have the exact reviewed candidate as its sole parent');actual_parent=c['commit']
     check(git('rev-parse',actual_parent+'^{tree}')==c['tree'],'reviewed candidate tree mismatch')
     check(git('rev-list','--parents','-n1',actual_parent).split()==[actual_parent,c['parent']],'reviewed candidate must have exact single baseline parent')
+    baseline=p.get('deployed_baseline');check(sha(baseline,40) and sha(p.get('cumulative_diff_sha256'),64),'last public baseline scope missing')
+    check(git('merge-base',baseline,c['parent'])==baseline,'deployed baseline not ancestor of lease')
+    paths=sorted(git('diff','--name-only',baseline,actual_parent).splitlines())
+    check(hashlib.sha256(('\n'.join(paths)+'\n').encode()).hexdigest()==p['cumulative_diff_sha256'],'unreviewed accumulated public-to-candidate paths')
     files=git('diff','--name-only',actual_parent,head).splitlines();check(files==[PERMIT],'unreviewed paths changed after approval: '+', '.join(files))
     if index:
         check(hashlib.sha256(index.read_bytes()).hexdigest()==p['expected_search_index_sha256'],'generated public search index differs from reviewed exact build')
     return True
 def main():
     ap=argparse.ArgumentParser(description=__doc__);s=ap.add_subparsers(dest='cmd',required=True)
-    v=s.add_parser('validate');v.add_argument('--permit',default=PERMIT,type=Path);v.add_argument('--head');v.add_argument('--index',type=Path);v.add_argument('--prebuild',action='store_true')
+    v=s.add_parser('validate');v.add_argument('--permit',default=PERMIT,type=Path);v.add_argument('--head');v.add_argument('--index',type=Path);v.add_argument('--prebuild',action='store_true');v.add_argument('--live-actions',action='store_true')
     a=ap.parse_args()
     try:
         check(a.prebuild or a.index is not None,'final deployment requires reviewed rebuilt search index')
-        validate(json.loads(a.permit.read_text()),a.head,a.index)
+        p=json.loads(a.permit.read_text()); check(a.live_actions,'actual Actions deployment baseline verification is required'); from deployed_baseline import resolve; live=resolve(); check(live['deployed_sha']==p.get('deployed_baseline'),'permit public baseline differs from last actual successful deployment'); validate(p,a.head,a.index)
         print('RELEASE PERMIT PASS');return 0
     except Exception as e:print('RELEASE BLOCKED: '+str(e),file=sys.stderr);return 1
 if __name__=='__main__':sys.exit(main())
