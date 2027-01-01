@@ -1,0 +1,27 @@
+name: Hero69 R3 exact final focal viewer screenshot evidence
+on:
+  push:
+    branches: [qa/hero69-r3-focal-20261231]
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/hero69_focal.py ${{ matrix.lane }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero69-r3-focal-${{ matrix.lane }}
+          path: hero69-r3-focal-visual/
+          retention-days: 2
