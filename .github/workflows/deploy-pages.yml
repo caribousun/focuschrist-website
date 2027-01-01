@@ -25,10 +25,14 @@ jobs:
           submodules: false
           fetch-depth: 0
 
-      # All QA gate steps removed by Wyatt's order (2026-11-16). Publishing
-      # no longer waits on any review, ledger, or QA gate.
+      # Wyatt's 2026-12-31 mandated fail-closed release controls.
+      - name: Validate exact approved candidate and all ordered gate receipts
+        run: python tools/release_permit.py validate --prebuild
       - name: Rebuild public search index for publication
         run: python tools/build_site_search.py
+
+      - name: Verify approved generated search index and exact permit before upload
+        run: python tools/release_permit.py validate --index site-search-index.json
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
