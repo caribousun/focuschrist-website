@@ -1,0 +1,78 @@
+name: History R7 Tanner hero viewer and Gallery
+on:
+  push:
+    branches: ['qa/history-r7-tanner-hero-20270101']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - env:
+          W: ${{ matrix.width }}
+        run: |
+          python - <<'PY'
+          import os,json,subprocess,threading,http.server,hashlib
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='820f4343c8941fa73ec0a4b9729183a5254a50e1';assert C in subprocess.check_output(['git','rev-list','--parents','-n1','HEAD'],text=True).split()
+          class Q(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=srv.serve_forever,daemon=True).start();ROOT=f'http://127.0.0.1:{srv.server_port}'
+          out=Path('evidence');out.mkdir(exist_ok=True);W=int(os.environ['W']);H={390:844,1366:900,1920:1080}[W]
+          PORTRAIT='/assets/page-art/history-stories/tanner-healing-witness-portrait-20270101.webp';WIDE='/assets/page-art/history-stories/tanner-healing-witness-wide-hero-desktop.webp';ORIGINAL='/assets/page-art/history-stories/tanner-healing-witness-full.webp';EXPECTED=PORTRAIT if W==390 else WIDE
+          rows=[];shots=[];errors=[];http=[]
+          def record(n,ok,**d):
+           rows.append(dict(name=n,passed=bool(ok),**d));assert ok,(n,d)
+          def screen(p,n):
+           p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");f=out/(n+'.png');p.screenshot(path=str(f));shots.append(dict(path=f.name,sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+          def image(p,loc,expected):
+           loc.wait_for(state='visible',timeout=15000)
+           p.wait_for_function("(sel)=>{let e=document.querySelector(sel[0]); return e&&e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith(sel[1]);}",arg=[loc.evaluate("e=>{if(e.id)return '#'+e.id;let d=e.closest('dialog');return d.id?'#'+d.id+' img':'.fc-full-image-viewer[open] img'}"),expected],timeout=15000)
+           return loc.evaluate("async e=>{await e.decode();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));let b=e.getBoundingClientRect();return {src:e.currentSrc,w:e.naturalWidth,h:e.naturalHeight,box:[b.x,b.y,b.width,b.height]}}")
+          def go(p,route):
+           r=p.goto(ROOT+route,wait_until='domcontentloaded',timeout=60000);assert r.status==200
+           p.wait_for_timeout(150)
+          with sync_playwright() as pw:
+           b=pw.chromium.launch();ctx=b.new_context(viewport={'width':W,'height':H},device_scale_factor=1);p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.on('response',lambda t:http.append([t.url,t.status]) if t.status>=400 and t.url.startswith(ROOT) else None)
+           try:
+            go(p,'/history/john-tanner.html');tr=p.locator('#picture-tanner-healing-witness');tr.wait_for(state='visible')
+            d=tr.evaluate("""e=>({source:window.fcHeroImageSource(e),options:window.fcHeroImageOptions(e),before:getComputedStyle(e,'::before').backgroundImage,element:getComputedStyle(e).backgroundImage,after:getComputedStyle(e,'::after').backgroundImage,box:[e.getBoundingClientRect().x,e.getBoundingClientRect().y,e.getBoundingClientRect().width,e.getBoundingClientRect().height]})""")
+            record('responsive hero source',d['source'].endswith(EXPECTED) and any(EXPECTED in d[k] for k in ['before','element','after']),geometry=d)
+            # Decode actual CSS source without changing DOM; screenshot first view after image decoded.
+            p.evaluate("async s=>{let i=new Image();i.src=s;await i.decode()}",ROOT+EXPECTED);screen(p,'tanner-opening')
+            tr.focus();tr.press('Enter');panel=p.locator('#heroDetailDialog[open]');panel.wait_for();detail=image(p,panel.locator('img'),EXPECTED);record('hero detail uses shown source',detail['src'].endswith(EXPECTED) and min(detail['box'][2:])>1,image=detail);screen(p,'hero-detail')
+            link=panel.locator('[data-full-image-viewer]');link.scroll_into_view_if_needed();link.click();full=p.locator('.fc-full-image-viewer[open]');full.wait_for();d=image(p,full.locator('img'),EXPECTED);record('full viewer initial selection',d['src'].endswith(EXPECTED) and min(d['box'][2:])>1,image=d);screen(p,'hero-full-initial')
+            select=full.locator('select:visible');opts=select.locator('option').evaluate_all("es=>es.map(e=>({label:e.textContent,value:e.value}))")
+            record('three exact version controls',set(x['label'] for x in opts)=={'Phone version','Wide version','Original artwork'} and set(x['value'] for x in opts)=={ROOT+PORTRAIT,ROOT+WIDE,ROOT+ORIGINAL},options=opts)
+            for label,path in [('Phone version',PORTRAIT),('Wide version',WIDE),('Original artwork',ORIGINAL)]:
+             select.select_option(label=label);d=image(p,full.locator('img'),path);record('select '+label,d['src'].endswith(path) and min(d['box'][2:])>1,image=d,selected=select.input_value());screen(p,'hero-'+label.lower().replace(' ','-'))
+            full.locator('.fc-full-image-close').click();full.wait_for(state='hidden');panel.locator('[data-hero-close]:visible').first.click();panel.wait_for(state='hidden');record('viewer close and original hero focus',tr.evaluate('e=>document.activeElement===e'))
+            go(p,'/art-gallery.html?picture=art-464e025f0a2f');g=p.locator('#artGalleryDialog[open]');g.wait_for(timeout=20000);stand=g.locator('#artGalleryStandalone:visible');stand.wait_for();d=image(p,stand.locator('#artGalleryStandaloneImage'),PORTRAIT);record('Gallery exact standalone portrait',d['src'].endswith(PORTRAIT) and min(d['box'][2:])>1,image=d);screen(p,'gallery-portrait')
+            fullink=stand.locator('#artGalleryStandaloneFull');assert fullink.evaluate('e=>e.href')==ROOT+PORTRAIT
+            with ctx.expect_page(timeout=10000) as pp:fullink.click()
+            tab=pp.value;tab.wait_for_load_state('domcontentloaded');im=tab.locator('img').first;im.wait_for();d=im.evaluate("async e=>{await e.decode();return {src:e.currentSrc,w:e.naturalWidth,h:e.naturalHeight}}");record('Gallery full-size exact portrait',d['src'].endswith(PORTRAIT) and d['w']>0,image=d);tab.close()
+            g.locator('[data-gallery-close]:visible').first.click();g.wait_for(state='hidden');record('Gallery closes',not g.is_visible())
+            go(p,'/art-gallery.html?picture=art-464e025f0a2f');g.wait_for();study=g.locator('#artGalleryStandaloneStudy:visible');href='/history/john-tanner.html#picture-tanner-healing-witness';assert study.evaluate('e=>e.href')==ROOT+href
+            study.click();p.wait_for_url(ROOT+href,timeout=15000);hero=p.locator('#picture-tanner-healing-witness');hero.wait_for(state='visible');p.evaluate("async s=>{let i=new Image();i.src=s;await i.decode()}",ROOT+EXPECTED);actual=hero.evaluate('e=>window.fcHeroImageSource(e)');record('Gallery Open Study exact visible hero anchor',actual.endswith(EXPECTED),url=p.url,source=actual,box=hero.bounding_box());screen(p,'gallery-original-anchor')
+            record('zero browser/first-party errors',not errors and not http,errors=errors,http=http)
+           finally:
+            (out/'result.json').write_text(json.dumps(dict(candidate=C,width=W,rows=rows,screenshots=shots,pageerrors=errors,http_errors=http),indent=2));ctx.close();b.close()
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-r7-tanner-hero-${{ matrix.width }}
+          path: evidence
