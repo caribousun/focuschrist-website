@@ -1,70 +1,74 @@
 {
   "candidate": {
-    "commit": "e229f7d1c9c8b7dc667579c8cd81285bb71a0172",
-    "parent": "2c6443146a8e5c9f2ef8779823151d2ca0fc55ca",
-    "tree": "f55312dc435ebeb828c68299bd2b5326822a88ea"
+    "commit": "b959c8c9d80c50db52a06b31b4d820eca922d059",
+    "parent": "f53acfc05bc3c18b6cf19f4ddada19e858530441",
+    "tree": "36ba1bedc01de4bf177bd795978d5d71af720ed1"
   },
-  "cumulative_diff_sha256": "373759c06452b54488a992d82ed1a63643cad860b40fe8c92c6788bda027d14c",
-  "deployed_baseline": "2c6443146a8e5c9f2ef8779823151d2ca0fc55ca",
+  "cumulative_diff_sha256": "fbecbd221c1be3aa746b2c1c7933f863ec0921bcb0ede0a422cbbfb0aee9cd0d",
+  "deployed_baseline": "f53acfc05bc3c18b6cf19f4ddada19e858530441",
   "expected_search_index_sha256": "dc8720ed65c2bb56b8f0644377b9f2318a81333f43a3cb820feb319dff13956a",
   "gates": [
     {
       "gate": "G0",
       "owner": "visual_core",
-      "receipt_sha256": "8189f8843d8250e4f4c96fbf973deaa74df01ca8c49a4fa8e9b75c63f33c81fb",
+      "receipt_sha256": "bf0f5eae088ca21cfd1544c365ba81fe5809afb74d66bb3176a40b57daee252e",
       "verdict": "PASS"
     },
     {
       "gate": "G1",
       "owner": "visual_doctrine",
-      "receipt_sha256": "9c71914c4a7bf6a8d4f84cac37c639ce183354ff21a318940bbe3133f8f14a03",
+      "receipt_sha256": "cada404fd178c37049405bccd22da6efaac6e158ea5f29d914746d9f5ec91ac1",
       "verdict": "PASS"
     },
     {
       "gate": "G2",
       "owner": "visual_art",
-      "receipt_sha256": "d91101aeb2ba2ef38e218c05ebac0fd76dd46b69d1e81f115e0cb6d737cb1c22",
+      "receipt_sha256": "d28e6427fdbb313a7a13affa5eb8aaaeda2c4bb135e7a31d603a83c7f1d34284",
       "verdict": "PASS"
     },
     {
       "gate": "G3",
       "owner": "visual_answers",
-      "receipt_sha256": "7565826f77909b82432ea39a6f658b4dd3176553135a0ef22653c173d0b22622",
+      "receipt_sha256": "58a188d391657f8966ac49374f2f0ba86738690a2fe3c394abbeb180fa555e5f",
       "verdict": "PASS"
     },
     {
       "gate": "G4",
       "owner": "visual_history",
-      "receipt_sha256": "0c2453c1d8308f83ba5068de73fe9208c7d5ae0cd20d6d82ec8ed0fc6a57061f",
+      "receipt_sha256": "2e9a0c279d6e20a1e67d0edd445d7606cc3678b827f9e693ddc6dcf7667238bf",
       "verdict": "PASS"
     },
     {
       "gate": "G5",
       "owner": "visual_doctrine",
-      "receipt_sha256": "af6b8268cb979537a7fb5e44623e60c7487a40265652e0430fbbe960bcba5bb6",
+      "receipt_sha256": "43e2b7084d78e0cbc03ab4e0caed941a19d39d2cc405e469936916f876ff2561",
       "verdict": "PASS"
     },
     {
       "gate": "G6",
       "owner": "visual_doctrine",
-      "receipt_sha256": "38d59237dfe82f932b453db462ca2b227fe30b5a9668d1e0bf9910e72e071634",
+      "receipt_sha256": "da3d1d78b08c6b24883d56fc746e99bf39e44497c2e9ee9b22b3c4ec8ca52be7",
       "verdict": "PASS"
     },
     {
       "gate": "G7",
       "owner": "visual_core",
-      "receipt_sha256": "f9b0f1381053815c579f12c3fdb26480ba8b4e4adffbbb2908847b5fdab8ae23",
+      "receipt_sha256": "e42e6bfe689a531c3b90035ce2ff6b4ebcdb35b35900d9d42ea2967c9cd2e05a",
       "verdict": "PASS"
     },
     {
       "gate": "G8",
       "owner": "visual_core",
-      "receipt_sha256": "e2ac420b614f6ff97b1976a6c68278c119140803b8cc958a2193f25b423f412e",
+      "receipt_sha256": "dcf501b4ab76e376e99e195e30c92f914fc3dd084d7213ab1aecd6fcddfbd7ac",
       "verdict": "PASS"
     }
   ],
-  "manifest_sha256": "613260bf38b65b2b901f793a35fe7b35e522aa0e7b04c7e433c6c6041310821d",
+  "hero_preservation": null,
+  "likeness": null,
+  "manifest_sha256": "b1fe2aed1e928394d4fff00ff7e97ba667d712f0d33af0de4649d7f9ab854f51",
   "policy": "FC-GATES-20261231-v1",
-  "report_sha256": "4d8c7ff14ea722de97dfb65649cbd1ef1549a67a2e9aa6c4a5061104d87d0554",
-  "route_count": 2
+  "report_sha256": "2db50e4657ad560607c58f2c350439ae7a17d271804fd4ca6f0ab647c3bc02b7",
+  "route_count": 0,
+  "scope_kind": "guard-only",
+  "story_coverage": null
 }
