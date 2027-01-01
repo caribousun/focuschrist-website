@@ -1,0 +1,58 @@
+name: Hero R5 timeline actual visitor controls
+on:
+  push:
+    branches: ['qa/hero-r5-world-timeline-controls-20270101']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,threading,http.server
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          w=${{ matrix.width }};h={390:844,1366:848,1920:1000}[w];out=Path('timeline');out.mkdir();s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start();route='/timelines/world-and-scripture-timeline.html';base=f'http://127.0.0.1:{s.server_port}';rows=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch();pg=b.new_page(viewport={'width':w,'height':h});pg.goto(base+route);pg.wait_for_timeout(600)
+            def action(label,fn):
+              x={'label':label,'status':'FAIL'}
+              try: x.update(fn() or {});x['status']='PASS'
+              except Exception as e:x['error']=repr(e)
+              pg.screenshot(path=str(out/f'{len(rows):02d}.jpg'));rows.append(x)
+            def click_mode(id):
+              a=pg.locator(id)
+              if not a.is_visible():
+                t=pg.locator('#mobileViewToggle')
+                if t.is_visible():t.click()
+              a.scroll_into_view_if_needed();a.click();pg.wait_for_timeout(250);assert 'on' in a.get_attribute('class'),id
+              return {'active':True}
+            for id in ['#modeChart','#modeOverview','#modeCards','#modeMap']:action('mode '+id,lambda id=id:click_mode(id))
+            def query():
+              q=pg.locator('#q')
+              if not q.is_visible():pg.locator('#mobileViewToggle').click()
+              q.fill('Jerusalem');pg.wait_for_timeout(250);assert q.input_value()=='Jerusalem';q.fill('');return {'query_and_reset':True}
+            action('timeline search',query)
+            for id in ['[data-cat=world]','[data-cat=bible]','[data-cat=bom]']:
+              def toggle(id=id):
+                a=pg.locator(id).first
+                if not a.is_visible():pg.locator('#mobileViewToggle').click()
+                before=a.get_attribute('class');a.click();pg.wait_for_timeout(100);assert a.get_attribute('class')!=before;a.click();return {'toggle_and_restore':True}
+              action('category '+id,toggle)
+            (out/'timeline-results.json').write_text(json.dumps({'candidate':'3fd10dc9dc8e27802ec5f95f94805b5e9757d2d2','route':route,'width':w,'rows':rows},indent=2));assert all(x['status']=='PASS' for x in rows),rows
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-r5-timeline-${{ matrix.width }}
+          path: timeline
