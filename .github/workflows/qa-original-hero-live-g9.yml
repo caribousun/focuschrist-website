@@ -1,0 +1,80 @@
+name: Original hero restoration live verification
+on:
+  push:
+    branches: ['qa/restore-original-hero-live-g9-20270101']
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/build_site_search.py
+      - run: |
+          python - <<'PY'
+          import urllib.request,hashlib,time,json,concurrent.futures
+          from pathlib import Path
+          out=Path('hero-live-parity');out.mkdir();paths=['history/emma-hale-smith.html','answers/settle-this-in-your-hearts.html','site-search-index.json']
+          def go(path):
+            expected=Path(path).read_bytes();raw=b'';status=0
+            for i in range(30):
+              try:
+                with urllib.request.urlopen('https://focuschrist.com/'+path+'?hero_restore=f53acfc05bc3',timeout=15) as r:raw=r.read();status=r.status
+                if raw==expected:break
+              except Exception:pass
+              time.sleep(8)
+            return {'path':path,'expected':hashlib.sha256(expected).hexdigest(),'actual':hashlib.sha256(raw).hexdigest(),'status':status,'pass':raw==expected and status==200}
+          rows=list(concurrent.futures.ThreadPoolExecutor(max_workers=3).map(go,paths));(out/'results.json').write_text(json.dumps({'candidate':'e229f7d1c9c8b7dc667579c8cd81285bb71a0172','permit':'f53acfc05bc3c18b6cf19f4ddada19e858530441','rows':rows},indent=2));assert all(x['pass'] for x in rows),rows
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-original-hero-parity
+          path: hero-live-parity
+  native:
+    needs: parity
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,threading,http.server
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image,ImageChops
+          out=Path('native-live');out.mkdir();s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start();w=${{ matrix.width }};h={390:844,1366:848,1920:1000}[w];rows=[]
+          routes=['/history/emma-hale-smith.html','/answers/settle-this-in-your-hearts.html']
+          with sync_playwright() as p:
+            b=p.chromium.launch(args=['--no-sandbox'])
+            for route in routes:
+              data=[]
+              for label,base in [('exact',f'http://127.0.0.1:{s.server_port}'),('live','https://focuschrist.com')]:
+                pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1);pg.goto(base+route,wait_until='networkidle');pg.evaluate('document.fonts.ready');pg.wait_for_timeout(500)
+                hero=pg.locator('.fc-life-hero .fc-visual-hero,.fc-topic-opening .fc-visual-hero').first;cta=pg.locator('.fc-unified-continue').first;title=pg.locator('h1').first
+                f=out/(Path(route).stem+'-'+label+'.png');pg.screenshot(path=str(f));data.append({'image':str(f),'hero':hero.bounding_box(),'cta':cta.bounding_box(),'title':title.bounding_box(),'href':hero.get_attribute('href')})
+                if label=='live':
+                  hero.click();dlg=pg.locator('dialog[open],[role=dialog][aria-modal=true]:visible').first;dlg.wait_for(state='visible');pg.wait_for_timeout(500)
+                  actual=dlg.evaluate("""d=>[...d.querySelectorAll('img')].filter(x=>x.naturalWidth>0&&x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0).map(x=>({src:x.currentSrc,natural:x.naturalWidth}))""")
+                  pg.screenshot(path=str(out/(Path(route).stem+'-live-hero-open.png')));pg.keyboard.press('Escape');dlg.wait_for(state='hidden');focus=hero.evaluate('el=>document.activeElement===el');target=cta.get_attribute('href');cta.click();pg.wait_for_timeout(1000);got=pg.evaluate('location.hash');pg.screenshot(path=str(out/(Path(route).stem+'-live-continue.png')))
+                pg.close()
+              a,c=data;diff=ImageChops.difference(Image.open(a['image']).convert('RGB'),Image.open(c['image']).convert('RGB')).getbbox();same=all(a[k]==c[k] for k in ['hero','cta','title','href'])
+              rows.append({'route':route,'width':w,'geometry_equal':same,'pixel_diff_box':diff,'actual_hero':actual,'focus_return':focus,'continue_target':target,'actual_hash':got,'pass':same and diff is None and bool(actual) and focus and target==got})
+            b.close()
+          (out/'results.json').write_text(json.dumps({'candidate':'e229f7d1c9c8b7dc667579c8cd81285bb71a0172','permit':'f53acfc05bc3c18b6cf19f4ddada19e858530441','rows':rows},indent=2));assert all(r['pass'] for r in rows),rows
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-original-hero-${{ matrix.width }}
+          path: native-live
