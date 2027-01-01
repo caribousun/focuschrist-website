@@ -1,4 +1,4 @@
-name: Visual background acceptance for Emma and devotional
+name: Verify revised stage backgrounds and Emma companion heroes
 on:
   push:
     branches: [qa/visible-scenes-20261231]
@@ -22,6 +22,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: visible-scenes-${{ matrix.lane }}
+          name: visible-scenes-r2-${{ matrix.lane }}
           path: visible-scenes-receipt/
+          retention-days: 1
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/emma_companion_hero_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-companion-hero
+          path: emma-hero-receipt/
           retention-days: 1
