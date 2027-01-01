@@ -1,0 +1,38 @@
+name: Verify period-appropriate decorative backgrounds
+on:
+  push:
+    branches: [qa/period-backgrounds-20261231]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir -p scene-receipt
+          cp art-gallery.json /tmp/old-gallery.json
+          cp art-gallery-books.json /tmp/old-books.json
+          python tools/build_art_gallery.py
+          python tools/build_art_gallery_books.py
+          cp art-gallery.json art-gallery-books.json scene-receipt/
+          python - <<'PY'
+          import json
+          a=json.load(open('/tmp/old-gallery.json'));b=json.load(open('art-gallery.json'))
+          aa={i['id']:i for i in a['artworks']};bb={i['id']:i for i in b['artworks']}
+          print('old',len(aa),'new',len(bb),'removed',len(aa.keys()-bb.keys()),'changed',sum(aa[k]!=bb[k] for k in aa.keys()&bb.keys()))
+          print('additions',[(bb[k]['title'],bb[k]['fullImage']) for k in bb.keys()-aa.keys()])
+          assert len(bb.keys()-aa.keys())==3 and not (aa.keys()-bb.keys()) and all(aa[k]==bb[k] for k in aa)
+          PY
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/scene_preview_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: period-scene-receipt
+          path: scene-receipt/
+          retention-days: 1
