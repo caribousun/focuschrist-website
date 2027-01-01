@@ -1,0 +1,31 @@
+name: Exact R18 final build and public search index receipt
+on:
+  push:
+    branches: [qa/emma-r18-final-build-20261231]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git rev-parse a3d7aeabc748643a6544dc7fc1c28b49f20ab084^{tree}
+          git rev-list --parents -n1 a3d7aeabc748643a6544dc7fc1c28b49f20ab084
+          python tools/build_site_search.py
+          mkdir -p final-build
+          cp site-search-index.json final-build/site-search-index.json
+          sha256sum final-build/site-search-index.json > final-build/search-sha256.txt
+          python -m json.tool final-build/site-search-index.json > /dev/null
+          git diff --name-only a3d7aeabc748643a6544dc7fc1c28b49f20ab084^ a3d7aeabc748643a6544dc7fc1c28b49f20ab084 > final-build/parent-paths.txt
+          git diff --name-only 7fab1c5cd8758b23fbc01d25c64b1bcc1690323d a3d7aeabc748643a6544dc7fc1c28b49f20ab084 > final-build/public-paths.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r18-final-build
+          path: final-build/
+          retention-days: 2
