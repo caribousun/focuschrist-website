@@ -1,0 +1,103 @@
+name: Emma localized R4 exact original H1 H2 candidate receipt
+on:
+  push:
+    branches: [qa/emma-local-opening-r4-native-20270101]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [360, 390, 1366, 1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 16
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - name: Native actual proof
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          git cat-file -e f53acfc05bc3c18b6cf19f4ddada19e858530441^{commit} || git fetch --no-tags --depth=1 origin f53acfc05bc3c18b6cf19f4ddada19e858530441
+          python - <<'PY'
+          import asyncio,hashlib,io,json,subprocess,threading,http.server,urllib.parse,mimetypes,os
+          from pathlib import Path
+          from PIL import Image,ImageChops
+          from playwright.async_api import async_playwright
+          C='79f8b2cc11f457b1067faf0bbe4471282a2d92b2';P='f53acfc05bc3c18b6cf19f4ddada19e858530441';R='/history/emma-hale-smith.html'
+          def git(*x):return subprocess.check_output(['git',*x])
+          assert git('rev-parse','HEAD^').decode().strip()==C
+          assert git('diff','--name-only',C+'^',C).decode().splitlines()==['history/emma-hale-smith.html']
+          prior={}
+          for f in git('diff','--name-only',P,C).decode().splitlines():
+           try:prior[f]=git('show',P+':'+f)
+           except subprocess.CalledProcessError:prior[f]=None
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+           def end_headers(self):self.send_header('Cache-Control','no-store');super().end_headers()
+          class Previous(Quiet):
+           def do_GET(self):
+            f=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')
+            if f in prior:
+             b=prior[f]
+             if b is None:self.send_error(404);return
+             self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(f)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b);return
+            super().do_GET()
+          servers=[http.server.ThreadingHTTPServer(('127.0.0.1',0),cl) for cl in [Previous,Quiet]]
+          for s in servers:threading.Thread(target=s.serve_forever,daemon=True).start()
+          base=['http://127.0.0.1:'+str(s.server_port) for s in servers]
+          w=int(os.environ['WIDTH']);hs={360:650,390:844,1366:848,1920:1000};h=hs[w];out=Path('emma-local-proof');out.mkdir()
+          snap=r"""()=>{const hero=document.querySelector('.fc-visual-hero'),intro=document.querySelector('.fc-life-opening'),h1=intro?.querySelector('h1'),cta=intro?.querySelector('.fc-unified-continue'),ret=document.querySelector('#fc-opening-retained');const box=e=>{if(!e)return null;let b=e.getBoundingClientRect();return [b.x,b.y+scrollY,b.width,b.height]};const vis=e=>e.getClientRects().length&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden';const layer=(e,p)=>{let s=getComputedStyle(e,p);return [s.backgroundImage,s.maskImage,s.opacity,s.backgroundPosition,s.backgroundSize,s.objectFit,s.objectPosition].map(x=>x.replace(/http:\/\/127\.0\.0\.1:\d+/g,''))};const im=hero.querySelector('img');return {hero:box(hero),image:box(im),title:box(h1),cta:box(cta),intro:box(intro),retained:box(ret),retained_copy:ret?.innerText||'',cta_href:cta?.getAttribute('href')||null,cta_text:cta?.innerText||null,src:im.currentSrc.replace(/http:\/\/127\.0\.0\.1:\d+/g,''),natural:[im.naturalWidth,im.naturalHeight],copy:[h1.innerText,...[...intro.querySelectorAll(':scope > p')].filter(vis).map(e=>e.innerText)],copy_boxes:[...intro.querySelectorAll(':scope > p')].filter(vis).map(e=>{let s=getComputedStyle(e);return {box:box(e),style:[s.color,s.fontFamily,s.fontSize,s.lineHeight,s.fontWeight,s.textAlign,s.marginTop,s.marginBottom,s.width,s.maxWidth]}}),layers:[layer(hero,null),layer(hero,'::before'),layer(hero,'::after'),layer(im,null)]}}"""
+          trace="""(()=>{const sample="""+snap+""";window.__fcTrace=[];let prev='';function poll(){if(document.readyState!=='loading'){try{let v=sample();let k=JSON.stringify([v.copy,v.cta_text,v.cta_href,v.retained_copy]);if(k!==prev){prev=k;window.__fcTrace.push({ms:performance.now(),copy:v.copy,cta:v.cta_text,href:v.cta_href,retained:v.retained_copy})}}catch(e){}}if(performance.now()<12000)requestAnimationFrame(poll)}requestAnimationFrame(poll)})()"""
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          async def page(b,which,width,delay=False,height=None):
+           ctx=await b.new_context(viewport={'width':width,'height':height or hs[width]},device_scale_factor=1,service_workers='block');pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda x:errs.append(str(x)))
+           async def intercept(route):
+            u=route.request.url
+            if not u.startswith(base[which]+'/'):await route.abort();return
+            path=urllib.parse.urlsplit(u).path
+            if delay and path.endswith('/site-common.js'):await asyncio.sleep(1.4)
+            if delay and path.endswith('/unified-opening.js'):await asyncio.sleep(.7)
+            await route.continue_()
+           await pg.route('**/*',intercept);await pg.add_init_script(trace);await pg.goto(base[which]+R,wait_until='networkidle');await pg.evaluate('document.fonts.ready');await pg.locator('.fc-life-opening img,#fc-opening-retained img').evaluate_all("ims=>ims.forEach(i=>i.loading='eager')");await pg.evaluate("Promise.all([...document.querySelectorAll('.fc-life-opening img,#fc-opening-retained img,.fc-visual-hero img')].map(i=>i.decode().catch(()=>{})))");await pg.wait_for_timeout(500)
+           return ctx,pg,errs
+          async def capture(pg,name,width):
+           v=await pg.evaluate(snap);bottom=int(max(v['intro'][1]+v['intro'][3],v['retained'][1]+v['retained'][3] if v['retained'] else 0));await pg.evaluate('scrollTo(0,0)');b=await pg.screenshot(path=str(out/(name+'.png')),clip={'x':0,'y':0,'width':width,'height':bottom},animations='disabled');return v,b
+          async def main():
+           async with async_playwright() as p:
+            b=await p.chromium.launch(args=['--no-sandbox'])
+            c0,old,err0=await page(b,0,w);c1,new,err1=await page(b,1,w,True)
+            o,op=await capture(old,'prior-settled',w);n,np=await capture(new,'candidate-settled',w);tr=await new.evaluate('window.__fcTrace||[]')
+            diff=ImageChops.difference(Image.open(io.BytesIO(op)).convert('RGB'),Image.open(io.BytesIO(np)).convert('RGB')).getbbox() if Image.open(io.BytesIO(op)).size==Image.open(io.BytesIO(np)).size else 'different-size'
+            stable=all(x['copy']==n['copy'] and x['cta']==n['cta_text'] and x['href']==n['cta_href'] and x['retained']==n['retained_copy'] for x in tr)
+            result={'candidate':C,'candidate_tree':git('rev-parse',C+'^{tree}').decode().strip(),'prior':P,'width':w,'height':h,'prior_settled':o,'candidate_settled':n,'geometry_source_copy_equal':o==n,'pixel_diff_box':diff,'prior_png_sha':sha(op),'candidate_png_sha':sha(np),'cold_trace':tr,'cold_trace_stable':stable,'errors':err1,'actions':[]}
+            ctl=new.locator('.fc-life-opening>.fc-unified-continue');await ctl.click();await new.wait_for_timeout(800);target=new.locator('#fc-opening-retained');r=await target.evaluate('e=>{let r=e.getBoundingClientRect();return [r.top,r.bottom,innerHeight]}');result['actions'].append({'action':'Continue','url':new.url,'target_box':r,'pass':new.url.endswith('#fc-opening-retained') and r[1]>70 and r[0]<r[2]-20})
+            links=await new.locator('#fc-opening-retained .fc-life-directory a').evaluate_all("es=>es.map(e=>({href:e.getAttribute('href'),text:e.innerText}))");assert len(links)==6
+            for x in links:
+             link=new.locator('#fc-opening-retained .fc-life-directory a[href='+json.dumps(x['href'])+']');await link.scroll_into_view_if_needed();await link.click();await new.wait_for_timeout(650);target=new.locator(x['href']);r=await target.evaluate('e=>{let r=e.getBoundingClientRect();return [r.top,r.bottom,innerHeight]}');result['actions'].append({'action':'directory','href':x['href'],'url':new.url,'target_box':r,'pass':new.url.endswith(x['href']) and r[1]>60 and r[0]<r[2]-20})
+            alt={360:390,390:360,1366:1920,1920:1366}[w]
+            await new.goto(base[1]+R,wait_until='networkidle');await new.evaluate('document.fonts.ready');await new.set_viewport_size({'width':alt,'height':hs[alt]});await new.wait_for_timeout(700)
+            resize=await new.evaluate(snap);c2,old2,e2=await page(b,0,alt);expected=await old2.evaluate(snap)
+            result['resize']={'from':w,'to':alt,'actual':resize,'fresh_prior':expected,'equal':resize==expected}
+            if w in (360,390):
+              await new.set_viewport_size({'width':h,'height':w});await new.wait_for_timeout(700)
+              oriented=await new.evaluate(snap);c3,old3,e3=await page(b,0,h,height=w);orient_prior=await old3.evaluate(snap)
+              result['orientation']={'viewport':[h,w],'actual':oriented,'fresh_prior':orient_prior,'equal':oriented==orient_prior}
+              await new.set_viewport_size({'width':w,'height':h});await new.wait_for_timeout(700)
+              returned=await new.evaluate(snap);result['orientation_return_equal']=returned==n
+            result['pass']=result['geometry_source_copy_equal'] and diff is None and stable and bool(tr) and not err1 and all(x['pass'] for x in result['actions']) and result['resize']['equal'] and result.get('orientation',{}).get('equal',True) and result.get('orientation_return_equal',True)
+            (out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps({'width':w,'geometry':o==n,'pixel':diff,'trace_stable':stable,'trace_count':len(tr),'actions':[x['pass'] for x in result['actions']],'resize_equal':resize==expected,'pass':result['pass']}))
+            await b.close()
+          asyncio.run(main())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-local-opening-r4-${{ matrix.width }}
+          path: emma-local-proof/
