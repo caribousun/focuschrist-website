@@ -1,0 +1,43 @@
+name: R25 actual duplicate pager and search-button closure
+on:
+  push:
+    branches: ['qa/r25-gallery-search-closure-20261231']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: |
+          python - <<'PY'
+          import json,threading,http.server
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start()
+          w=${{ matrix.width }};h={390:844,1366:848,1920:1000}[w];out=Path('closure');out.mkdir()
+          candidate={'commit':'54f1d67e8241c175f8c879e276a7ace440629148','tree':'4ec8cc9f4adf11b1149a42ed78aa46f93cf2b9b6','parent':'3b6f38b79f66d9f522f14376d628b1e0aa35773d'}
+          with sync_playwright() as p:
+            b=p.chromium.launch();pg=b.new_page(viewport={'width':w,'height':h});pg.goto(f'http://127.0.0.1:{s.server_port}/art-gallery.html');pg.wait_for_selector('#artGalleryPageInput');pg.wait_for_timeout(600)
+            next=pg.locator('[data-gallery-direction="1"]').last;prev=pg.locator('[data-gallery-direction="-1"]').last;assert pg.locator('[data-gallery-direction="1"]').count()==2
+            next.scroll_into_view_if_needed();next.click();pg.wait_for_timeout(500);assert pg.locator('#artGalleryPageInput').input_value()=='2';pg.screenshot(path=str(out/'gallery-lower-next.jpg'))
+            prev.click();pg.wait_for_timeout(500);assert pg.locator('#artGalleryPageInput').input_value()=='1';pg.screenshot(path=str(out/'gallery-lower-previous.jpg'))
+            (out/'gallery.json').write_text(json.dumps({'candidate':candidate,'route':'/art-gallery.html','width':w,'results':[{'label':'gallery lower Next and Previous actual page transitions','status':'PASS','page2':True,'page1':True}]}))
+            pg.goto(f'http://127.0.0.1:{s.server_port}/search.html');q=pg.locator('#fc-results-query');q.fill('Emma Hale Smith');submit=pg.locator('form:has(#fc-results-query) button[type="submit"]');assert submit.count()==1;submit.click();pg.wait_for_timeout(600);assert 'Emma' in pg.locator('main').inner_text() and pg.locator('a[href*="emma-hale-smith"]').count()>0;pg.screenshot(path=str(out/'search-submit.jpg'))
+            (out/'search.json').write_text(json.dumps({'candidate':candidate,'route':'/search.html','width':w,'results':[{'label':'Search button actual submit Emma','status':'PASS','destination_visible':True}]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r25-closure-${{ matrix.width }}
+          path: closure
