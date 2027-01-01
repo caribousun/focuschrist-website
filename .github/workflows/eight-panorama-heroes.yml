@@ -1,0 +1,27 @@
+name: Eight parable hero artwork and responsive viewer visual acceptance
+on:
+  push:
+    branches: [qa/eight-panorama-heroes-20261231]
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: python tools/eight_panorama_heroes.py ${{ matrix.lane }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eight-panorama-heroes-${{ matrix.lane }}
+          path: hero-eight-visual/
+          retention-days: 1
