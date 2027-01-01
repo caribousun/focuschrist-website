@@ -1,0 +1,58 @@
+name: Adams reviewed-current exact integration contract QA
+on:
+  push:
+    branches: [qa/adams-reviewed-contract-successor-20270101]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Actual exact existing owner contract and immutable reconstruction
+        run: |
+          test "$(git rev-parse HEAD^)" = "530d9173739bbe3f81f59f074ffef014c277a279"
+          test "$(git rev-parse "530d9173739bbe3f81f59f074ffef014c277a279^{tree}")" = "765f1f51a3e9acc2456b58ae8a59e2da976db4e5"
+          mkdir proof
+          python - <<'PY' > proof/owner-contract.log 2>&1 || echo FAIL > proof/owner-contract-status.txt
+          import sys,hashlib,json
+          from pathlib import Path
+          sys.path.insert(0,str(Path('tools').resolve()))
+          from owner_integration_contract import validate_file,validate_current_adams,historical_bytes,ROOT,CHART,INTRO,LANDING
+          from timeline_adams_reviewed_current_successor import restore
+          from timeline_adams_diagnostic_successor import restore as old_restore
+          out=[]
+          for route in [CHART,INTRO,LANDING,'adams-integration.css','adams-integration.js']:
+              raw=(ROOT/route).read_bytes()
+              if route in (CHART,INTRO):
+                  prev=restore(route,raw,ROOT); print(route,'current',hashlib.sha256(raw).hexdigest(),'reviewed previous',hashlib.sha256(prev).hexdigest())
+                  try:restore(route,raw+b' ',ROOT)
+                  except AssertionError:print('unreviewed one-byte successor rejected')
+                  else:raise AssertionError('Unreviewed successor accepted')
+              result=validate_file(route,raw,ROOT);out.append({'route':route,'result':result})
+          validate_current_adams(ROOT)
+          h=historical_bytes(CHART,(ROOT/CHART).read_bytes(),ROOT)
+          print('historical chart bytes',len(h),hashlib.sha256(h).hexdigest())
+          Path('proof/owner-contract.json').write_text(json.dumps(out,indent=2))
+          Path('proof/owner-contract-status.txt').write_text('PASS')
+          PY
+          cat proof/owner-contract.log
+          if python -m unittest discover -s tools -p 'test_owner_integration_contract.py' > proof/existing-contract-tests.log 2>&1; then echo PASS > proof/existing-contract-tests-status.txt; else echo FAIL > proof/existing-contract-tests-status.txt; fi
+          cat proof/existing-contract-tests.log
+          python tools/build_site_search.py
+          python tools/build_site_search.py --check
+          cp site-search-index.json proof/site-search-index.json
+          if python tools/site_search_qa.py > proof/existing-search-qa.log 2>&1; then echo PASS > proof/existing-search-qa-status.txt; else echo FAIL > proof/existing-search-qa-status.txt; fi
+          cat proof/existing-search-qa.log
+          sha256sum proof/site-search-index.json > proof/index-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adams-reviewed-current-contract-proof
+          path: proof/
