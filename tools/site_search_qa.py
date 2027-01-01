@@ -42,5 +42,23 @@ assert '.fc-search-result h2 a {display:inline-block;' in css, 'Wrapped search t
 fixture=Document();fixture.feed('<main><p>Visible teaching</p><nav>SECRET NAV</nav><dialog>SECRET DIALOG</dialog><div hidden>SECRET HIDDEN</div><script>SECRET SCRIPT</script><footer>SECRET FOOTER</footer><div aria-hidden="true">SECRET ARIA</div><div style="display:none">SECRET STYLE</div></main>')
 assert 'SECRET' not in visible(fixture.root)
 assert 'Visible teaching' in visible(fixture.root)
+
+# Authored responsive placement copies count once without losing distinct words.
+fixture=Document();fixture.feed('<main><p data-fc-opening-placement="wide">Same exact authored teaching.</p><p data-fc-opening-placement="compact">Same exact authored teaching.</p><p data-fc-opening-placement="compact">Distinct retained compact teaching.</p><div hidden><p data-fc-opening-placement="wide">Only hidden wide teaching.</p></div><p data-fc-opening-placement="compact">Only hidden wide teaching.</p><p><span data-fc-wide-copy>Full title wording</span><span data-fc-compact-copy>Distinct compact title wording</span></p></main>')
+text=visible(fixture.root)
+assert text.count('Same exact authored teaching.')==1
+assert 'Distinct retained compact teaching.' in text
+assert text.count('Only hidden wide teaching.')==1
+assert 'Full title wording' in text and 'Distinct compact title wording' in text
+for route in ('/history/emma-hale-smith.html','/timelines/adams-1881-introduction.html','/timelines/latter-day-saint-church-history-timeline.html','/timelines/life-of-christ-journey-map.html','/timelines/willie-and-martin-handcart-map.html'):
+    doc=cache[route]
+    wide=[n for n in doc.root.walk() if n.tag=='p' and n.attrs.get('data-fc-opening-placement')=='wide']
+    compact=[n for n in doc.root.walk() if n.tag=='p' and n.attrs.get('data-fc-opening-placement')=='compact']
+    assert len(wide)==len(compact)==1,route
+    phrase=' '.join(visible(wide[0]).split())
+    assert phrase and not visible(compact[0]),route
+    page=next(r for r in data['records'] if r['url']==route)
+    assert page['text'].count(phrase)==1,(route,phrase)
+
 print(f'SEARCH QA PASS: {len(data["pages"])} public pages, {len(data["records"])} valid destinations; hidden/internal content excluded')
 
