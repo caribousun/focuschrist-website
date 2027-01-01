@@ -1,0 +1,90 @@
+name: R26 actual public G9 verification
+on:
+  push:
+    branches: ['qa/r26-live-g9-20261231']
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/build_site_search.py
+      - run: |
+          python - <<'PY'
+          import subprocess,urllib.request,hashlib,json,time,concurrent.futures
+          from pathlib import Path
+          c='bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0';base='7fab1c5cd8758b23fbc01d25c64b1bcc1690323d';out=Path('live-parity');out.mkdir()
+          paths=subprocess.check_output(['git','diff','--name-only',base,c],text=True).splitlines()
+          paths=[p for p in paths if not p.startswith(('.github/','tools/'))]+['site-search-index.json']
+          def read(p):
+            expected=Path(p).read_bytes() if p=='site-search-index.json' else subprocess.check_output(['git','show',c+':'+p])
+            for retry in range(14):
+              try:
+                with urllib.request.urlopen('https://focuschrist.com/'+p+'?fcverify=2c6443146a8e',timeout=20) as q:raw=q.read();status=q.status
+                if raw==expected:break
+              except Exception:raw=b'';status=0
+              time.sleep(10)
+            return {'path':p,'expected':hashlib.sha256(expected).hexdigest(),'actual':hashlib.sha256(raw).hexdigest(),'status':status,'pass':status==200 and raw==expected}
+          rows=list(concurrent.futures.ThreadPoolExecutor(max_workers=12).map(read,paths))
+          (out/'parity.json').write_text(json.dumps({'candidate':c,'permit_commit':'2c6443146a8e5c9f2ef8779823151d2ca0fc55ca','files':rows},indent=2))
+          assert all(x['pass'] for x in rows),[x for x in rows if not x['pass']]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r26-live-parity
+          path: live-parity
+  walk:
+    needs: parity
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: |
+          printf '%s\n' '["/history/emma-hale-smith.html","/answers/settle-this-in-your-hearts.html","/art-gallery.html","/search.html"]' > tools/r26-live-routes.json
+          python tools/collect_visual_evidence.py --candidate bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0 --public-url https://focuschrist.com --routes tools/r26-live-routes.json --lanes 4 --lane ${{ matrix.lane }} --out live-native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r26-live-walk-${{ matrix.lane }}
+          path: live-native
+  controls:
+    needs: parity
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ['/history/emma-hale-smith.html','/answers/settle-this-in-your-hearts.html','/art-gallery.html','/search.html']
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow pypdf && playwright install chromium
+      - run: python tools/native_interaction_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0 --public-url https://focuschrist.com --out live-generic
+      - run: python tools/specific_interaction_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate bf39c7da1624ba65b5dbb91d3cc368756b0ab3d0 --public-url https://focuschrist.com --out live-specific
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r26-live-controls-${{ strategy.job-index }}
+          path: |
+            live-generic
+            live-specific
