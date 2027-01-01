@@ -1,0 +1,160 @@
+name: Exact shared opening phone orientation and resize audit
+on:
+  push:
+    branches: [qa/shared-h2-orientation-20270101]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [650, 844]
+        lane: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - name: Actual fresh Chromium audit (not a deployment)
+        env:
+          WIDTH: ${{ matrix.width }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          python - <<'PY'
+          import asyncio, hashlib, io, json, os, subprocess, threading, http.server, urllib.parse, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from PIL import Image, ImageChops
+          from playwright.async_api import async_playwright
+          C='067c50859704dba715cfc4df532e9da3d1ae76ac'
+          P='5c2aa6671d45d323f9e67c8097d6bcd112f567e9'
+          def git(*args): return subprocess.check_output(['git',*args])
+          assert git('rev-parse','HEAD^').decode().strip()==C
+          assert git('merge-base','--is-ancestor',P,C)==b''
+          changed=git('diff','--name-only',P,C).decode().splitlines()
+          assert set(changed)=={"art-study/be-still.html","history/emma-last-testimony.html","timelines/latter-day-saint-church-history-timeline.html","timelines/adams-1881-introduction.html","timelines/life-of-christ-journey-map.html","timelines/willie-and-martin-handcart-map.html","art-study/suffer-the-little-children.html","art-study/the-good-shepherd.html","history/emma-hymns.html","history/emma-relief-society.html","history/emma-winter-crossing.html","unified-opening.js","site-common.js","joseph-smith-portrait-research.html","history/lives-of-faith-and-service.html","timeline-experiences.css"}
+          old_bytes={x:git('show',P+':'+x) for x in changed}
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+              def log_message(self,*a): pass
+              def end_headers(self):
+                  self.send_header('Cache-Control','no-store')
+                  super().end_headers()
+          class Prior(Quiet):
+              def do_GET(self):
+                  path=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')
+                  if path in old_bytes:
+                      b=old_bytes[path]; self.send_response(200);self.send_header('Content-Type','text/javascript' if path.endswith('.js') else 'text/css; charset=utf-8' if path.endswith('.css') else 'text/html; charset=utf-8');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b);return
+                  super().do_GET()
+          servers=[http.server.ThreadingHTTPServer(('127.0.0.1',0),c) for c in (Prior,Quiet)]
+          for s in servers: threading.Thread(target=s.serve_forever,daemon=True).start()
+          roots=['http://127.0.0.1:'+str(s.server_port) for s in servers]
+          routes=sorted({urllib.parse.urlsplit(x.text).path or '/index.html' for x in ET.parse('sitemap.xml').iter() if x.tag=='{http://www.sitemaps.org/schemas/sitemap/0.9}loc' and x.text and urllib.parse.urlsplit(x.text).hostname in ('focuschrist.com','www.focuschrist.com')})
+          routes=list(dict.fromkeys('/index.html' if r=='/' else r for r in routes));assert len(routes)==149,len(routes)
+          w=int(os.environ['WIDTH']); h={650:360,844:390}[w]; lane=int(os.environ['LANE']); scoped={'/'+p for p in changed if p.endswith('.html')} | {'/history/emma-hale-smith.html','/joseph-smith-likeness.html'}; routes=[r for r in routes if r in scoped][lane::2]; assert len(scoped)==15
+          out=Path('cold-audit');out.mkdir()
+          snap=r"""()=>{const box=e=>{if(!e)return null;let r=e.getBoundingClientRect();return [r.x,r.y+scrollY,r.width,r.height].map(x=>Math.round(x*100)/100)};
+          const vis=e=>{if(!e||!e.getClientRects().length)return false;for(let n=e;n&&n!==document.documentElement;n=n.parentElement){let s=getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||s.opacity==='0'||n.hidden)return false}return e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0};
+          const normalized=e=>(e.innerText||'').replace(/\s+/g,' ').trim();
+          const h1=[...document.querySelectorAll('h1')].find(vis), selector='.fc-topic-opening,.fc-page-intro,.fc-gallery-intro,.cfm-hero,.gc-page-opening,.research-opening,.joseph-bridge-intro,.fc-life-opening';
+          const intro=document.querySelector(selector)||h1?.closest('header,section,article')||h1?.parentElement;
+          const hero=document.querySelector('.fc-visual-hero,.fc-life-hero,.cfm-hero__media,.hero-image,.fc-hero,.hero');
+          const ctls=intro?[...intro.querySelectorAll('a,button')].filter(vis).map(e=>({text:normalized(e),href:e.getAttribute('href'),box:box(e),generated:e.matches('.fc-unified-continue,.fc-mobile-scroll-cue,.fc-scroll-cue,.art-scroll-cue')})):[];
+          const copy=intro?[...intro.querySelectorAll('h1,h2,h3,p,.fc-eyebrow,.fc-topic-subtitle,.fc-page-intro-copy')].filter(e=>vis(e)&&!e.querySelector('h1,h2,h3,p,.fc-eyebrow,.fc-topic-subtitle,.fc-page-intro-copy')).map(e=>({text:normalized(e),tag:e.tagName,box:box(e)})).filter(e=>e.text):[];
+          const hs=hero?getComputedStyle(hero):null; const im=hero?.matches('img')?hero:hero?.querySelector('img');const imStyle=im?getComputedStyle(im):null;const layer=hero?['::before','::after'].map(p=>{let s=getComputedStyle(hero,p);return [s.backgroundImage,s.maskImage,s.opacity,s.height,s.top,s.bottom]}):[];
+          const strip=x=>x?.replace(/http:\/\/127\.0\.0\.1:\d+/g,'')||null;
+          return {ready:document.readyState,title:h1?normalized(h1):null,title_box:box(h1),intro_box:box(intro),opening_selector:intro?.className||null,copy,controls:ctls,hero:hero?{className:hero.className,box:box(hero),background:strip(hs.backgroundImage),size:hs.backgroundSize,position:hs.backgroundPosition,mask:hs.maskImage,object:imStyle?.objectFit,object_position:imStyle?.objectPosition,src:strip(im?.currentSrc),image_box:box(im),layers:layer.map(a=>a.map(strip))}:null,notes:[...document.querySelectorAll('.fc-mobile-opening-notes')].filter(vis).map(e=>normalized(e))};}"""
+          trace_script="""(()=>{const sample="""+snap+""";window.__fcTrace=[];let old='';function poll(){if(document.readyState!=='loading'){const x=sample();const key=JSON.stringify([x.title,x.copy.map(a=>a.text),x.controls.map(a=>a.text),x.notes]);if(key!==old){old=key;window.__fcTrace.push({ms:Math.round(performance.now()),data:x})}}if(performance.now()<15000)requestAnimationFrame(poll)}requestAnimationFrame(poll)})()"""
+          def norm(v):
+              return (v['title'],[x['text'] for x in v['copy']],[x['text'] for x in v['controls'] if not x['generated']],v['notes'])
+          def geom(v):
+              return [v['hero'],v['title_box'],v['intro_box'],[(x['text'],x['box']) for x in v['copy']],[(x['text'],x['box']) for x in v['controls']]]
+          def words(v): return [v['title'],[x['text'] for x in v['copy']],[x['text'] for x in v['controls'] if not x['generated']]]
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          async def capture(b,base,r,js,delay=False):
+              ctx=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=1,java_script_enabled=js,service_workers='block')
+              pg=await ctx.new_page();errors=[];bad=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.on('response',lambda x:bad.append((x.status,x.url)) if x.status>=400 and x.url.startswith(base) else None)
+              async def intercept(route):
+                  u=route.request.url
+                  if not u.startswith(base+'/'): await route.abort();return
+                  path=urllib.parse.urlsplit(u).path
+                  if delay and path.endswith('/site-common.js'): await asyncio.sleep(1.4)
+                  if delay and path.endswith('/unified-opening.js'): await asyncio.sleep(.7)
+                  await route.continue_()
+              await pg.route('**/*',intercept)
+              if js:await pg.add_init_script(trace_script)
+              await pg.goto(base+r,wait_until='domcontentloaded',timeout=60000)
+              await pg.evaluate('document.fonts.ready')
+              await pg.wait_for_load_state('networkidle',timeout=60000)
+              await pg.wait_for_timeout(500)
+              v=await pg.evaluate(snap);trace=await pg.evaluate('window.__fcTrace||[]') if js else []
+              png=await pg.screenshot(animations='disabled',timeout=30000)
+              v.update({'png_sha256':digest(png),'page_errors':errors,'local_http_errors':bad,'trace':trace})
+              await ctx.close();return v,png
+          async def rotation(b,base,r):
+              pw,ph=(360,650) if w==650 else (390,844)
+              ctx=await b.new_context(viewport={'width':pw,'height':ph},device_scale_factor=1,service_workers='block')
+              pg=await ctx.new_page()
+              async def intercept(route):
+                  if not route.request.url.startswith(base+'/'):await route.abort();return
+                  await route.continue_()
+              await pg.route('**/*',intercept)
+              await pg.goto(base+r,wait_until='domcontentloaded',timeout=60000)
+              await pg.evaluate('document.fonts.ready')
+              await pg.wait_for_load_state('networkidle',timeout=60000)
+              await pg.wait_for_timeout(500)
+              portrait=await pg.evaluate(snap)
+              before=await pg.screenshot(animations='disabled',timeout=30000)
+              await pg.set_viewport_size({'width':w,'height':h})
+              await pg.wait_for_timeout(600)
+              landscape=await pg.evaluate(snap)
+              land=await pg.screenshot(animations='disabled',timeout=30000)
+              await pg.set_viewport_size({'width':pw,'height':ph})
+              await pg.wait_for_timeout(600)
+              returned=await pg.evaluate(snap)
+              end=await pg.screenshot(animations='disabled',timeout=30000)
+              await ctx.close()
+              return (portrait,before,landscape,land,returned,end)
+          async def main():
+              async with async_playwright() as p:
+                  b=await p.chromium.launch(args=['--no-sandbox'])
+                  rows=[]
+                  for r in routes:
+                      try:
+                          prior,pp=await capture(b,roots[0],r,True)
+                          cold,cp=await capture(b,roots[1],r,False)
+                          final,fp=await capture(b,roots[1],r,True,True)
+                          rp=await rotation(b,roots[0],r);rc=await rotation(b,roots[1],r)
+                          eq=lambda a,b: norm(a)==norm(b) and geom(a)==geom(b) and [x['href'] for x in a['controls']]==[x['href'] for x in b['controls']]
+                          rot={'portrait_equal':eq(rp[0],rc[0]),'landscape_equal':eq(rp[2],rc[2]),'returned_equal':eq(rp[4],rc[4]),'candidate_return_self_equal':eq(rc[0],rc[4]),'candidate_fresh_landscape_equal':eq(rc[2],final),'prior_fresh_landscape_equal':eq(rp[2],prior),'prior':{'portrait':rp[0],'landscape':rp[2],'returned':rp[4]},'candidate':{'portrait':rc[0],'landscape':rc[2],'returned':rc[4]},'landscape_pixel':ImageChops.difference(Image.open(io.BytesIO(rp[3])).convert('RGB'),Image.open(io.BytesIO(rc[3])).convert('RGB')).getbbox()}
+                          px=ImageChops.difference(Image.open(io.BytesIO(pp)).convert('RGB'),Image.open(io.BytesIO(fp)).convert('RGB')).getbbox()
+                          trace_movement=[x for x in final['trace'] if words(x['data'])!=words(final)]
+                          row={'route':r,'width':w,'height':h,'prior_settled':prior,'candidate_no_js':cold,'candidate_delayed_settled':final,'settled_href_equal':[x['href'] for x in prior['controls']]==[x['href'] for x in final['controls']],'prior_settled_words_equal':norm(prior)==norm(final),'prior_settled_geometry_equal':geom(prior)==geom(final),'prior_settled_pixel_diff_box':px,'cold_visible_words_equal':words(cold)==words(final),'live_intermediate_word_movement':trace_movement,'selector_status':'opening-found' if final['opening_selector'] and final['title'] else 'manual-classification-required'}
+                          row['rotation']=rot
+                          row['flags']=[k for k,v in [('settled-text',not row['prior_settled_words_equal']),('settled-href',not row['settled_href_equal']),('settled-geometry',not row['prior_settled_geometry_equal']),('settled-pixels',px is not None),('static-visible-word-movement',not row['cold_visible_words_equal']),('runtime-visible-word-movement',bool(trace_movement)),('selector-review',row['selector_status']!='opening-found'),('js-or-http-error',bool(final['page_errors'] or final['local_http_errors']))] if v]
+                          if not all(rot[k] for k in ['portrait_equal','landscape_equal','returned_equal','candidate_return_self_equal','candidate_fresh_landscape_equal','prior_fresh_landscape_equal']):row['flags'].append('orientation-geometry-copy')
+                          if rot['landscape_pixel'] is not None:row['flags'].append('orientation-pixels')
+                          if row['flags']:
+                              for tag,png in [('prior-rotated',rp[3]),('candidate-rotated',rc[3]),('prior-return',rp[5]),('candidate-return',rc[5])]:
+                                  (out/(r.strip('/').replace('/','_')+'-'+tag+'.png')).write_bytes(png)
+                              for label,png in [('prior-settled',pp),('candidate-cold',cp),('candidate-settled',fp)]:
+                                  name=r.strip('/').replace('/','_')+'-'+label+'.png';(out/name).write_bytes(png)
+                          rows.append(row);print(r,row['flags'],flush=True)
+                      except Exception as e:
+                          rows.append({'route':r,'width':w,'error':str(e),'flags':['unobserved']});print(r,'ERROR',e,flush=True)
+                      (out/'results.json').write_text(json.dumps({'candidate':C,'candidate_tree':git('rev-parse',C+'^{tree}').decode().strip(),'prior':P,'width':w,'height':h,'lane':lane,'expected_routes':routes,'rows':rows},indent=2))
+                  await b.close()
+              assert len(rows)==len(routes)
+              # The job intentionally records defects rather than calling an incomplete or flagged census a pass.
+              print('OBSERVED',len(rows),'FLAGGED',sum(bool(x['flags']) for x in rows),flush=True)
+          asyncio.run(main())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-h2-orientation-${{ matrix.width }}-${{ matrix.lane }}
+          path: cold-audit/
