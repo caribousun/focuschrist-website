@@ -1,0 +1,45 @@
+name: Emma R12 actual full-page and targeted gate quality evidence
+on:
+  push:
+    branches: [qa/emma-r12-gates-20261231]
+permissions:
+  contents: read
+jobs:
+  pointed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/emma_r12_targeted.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-r12-targeted
+          path: emma-r12-targeted/
+          retention-days: 2
+  walk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/collect_visual_evidence.py --lane ${{ matrix.lane }} --lanes 3 --routes tools/emma-r12-routes.json --candidate 2bd3f0e3f758a6b91ce8eda58138da03d6622d53 --out native-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-r12-full-walk-${{ matrix.lane }}
+          path: native-evidence/
+          retention-days: 2
