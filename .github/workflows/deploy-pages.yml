@@ -7,16 +7,19 @@ on:
 
 concurrency:
   group: pages-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   pages: write
   id-token: write
   contents: read
+  actions: read
 
 jobs:
   deploy:
     runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
 
     steps:
       - name: Check out repo
@@ -27,12 +30,12 @@ jobs:
 
       # Wyatt's 2026-12-31 mandated fail-closed release controls.
       - name: Validate exact approved candidate and all ordered gate receipts
-        run: python tools/release_permit.py validate --prebuild
+        run: python tools/release_permit.py validate --prebuild --live-actions
       - name: Rebuild public search index for publication
         run: python tools/build_site_search.py
 
       - name: Verify approved generated search index and exact permit before upload
-        run: python tools/release_permit.py validate --index site-search-index.json
+        run: python tools/release_permit.py validate --index site-search-index.json --live-actions
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -43,6 +46,9 @@ jobs:
       # Artifact upload finalization can precede visibility to the Pages API.
       - name: Let Pages artifact metadata propagate
         run: sleep 45
+
+      - name: Reconfirm exact public baseline immediately before deployment
+        run: python tools/release_permit.py validate --index site-search-index.json --live-actions
 
       - name: Deploy to GitHub Pages
         id: deployment
