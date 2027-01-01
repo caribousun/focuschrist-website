@@ -1,0 +1,35 @@
+name: R22 gallery complete exact pager default and full-size closure
+on:
+  push:
+    branches: [qa/r22-gallery-closure-20261231]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: python tools/specific_interaction_replay.py --route /art-gallery.html --width ${{ matrix.width }} --candidate 4af446749298ec98f5725fc12838034732ea422f --out gallery-proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r22-gallery-summary-${{ matrix.width }}
+          path: gallery-proof/specific-results.json
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r22-gallery-screens-${{ matrix.width }}
+          path: gallery-proof/*.jpg
+          retention-days: 2
