@@ -1,0 +1,64 @@
+name: Mandatory integrity gates fail closed
+on:
+  push:
+    branches: ['qa/mandatory-integrity-gates-r3-20270101']
+permissions:
+  contents: read
+jobs:
+  actual-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          import sys,subprocess,json,hashlib
+          from pathlib import Path
+          sys.path.insert(0,'tools')
+          import release_permit as g
+          import story_coverage as s
+          out=Path('guard-proof');out.mkdir();C={'commit':'b959c8c9d80c50db52a06b31b4d820eca922d059','tree':'36ba1bedc01de4bf177bd795978d5d71af720ed1','parent':'f53acfc05bc3c18b6cf19f4ddada19e858530441'}
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C['commit']
+          assert subprocess.check_output(['git','rev-parse',C['commit']+'^{tree}'],text=True).strip()==C['tree']
+          paths=set(subprocess.check_output(['git','diff','--name-only',C['parent'],C['commit']],text=True).splitlines())
+          assert paths==g.GUARD_ONLY and len(paths)==4
+          assert len(g.current_routes(C['commit']))==149
+          try:g.affected_routes({'index.html','uncatalogued.html'},C['parent'],C['commit']);raise AssertionError('uncatalogued route passed')
+          except ValueError:pass
+          cases=[]
+          def test(name,fn,expect):
+            try:fn();actual=True
+            except ValueError:actual=False
+            cases.append({'name':name,'expected':expect,'actual':actual,'pass':actual==expect})
+          test('exact only-gate files',lambda:g.special_gate_scope({'scope_kind':'guard-only','route_count':0},C,paths),True)
+          test('guard-only cannot contain a changed page',lambda:g.special_gate_scope({'scope_kind':'guard-only','route_count':0},C,paths|{'history/emma-hale-smith.html'}),False)
+          test('old permit without three required independent proofs',lambda:g.special_gate_scope({'route_count':1},C),False)
+          common={'candidate_commit':C['commit'],'candidate_tree':C['tree'],'result':'PASS','route_keys':['index.html'],'route_count':1,'manifest_sha256':'1'*64,'reviewer_receipt_sha256':'2'*64}
+          h=dict(common,policy='FC-HERO-PRESERVATION-v1',approved_baseline_sha256='3'*64,candidate_native_sha256='4'*64,cold_native_sha256='6'*64,viewport_rows=3,geometry_unauthorized=0,focal_clipping_unresolved=0,first_paint_unresolved=0,reviewer='visual_art',first_paint_reviewer='visual_core')
+          r=dict(common,policy='FC-READING-RHYTHM-v1',native_event_census_sha256='5'*64,reviewer='reading_rhythm_gate',unresolved_cadence_deficits=0,unreviewed_paragraphs=0,unreviewed_expanded_readings=0)
+          l=dict(common,policy='FC-LIKENESS-v1',reviewer='likeness_gate',unresolved_likeness=0,artwork_count=0,artwork_paths=[])
+          allp={'route_count':1,'hero_preservation':h,'story_coverage':r,'likeness':l}
+          test('synthetic valid proof format only',lambda:g.special_gate_scope(allp,C),True)
+          for name,q in [('geometry',dict(allp,hero_preservation=dict(h,geometry_unauthorized=1))),('clipping',dict(allp,hero_preservation=dict(h,focal_clipping_unresolved=1))),('first paint flash',dict(allp,hero_preservation=dict(h,first_paint_unresolved=1))),('cadence deficit',dict(allp,story_coverage=dict(r,unresolved_cadence_deficits=1))),('unreviewed paragraph',dict(allp,story_coverage=dict(r,unreviewed_paragraphs=1))),('unreviewed expanded',dict(allp,story_coverage=dict(r,unreviewed_expanded_readings=1))),('likeness',dict(allp,likeness=dict(l,unresolved_likeness=1))),('reviewer mismatch',dict(allp,story_coverage=dict(r,reviewer='visual_art'))),('scope mismatch',dict(allp,route_count=2)),('stale identity',dict(allp,likeness=dict(l,candidate_commit='f'*40)))]:test(name,lambda q=q:g.special_gate_scope(q,C),False)
+          # Cadence fixture: background cannot discharge a required art event.
+          def para(id,words=40):return {'type':'reading-paragraph','exact_anchor':id,'words':words,'phone_text_height':100,'phone_text_lines':4}
+          assert s.paragraph_art_cadence([para('one',95),{'type':'background'},para('two')])
+          assert s.paragraph_art_cadence([para('one'),para('two'),{'type':'background'},para('three')])
+          assert not s.paragraph_art_cadence([para('one'),para('two'),{'type':'foreground-story','actual_native_visible':True,'semantic_fit':'PASS','historical_and_likeness':'PASS','focal_composition':'PASS'}])
+          cases.append({'name':'paragraph fixture long/ordinary/background tests','pass':True})
+          assert all(q['pass'] for q in cases),cases
+          (out/'guard-regression.json').write_text(json.dumps({'candidate':C,'paths':sorted(paths),'canonical_public_routes':149,'cases':cases,'note':'Synthetic rejection regression tests; not a public page or art approval.'},indent=2))
+          print(json.dumps(cases))
+          PY
+      - run: python tools/build_site_search.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-mandatory-guard-and-build
+          path: |
+            guard-proof
+            site-search-index.json
