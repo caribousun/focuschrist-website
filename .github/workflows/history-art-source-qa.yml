@@ -1,0 +1,36 @@
+name: History art and source exact replay
+on:
+  push:
+    branches: ['qa/history-art-source-20270101']
+permissions:
+  contents: read
+env:
+  CANDIDATE: '8a3f08ac636b88c2ecc62346f9b9cda03ae41981'
+  TREE: 'e1475a29c8e2a97aa2a23aa55ba9dbe5e6d6389c'
+jobs:
+  exact-art-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ["/history/john-rowe-moyle.html","/history/john-tanner.html","/history/elizabeth-crook-panting.html","/pioneers.html"]
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: |
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = "$TREE"
+          python tools/history_qa_art_source.py --route "$ROUTE" --width "$WIDTH" --candidate "$CANDIDATE" --out history-art-source
+        env:
+          ROUTE: ${{ matrix.route }}
+          WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-art-source-${{ strategy.job-index }}
+          path: history-art-source
