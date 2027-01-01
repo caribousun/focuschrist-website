@@ -1,0 +1,72 @@
+name: Restore approved native hero presentation
+on:
+  push:
+    branches: ['qa/restore-owner-approved-heroes-20270101']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - run: |
+          python - <<'PY'
+          import subprocess,json,threading,http.server,hashlib
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from PIL import Image,ImageChops
+          w=${{ matrix.width }};h={390:844,1366:848,1920:1000}[w]
+          out=Path('hero-restoration');out.mkdir(); rows=[]
+          routes=['history/emma-hale-smith.html','answers/settle-this-in-your-hearts.html']
+          prior='7fab1c5cd8758b23fbc01d25c64b1bcc1690323d';candidate='e229f7d1c9c8b7dc667579c8cd81285bb71a0172'
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==candidate
+          orig={r:Path(r).read_bytes() for r in routes}
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=server.serve_forever,daemon=True).start()
+          url=f'http://127.0.0.1:{server.server_port}/'
+          with sync_playwright() as p:
+            b=p.chromium.launch(args=['--no-sandbox'])
+            for r in routes:
+              items=[]
+              for label,payload in [('approved',subprocess.check_output(['git','show',prior+':'+r])),('restored',orig[r])]:
+                Path(r).write_bytes(payload)
+                pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1)
+                errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
+                pg.goto(url+r,wait_until='networkidle');pg.evaluate('document.fonts.ready');pg.wait_for_timeout(500)
+                result=pg.evaluate("""() => {let hero=document.querySelector('.fc-life-hero .fc-visual-hero,.fc-topic-opening .fc-visual-hero');let title=document.querySelector('h1');let c=document.querySelector('.fc-unified-continue');let box=e=>{let r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};let cs=e=>getComputedStyle(e);let p=getComputedStyle(hero,'::before'),a=getComputedStyle(hero,'::after'),img=hero.querySelector('img');return {hero:box(hero),title:box(title),cta:box(c),href:c.getAttribute('href'),art:img?img.currentSrc:hero.getAttribute('href'),natural:img?[img.naturalWidth,img.naturalHeight]:null,fit:img?cs(img).objectFit:null,position:img?cs(img).objectPosition:null,heroBg:cs(hero).backgroundImage,before:[p.backgroundImage,p.backgroundSize,p.backgroundPosition,p.maskImage,p.opacity],after:[a.backgroundImage,a.backgroundSize,a.backgroundPosition,a.maskImage,a.opacity],font:[cs(title).fontFamily,cs(title).fontSize],overflow:document.documentElement.scrollWidth>innerWidth}}""")
+                path=out/(Path(r).stem+'-'+label+'.png');pg.screenshot(path=str(path));result['errors']=errors;result['path']=str(path);items.append(result);pg.close()
+              a,c=items; keys=['hero','title','cta','href','art','natural','fit','position','heroBg','before','after','font','overflow']
+              equal={k:a[k]==c[k] for k in keys}
+              im1=Image.open(a['path']).convert('RGB');im2=Image.open(c['path']).convert('RGB')
+              bottom=min(h,int(a['cta']['y']+a['cta']['h'])); diff=ImageChops.difference(im1.crop((0,0,w,bottom)),im2.crop((0,0,w,bottom)));bbox=diff.getbbox()
+              rows.append({'route':r,'width':w,'approved':a,'restored':c,'equal':equal,'pixel_diff_box':bbox,'pass':all(equal.values()) and bbox is None and not c['errors'] and not c['overflow']})
+              Path(r).write_bytes(orig[r])
+            b.close()
+          (out/'results.json').write_text(json.dumps({'candidate':candidate,'baseline':prior,'rows':rows},indent=2));print(json.dumps(rows));assert all(x['pass'] for x in rows)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restored-hero-${{ matrix.width }}
+          path: hero-restoration
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/build_site_search.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: restored-hero-build
+          path: site-search-index.json
