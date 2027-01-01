@@ -1,0 +1,39 @@
+name: R20 exact detailed audio print gallery search controls
+on:
+  push:
+    branches: [qa/emma-r20-specific-replay-20261231]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [/history/emma-hale-smith.html,/answers/settle-this-in-your-hearts.html,/art-gallery.html,/search.html]
+        width: [390,1366,1920]
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow pypdf && playwright install chromium
+      - run: python tools/build_site_search.py
+      - run: python tools/specific_interaction_replay.py --route "${{ matrix.route }}" --width ${{ matrix.width }} --candidate 1ff49d38fb7f9ccbd7b0b90ff0c7672059e5bef9 --out specific-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r20-specific-summary-${{ strategy.job-index }}
+          path: |
+            specific-evidence/specific-results.json
+            specific-evidence/*.pdf
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r20-specific-screens-${{ strategy.job-index }}
+          path: specific-evidence/*.jpg
+          retention-days: 2
