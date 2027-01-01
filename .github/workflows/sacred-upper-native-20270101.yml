@@ -1,0 +1,102 @@
+name: Sacred exact original artwork interaction and geometry
+on:
+  push:
+    branches: [qa/sacred-upper-20270101]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - name: Native before and after
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          cat > /tmp/sacred-upper.py <<'PY'
+          import hashlib,json,subprocess,threading,http.server,urllib.parse,os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='cfeedf3ae9dbe86fca87e23e73b67c326ecf38ee'; T='9b736bed6bd8189f2f8f6dfe8aa61235968a5e91'; BASE='8684a270f5272c1b5e4b864f5f78ae56e28e3abd'
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C
+          assert subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip()==T
+          assert subprocess.check_output(['git','rev-parse',C+'^'],text=True).strip()==BASE
+          paths={'/sacred-story-reader.js':'application/javascript','/sacred-story-reader.css':'text/css','/art-study/sacred-stories.html':'text/html'}
+          old={k:subprocess.check_output(['git','show',BASE+':'+k[1:]]) for k in paths}
+          class Old(http.server.SimpleHTTPRequestHandler):
+           def do_GET(self):
+            path=urllib.parse.urlparse(self.path).path
+            if path not in old:return super().do_GET()
+            self.send_response(200); self.send_header('Content-Type',paths[path]);self.end_headers();self.wfile.write(old[path])
+          servers=[http.server.ThreadingHTTPServer(('127.0.0.1',0),h) for h in (Old,http.server.SimpleHTTPRequestHandler)]
+          for server in servers:threading.Thread(target=server.serve_forever,daemon=True).start()
+          urls=[f'http://127.0.0.1:{s.server_port}/art-study/sacred-stories.html' for s in servers]
+          out=Path('sacred-upper');out.mkdir()
+          lane=int(os.environ['LANE'])
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          with sync_playwright() as p:
+           browser=p.chromium.launch(args=['--no-sandbox'])
+           for width,height in [(1366,768),(1920,1080)]:
+            pages=[browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1) for _ in range(2)]
+            for page,url in zip(pages,urls):page.goto(url,wait_until='networkidle',timeout=60000)
+            ids=pages[1].locator('article.fc-sacred-retelling').evaluate_all("(a)=>a.map(x=>x.getAttribute('aria-labelledby')).sort()")
+            assert len(set(ids))==141
+            for sid in ids[lane-1::15]:
+             r={'id':sid,'width':width,'candidate':C,'tree':T,'parent':BASE}
+             try:
+              values=[]
+              for i,(page,url) in enumerate(zip(pages,urls)):
+               prior=page.locator('dialog.fc-story-reader[open]')
+               if prior.count():prior.locator('[data-reader-close]').first.click()
+               page.goto(url+'#'+sid,wait_until='domcontentloaded',timeout=60000)
+               reader=page.locator('dialog.fc-story-reader[open]');reader.wait_for(state='visible',timeout=15000)
+               page.evaluate('document.fonts.ready')
+               img=reader.locator('.fc-story-reader__art img')
+               img.evaluate("async e=>await e.decode()")
+               reader.locator('[data-reader-body] img').evaluate_all("async a=>await Promise.all(a.map(e=>e.decode().catch(()=>{})))")
+               page.wait_for_timeout(100)
+               box=img.bounding_box();txt=reader.locator('[data-reader-body]').inner_text();imgsrc=urllib.parse.urlparse(img.get_attribute('src')).path
+               bound=[reader.locator(sel).bounding_box() for sel in ('.fc-story-reader__grid','.fc-story-reader__words','.fc-story-reader__art')]
+               values.append({'box':box,'src':imgsrc,'words':txt,'bounds':bound})
+               f=out/f'{sid}-{width}-{i}.jpg';page.screenshot(path=str(f),type='jpeg',quality=75)
+               r[f'screenshot{i}']={'name':f.name,'sha256':sha(f.read_bytes())}
+              r['before']=values[0];r['after']=values[1]
+              r['geometry_exact']=values[0]==values[1]
+              page=pages[1];reader=page.locator('dialog.fc-story-reader[open]');link=reader.locator('.fc-story-reader__original-link')
+              r['visible']=link.is_visible();r['click_href']=link.get_attribute('href')
+              link.focus();link.click(timeout=5000)
+              viewer=page.locator('dialog.fc-full-image-viewer[open]');viewer.wait_for(state='visible',timeout=5000)
+              im=viewer.locator('img:visible');im.wait_for(state='visible',timeout=5000)
+              im.evaluate('async e=>await e.decode()')
+              r['full']=im.evaluate('e=>({src:e.currentSrc,w:e.naturalWidth,h:e.naturalHeight})')
+              r['source_match']=urllib.parse.urlparse(r['full']['src']).path==r['click_href']
+              r['full']['sha256']=sha(page.request.get(r['full']['src']).body())
+              viewer.locator('.fc-full-image-close').click();viewer.wait_for(state='hidden',timeout=5000)
+              page.wait_for_timeout(100)
+              r['focus_return']=link.evaluate('e=>document.activeElement===e');r['reader_open']=reader.count()>0
+              r['pass']=all([r['geometry_exact'],r['visible'],r['source_match'],r['full']['w']>0,r['full']['h']>0,r['focus_return'],r['reader_open']])
+             except Exception as e:r['error']=str(e);r['pass']=False
+             (out/f'{sid}-{width}.json').write_text(json.dumps(r,indent=2))
+             print(sid,width,r.get('pass'),r.get('error',''),flush=True)
+            for page in pages:page.close()
+           browser.close()
+          
+          PY
+          python /tmp/sacred-upper.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sacred-upper-${{ matrix.lane }}
+          path: sacred-upper
+          retention-days: 5
