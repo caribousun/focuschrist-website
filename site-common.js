@@ -1305,6 +1305,10 @@
             function shortText(selector, text, retainBelow) {
                 const element = intro.querySelector(selector);
                 if (!element) return;
+                // Authored responsive variants use critical CSS from the first paint.
+                // Already approved long copy is authored below the mobile opening.
+                // Never replace visible text or reparent its authored children.
+                if (element.hasAttribute('data-fc-authored-responsive-copy')) return;
                 const original = Array.from(element.childNodes);
                 const accessibleName = element.getAttribute('aria-label');
                 const label = element.textContent.trim();
