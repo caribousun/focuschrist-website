@@ -1,0 +1,108 @@
+name: Emma companion exact native body, art and search
+on:
+  push:
+    branches: [qa/emma-companion-rhythm-native-20270102]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 71e7659a34829a33d3f6daf19a3cf219165e0b45
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git rev-parse HEAD^{tree})" = "a5685b67ce3e3e65a1ee66a9e39125540b0a1a38"
+          python tools/build_site_search.py
+          python tools/build_site_search.py --check
+          pip install playwright pillow
+          playwright install chromium
+      - env:
+          W: ${{ matrix.width }}
+        run: |
+          python - <<'PY'
+          import os,json,threading,http.server,hashlib,math,time
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='71e7659a34829a33d3f6daf19a3cf219165e0b45';T='a5685b67ce3e3e65a1ee66a9e39125540b0a1a38'
+          W=int(os.environ['W']);H={390:844,1366:900,1920:1080}[W];out=Path('proof');out.mkdir()
+          class Q(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=srv.serve_forever,daemon=True).start();ROOT=f'http://127.0.0.1:{srv.server_port}'
+          routes={'emma-hymns':'Emma and the First Hymnbook','emma-last-testimony':'Emma Later Years Nauvoo','emma-relief-society':'Emma and the Relief Society of Nauvoo','emma-winter-crossing':'Emma Leads Her Children to Quincy'}
+          errors=[];http=[];rows=[];frames=[];direct=[];gallery=[];search=[];shots=[]
+          def shot(p,n):
+           p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");f=out/(n+'.jpg');p.screenshot(path=str(f),type='jpeg',quality=80);h=hashlib.sha256(f.read_bytes()).hexdigest();shots.append(dict(path=f.name,sha256=h));return f.name
+          def settle(p):
+           return p.evaluate("""async()=>{await document.fonts.ready;let imgs=[...document.images].filter(i=>{let b=i.getBoundingClientRect();return b.width>0&&b.height>0&&b.bottom>0&&b.top<innerHeight});await Promise.all(imgs.map(i=>Promise.race([i.decode().catch(()=>{}),new Promise(r=>setTimeout(r,5000))])));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return imgs.map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0,box:[i.getBoundingClientRect().x,i.getBoundingClientRect().y,i.getBoundingClientRect().width,i.getBoundingClientRect().height]}))}""")
+          def body(p,route,state):
+           p.evaluate("()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0)}");p.wait_for_timeout(70);settle(p)
+           maxy=p.evaluate('()=>Math.max(0,document.documentElement.scrollHeight-innerHeight)');pos=0;seq=0
+           while True:
+            p.evaluate('(y)=>scrollTo(0,y)',pos);p.wait_for_timeout(70);visible=settle(p);y=p.evaluate('()=>scrollY');f=shot(p,f'{route}-{state}-{seq:03}')
+            frames.append(dict(route=route,state=state,sequence=seq,y=y,maxy=maxy,file=f,visible_images=visible))
+            if y>=maxy-1:break
+            seq+=1;pos=min(maxy,y+H-160);assert seq<250
+           assert frames[-1]['y']>=maxy-1
+           rows.append(dict(route=route,state=state,scroll_height=maxy+H,frame_count=seq+1,body_width=p.evaluate('()=>document.documentElement.scrollWidth')))
+          def bounds(l):
+           return l.evaluate("""async i=>{await i.decode();let r=i.getBoundingClientRect();let fit=getComputedStyle(i).objectFit;return {src:new URL(i.currentSrc).pathname,natural:[i.naturalWidth,i.naturalHeight],box:[r.x,r.y,r.width,r.height],fit:fit}}""")
+          def openpage(p,path):
+           r=p.goto(ROOT+path,wait_until='domcontentloaded',timeout=60000);assert r.status==200
+          art=json.loads(Path('art-gallery.json').read_text())['artworks'];new=[x for x in art if '/emma-companion-rhythm/' in x['fullImage']];assert len(new)==25
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(args=['--no-sandbox']);ctx=b.new_context(viewport={'width':W,'height':H},device_scale_factor=1);p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.on('response',lambda r:http.append([r.url,r.status]) if r.status>=400 and r.url.startswith(ROOT) else None)
+           for route in routes:
+            path='/history/'+route+'.html';openpage(p,path);body(p,route,'base');p.evaluate("()=>document.querySelectorAll('main details').forEach(d=>d.open=true)");body(p,route,'expanded')
+            a=p.locator('figure.fc-emma-companion-rhythm a[data-full-image-viewer]');n=a.count()
+            for i in range(n):
+             l=a.nth(i);r={'route':route,'id':l.evaluate("e=>e.closest('figure').id"),'status':'FAIL'}
+             try:
+              l.scroll_into_view_if_needed();settle(p);thumb=bounds(l.locator('img'));assert min(thumb['natural']+thumb['box'][2:])>0;href=l.get_attribute('href');r['thumb']=thumb;l.click();d=p.locator('dialog.fc-full-image-viewer[open]');d.wait_for(timeout=10000);im=d.locator('img:visible');im.wait_for(timeout=15000);f=bounds(im);r['full']=f
+              assert f['src']==href and min(f['natural']+f['box'][2:])>0 and f['fit']=='contain',f
+              r['screenshot']=shot(p,'viewer-'+r['id']);p.keyboard.press('Escape');d.wait_for(state='hidden',timeout=8000);p.wait_for_timeout(100);assert l.evaluate('e=>document.activeElement===e'), 'focus not returned';r['status']='PASS'
+             except Exception as e:r['error']=repr(e);shot(p,'FAIL-viewer-'+r['id']);p.keyboard.press('Escape')
+             direct.append(r)
+           assert len(direct)==25
+           for x in new:
+            s=x['occurrences'][0];r={'id':x['id'],'title':x['title'],'kind':s['kind'],'status':'FAIL'}
+            try:
+             openpage(p,'/art-gallery.html?picture='+x['id']);d=p.locator('#artGalleryDialog[open]');d.wait_for(timeout=15000);l=d.locator('#artGalleryStandaloneImage');l.wait_for(timeout=15000);f=bounds(l);r['image']=f
+             assert f['src']==x['fullImage'] and min(f['natural']+f['box'][2:])>0 and f['fit']=='contain'
+             g=l.evaluate("""i=>{let a=i.getBoundingClientRect(),b=i.parentElement.getBoundingClientRect(),k=Math.min(a.width/i.naturalWidth,a.height/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;return {media:[b.x,b.y,b.width,b.height],object:[a.x+(a.width-w)/2,a.y+(a.height-h)/2,w,h],controls:[...i.parentElement.parentElement.querySelectorAll('.fc-gallery-standalone-actions a,.fc-gallery-standalone-actions button')].filter(x=>x.offsetWidth&&x.offsetHeight).map(x=>{let q=x.getBoundingClientRect();return [q.x,q.y,q.width,q.height]})}}""");r['geometry']=g;r['screenshot']=shot(p,'gallery-'+x['id'])
+             def inside(a,b):return a[0]>=b[0]-1.5 and a[1]>=b[1]-1.5 and a[0]+a[2]<=b[0]+b[2]+1.5 and a[1]+a[3]<=b[1]+b[3]+1.5
+             r['visible_containment']=inside(f['box'],g['media']) and inside(g['object'],g['media']) and inside(g['object'],[0,0,W,H]) and all(inside(q,[0,0,W,H]) for q in g['controls'])
+             full=d.locator('#artGalleryStandaloneFull');assert full.evaluate('e=>e.href')==ROOT+x['fullImage']
+             with ctx.expect_page(timeout=10000) as q:full.click()
+             tab=q.value;tab.wait_for_load_state('domcontentloaded');fd=bounds(tab.locator('img').first);assert fd['src']==x['fullImage'] and fd['natural']==f['natural'];tab.close()
+             p.keyboard.press('Escape');d.wait_for(state='hidden',timeout=8000)
+             openpage(p,'/art-gallery.html?picture='+x['id']);d.wait_for();study=d.locator('#artGalleryStandaloneStudy:visible');source=s['sourceHref'];assert study.evaluate('e=>e.href')==ROOT+source;study.click();p.wait_for_url(ROOT+source,timeout=15000);target=p.locator('#'+source.split('#')[1]);target.wait_for(state='visible',timeout=10000);target.scroll_into_view_if_needed();r['source']=p.url;r['status']='PASS' if r['visible_containment'] else 'CONTAINMENT_FAIL'
+            except Exception as e:r['error']=repr(e);shot(p,'FAIL-gallery-'+x['id']);p.keyboard.press('Escape')
+            gallery.append(r)
+           for route,query in routes.items():
+            dest='/history/'+route+'.html';r={'query':query,'destination':dest,'status':'FAIL'}
+            try:
+             openpage(p,'/search.html');inp=p.locator('#fc-results-query');inp.fill(query);inp.press('Enter');p.wait_for_timeout(1000);links=p.locator('.fc-search-result h2 a').evaluate_all("(a)=>a.map(x=>({title:x.innerText,href:x.getAttribute('href')}))");rank=next((i+1 for i,x in enumerate(links) if x['href']==dest),None);assert rank,links;r['rank']=rank;shot(p,'search-'+route);target=p.locator('.fc-search-result h2 a[href='+json.dumps(dest)+']').first
+             if not target.is_visible():p.locator('details.fc-search-supporting summary').click()
+             target.click();p.wait_for_url('**'+dest,timeout=15000);r['status']='PASS'
+            except Exception as e:r['error']=repr(e);shot(p,'FAIL-search-'+route)
+            search.append(r)
+           (out/'result.json').write_text(json.dumps(dict(candidate=C,tree=T,width=W,height=H,index_sha256=hashlib.sha256(Path('site-search-index.json').read_bytes()).hexdigest(),pages=rows,frames=frames,direct=direct,gallery=gallery,search=search,screenshots=shots,pageerrors=errors,http_errors=http),indent=2));ctx.close();b.close()
+          print('full body frames',len(frames),'direct',sum(r['status']=='PASS' for r in direct),'gallery',sum(r['status']=='PASS' for r in gallery),'search',sum(r['status']=='PASS' for r in search),'errors',errors,http,flush=True)
+          assert len(rows)==8 and len(direct)==25 and len(gallery)==25 and len(search)==4
+          assert all(r['status']=='PASS' for r in direct+gallery+search) and not errors and not http
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-companion-native-${{ matrix.width }}
+          path: proof
