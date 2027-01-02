@@ -1,0 +1,59 @@
+name: Sacred exact base global utility interactions
+on:
+  push:
+    branches: [qa/sacred-global-utility-20270102]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: |
+          cat > /tmp/sacred-util.py <<'PY'
+          import hashlib,json,subprocess,threading,http.server,urllib.parse
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='cfeedf3ae9dbe86fca87e23e73b67c326ecf38ee';T='9b736bed6bd8189f2f8f6dfe8aa61235968a5e91'
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C
+          assert subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip()==T
+          out=Path('sacred-utility');out.mkdir();s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=s.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{s.server_port}';url=origin+'/art-study/sacred-stories.html'
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox']);pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1);pg.goto(url,wait_until='networkidle');pg.evaluate('document.fonts.ready')
+           for key,selector in [('search','nav:nth-child(2)>div:nth-child(3)>a:nth-child(1)'),('hero','#main-content>a:nth-child(1)')]:
+            r={'candidate':C,'tree':T,'state_id':selector,'width':390,'height':844}
+            try:
+             x=pg.locator(selector);r['href']=x.get_attribute('href');x.focus();x.click(timeout=10000);pg.wait_for_timeout(350)
+             r['actual_url']=pg.url
+             v=pg.locator('dialog[open]').last
+             if v.count():
+              r['dialog']=v.evaluate("e=>({id:e.id,class:e.className,label:e.getAttribute('aria-label'),text:e.innerText.slice(0,500)})")
+              if key=='hero':
+               im=v.locator('img:visible').first;im.wait_for(state='visible',timeout=15000);im.evaluate('async e=>await e.decode()');r['image']=im.evaluate('e=>({src:e.currentSrc,w:e.naturalWidth,h:e.naturalHeight})');r['image']['sha256']=hashlib.sha256(pg.request.get(r['image']['src']).body()).hexdigest()
+              f=out/(key+'.jpg');pg.screenshot(path=str(f),type='jpeg',quality=80);r['screenshot']={'name':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+              pg.keyboard.press('Escape');v.wait_for(state='hidden',timeout=10000);pg.wait_for_timeout(100);r['focus_return']=x.evaluate('e=>document.activeElement===e');r['closed']=True
+              r['pass']=bool(r['closed'] and r['focus_return'] and (key!='hero' or r.get('image',{}).get('w',0)>0))
+             else:
+              f=out/(key+'.jpg');pg.screenshot(path=str(f),type='jpeg',quality=80);r['screenshot']={'name':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+              r['pass']=key=='search' and urllib.parse.urlparse(pg.url).path=='/search.html'
+              pg.goto(url,wait_until='networkidle')
+            except Exception as e:r['error']=str(e)[:500];r['pass']=False
+            (out/(key+'.json')).write_text(json.dumps(r,indent=2));print(key,r.get('pass'),r.get('error',''),flush=True)
+           b.close()
+          
+          PY
+          python /tmp/sacred-util.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sacred-global-utility
+          path: sacred-utility
+          retention-days: 5
