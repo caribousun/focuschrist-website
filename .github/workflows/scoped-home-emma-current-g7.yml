@@ -1,0 +1,62 @@
+name: Scoped Home Emma current search and legacy diagnostic
+on:
+  push:
+    branches: [qa/home-emma-scoped-r2-current-g7-r2-20270102]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 9030de436eeeba8c54ac35274df443f0cacb5401
+          fetch-depth: 0
+      - name: Verify exact candidate tree and build index
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "9030de436eeeba8c54ac35274df443f0cacb5401"
+          test "$(git rev-parse HEAD^{tree})" = "1310da4541d516d06aa6791efdeefcead2cf9ba5"
+          mkdir -p native-proof
+          git rev-parse HEAD HEAD^{tree} HEAD^ > native-proof/provenance.txt
+          python tools/build_site_search.py | tee native-proof/search-build.txt
+          python tools/build_site_search.py --check | tee native-proof/search-current.txt
+          sha256sum site-search-index.json > native-proof/index-sha256.txt
+          cp site-search-index.json native-proof/
+      - name: Reproduce historical exact Adams fixture failure on deployed baseline and candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code d75cae4f75a014c701c3808c20ac31319797802f HEAD -- tools/owner_integration_contract.py tools/timeline_adams_diagnostic_successor.py docs/owner-integration-contract/source-manifest.json docs/timeline-controls-successor/adams-source-delta.json timelines/adams-1881-chart.html timelines/adams-1881-introduction.html adams-integration.css adams-integration.js timeline.html
+          set +e
+          python tools/site_search_qa.py > native-proof/legacy-candidate.txt 2>&1
+          candidate_rc=$?
+          set -e
+          git worktree add --detach "$RUNNER_TEMP/focuschrist-baseline" d75cae4f75a014c701c3808c20ac31319797802f
+          set +e
+          (cd "$RUNNER_TEMP/focuschrist-baseline" && python tools/site_search_qa.py) > native-proof/legacy-baseline.txt 2>&1
+          baseline_rc=$?
+          set -e
+          printf 'baseline_rc=%s candidate_rc=%s\n' "$baseline_rc" "$candidate_rc" | tee native-proof/legacy-disposition.txt
+          test "$baseline_rc" -ne 0 && test "$candidate_rc" -ne 0
+          tail -n 1 native-proof/legacy-candidate.txt
+          tail -n 1 native-proof/legacy-baseline.txt
+          test "$(tail -n 1 native-proof/legacy-candidate.txt)" = 'AssertionError: Unreviewed Adams successor source'
+          test "$(tail -n 1 native-proof/legacy-baseline.txt)" = 'AssertionError: Unreviewed Adams successor source'
+          echo 'Historical fixture test remains FAILED on both unchanged source scopes; no historical contract was changed.' | tee -a native-proof/legacy-disposition.txt
+      - name: Independent complete current source and index verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          git show "$GITHUB_SHA:.github/qa/scoped-home-emma-current-search.py" > "$RUNNER_TEMP/current-search-audit.py"
+          python "$RUNNER_TEMP/current-search-audit.py" | tee native-proof/current-source-search-qa.json
+          python tools/check_scripture_links.py --base d75cae4f75a014c701c3808c20ac31319797802f --head HEAD | tee native-proof/scripture-links.txt
+          python -m unittest discover -s tools -p 'test_home_alignment.py' -v 2>&1 | tee native-proof/home-guard.txt
+          python -m unittest discover -s tools -p 'test_opening_viewport.py' -v 2>&1 | tee native-proof/viewport-guard.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-home-emma-current-g7
+          path: native-proof/
+          if-no-files-found: error
