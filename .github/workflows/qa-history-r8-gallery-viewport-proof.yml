@@ -1,0 +1,92 @@
+name: History R8 targeted native Gallery viewport proof
+on:
+  push:
+    branches: ['qa/history-r8-gallery-viewport-proof-20270102']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow && playwright install chromium
+      - env:
+          W: ${{ matrix.width }}
+        run: |
+          python - <<'PY'
+          import os,json,subprocess,threading,http.server,hashlib,math
+          from pathlib import Path
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          C='d8f3c1ded47485a482a579b0bf3f69dc884448b4';assert C in subprocess.check_output(['git','rev-list','--parents','-n1','HEAD'],text=True).split()
+          class Q(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=srv.serve_forever,daemon=True).start();ROOT=f'http://127.0.0.1:{srv.server_port}'
+          W=int(os.environ['W']);H={390:844,1366:900,1920:1080}[W];out=Path('evidence');out.mkdir(exist_ok=True);rows=[];shots=[];errors=[];http=[]
+          art=json.loads(Path('art-gallery.json').read_text())['artworks'];prior=json.loads(subprocess.check_output(['git','show','6051e954979e79bd09d0ecbab9879dfb13c93a60:art-gallery.json']))['artworks'];old={x['id']:x for x in prior}
+          selected=[next(x for x in art if x['id']==i) for i in ['art-464e025f0a2f','art-0d0b82531d5d']]
+          samples={}
+          for x in art:
+           if x['occurrences'][0]['kind']!='gallery-only' or x in selected:continue
+           f=Path(x['fullImage'].lstrip('/'))
+           if not f.exists():continue
+           try:
+            with Image.open(f) as im:w,h=im.size
+           except Exception:continue
+           ratio=w/h
+           if ratio<.85 and 'portrait' not in samples:samples['portrait']=x
+           if ratio>2.2 and 'panorama' not in samples:samples['panorama']=x
+           if 1.4<ratio<1.9 and 'background' in x['title'].lower() and 'background' not in samples:samples['background']=x
+           if 1.4<ratio<1.65 and 'background' not in x['title'].lower() and 'landscape' not in samples:samples['landscape']=x
+           if len(samples)==4:break
+          assert len(samples)==4, samples
+          for x in samples.values():
+           if x not in selected:selected.append(x)
+          print('selected',len(selected),[(k,x['id'],x['title']) for k,x in samples.items()],flush=True)
+          def shot(p,n):
+           p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");f=out/(n+'.jpg');p.screenshot(path=str(f),type='jpeg',quality=83);shots.append(dict(path=f.name,sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+          def bounds(p):
+           return p.evaluate("""async()=>{let i=document.querySelector('#artGalleryStandaloneImage'),m=i.parentElement,s=m.parentElement,d=s.closest('dialog'),a=s.querySelector('.fc-gallery-standalone-actions'),h=s.querySelector('h2');let start=performance.now();while(!(i.complete&&i.naturalWidth>0)){if(performance.now()-start>10000)throw new Error('image not loaded');await new Promise(r=>setTimeout(r,50));}await i.decode();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));function b(e){let r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};let r=i.getBoundingClientRect(),scale=Math.min(r.width/i.naturalWidth,r.height/i.naturalHeight),dw=i.naturalWidth*scale,dh=i.naturalHeight*scale;return {src:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight],image:b(i),media:b(m),dialog:b(d),section:b(s),actions:b(a),title:b(h),object:[r.x+(r.width-dw)/2,r.y+(r.height-dh)/2,dw,dh],fit:getComputedStyle(i).objectFit,position:getComputedStyle(i).position,mediaPosition:getComputedStyle(m).position,controls:[...a.querySelectorAll('a,button')].filter(x=>x.offsetWidth&&x.offsetHeight).map(x=>({text:x.innerText,box:b(x),href:x.href||null}))}}""")
+          def inside(a,b,t=1.5):return a[0]>=b[0]-t and a[1]>=b[1]-t and a[0]+a[2]<=b[0]+b[2]+t and a[1]+a[3]<=b[1]+b[3]+t
+          def go(p,path):r=p.goto(ROOT+path,wait_until='domcontentloaded',timeout=60000);assert r.status==200
+          with sync_playwright() as pw:
+           b=pw.chromium.launch();ctx=b.new_context(viewport={'width':W,'height':H},device_scale_factor=1);p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.on('response',lambda r:http.append([r.url,r.status]) if r.status>=400 and r.url.startswith(ROOT) else None)
+           for x in selected:
+            r={'id':x['id'],'title':x['title'],'status':'FAIL'}
+            try:
+             go(p,'/art-gallery.html?picture='+x['id']);panel=p.locator('#artGalleryDialog[open]');panel.wait_for(timeout=20000);stand=panel.locator('#artGalleryStandalone:visible');stand.wait_for()
+             d=bounds(p);r['geometry']=d;shot(p,'gallery-'+x['id'])
+             viewport=[0,0,W,H];assert d['src'].endswith(x['fullImage']) and min(d['natural'])>0 and d['fit']=='contain',d
+             assert inside(d['image'],d['media']) and inside(d['object'],d['media']) and inside(d['object'],viewport) and inside(d['actions'],viewport),d
+             assert min(d['object'][2:])>0 and all(inside(q['box'],viewport) for q in d['controls']),d
+             full=stand.locator('#artGalleryStandaloneFull');assert full.evaluate('e=>e.href')==ROOT+x['fullImage']
+             with ctx.expect_page(timeout=10000) as q:full.click()
+             tab=q.value;tab.wait_for_load_state('domcontentloaded');im=tab.locator('img').first;im.wait_for();fd=im.evaluate("async e=>{await e.decode();return [e.currentSrc,e.naturalWidth,e.naturalHeight]}");assert fd[0].endswith(x['fullImage']) and fd[1:]==d['natural'];tab.close()
+             stand.locator('[data-gallery-close]:visible').first.click();panel.wait_for(state='hidden');r['closed']=True
+             source=x['occurrences'][0].get('sourceHref')
+             if source:
+              go(p,'/art-gallery.html?picture='+x['id']);panel.wait_for();study=panel.locator('#artGalleryStandaloneStudy:visible');assert study.evaluate('e=>e.href')==ROOT+source;study.click();p.wait_for_url(ROOT+source,timeout=15000)
+              if x in selected[:2] and '#' in source:
+               target=p.locator('#'+source.split('#')[1]);target.wait_for(state='visible',timeout=10000);r['original_box']=target.bounding_box();assert r['original_box'] and r['original_box']['width']>1
+              r['source_href']=p.url
+             r.update(status='PASS',full=fd)
+            except Exception as e:r['error']=repr(e);shot(p,x['id']+'-FAIL')
+            rows.append(r);print(r['status'],x['id'],r.get('error',''),flush=True)
+           (out/'result.json').write_text(json.dumps(dict(candidate=C,width=W,height=H,rows=rows,screenshots=shots,pageerrors=errors,http_errors=http,representatives={k:v['id'] for k,v in samples.items()}),indent=2));ctx.close();b.close()
+          assert len(rows)==len(selected) and all(r['status']=='PASS' for r in rows) and not errors and not http
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-r8-viewport-proof-${{ matrix.width }}
+          path: evidence
