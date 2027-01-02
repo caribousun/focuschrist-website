@@ -1,0 +1,34 @@
+name: Scoped Home Emma exact G7 QA
+on:
+  push:
+    branches: [qa/home-emma-scoped-g7-20270102]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 490393f9485fdb230acc4c64fe9d4f16e417ebe7
+          fetch-depth: 0
+      - name: Verify exact candidate tree
+        run: test "$(git rev-parse HEAD)" = "490393f9485fdb230acc4c64fe9d4f16e417ebe7" && test "$(git rev-parse HEAD^{tree})" = "d55cc7fcd97c691876e4dbe744eee05983669aa9"
+      - name: Build search and run exact gate regressions
+        run: |
+          mkdir -p native-proof
+          git rev-parse HEAD HEAD^{tree} HEAD^ > native-proof/provenance.txt
+          python tools/build_site_search.py | tee native-proof/search-build.txt
+          python tools/build_site_search.py --check | tee native-proof/search-current.txt
+          python tools/site_search_qa.py | tee native-proof/search-qa.txt
+          python tools/check_scripture_links.py --base d75cae4f75a014c701c3808c20ac31319797802f --head HEAD | tee native-proof/scripture-links.txt
+          python -m unittest discover -s tools -p 'test_home_alignment.py' -v 2>&1 | tee native-proof/home-guard.txt
+          python -m unittest discover -s tools -p 'test_opening_viewport.py' -v 2>&1 | tee native-proof/viewport-guard.txt
+          sha256sum site-search-index.json > native-proof/index-sha256.txt
+          cp site-search-index.json native-proof/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-home-emma-g7
+          path: native-proof/
+          if-no-files-found: error
