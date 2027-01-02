@@ -1,0 +1,46 @@
+name: Prepared opening exact viewport threshold native probe
+on:
+  push:
+    branches: [qa/prepared-opening-fit-thresholds-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5c2aa6671d45d323f9e67c8097d6bcd112f567e9
+      - run: |
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/server.log 2>&1 &
+          sleep 2
+          IDX=${{ matrix.idx }} python - <<'PY'
+          import json,os,pathlib
+          from playwright.sync_api import sync_playwright
+          routes=["about.html","missionary.html","answers/plan-of-salvation.html","answers/holy-ghost.html","answers/who-was-joseph-smith.html","answers/jesus-christ-latter-day-saint-beliefs.html","answers/faith-in-jesus-christ-during-trials.html"]
+          path=routes[int(os.environ['IDX'])];rows=[]
+          out=pathlib.Path('proof');out.mkdir()
+          snap="""()=>{const o=document.querySelector('[data-fc-opening-prepared]'),c=o.querySelector('.fc-unified-continue'),h=document.querySelector('.fc-visual-hero'),p=o.querySelector('[data-fc-main-optional],.fc-page-intro-copy,.fc-prepared-opening-lead'),lead=o.querySelector('.lede'),r=e=>e?Array.from(['x','y','width','height'],k=>e.getBoundingClientRect()[k]):null;return {hero:r(h),opening:r(o),cue:r(c),title:r(o.querySelector('h1')),lead:r(lead),optional:r(p),optionalDisplay:p&&getComputedStyle(p).display,optionalText:p?.textContent,copy:o.innerText,viewport:[innerWidth,innerHeight],visual:[visualViewport.width,visualViewport.height]}}"""
+          measure="""()=>{const o=document.querySelector('[data-fc-opening-prepared]'),c=o.querySelector('.fc-unified-continue'),p=o.querySelector('[data-fc-main-optional],.fc-page-intro-copy,.fc-prepared-opening-lead');const y=()=>c.getBoundingClientRect().bottom-o.getBoundingClientRect().top;const os=o.getAttribute('style'),ps=p.getAttribute('style');o.style.setProperty('min-height','0','important');p.style.setProperty('display','block','important');const full=y();p.style.setProperty('display','none','important');const compact=y();if(os===null)o.removeAttribute('style');else o.setAttribute('style',os);if(ps===null)p.removeAttribute('style');else p.setAttribute('style',ps);return {full,compact}}"""
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox'])
+           page=b.new_page(viewport={'width':320,'height':620},device_scale_factor=1,is_mobile=True,has_touch=True)
+           page.goto('http://127.0.0.1:8765/'+path,wait_until='load');page.evaluate('document.fonts.ready')
+           for w in [320,330,340,350,360,370,380,390,400,414,430]:
+            for h in [620,680,733,780,844]:
+             page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(100)
+             s=page.evaluate(snap);m=page.evaluate(measure);rows.append({'width':w,'height':h,'actual':s,'test_only_natural':m,'clearance':h-s['cue'][1]-s['cue'][3]})
+           b.close()
+          (out/'result.json').write_text(json.dumps({'candidate':'5c2aa6671d45d323f9e67c8097d6bcd112f567e9','route':path,'rows':rows},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prepared-opening-thresholds-${{ matrix.idx }}
+          path: proof
