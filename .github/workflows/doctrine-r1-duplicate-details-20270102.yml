@@ -1,0 +1,76 @@
+name: Doctrine R1 distinct native detail replay
+on:
+  push:
+    branches: [qa/doctrine-r1-duplicate-details-20270102]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - name: Real native detail open, stable distinct IDs
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          cat > /tmp/doctrine-details.py <<'PY'
+          import os,hashlib,json,subprocess,threading,http.server
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='55a6ae3caa46287c542bf38c81a70b42c1d76398';assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C
+          T=subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip()
+          route=['/answers/plan-of-salvation.html','/jesus-christ/doctrine-of-christ.html','/answers/who-was-joseph-smith.html'][int(os.environ['LANE'])-1]
+          out=Path('doctrine-details');out.mkdir();d=out/route.strip('/').replace('/','_');d.mkdir()
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=s.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{s.server_port}'
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          JS=r"""root=>{const line=p=>{let ys=[];const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);for(const b of r.getClientRects())if(b.width>0&&b.height>0&&!ys.some(y=>Math.abs(y-b.top)<3))ys.push(b.top)}return ys.length};const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&!e.closest('[hidden],[aria-hidden=true]')};const sel=e=>{if(e.id&&document.querySelectorAll('#'+CSS.escape(e.id)).length===1)return '#'+CSS.escape(e.id);let a=[];for(let x=e;x&&x!==document.body;x=x.parentElement){a.unshift(x.tagName.toLowerCase()+':nth-child('+([...x.parentElement.children].indexOf(x)+1)+')');if(x.parentElement?.id){a.unshift('#'+CSS.escape(x.parentElement.id));break;}}return a.join('>')};return [...root.querySelectorAll('p,figure,img,h2,h3,h4')].filter(e=>!(e.tagName==='IMG'&&e.closest('figure'))).map((e,i)=>{let tag=e.tagName.toLowerCase(),im=tag==='img'?e:tag==='figure'?e.querySelector('img:not([aria-hidden=true])'):null,t=im||e,r=t.getBoundingClientRect(),p=tag==='p',txt=(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();if(tag==='figure'&&!im)return null;let dt=e.closest('details');return {event_id:sel(e),stable_selector:sel(e),dom_index:i,kind:p?'p':im?'foreground-candidate':'heading',visible:vis(t),text:p||!im?txt:'',words:p?txt.split(/\s+/).filter(Boolean).length:0,phone_text_lines:p?line(e):null,phone_text_height:p?r.height:null,doc_box:{x:r.x,y:r.y+scrollY,w:r.width,h:r.height},context:e.closest('section[id],article[id],details,[id]')?.id||null,detail:dt?.dataset.r1NativeDetail||null,actual_src:im?.currentSrc||null,natural_width:im?.naturalWidth||null,natural_height:im?.naturalHeight||null,full_href:(e.querySelector('a[href]')||e.closest('a[href]'))?.getAttribute('href')||null,proposed_context:e.closest('nav,footer,figcaption,.fc-actions,.fc-resource-card,.fc-study-grid>a')?'utility/nav/caption':e.matches('[class*="eyebrow"],[class*="kicker"],[class*="attribution"],[class*="source"],[class*="credit"],[class*="label"],[class*="caption"]')?'label/source':null}}).filter(Boolean)}"""
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox']);pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1);pg.goto(origin+route,wait_until='networkidle',timeout=60000);pg.evaluate('document.fonts.ready')
+           inv=pg.evaluate("""()=>[...document.querySelectorAll('main details')].map((e,i)=>{e.dataset.r1NativeDetail='detail-'+(i+1);return {state_id:'detail-'+(i+1),selector:'[data-r1-native-detail="detail-'+(i+1)+'"]',summary:e.querySelector(':scope > summary')?.innerText.trim()||'',initially_open:e.open}})""")
+           def settle(root):root.locator('img').evaluate_all("""async a=>await Promise.all(a.filter(e=>e.getBoundingClientRect().width>0).map(async e=>{e.loading='eager';try{await e.decode()}catch{}}))""")
+           def rows(root):
+            a=root.evaluate(JS);a.sort(key=lambda x:(x['doc_box']['y'] if x['visible'] else 1e12,x['dom_index']))
+            for x in a:
+             if x['kind']=='foreground-candidate' and x['visible'] and x['actual_src'] and x['actual_src'].startswith(origin):x['source_sha256']=sha(pg.request.get(x['actual_src']).body())
+             x['identity_sha256']=sha(json.dumps(x,sort_keys=True,separators=(',',':')).encode())
+            return a
+           main=pg.locator('main').first;settle(main)
+           (d/'base.json').write_text(json.dumps({'candidate_commit':C,'candidate_tree':T,'route':route,'width':390,'height':844,'state':'base','expanded_inventory':inv,'ordered_census':rows(main)},indent=2))
+           pg.screenshot(path=str(d/'base-opening.jpg'),type='jpeg',quality=78)
+           for ctl in inv:
+            a={'candidate_commit':C,'candidate_tree':T,'route':route,'width':390,'height':844,'state_id':ctl['state_id'],'actual_opened':False,'summary':ctl['summary']}
+            try:
+             it=pg.locator(ctl['selector']);summary=it.locator(':scope > summary').first
+             ancestors=it.evaluate("e=>{let a=[];for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open)a.unshift(p.dataset.r1NativeDetail);return a}")
+             for k in ancestors:pg.locator('[data-r1-native-detail="'+k+'"]').locator(':scope > summary').first.click(timeout=10000)
+             if not it.evaluate('e=>e.open'):summary.scroll_into_view_if_needed();summary.click(timeout=10000)
+             pg.wait_for_timeout(100);dialog=pg.locator('dialog[open]').last
+             if dialog.count():a['actual_opened']=True;a['opened_kind']='dialog';settle(dialog);a['ordered_census']=rows(dialog)
+             else:a['actual_opened']=bool(it.evaluate('e=>e.open'));a['opened_kind']='native-details';settle(it);a['ordered_census']=rows(it)
+             f=d/(ctl['state_id']+'.jpg');pg.screenshot(path=str(f),type='jpeg',quality=80);a['screenshot']={'path':f.name,'sha256':sha(f.read_bytes())}
+             if dialog.count():pg.keyboard.press('Escape')
+            except Exception as e:a['issue']=str(e)[:500]
+            (d/(ctl['state_id']+'.json')).write_text(json.dumps(a,indent=2));print(route,ctl['state_id'],ctl['summary'],a['actual_opened'],a.get('issue',''),flush=True)
+           settle(main);(d/'expanded.json').write_text(json.dumps({'candidate_commit':C,'candidate_tree':T,'route':route,'width':390,'height':844,'state':'all-native-details-open','expanded_inventory':inv,'ordered_census':rows(main),'remaining_closed':pg.locator('main details:not([open])').evaluate_all('a=>a.map(e=>e.dataset.r1NativeDetail)')},indent=2));b.close()
+          
+          PY
+          python /tmp/doctrine-details.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doctrine-r1-distinct-details-${{ matrix.lane }}
+          path: doctrine-details
+          retention-days: 5
