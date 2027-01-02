@@ -1,0 +1,143 @@
+name: Doctrine16 lean exact native art and contextual backgrounds
+on:
+  push:
+    branches: [qa/doctrine-16-art-lean-20270102]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4]
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - name: Actual artwork click and full image decode, contextual background
+        env:
+          CANDIDATE: 55a6ae3caa46287c542bf38c81a70b42c1d76398
+          LANE: ${{ matrix.lane }}
+          WIDTH: ${{ matrix.width }}
+          BACKGROUND_MAP: '{"/jesus-christ/doctrine-of-christ.html":[],"/answers/look-unto-me-doctrine-and-covenants-6-36.html":[],"/jesus-christ/restoration-and-today.html":[],"/answers/race-priesthood-and-temple-blessings.html":["/assets/page-art/final-study-reading-scenes/race-a-1-20261231.webp","/assets/page-art/final-study-reading-scenes/race-a-2-20261231.webp","/assets/page-art/final-study-reading-scenes/race-a-3-20261231.webp","/assets/page-art/final-study-reading-scenes/race-a-4-20261231.webp","/assets/page-art/final-study-reading-scenes/race-b-1-20261231.webp","/assets/page-art/final-study-reading-scenes/race-b-2-20261231.webp","/assets/page-art/final-study-reading-scenes/race-b-3-20261231.webp","/assets/page-art/final-study-reading-scenes/race-b-4-20261231.webp","/assets/page-art/final-study-reading-scenes/race-c-1-20261231.webp","/assets/page-art/final-study-reading-scenes/race-c-2-20261231.webp","/assets/page-art/final-study-reading-scenes/race-c-3-20261231.webp","/assets/page-art/final-study-reading-scenes/race-c-4-20261231.webp","/assets/page-art/final-study-reading-scenes/race-d-1-20261231.webp","/assets/page-art/final-study-reading-scenes/race-d-2-20261231.webp","/assets/page-art/final-study-reading-scenes/race-d-3-20261231.webp"],"/jesus-christ/mortal-ministry.html":[],"/answers/what-happens-after-death.html":["/assets/page-art/final-study-reading-scenes/life-a-2-20261231.webp","/assets/page-art/final-study-reading-scenes/life-a-3-20261231.webp","/assets/page-art/final-study-reading-scenes/life-b-1-20261231.webp","/assets/page-art/final-study-reading-scenes/life-b-2-20261231.webp","/assets/page-art/final-study-reading-scenes/life-b-3-20261231.webp","/assets/page-art/final-study-reading-scenes/life-b-4-20261231.webp","/assets/page-art/final-study-reading-scenes/life-c-1-20261231.webp","/assets/page-art/final-study-reading-scenes/life-c-2-20261231.webp","/assets/page-art/final-study-reading-scenes/life-c-3-20261231.webp","/assets/page-art/final-study-reading-scenes/life-c-4-20261231.webp","/assets/page-art/final-study-reading-scenes/life-d-1-20261231.webp","/assets/page-art/final-study-reading-scenes/life-a-1-20261231.webp","/assets/page-art/final-study-reading-scenes/life-d-4-20261231.webp","/assets/page-art/final-study-reading-scenes/life-e-1-20261231.webp","/assets/page-art/final-study-reading-scenes/life-e-2-20261231.webp","/assets/page-art/final-study-reading-scenes/life-e-3-20261231.webp","/assets/page-art/final-study-reading-scenes/life-e-4-20261231.webp","/assets/page-art/final-study-reading-scenes/life-d-2-20261231.webp","/assets/page-art/final-study-reading-scenes/life-a-4-20261231.webp","/assets/page-art/final-study-reading-scenes/life-d-3-20261231.webp"],"/jesus-christ/before-bethlehem.html":[],"/jesus-christ/redeemer-and-risen-lord.html":[],"/jesus-christ/teachings-and-parables.html":[],"/answers/what-is-the-book-of-mormon.html":["/assets/page-art/final-study-reading-scenes/bom-a-1-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-a-2-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-a-3-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-a-4-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-b-1-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-b-2-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-b-3-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-b-4-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-c-1-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-c-2-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-c-3-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-c-4-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-d-1-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-d-2-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-d-3-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-d-4-20261231.webp","/assets/page-art/final-study-reading-scenes/bom-e-1-20261231.webp"],"/answers/plan-of-salvation.html":["/assets/page-art/reading-scene-refinements/plan-purpose-20261231.webp","/assets/page-art/reading-scene-refinements/plan-bore-20261231.webp","/assets/page-art/reading-scene-refinements/plan-prayer-20261231.webp","/assets/page-art/reading-scene-refinements/plan-redemption-20261231.webp"],"/jesus-christ/risen-savior-in-the-book-of-mormon.html":[],"/jesus-christ/miracles-and-compassion.html":[],"/answers/who-was-joseph-smith.html":["/assets/page-art/presentation-study-bg/smith-family-bg-20261231.webp","/assets/page-art/presentation-study-bg/hale-family-bg-20261231.webp","/assets/page-art/presentation-study-bg/joseph-emma-children-bg-20261231.webp","/assets/page-art/presentation-study-bg/life-remembrance-bg-20261231.webp","/assets/page-art/presentation-study-bg/joseph-family-records-bg-20261231.webp"],"/birth-of-christ.html":[],"/book-of-mormon-evidences.html":["/assets/page-art/final-study-reading-scenes/evid-a-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-a-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-a-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-a-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-b-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-b-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-b-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-b-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-c-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-c-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-c-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-c-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-d-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-d-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-d-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-d-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-e-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-e-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-e-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-e-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-f-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-f-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-f-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-f-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-g-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-g-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-g-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-g-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-h-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-h-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-h-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-h-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-i-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-i-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-i-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-i-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-j-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-j-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-j-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-j-4-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-k-1-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-k-2-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-k-3-20261231.webp","/assets/page-art/final-study-reading-scenes/evid-k-4-20261231.webp"]}'
+        run: |
+          cat > /tmp/doctrine-art-lean.py <<'PY'
+          import hashlib,json,subprocess,threading,http.server,urllib.parse,os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C=os.environ['CANDIDATE'];W=int(os.environ['WIDTH']);L=int(os.environ['LANE']);H={390:844,1366:848,1920:1000}[W]
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C
+          T=subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip()
+          assert subprocess.check_output(['git','diff','--name-only',C,'HEAD'],text=True).strip()=='.github/workflows/doctrine-16-art-lean-20270102.yml'
+          groups=[
+           ['/book-of-mormon-evidences.html','/jesus-christ/before-bethlehem.html','/jesus-christ/risen-savior-in-the-book-of-mormon.html'],
+           ['/answers/what-is-the-book-of-mormon.html','/answers/race-priesthood-and-temple-blessings.html','/jesus-christ/restoration-and-today.html'],
+           ['/answers/what-happens-after-death.html','/answers/who-was-joseph-smith.html','/birth-of-christ.html','/answers/look-unto-me-doctrine-and-covenants-6-36.html','/answers/plan-of-salvation.html'],
+           ['/jesus-christ/doctrine-of-christ.html','/jesus-christ/mortal-ministry.html','/jesus-christ/miracles-and-compassion.html','/jesus-christ/teachings-and-parables.html','/jesus-christ/redeemer-and-risen-lord.html']]
+          bg=json.loads(os.environ['BACKGROUND_MAP'])
+          out=Path('doctrine-art-lean');out.mkdir(exist_ok=True)
+          (out/'exact-git.txt').write_text(subprocess.check_output(['git','rev-parse','HEAD','HEAD^',C+'^{tree}'],text=True))
+          class Q(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*args):pass
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=server.serve_forever,daemon=True).start()
+          root=f'http://127.0.0.1:{server.server_port}'
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def shot(page,path):
+           page.screenshot(path=str(path),type='jpeg',quality=72)
+           return {'file':path.name,'sha256':sha(path.read_bytes())}
+          def image(l):
+           l.wait_for(state='visible',timeout=9000)
+           l.evaluate("""async e=>{e.loading='eager';await Promise.race([e.decode(),new Promise((_,rej)=>setTimeout(()=>rej(Error('decode timeout')),7000))])}""")
+           s=l.evaluate("""e=>{const r=e.getBoundingClientRect();return {src:e.currentSrc,w:e.naturalWidth,h:e.naturalHeight,box:[r.x,r.y,r.width,r.height]}}""")
+           if not (s['w']>0 and s['h']>0 and s['box'][2]>0 and s['box'][3]>0):raise RuntimeError('nonpositive image '+str(s))
+           return s
+          def focus_scroll(page,l):
+           l.evaluate("e=>e.scrollIntoView({behavior:'instant',block:'center',inline:'nearest'})")
+           page.wait_for_timeout(50)
+          scan=r"""(paths)=>{let result={};for(let p of paths)result[p]=[];for(let e of document.querySelectorAll('main,main *')){let r=e.getBoundingClientRect();if(r.width<=0||r.height<=0||e.closest('[hidden],[aria-hidden="true"]'))continue;for(let pseudo of [null,'::before','::after']){let s=getComputedStyle(e,pseudo),b=s.backgroundImage||'';if(b==='none'||s.display==='none'||s.visibility==='hidden')continue;for(let p of paths)if(b.includes(p))result[p].push({id:e.id||'',cls:String(e.className),pseudo:pseudo||'element',background:b,box:[r.x,r.y+scrollY,r.width,r.height],opacity:s.opacity})}}return result}"""
+          with sync_playwright() as p:
+           browser=p.chromium.launch(args=['--no-sandbox'])
+           for route in groups[L-1]:
+            d=out/route.strip('/').replace('/','_');d.mkdir()
+            page=browser.new_page(viewport={'width':W,'height':H},device_scale_factor=1)
+            errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+            resp=page.goto(root+route,wait_until='domcontentloaded',timeout=60000)
+            page.evaluate("()=>Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,6000))])")
+            raw={'candidate':C,'tree':T,'route':route,'width':W,'http':resp.status if resp else None,'errors':errors,'artwork':[],'backgrounds':[],'opened_details':[]}
+            raw['opening']=shot(page,d/'opening.jpg')
+            ids=page.locator('figure[id^="picture-study-rhythm-"]').evaluate_all('a=>a.map(e=>e.id)')
+            raw['expected_art_count']=len(ids)
+            def persist(): (d/'native.json').write_text(json.dumps(raw,indent=2))
+            for fid in ids:
+             rec={'id':fid}
+             try:
+              parents=page.locator('details:has(#'+fid+')')
+              for dom in parents.all():
+               if dom.get_attribute('open') is None:
+                sm=dom.locator(':scope > summary').first
+                focus_scroll(page,sm);sm.click(timeout=5000)
+                assert dom.evaluate('e=>e.open'), 'native detail did not open'
+                raw['opened_details'].append(sm.inner_text()[:130])
+              fig=page.locator('#'+fid);l=fig.locator('a[data-full-image-viewer]').first;im=fig.locator('img').first
+              focus_scroll(page,fig);rec['visible']=image(im);rec['figure_shot']=shot(page,d/(fid+'-figure.jpg'))
+              href=l.get_attribute('href');rec['href']=href;l.focus();l.click(timeout=8000)
+              page.wait_for_function("()=>!!document.querySelector('.fc-full-image-viewer[open],.fc-artwork-detail-dialog[open]')",timeout=9000)
+              v=page.locator('.fc-full-image-viewer:visible')
+              if not v.count():
+               det=page.locator('.fc-artwork-detail-dialog[open]');det.wait_for(state='visible',timeout=5000)
+               rec['detail']=image(det.locator('.fc-artwork-detail-media img').first)
+               det.locator('a[data-full-image-viewer]').first.click(timeout=5000);v.wait_for(state='visible',timeout=9000)
+              f=image(v.locator('img:visible').first);rec['full']=f
+              rec['source_match']=urllib.parse.urlparse(f['src']).path==urllib.parse.urlparse(urllib.parse.urljoin(root+route,href)).path
+              response=page.request.get(f['src'],timeout=8000);assert response.ok
+              rec['asset_sha256']=sha(response.body());rec['full_shot']=shot(page,d/(fid+'-full.jpg'))
+              page.keyboard.press('Escape');v.wait_for(state='hidden',timeout=7000)
+              det=page.locator('.fc-artwork-detail-dialog[open]')
+              if det.count():page.keyboard.press('Escape');det.wait_for(state='hidden',timeout=7000)
+              rec['focus_return']=l.evaluate('e=>document.activeElement===e');rec['pass']=rec['source_match'] and rec['focus_return']
+             except Exception as e:
+              rec['issue']=str(e)[:300];rec['pass']=False
+              try:page.evaluate("()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
+              except:pass
+             raw['artwork'].append(rec);persist()
+            # Open remaining visible native disclosures in the real UI, not programmatic open.
+            for dom in page.locator('main details').all():
+             try:
+              sm=dom.locator(':scope > summary').first
+              if dom.get_attribute('open') is None and sm.is_visible():
+               focus_scroll(page,sm);sm.click(timeout=2500)
+               if dom.evaluate('e=>e.open'):raw['opened_details'].append(sm.inner_text()[:130])
+             except:pass
+            expected=bg.get(route,[]);matches=page.evaluate(scan,expected)
+            for u in expected:
+             rec={'path':u,'matches':matches.get(u,[])}
+             try:
+              assert rec['matches'],'no visible computed background selector'
+              m=rec['matches'][0];page.evaluate("(y)=>window.scrollTo({top:Math.max(0,y-90),behavior:'instant'})",m['box'][1]);page.wait_for_timeout(80)
+              src=urllib.parse.urljoin(root+route,u)
+              z=page.evaluate("""async src=>{let i=new Image;i.src=src;await Promise.race([i.decode(),new Promise((_,rej)=>setTimeout(()=>rej(Error('decode timeout')),7000))]);return {w:i.naturalWidth,h:i.naturalHeight}}""",src)
+              assert z['w']>0 and z['h']>0;rec['decoded']=z
+              response=page.request.get(src,timeout=8000);assert response.ok
+              rec['asset_sha256']=sha(response.body());rec['shot']=shot(page,d/('background-'+str(len(raw['backgrounds'])).zfill(3)+'.jpg'));rec['pass']=True
+             except Exception as e:rec['issue']=str(e)[:300];rec['pass']=False
+             raw['backgrounds'].append(rec);persist()
+            raw['geometry']=page.evaluate('()=>({width:innerWidth,scrollWidth:document.scrollingElement.scrollWidth})');persist()
+            print(route,W,'art',len(ids),sum(x.get('pass',False) for x in raw['artwork']),'bg',len(expected),sum(x.get('pass',False) for x in raw['backgrounds']),flush=True)
+            page.close()
+           browser.close()
+          
+          PY
+          python /tmp/doctrine-art-lean.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doctrine-art-lean-${{ matrix.width }}-lane-${{ matrix.lane }}
+          path: doctrine-art-lean
+          retention-days: 5
