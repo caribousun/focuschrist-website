@@ -17,7 +17,7 @@ def sha(s,n):return isinstance(s,str) and bool(re.fullmatch(r'[0-9a-f]{'+str(n)+
 def check(ok,err):
     if not ok:raise ValueError(err)
 def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
-GUARD_ONLY={'tools/release_permit.py','tools/hero_preservation.py','tools/story_coverage.py','tools/likeness_evidence.py','tools/test_home_alignment.py'}
+GUARD_ONLY={'tools/release_permit.py','tools/hero_preservation.py','tools/story_coverage.py','tools/likeness_evidence.py','tools/test_home_alignment.py','tools/test_title_band.py'}
 # These two generated Worker source files are not browser route dependencies.
 # They remain in the cumulative Pages diff/permit. Only a separately deployed,
 # unchanged Worker carry-forward may narrow browser route impact.
@@ -210,6 +210,72 @@ def opening_usable_viewport_proof(proof,c,keys,verify_git=False):
         check(isinstance(resize,list) and [tuple(x.get('viewport',[])) for x in resize]==list(OPENING_RESIZE_SEQUENCE),key+': missing toolbar resize/return proof')
         for x in resize:check_state(x,key)
     return True
+# Existing H1/H2 extension, explicitly owner-required after a scene behind
+# the Emma title and a width-430 discontinuity escaped earlier geometry-only QA.
+TITLE_EDGE_VIEWPORTS=((430,810),(430,812),(430,813),(432,813),(433,812),(433,813),(440,810))
+TITLE_EDGE_RESIZE_SEQUENCE=((433,844),(433,813),(433,812),(433,810),(433,844))
+TITLE_BAND_VIEWPORTS=HOME_ALIGNMENT_VIEWPORTS+TITLE_EDGE_VIEWPORTS
+
+def opening_title_band_proof(proof,c,keys,verify_git=False):
+    check(isinstance(proof,dict) and proof.get('policy')=='FC-OPENING-TITLE-BAND-v1' and proof.get('result')=='PASS','mandatory H1/H2 whole opening/title-band proof missing or failed')
+    check(proof.get('candidate_commit')==c['commit'] and proof.get('candidate_tree')==c['tree'],'stale title-band candidate')
+    check(proof.get('reviewer')=='visual_answers' and proof.get('visual_reviewer')=='visual_art' and all(sha(proof.get(k),64) for k in ('native_evidence_sha256','reviewer_receipt_sha256','visual_reviewer_receipt_sha256')),'missing independent full opening screenshot review')
+    def finite(x):return type(x) in (int,float) and math.isfinite(x)
+    def rect(x):return isinstance(x,list) and len(x)==4 and all(finite(v) for v in x) and x[2]>0 and x[3]>0
+    def contains(a,b):return a[0]<=b[0]+1 and a[1]<=b[1]+1 and a[0]+a[2]>=b[0]+b[2]-1 and a[1]+a[3]>=b[1]+b[3]-1
+    def opaque(color):
+        # Current Chromium computed colors are rgb()/rgba(), or transparent.
+        if not isinstance(color,str):return False
+        if re.fullmatch(r'rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)',color):return True
+        return bool(re.fullmatch(r'rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*1(?:\.0+)?\s*\)',color))
+    def bind(row):
+        check(sha(row.get('source_blob_sha256'),64),'title-band exact source digest missing')
+        if verify_git:check(hashlib.sha256(subprocess.check_output(['git','show',c['commit']+':'+row['route']])).hexdigest()==row['source_blob_sha256'],'title-band source drift: '+row['route'])
+    def states(row,field,seq):
+        a=row.get(field);check(isinstance(a,list) and len(a)==len(seq),'incomplete full opening viewport census: '+row['route'])
+        check([tuple(x.get('viewport',[])) for x in a]==list(seq) if 'resize' in field else sorted(tuple(x.get('viewport',[])) for x in a)==sorted(seq),'wrong whole opening near-threshold native sequence: '+row['route'])
+        for x in a:
+            vw,vh=x['viewport'];check(x.get('capture_kind')=='actual_native' and all(sha(x.get(k),64) for k in ('cold_screenshot_sha256','settled_screenshot_sha256')) and x.get('entire_opening_visual_reviewed') is True,'missing entire opening actual visual screenshot evidence')
+            check(x.get('text_flash') is False and x.get('late_layout_shift') is False,'whole opening initial wording/layout changed')
+            if (vw,vh) in TITLE_EDGE_VIEWPORTS or field=='edge_resize_states':check(finite(x.get('device_pixel_ratio')) and x['device_pixel_ratio']>=2,'missing actual high-DPR boundary/toolbar capture')
+            if row.get('opening_continue') is False:
+                check(x.get('disposition')=='utility_no_opening' and x.get('cold') is None and x.get('settled') is None,'unverified utility/no opening disposition');continue
+            check(x.get('disposition') in ('standard','approved_specialty'),'missing title-band approved surface disposition')
+            if x['disposition']=='approved_specialty':
+                # Specialty hero exceptions are explicit, exact route source AND
+                # approved visual treatment; no blanket permission for scenic title panels.
+                check(sha(row.get('specialty_approval_receipt_sha256'),64) and sha(row.get('approved_title_surface_sha256'),64),'unapproved specialty title surface')
+            for phase in ('cold','settled'):
+                v=x.get(phase);check(isinstance(v,dict) and rect(v.get('band_rect')) and rect(v.get('title_rect')) and contains(v['band_rect'],v['title_rect']),'invalid/missing title-band/title geometry')
+                band=v['band_rect'];check(abs(band[0])<=1 and abs(band[2]-vw)<=1,'title-band evidence does not span the actual viewport')
+                cover=v.get('cover_layer_index');layers=v.get('surface_layers');check(isinstance(layers,list) and type(cover) is int and 0<=cover<len(layers),'no measured effective title surface coverage')
+                check(all(isinstance(l,dict) and rect(l.get('rect')) and all(isinstance(l.get(k),str) for k in ('background','color','before','after')) for l in layers[:cover+1]),'invalid computed title-band surface stack')
+                check(contains(layers[cover]['rect'],band) and (opaque(layers[cover]['color']) or (v.get('opaque_gradient_measured') is True and 'gradient(' in layers[cover]['background'].lower())),'title band does not have an approved opaque covering surface')
+                if x['disposition']=='standard':
+                    check(not any('url(' in l[k].lower() for l in layers[:cover+1] for k in ('background','before','after')),'unintended scenic image visible behind approved standard title band')
+                    check(v.get('surface_kind') in ('solid','gradient') and v.get('approved_standard_surface_match') is True,'standard title surface not verified against approved visual standard')
+                else:
+                    check(v.get('surface_kind')=='specialty' and v.get('approved_surface_sha256')==row['approved_title_surface_sha256'],'specialty title surface differs from exact reviewed exception')
+                check(v.get('title_text_clear') is True and v.get('no_body_scene_bleed') is True and v.get('hero_title_font_frame_unchanged') is True,'title/body scene bleed, clipped title, or unauthorized hero/title typography/frame change')
+                check(rect(v.get('cta_rect')) and all(finite(v.get(k)) for k in ('intro_available_px','cta_text_gap_px')),'missing measured intro/CTA geometry')
+                r=v['cta_rect'];check(abs(r[0]+r[2]/2-vw/2)<=.5 and abs(r[2]-151.390625)<=.5 and abs(r[3]-44)<=.5,'title-band Continue differs from approved Home coordinates/dimensions')
+                if vw<=vh:check(abs(vh-(r[1]+r[3])-21)<=.5,'near-threshold viewport Continue clips or differs from Home')
+                check(v['cta_text_gap_px']>=8,'visible intro/title crowded or overlaps Continue')
+                check(type(v.get('intro_source_present')) is bool and type(v.get('intro_visible')) is bool,'missing authored intro presence/visibility census')
+                if v['intro_source_present']:
+                    check(finite(v.get('shortest_approved_intro_height_px')) and v['shortest_approved_intro_height_px']>0 and sha(v.get('intro_fit_probe_sha256'),64),'missing actual compact-copy fit measurement')
+                    if v['intro_visible']:
+                        check(v.get('intro_role') in ('compact','wide') and sha(v.get('visible_intro_sha256'),64) and v.get('visible_intro_sha256') in row.get('approved_intro_sha256s',[]),'unreviewed or missing exact authored visible intro')
+                    else:
+                        check(v['intro_available_px']<v['shortest_approved_intro_height_px']+8 and v.get('omission_reason')=='physical_no_room' and v.get('original_intro_retained_in_source') is True,'authored compact intro missing despite measured room')
+                else:check(v['intro_visible'] is False and v.get('intro_role')=='no_authored_intro','invented or missing intro disposition')
+            check(x['cold'].get('visible_intro_sha256')==x['settled'].get('visible_intro_sha256') and x['cold']['intro_visible']==x['settled']['intro_visible'],'intro disappeared or changed after first paint')
+        return a
+    rows=proof.get('routes');check(isinstance(rows,list) and len(rows)==len(keys) and {x.get('route') for x in rows}==keys,'missing exact affected title-band route coverage')
+    for row in rows:
+        bind(row);check(type(row.get('opening_continue')) is bool,'missing whole opening role');states(row,'cold_states',TITLE_BAND_VIEWPORTS)
+        states(row,'resize_states',OPENING_RESIZE_SEQUENCE);states(row,'edge_resize_states',TITLE_EDGE_RESIZE_SEQUENCE)
+    return True
 def hero_proof(h,c,verify_git=False):
     keys=proof_scope(h,c)
     check(h.get('policy')=='FC-HERO-PRESERVATION-v1' and h.get('result')=='PASS','mandatory approved hero preservation gate failed or missing')
@@ -219,6 +285,7 @@ def hero_proof(h,c,verify_git=False):
     check(h.get('first_paint_unresolved')==0 and sha(h.get('cold_native_sha256'),64) and h.get('first_paint_reviewer')=='visual_core','unresolved hero initial text flash or missing independent cold-load review')
     opening_usable_viewport_proof(h.get('usable_viewport_fit'),c,keys,verify_git)
     home_alignment_proof(h.get('home_alignment'),c,keys,verify_git)
+    opening_title_band_proof(h.get('opening_title_band'),c,keys,verify_git)
     return keys
 def story_proof(s,c):
     keys=proof_scope(s,c)
