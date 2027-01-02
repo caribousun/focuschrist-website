@@ -1,0 +1,88 @@
+name: Full live short viewport hero CTA audit
+on:
+  push:
+    branches: [qa/all-hero-short-cta-audit-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5c2aa6671d45d323f9e67c8097d6bcd112f567e9
+      - run: |
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/server.log 2>&1 &
+          sleep 2
+          SHARD=${{ matrix.shard }} python - <<'PY'
+          import json, os, pathlib,re,xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          shard=int(os.environ['SHARD'])
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls=sorted(set(urlsplit(x.text).path or '/index.html' for x in ET.parse('sitemap.xml').findall('.//s:url/s:loc',ns)))
+          routes=urls[shard::12]
+          out=pathlib.Path('proof');out.mkdir()
+          sizes=[(320,620),(360,680),(390,700),(390,733),(430,780),(390,844)]
+          snap="""()=>{let vv=visualViewport;const visual={width:vv?.width,height:vv?.height,offsetTop:vv?.offsetTop,offsetLeft:vv?.offsetLeft,scale:vv?.scale};const bottom=(vv?.offsetTop||0)+Math.min(innerHeight,vv?.height||innerHeight);const elements=Array.from(document.querySelectorAll('.fc-unified-continue'));const visible=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none';const c=elements.find(visible)||null;const hero=Array.from(document.querySelectorAll('.fc-visual-hero,.fc-life-hero')).find(visible)||null;const hs=Array.from(document.querySelectorAll('h1')).filter(visible),title=hs.find(e=>!c||e.getBoundingClientRect().top<c.getBoundingClientRect().bottom)||hs[0]||null;const section=c?.closest('.fc-life-opening,.fc-unified-opening,.fc-opening,.fc-hero-opening,header,section')||c?.parentElement?.parentElement;const lede=section?.querySelector('.lede,.fc-opening-copy,.fc-hero-copy,p');const box=e=>{if(!e)return null;let r=e.getBoundingClientRect(),s=getComputedStyle(e);let clips=[];for(let a=e.parentElement;a;a=a.parentElement){let ar=a.getBoundingClientRect(),as=getComputedStyle(a);if(/hidden|clip|auto|scroll/.test(as.overflowY)&&ar.height&&r.bottom>ar.bottom+.5&&a!==document.body&&a!==document.documentElement)clips.push({tag:a.tagName,id:a.id,class:a.className,rect:[ar.x,ar.y,ar.width,ar.height],overflow:as.overflowY})}return {rect:[r.x,r.y,r.width,r.height],display:s.display,visibility:s.visibility,opacity:s.opacity,font:s.fontSize,line:s.lineHeight,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,text:e.innerText,clips}};const cue=box(c),hr=box(hero),tr=box(title),ld=box(lede);return {ready:document.readyState,viewport:[innerWidth,innerHeight],visual,bottom,hero:hr,cue,title:tr,lede:ld,cueCount:elements.length,href:c?.getAttribute('href'),clearance:cue?bottom-(cue.rect[1]+cue.rect[3]):null,titleCount:hs.length,heroHref:hero?.getAttribute('href'),titleText:title?.textContent}}"""
+          trace="""(()=>{window.__fcTrace=[];const s="""+snap+""";let last='';function f(){let x=s();if(x.ready!=='loading'){let k=JSON.stringify([x.cue,x.hero,x.title,x.lede,x.visual]);if(k!==last){last=k;window.__fcTrace.push({ms:performance.now(),...x})}}if(performance.now()<8000)requestAnimationFrame(f)}requestAnimationFrame(f)})()"""
+          def flags(s):
+           result=[]
+           if not s['hero']:return ['no_visual_hero']
+           if not s['cue']:return ['hero_no_visible_cue']
+           if s['clearance']<12:result.append('cue_clearance')
+           if s['cue']['rect'][1]<0:result.append('cue_top_offscreen')
+           if s['cue']['clips']:result.append('cue_ancestor_clip')
+           if s['cue']['rect'][0]<-.5 or s['cue']['rect'][0]+s['cue']['rect'][2]>s['viewport'][0]+.5:result.append('cue_horizontal_clip')
+           if not s['title'] or not s['title']['text'].strip():result.append('title_missing')
+           if s['title'] and (s['title']['clips'] or s['title']['scrollWidth']>s['title']['clientWidth']+1):result.append('title_clipped')
+           if s['title'] and s['title']['rect'][1]+s['title']['rect'][3]>s['cue']['rect'][1]+1:result.append('title_cue_overlap')
+           if s['lede'] and s['lede']['clips']:result.append('lede_clip')
+           return result
+          rows=[]
+          def save(page,route,w,h,label):
+           slug=re.sub(r'[^A-Za-z0-9_.-]+','_',route).strip('_') or 'home'
+           path=out/f'{slug}-{w}x{h}-{label}.jpg';page.screenshot(path=str(path),type='jpeg',quality=84);return path.name
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox'])
+           for route in routes:
+            for w,h in sizes:
+             page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=True,has_touch=True)
+             errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+             page.add_init_script(trace)
+             row={'route':route,'width':w,'height':h}
+             try:
+              response=page.goto('http://127.0.0.1:8765'+route,wait_until='domcontentloaded',timeout=30000)
+              row['status']=response.status if response else None
+              initial=page.evaluate(snap);row['initial']=initial
+              page.evaluate('document.fonts.ready');page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+              page.wait_for_timeout(180)
+              settled=page.evaluate(snap);row['settled']=settled;row['flags']=flags(settled)
+              row['trace']=page.evaluate('window.__fcTrace||[]')
+              # detect nonempty initial visible title changing to an empty title or a materially clipped settled state.
+              if initial.get('title') and initial['title']['text'].strip() and (not settled.get('title') or not settled['title']['text'].strip()):row['flags'].append('title_disappears')
+              if row['flags'] and row['flags']!=['no_visual_hero']:
+               row['screenshot']=save(page,route,w,h,'settled')
+              # worker/browser chrome resize equivalent at common Android portrait width.
+              if w==390 and h==844 and settled.get('hero'):
+               row['resizes']=[]
+               for nh in [733,700,844]:
+                page.set_viewport_size({'width':390,'height':nh});page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');page.wait_for_timeout(70);state=page.evaluate(snap);rf=flags(state);rr={'height':nh,'state':state,'flags':rf}
+                if rf and rf!=['no_visual_hero']:rr['screenshot']=save(page,route,390,nh,'resize')
+                row['resizes'].append(rr)
+             except Exception as e:row['exception']=str(e)
+             row['errors']=errors;rows.append(row);page.close()
+            (out/'result.json').write_text(json.dumps({'candidate':'5c2aa6671d45d323f9e67c8097d6bcd112f567e9','shard':shard,'all_route_count':len(urls),'routes':routes,'rows':rows},indent=2))
+           b.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-short-cta-${{ matrix.shard }}
+          path: proof
