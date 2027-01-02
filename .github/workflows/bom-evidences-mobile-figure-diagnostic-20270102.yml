@@ -1,0 +1,49 @@
+name: BOM Evidences actual normal-scroll mobile old-art CSS diagnostic
+on:
+  push:
+    branches: [qa/bom-evidences-mobile-figure-diagnostic-20270102]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: |
+          cat > /tmp/bom-diag.py <<'PY'
+          import hashlib,json,subprocess,threading,http.server
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='55a6ae3caa46287c542bf38c81a70b42c1d76398';assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C
+          T=subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip();out=Path('bom-mobile-diag');out.mkdir()
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=s.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{s.server_port}'
+          JS="""e=>{let a=e.querySelector(':scope>a'),i=a?.querySelector('img');const b=x=>{if(!x)return null;let r=x.getBoundingClientRect(),s=getComputedStyle(x);return {box:[r.x,r.y,r.width,r.height],display:s.display,flex:s.flex,alignSelf:s.alignSelf,alignItems:s.alignItems,width:s.width,height:s.height,contentVisibility:s.contentVisibility,visibility:s.visibility,opacity:s.opacity}};return {figure:b(e),anchor:b(a),image:b(i),current:i?.currentSrc||null,natural:[i?.naturalWidth||0,i?.naturalHeight||0],loading:i?.loading||null}}"""
+          CSS="""@media(max-width:700px){html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork]>a,html body.fc-site.fc-bom-evidences figure.bom-visual-guide>a{display:block!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;align-self:stretch!important;min-width:0!important}html body.fc-site.fc-bom-evidences figure.fc-study-visual[data-exclusive-artwork]>a>img,html body.fc-site.fc-bom-evidences figure.bom-visual-guide>a>img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important}}"""
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox']);pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1);pg.goto(origin+'/book-of-mormon-evidences.html',wait_until='networkidle',timeout=60000);pg.evaluate('document.fonts.ready')
+           ids=['bom-josephemma','bom-josephmartin','bom-manuscripts'];data=[]
+           for k in ids:
+            f=pg.locator('figure[data-enriched-study-art="'+k+'"]');f.scroll_into_view_if_needed(timeout=10000);pg.wait_for_timeout(700)
+            r={'id':k,'normal_scrolled':f.evaluate(JS)};n=k+'-normal.jpg';pg.screenshot(path=str(out/n),type='jpeg',quality=80);r['normal_shot']={'path':n,'sha256':hashlib.sha256((out/n).read_bytes()).hexdigest()};data.append(r)
+           pg.add_style_tag(content=CSS)
+           for r in data:
+            k=r['id'];f=pg.locator('figure[data-enriched-study-art="'+k+'"]');f.scroll_into_view_if_needed(timeout=10000);pg.wait_for_timeout(1000);r['diagnostic_css_scrolled']=f.evaluate(JS);n=k+'-diagnostic.jpg';pg.screenshot(path=str(out/n),type='jpeg',quality=80);r['diagnostic_shot']={'path':n,'sha256':hashlib.sha256((out/n).read_bytes()).hexdigest()}
+           (out/'result.json').write_text(json.dumps({'candidate':C,'tree':T,'width':390,'height':844,'temporary_css_not_production':CSS,'results':data},indent=2));b.close()
+          
+          PY
+          python /tmp/bom-diag.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bom-mobile-figure-diagnostic
+          path: bom-mobile-diag
+          retention-days: 5
