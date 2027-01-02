@@ -1,0 +1,31 @@
+name: Parable R4 exact single-art centering and scene replay (non-deploy)
+on:
+  push:
+    branches: ['qa/parable-r4-figure-native-20270102']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/parable_r4_figure_native.py --candidate a2f95fbb1c14cf24c0eaa6cb24ab22191c845555 --tree 073ac14caff7fa67d52b7537e2149dda6eca8072 --lane ${{ matrix.lane }} --lanes 7 --out figure-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parable-r4-figure-${{ matrix.lane }}
+          path: figure-evidence
+          if-no-files-found: error
+          retention-days: 7
