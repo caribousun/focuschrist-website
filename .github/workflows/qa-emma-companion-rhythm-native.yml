@@ -45,14 +45,16 @@ jobs:
           def settle(p):
            return p.evaluate("""async()=>{await document.fonts.ready;let imgs=[...document.images].filter(i=>{let b=i.getBoundingClientRect();return b.width>0&&b.height>0&&b.bottom>0&&b.top<innerHeight});await Promise.all(imgs.map(i=>Promise.race([i.decode().catch(()=>{}),new Promise(r=>setTimeout(r,5000))])));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return imgs.map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0,box:[i.getBoundingClientRect().x,i.getBoundingClientRect().y,i.getBoundingClientRect().width,i.getBoundingClientRect().height]}))}""")
           def body(p,route,state):
-           p.evaluate("()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0)}");p.wait_for_timeout(70);settle(p)
-           maxy=p.evaluate('()=>Math.max(0,document.documentElement.scrollHeight-innerHeight)');pos=0;seq=0
+           p.evaluate("()=>{document.documentElement.style.setProperty('scroll-behavior','auto','important');window.scrollTo({top:0,behavior:'instant'})}");p.wait_for_timeout(100);settle(p)
+           pos=0;seq=0;last=-10
            while True:
-            p.evaluate('(y)=>scrollTo(0,y)',pos);p.wait_for_timeout(70);visible=settle(p);y=p.evaluate('()=>scrollY');f=shot(p,f'{route}-{state}-{seq:03}')
-            frames.append(dict(route=route,state=state,sequence=seq,y=y,maxy=maxy,file=f,visible_images=visible))
-            if y>=maxy-1:break
-            seq+=1;pos=min(maxy,y+H-160);assert seq<250
-           assert frames[-1]['y']>=maxy-1
+            p.evaluate('(y)=>window.scrollTo({top:y,behavior:"instant"})',pos);p.wait_for_timeout(100);visible=settle(p)
+            m=p.evaluate("""()=>{let s=document.scrollingElement,f=document.querySelector('footer');return {y:window.scrollY,max:Math.max(0,s.scrollHeight-window.innerHeight),footer:f?f.getBoundingClientRect().bottom:null}}""");y=m['y'];maxy=m['max']
+            assert y>last+0.5 or seq==0, (route,state,seq,last,m)
+            f=shot(p,f'{route}-{state}-{seq:03}');frames.append(dict(route=route,state=state,sequence=seq,y=y,maxy=maxy,footer_bottom=m['footer'],file=f,visible_images=visible))
+            if y>=maxy-3 or (m['footer'] is not None and m['footer']<=H+3 and seq>0):break
+            last=y;seq+=1;pos=min(maxy,y+H-160);assert seq<250
+           assert y>=maxy-3 or (m['footer'] is not None and m['footer']<=H+3),m
            rows.append(dict(route=route,state=state,scroll_height=maxy+H,frame_count=seq+1,body_width=p.evaluate('()=>document.documentElement.scrollWidth')))
           def bounds(l):
            return l.evaluate("""async i=>{await i.decode();let r=i.getBoundingClientRect();let fit=getComputedStyle(i).objectFit;return {src:new URL(i.currentSrc).pathname,natural:[i.naturalWidth,i.naturalHeight],box:[r.x,r.y,r.width,r.height],fit:fit}}""")
