@@ -5,7 +5,7 @@ This is an evidence control, not a claim of cryptographic reviewer authenticatio
 The prepublish script must be run against verified original receipts. GitHub workflow
 rejects missing/stale permits and any additional change after exact candidate review.
 """
-import argparse,hashlib,json,re,subprocess,sys
+import argparse,hashlib,json,math,re,subprocess,sys
 from pathlib import Path
 
 POLICY='FC-GATES-20261231-v1'
@@ -95,6 +95,38 @@ def proof_scope(r,c):
     check(isinstance(vals,list) and vals==sorted(set(vals)) and vals and all(isinstance(x,str) and x.endswith('.html') for x in vals),'invalid exact route keys')
     check(r.get('route_count')==len(vals) and sha(r.get('manifest_sha256'),64) and sha(r.get('reviewer_receipt_sha256'),64),'incomplete gate source/evidence digests')
     return set(vals)
+# Owner-required usable-viewport check. Static approved frame parity alone
+# cannot certify first paint or a fully visible Continue control.
+OPENING_SHORT_VIEWPORTS=((320,620),(360,680),(390,700),(390,733),(430,780),(390,844))
+OPENING_RESIZE_SEQUENCE=((390,844),(390,733),(390,700),(390,844))
+def opening_usable_viewport_proof(proof,c,keys):
+    check(isinstance(proof,dict) and proof.get('policy')=='FC-OPENING-VIEWPORT-v1' and proof.get('result')=='PASS','missing mandatory usable-viewport CTA/first paint evidence')
+    check(proof.get('candidate_commit')==c['commit'] and proof.get('candidate_tree')==c['tree'],'stale opening viewport proof')
+    check(proof.get('reviewer')=='visual_answers' and sha(proof.get('native_evidence_sha256'),64) and sha(proof.get('reviewer_receipt_sha256'),64),'missing independently reviewed actual opening evidence')
+    rows=proof.get('routes')
+    check(isinstance(rows,list) and len(rows)==len(keys) and {r.get('route') for r in rows}==keys,'missing opening route coverage')
+    def finite(x):return type(x) in (float,int) and math.isfinite(x)
+    def check_state(x,key):
+        check(isinstance(x,dict) and x.get('capture_kind')=='actual_native' and sha(x.get('screenshot_sha256'),64),key+': missing native screenshot')
+        check(x.get('text_flash') is False and x.get('late_layout_shift') is False,key+': opening text flash or late movement')
+        for phase in ('cold','settled'):
+            y=x.get(phase);check(isinstance(y,dict) and all(finite(y.get(k)) for k in ('usable_top','usable_bottom','cta_top','cta_bottom','usable_left','usable_right','cta_left','cta_right')),key+': invalid measured CTA geometry')
+            vw,vh=x['viewport'];check(0<=y['usable_top']<y['usable_bottom']<=vh+1 and 0<=y['usable_left']<y['usable_right']<=vw+1,key+': invalid visualViewport bounds')
+            check(y['cta_left']>=y['usable_left'] and y['cta_right']<=y['usable_right'] and y['cta_right']>y['cta_left'],key+': horizontal CTA clipping')
+            check(y.get('visible') is True and y['cta_top']>=y['usable_top'] and y['cta_bottom']>y['cta_top'] and y['usable_bottom']-y['cta_bottom']>=8,key+': CTA clipped or safe-area clearance below 8 CSS pixels')
+        check(x.get('cold_copy_sha256')==x.get('settled_copy_sha256') and sha(x.get('cold_copy_sha256'),64),key+': visible opening text changed after paint')
+    for row in rows:
+        key=row['route'];check(sha(row.get('source_blob_sha256'),64),key+': no exact source hash')
+        states=row.get('cold_states');resize=row.get('resize_states')
+        check(isinstance(states,list) and len(states)==len(OPENING_SHORT_VIEWPORTS) and sorted(tuple(x.get('viewport',[])) for x in states)==sorted(OPENING_SHORT_VIEWPORTS),key+': incomplete short portrait proof')
+        if row.get('opening_continue') is False:
+            check(all(x.get('capture_kind')=='actual_native' and x.get('opening_continue') is False and sha(x.get('screenshot_sha256'),64) for x in states),key+': missing independently observed no-opening-CTA evidence')
+            continue
+        check(row.get('opening_continue') is True,key+': missing CTA disposition')
+        for x in states:check_state(x,key)
+        check(isinstance(resize,list) and [tuple(x.get('viewport',[])) for x in resize]==list(OPENING_RESIZE_SEQUENCE),key+': missing toolbar resize/return proof')
+        for x in resize:check_state(x,key)
+    return True
 def hero_proof(h,c):
     keys=proof_scope(h,c)
     check(h.get('policy')=='FC-HERO-PRESERVATION-v1' and h.get('result')=='PASS','mandatory approved hero preservation gate failed or missing')
@@ -102,6 +134,7 @@ def hero_proof(h,c):
     check(h.get('viewport_rows')==len(keys)*3,'missing complete desktop/mobile approved hero comparisons')
     check(h.get('geometry_unauthorized')==0 and h.get('focal_clipping_unresolved')==0 and h.get('reviewer')=='visual_art','hero gate unresolved or wrong independent reviewer')
     check(h.get('first_paint_unresolved')==0 and sha(h.get('cold_native_sha256'),64) and h.get('first_paint_reviewer')=='visual_core','unresolved hero initial text flash or missing independent cold-load review')
+    opening_usable_viewport_proof(h.get('usable_viewport_fit'),c,keys)
     return keys
 def story_proof(s,c):
     keys=proof_scope(s,c)
