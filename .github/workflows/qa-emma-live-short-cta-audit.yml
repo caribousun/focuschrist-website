@@ -1,0 +1,61 @@
+name: Live Emma actual short viewport CTA clearance audit
+on:
+  push:
+    branches: [qa/emma-live-short-cta-audit-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320,360,390,414,430,650,844]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5c2aa6671d45d323f9e67c8097d6bcd112f567e9
+      - run: |
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/server.log 2>&1 &
+          sleep 2
+          WIDTH=${{ matrix.width }} python - <<'PY'
+          import json,os,pathlib
+          from playwright.sync_api import sync_playwright
+          w=int(os.environ['WIDTH']);hs=[620,680,700,730,733,750,780,844] if w<500 else [360 if w==650 else 390]
+          out=pathlib.Path('proof');out.mkdir()
+          snap="""()=>{const o=document.querySelector('.fc-life-opening'),c=o?.querySelector('.fc-unified-continue'),hero=document.querySelector('.fc-visual-hero,.fc-life-hero'),title=o?.querySelector('h1'),lede=o?.querySelector('.lede');const box=e=>{if(!e)return null;let r=e.getBoundingClientRect(),s=getComputedStyle(e);return {rect:[r.x,r.y,r.width,r.height],display:s.display,font:s.fontSize,line:s.lineHeight,gap:s.gap,padding:[s.paddingTop,s.paddingBottom],margin:[s.marginTop,s.marginBottom],minHeight:s.minHeight}};let v=visualViewport;return {ready:document.readyState,viewport:[innerWidth,innerHeight],visual:[v?.width,v?.height,v?.offsetTop,v?.scale],usable:Math.min(innerHeight,v?.height||innerHeight),cue:box(c),hero:box(hero),opening:box(o),title:box(title),lede:box(lede),wide:box(o?.querySelector('[data-fc-opening-placement=wide]')),compact:box(document.querySelector('[data-fc-opening-placement=compact]')),href:c?.getAttribute('href'),text:o?.innerText,retained:document.querySelector('#fc-opening-retained')?.innerText}}"""
+          trace="""(()=>{window.__fcTrace=[];const s="""+snap+""";let last='';function frame(){const x=s();if(x.cue&&x.ready!=='loading'){let k=JSON.stringify([x.cue,x.hero,x.title,x.lede,x.wide,x.visual]);if(k!==last){last=k;window.__fcTrace.push({ms:performance.now(),...x})}}if(performance.now()<7000)requestAnimationFrame(frame)}requestAnimationFrame(frame)})()"""
+          rows=[]
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox'])
+           for h in hs:
+            page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=True,has_touch=True)
+            page.add_init_script(trace)
+            async_unused=0
+            page.goto('http://127.0.0.1:8765/history/emma-hale-smith.html',wait_until='domcontentloaded')
+            page.evaluate('document.fonts.ready');page.wait_for_timeout(500)
+            s=page.evaluate(snap);t=page.evaluate('window.__fcTrace||[]')
+            clearance=s['usable']-(s['cue']['rect'][1]+s['cue']['rect'][3])
+            row={'width':w,'height':h,'settled':s,'cold':t,'clearance':clearance}
+            if clearance<12 or w==390 and h==733:page.screenshot(path=str(out/f'{w}x{h}.png'))
+            rows.append(row)
+            page.close()
+           # Expanded/collapsed toolbar-equivalent resize from tall→short→tall, no reload.
+           if w<500:
+            page=b.new_page(viewport={'width':w,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
+            page.goto('http://127.0.0.1:8765/history/emma-hale-smith.html',wait_until='domcontentloaded');page.evaluate('document.fonts.ready');page.wait_for_timeout(400)
+            for h in [844,780,750,733,730,700,680,620,844]:
+             page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(220);s=page.evaluate(snap)
+             rows.append({'width':w,'height':h,'resize':True,'settled':s,'clearance':s['usable']-(s['cue']['rect'][1]+s['cue']['rect'][3])})
+            page.close()
+           b.close()
+          (out/'result.json').write_text(json.dumps({'candidate':'5c2aa6671d45d323f9e67c8097d6bcd112f567e9','rows':rows},indent=2))
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-live-cta-${{ matrix.width }}
+          path: proof
