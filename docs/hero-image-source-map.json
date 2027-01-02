@@ -785,9 +785,16 @@
           "asset": "assets/page-art/jesus-journey/good-samaritan-presentation-mobile.webp",
           "condition": "max-width:700px",
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
-          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/good-samaritan-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "jesus-christ/parables/persistent-widow.html",
@@ -799,9 +806,16 @@
           "asset": "assets/page-art/jesus-journey/persistent-widow-presentation-mobile.webp",
           "condition": "max-width:700px",
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
-          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/persistent-widow-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "jesus-christ/parables/royal-wedding.html",
@@ -813,9 +827,16 @@
           "asset": "assets/page-art/jesus-journey/royal-wedding-presentation-mobile.webp",
           "condition": "max-width:700px",
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
-          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/royal-wedding-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "jesus-christ/parables/two-debtors.html",
@@ -827,9 +848,16 @@
           "asset": "assets/page-art/jesus-journey/two-debtors-presentation-mobile.webp",
           "condition": "max-width:700px",
           "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
-          "evidence": "Dec 30 2026 responsive hero review: explicit rendered hero source and existing artwork; retain exact original as fallback."
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/two-debtors-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
         }
-      ]
+      ],
+      "include_original": true
     },
     {
       "route": "jesus-christ/redeemer-and-risen-lord.html",
@@ -997,6 +1025,1140 @@
           "evidence": "Faith study original desktop composition, full original retained; local test pending."
         }
       ]
+    },
+    {
+      "route": "jesus-christ/parables/barren-fig.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/barren-fig-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/barren-fig-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/barren-fig-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/blind-guides.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/blind-guides-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/blind-guides-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/blind-guides-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/bridegroom.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/bridegroom-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/bridegroom-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/bridegroom-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/children-marketplace.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/children-marketplace-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/children-marketplace-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/children-marketplace-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/closed-door.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/closed-door-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/closed-door-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/closed-door-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/divided-house.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/divided-house-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/divided-house-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/divided-house-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/doorkeeper.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/doorkeeper-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/doorkeeper-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/doorkeeper-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/faithful-servant.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/faithful-servant-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/faithful-servant-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/faithful-servant-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/friend-midnight.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/friend-midnight-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/friend-midnight-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/friend-midnight-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/good-shepherd.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/good-shepherd-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/good-shepherd-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/good-shepherd-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/great-supper.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/great-supper-02-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/great-supper-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/great-supper-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/growing-seed.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/growing-seed-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/growing-seed-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/growing-seed-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/hearing.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/collection-hearing-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/hearing-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/hearing-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/hen-chicks.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/hen-chicks-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/hen-chicks-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/hen-chicks-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/hidden-treasure.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/hidden-treasure-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/hidden-treasure-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/hidden-treasure-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/householder.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/householder-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/householder-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/householder-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/king-war.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/king-war-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/king-war-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/king-war-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/kingdom.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/collection-kingdom-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/collection-kingdom-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/kingdom-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/laborers-vineyard.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/laborers-vineyard-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/laborers-vineyard-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/laborers-vineyard-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/lamp.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/lamp-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/lamp-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/lamp-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/leaven.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/leaven-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/leaven-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/leaven-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/lost-coin.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/lost-coin-search-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/lost-coin-search-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/lost-coin-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/lost-sheep.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/lost-sheep-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/lost-sheep-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/lost-sheep-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/mercy.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/collection-mercy-03-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/mercy-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/mercy-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/minas.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/minas-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/minas-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/minas-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/mote-beam.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/mote-beam-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/mote-beam-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/mote-beam-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/neighbor.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/collection-neighbor-03-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/neighbor-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/neighbor-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/net.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/net-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/net-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/net-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/new-patch.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/new-patch-02-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/new-patch-02-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/new-patch-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/parent-gifts.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/parent-gifts-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/parent-gifts-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/parent-gifts-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/pharisee-publican.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/pharisee-publican-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/pharisee-publican-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/pharisee-publican-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/prodigal-son.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/prodigal-son-06-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/prodigal-son-06-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/prodigal-son-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/returning-spirit.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/returning-spirit-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/returning-spirit-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/returning-spirit-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/rich-fool.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/rich-fool-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/rich-fool-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/rich-fool-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/rich-man-lazarus.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/rich-man-lazarus-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/rich-man-lazarus-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/rich-man-lazarus-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/servant-duty.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/servant-duty-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/servant-duty-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/servant-duty-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/sheep-goats.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/sheep-goats-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/sheep-goats-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/sheep-goats-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/sower.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/sower-path-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/sower-path-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/sower-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/stewardship.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/collection-stewardship-02-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/collection-stewardship-02-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/stewardship-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/strong-man.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/strong-man-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/strong-man-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/strong-man-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/talents.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/talents-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/talents-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/talents-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/ten-virgins.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/ten-virgins-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/ten-virgins-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/ten-virgins-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/tower-builder.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/tower-builder-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/tower-builder-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/tower-builder-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/two-sons.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/two-sons-02-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/two-sons-02-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/two-sons-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/unjust-steward.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/unjust-steward-02-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/unjust-steward-02-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/unjust-steward-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/unmerciful-servant.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/unmerciful-servant-05-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/unmerciful-servant-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/unmerciful-servant-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/watchful-servants.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/watchful-servants-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/watchful-servants-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/watchful-servants-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/watchfulness.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/collection-watchfulness-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/collection-watchfulness-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/watchfulness-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/wedding-places.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/wedding-places-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/wedding-places-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/wedding-places-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/wheat-tares.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/wheat-tares-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/wheat-tares-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/wheat-tares-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/wicked-tenants.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/wicked-tenants-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/wicked-tenants-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/wicked-tenants-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/wise-foolish-builders.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/wise-foolish-builders-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/wise-foolish-builders-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/wise-foolish-builders-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/woman-childbirth.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/woman-childbirth-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/jesus-journey/woman-childbirth-01-960.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        },
+        {
+          "asset": "assets/page-art/jesus-journey/woman-childbirth-desktop-panorama-20261231.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Source-only preview; exact route+width native and viewer evidence required before production"
+        }
+      ],
+      "include_original": true
+    },
+    {
+      "route": "jesus-christ/parables/settle-adversary.html",
+      "selector": "a[data-hero-viewer]",
+      "controller": "hero-details",
+      "href": "assets/page-art/jesus-journey/settle-adversary-01-full.webp",
+      "confirmed_variants": [
+        {
+          "asset": "assets/page-art/hero-20270101/settle-adversary-hero-r2-mobile.webp",
+          "condition": "max-width:700px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        },
+        {
+          "asset": "assets/page-art/hero-20270101/settle-adversary-hero-r2-desktop.webp",
+          "condition": "min-width:701px",
+          "mechanism": "getComputedStyle(trigger,\"::before\").backgroundImage",
+          "evidence": "Rendered source variant independently reviewed; actual native viewer proof required"
+        }
+      ],
+      "include_original": true
     }
   ]
 }
