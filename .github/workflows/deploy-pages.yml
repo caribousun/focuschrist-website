@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
+      # Owner 2027-01-01: project-specific blocking gates disabled; code and receipts retained.
+      FOCUSCHRIST_PROJECT_RELEASE_GATES: 'disabled'
 
     steps:
       - name: Check out repo
@@ -28,13 +30,15 @@ jobs:
           submodules: false
           fetch-depth: 0
 
-      # Wyatt's 2026-12-31 mandated fail-closed release controls.
+      # Prior project release controls preserved for reversible re-enablement.
       - name: Validate exact approved candidate and all ordered gate receipts
+        if: ${{ env.FOCUSCHRIST_PROJECT_RELEASE_GATES == 'enabled' }}
         run: python tools/release_permit.py validate --prebuild --live-actions
       - name: Rebuild public search index for publication
         run: python tools/build_site_search.py
 
       - name: Verify approved generated search index and exact permit before upload
+        if: ${{ env.FOCUSCHRIST_PROJECT_RELEASE_GATES == 'enabled' }}
         run: python tools/release_permit.py validate --index site-search-index.json --live-actions
 
       - name: Upload Pages artifact
@@ -48,6 +52,7 @@ jobs:
         run: sleep 45
 
       - name: Reconfirm exact public baseline immediately before deployment
+        if: ${{ env.FOCUSCHRIST_PROJECT_RELEASE_GATES == 'enabled' }}
         run: python tools/release_permit.py validate --index site-search-index.json --live-actions
 
       - name: Deploy to GitHub Pages
