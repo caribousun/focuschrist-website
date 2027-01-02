@@ -1,10 +1,10 @@
 /* Parser-time geometry only. Called after hero and title, before the authored Continue exists.
    No text, hero, layout wrapper, source or DOM relocation. Recalculate only on real viewport resize. */
 (function(){'use strict';
-const installed=new WeakSet();
+const installed=new WeakMap();
 window.fcContinueLockMetrics=function(opening){
- if(!opening||installed.has(opening))return;
- installed.add(opening);
+ if(!opening)return;
+ if(installed.has(opening)){installed.get(opening)();return;}
  const visual=window.visualViewport;
  const stage=opening.closest('.fc-topic-opening,.gc-page-opening,.topsec');
  const staticTop=['main','cfm','lives','research','covenant','timeline'].includes(opening.dataset.fcHomeCtaProfile);
@@ -15,7 +15,7 @@ window.fcContinueLockMetrics=function(opening){
   const border=parseFloat(getComputedStyle(opening).borderBottomWidth)||0;
   opening.style.setProperty('--fc-cta-bottom-padding',(21-border)+'px');
  }
- measure();addEventListener('resize',measure,{passive:true});
+ installed.set(opening,measure);measure();addEventListener('resize',measure,{passive:true});
  if(visual)visual.addEventListener('resize',measure,{passive:true});
  if(!stage&&!staticTop&&window.ResizeObserver){const observer=new ResizeObserver(measure);document.querySelectorAll('.nav,.fc-visual-hero,[data-covenant-hero-slot],.cfm-desktop-picture,.gc-intro-visual').forEach(e=>{if(!opening.contains(e))observer.observe(e)});}
 };
@@ -31,11 +31,9 @@ window.fcContinueLockMetrics=function(opening){
   const retainedSelector = ':is(#fc-opening-retained,[data-fc-fit-new-retained],.fc-authored-retained-mobile,[data-fc-rich-retained]) :is(.fc-prepared-authored-retained,.fc-prepared-retained-lead,.fc-prepared-main-optional-below,.fc-prepared-directory-retained,.fc-prepared-gc-retained-lead,[data-fc-rich-retained], [data-fc-opening-placement="compact"])';
   const root = document.documentElement;
   root.setAttribute('data-fc-opening-controller','');
-  let interacted = false, initialReady = false, lockedHeight = 0;
+  let initialReady = false, lockedHeight = 0;
   let initialTimer;
-  for (const type of ['pointerdown','touchstart','wheel','keydown']) {
-    addEventListener(type, () => { interacted=true; }, {capture:true, passive:true, once:true});
-  }
+  function mayRefit(){return scrollY===0&&!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')&&(window.visualViewport?.scale||1)<=1.05;}
   function smallHeight() {
     const meter=document.createElement('div');
     Object.assign(meter.style,{position:'fixed',left:'-100000px',top:'0',width:'1px',height:'100svh',visibility:'hidden',pointerEvents:'none'});
@@ -143,7 +141,7 @@ window.fcContinueLockMetrics=function(opening){
       const extra=opening.querySelector('[data-fc-opening-placement="wide"]:not([data-fc-emma-lede])');
       root.removeAttribute('data-fc-emma-fit-pending');root.setAttribute('data-fc-emma-fit-ready','');
       root.removeAttribute('data-fc-emma-retain-wide');root.removeAttribute('data-fc-emma-retain-lede');
-      if(mobile||!fits()){root.setAttribute('data-fc-emma-retain-wide','');if(!fits())root.setAttribute('data-fc-emma-retain-lede','');}
+      if(!fits()){root.setAttribute('data-fc-emma-retain-wide','');if(!fits())root.setAttribute('data-fc-emma-retain-lede','');}
       return;
     }
     // Paired full/compact strings or optional second paragraph. Wording remains authored.
@@ -180,12 +178,13 @@ window.fcContinueLockMetrics=function(opening){
     if (viewport && viewport.scale>1.05) return;
     const width=document.documentElement.clientWidth;
     const mobile=width<=700&&matchMedia('(orientation:portrait)').matches;
-    const smaller=mobile&&!interacted&&scrollY===0&&lockedHeight>0&&smallHeight()<lockedHeight-1;
+    const smaller=mobile&&mayRefit()&&lockedHeight>0&&smallHeight()<lockedHeight-1;
     if(width!==lastWidth||smaller){
       restore();restoreGeometry();lastWidth=width;forceRetained=false;richFull=false;if(boundaryElement)boundaryElement.removeAttribute("data-fc-opening-boundary");boundaryElement=null;
       const meter=document.createElement('div');Object.assign(meter.style,{position:'fixed',left:'-100000px',top:'0',height:'100lvh',width:'1px',visibility:'hidden'});document.body.append(meter);
       boundaryHeight=Math.max(innerHeight,window.visualViewport?.height||0,meter.getBoundingClientRect().height);meter.remove();
       stabilizeGeometry(opening,width);
+      window.fcContinueLockMetrics?.(opening);
       if(width<=700&&matchMedia('(orientation:portrait)').matches){
         const style=getComputedStyle(opening);
         for(const property of ['row-gap','padding-top','padding-bottom'])remember(opening,property,style.getPropertyValue(property));
@@ -213,10 +212,11 @@ window.fcContinueLockMetrics=function(opening){
   // the artwork remains visible throughout.
   function reveal(){
     if(initialReady)return;
-    lock();
-    initialReady=true;
-    root.setAttribute('data-fc-opening-ready','');
-    clearTimeout(initialTimer);
+    try{lock();}finally{
+      initialReady=true;
+      root.setAttribute('data-fc-opening-ready','');
+      clearTimeout(initialTimer);
+    }
   }
   function quietStart(){
     if(initialReady)return;
@@ -225,7 +225,7 @@ window.fcContinueLockMetrics=function(opening){
   }
   function resize(){
     if(!initialReady){if(document.readyState!=='loading')quietStart();return;}
-    if(document.documentElement.clientWidth!==lastWidth||(!interacted&&scrollY===0))lock();
+    if(document.documentElement.clientWidth!==lastWidth||mayRefit())lock();
   }
   function begin(){
     quietStart();
@@ -238,6 +238,7 @@ window.fcContinueLockMetrics=function(opening){
   else begin();
   addEventListener('resize',resize,{passive:true});
   window.visualViewport?.addEventListener('resize',resize,{passive:true});
+  addEventListener('pageshow',resize,{passive:true});
   // Handle repeated taps and zero-height authored anchor markers. A native
   // hash link remains the fallback when the controller is not available.
   document.addEventListener('click',event=>{
@@ -260,11 +261,12 @@ window.fcContinueLockMetrics=function(opening){
     const nav=document.querySelector('.nav');
     const navHeight=nav?nav.getBoundingClientRect().height:0;
     const top=Math.max(0,destination.getBoundingClientRect().top+scrollY-navHeight-8);
-    event.preventDefault();
+    event.preventDefault();event.stopPropagation();
+    window.FocusContinueScroll?.cancel();
     if(location.hash!==hash)history.pushState(null,'',hash);
     scrollTo({top,behavior:'instant'});
     if(destination!==document.body){
-      if(!destination.hasAttribute('tabindex'))destination.setAttribute('tabindex','-1');
+      if(!destination.hasAttribute('tabindex')){destination.setAttribute('tabindex','-1');destination.addEventListener('blur',()=>destination.removeAttribute('tabindex'),{once:true});}
       destination.focus({preventScroll:true});
     }
   },true);

@@ -303,8 +303,8 @@
         });
     }
     const stories = loadCatalog('sacred-stories-gallery.json?v=20261229-sacred-art-revisions-3').catch(() => null);
-    const bookCatalog = loadCatalog('art-gallery-books.json?v=sha256-b3d056690ada2ee6c48a');
-    Promise.all([loadCatalog('art-gallery.json?v=sha256-f561ee00c2e03e005669'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
+    const bookCatalog = loadCatalog('art-gallery-books.json?v=sha256-50417f5eebdaeb982278');
+    Promise.all([loadCatalog('art-gallery.json?v=sha256-21f765b7cde60ba25bc5'), stories, bookCatalog]).then(([catalog, storyCatalog, bookData]) => {
         if (!storyCatalog && entry.get('collection') === 'sacred-stories') throw new Error('Sacred Stories unavailable');
         artworks = [...catalog.artworks, ...(storyCatalog?.artworks || [])];
         if (bookData.version !== 1 || !bookData.byArt) throw new Error('Gallery book index unavailable');

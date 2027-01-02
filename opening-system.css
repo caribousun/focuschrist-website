@@ -150,4 +150,5 @@ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-ct
    Do not hide the hero artwork or any body content. */
 @media(max-width:700px) and (orientation:portrait){
  html[data-fc-opening-controller]:not([data-fc-opening-ready]) [data-fc-home-cta-lock]{visibility:hidden}
+ html[data-fc-opening-controller]:not([data-fc-opening-ready]) [data-fc-home-cta-lock] :is(h1,.fc-eyebrow){visibility:visible}
 }
