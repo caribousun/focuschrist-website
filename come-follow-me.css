@@ -85,3 +85,16 @@ body.fc-site.cfm-page .cfm-reflection-picture img{display:block;width:100%;heigh
  body.fc-site.cfm-page .cfm-hero__copy p{max-width:850px;margin-inline:auto}
  body.fc-site.cfm-page .cfm-hero__copy .cfm-actions{justify-content:center}
 }
+
+/* The phone hero is a pseudo-element; add a transparent, keyboard-accessible
+   hit area of exactly the existing artwork height, never covering intro/Continue. */
+body.fc-site.cfm-page a.cfm-mobile-picture{display:none!important}
+@media(max-width:700px){
+ body.fc-site.cfm-page .cfm-hero>a.cfm-mobile-picture{
+  display:block!important;position:absolute!important;inset:0 0 auto!important;
+  width:100%!important;height:var(--fc-mobile-hero-height)!important;max-height:var(--fc-mobile-hero-height)!important;
+  z-index:3!important;background:transparent!important;padding:0!important;margin:0!important;border:0!important;
+  cursor:zoom-in;outline-offset:-4px;
+ }
+ body.fc-site.cfm-page .cfm-hero>a.cfm-mobile-picture:focus-visible{outline:2px solid #e2be76!important}
+}
