@@ -1,0 +1,53 @@
+name: Faith exact reader close and logical paragraph cadence check
+on:
+  push:
+    branches: [qa/faith-logical-cadence-close-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5183f265d0ba455c5fd774fba098cbf4415a32d2
+      - run: |
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/server.log 2>&1 &
+          sleep 2
+          WIDTH=${{ matrix.width }} python - <<'PY'
+          import json,os,pathlib,hashlib
+          from playwright.sync_api import sync_playwright
+          w=int(os.environ['WIDTH']);h=844 if w==390 else 900 if w==1366 else 1000
+          out=pathlib.Path('proof');out.mkdir();errors=[];groups=[];logical=[]
+          para="""p=>{const groups=[[]];let br=0;function walk(node){if(node.nodeType===3){if(node.textContent.trim())groups[groups.length-1].push(node);br=0;return;}if(node.nodeType!==1)return;if(node.tagName==='BR'){br++;if(br>=2){groups.push([]);br=0;}return;}for(const c of node.childNodes)walk(c)}for(const c of p.childNodes)walk(c);
+          return groups.map(nodes=>{let rows=[];for(const n of nodes){let r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects())if(q.width>0&&q.height>0){if(!rows.some(y=>Math.abs(y-q.top)<2))rows.push(q.top)}}let text=nodes.map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();return {lines:rows.length,words:text.split(/\s+/).filter(Boolean).length,text}})}"""
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox']);page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=(w==390),has_touch=(w==390))
+           page.on('pageerror',lambda e:errors.append(str(e)));page.goto('http://127.0.0.1:8765/answers/faith.html',wait_until='domcontentloaded');page.evaluate('document.fonts.ready');page.wait_for_timeout(100)
+           for ptag in page.locator('.faith-moment-copy > p.fc-center-scene-copy').all():
+            if not ptag.is_visible():continue
+            id=ptag.evaluate("e=>e.closest('.faith-moment')?.id");logical.append({'id':id,'logical':ptag.evaluate(para)})
+           for group in page.locator('.faith-depth').all():
+            gid=group.get_attribute('id');summary=group.locator(':scope>summary');summary.scroll_into_view_if_needed()
+            before=page.evaluate('window.scrollY');summary.click();dialog=page.locator('#'+gid+'-reader');dialog.wait_for(state='visible')
+            tile=dialog.locator('.faith-depth-tile').first
+            if tile.is_visible():tile.click()
+            dialog.locator('.faith-reader-x').click();dialog.wait_for(state='hidden')
+            page.wait_for_function("gid=>document.querySelector('#'+gid+' > summary').getAttribute('aria-expanded')==='false'",arg=gid,timeout=4000)
+            page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+            after=page.evaluate('window.scrollY');focus=summary.evaluate('e=>document.activeElement===e');file=out/f'{gid}-closed.jpg';page.screenshot(path=str(file),type='jpeg',quality=84)
+            groups.append({'group':gid,'expanded':summary.get_attribute('aria-expanded'),'focus_returned':focus,'before_y':before,'after_y':after,'screenshot_sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'file':file.name})
+           b.close()
+          (out/'result.json').write_text(json.dumps({'candidate':'5183f265d0ba455c5fd774fba098cbf4415a32d2','width':w,'logical':logical,'groups':groups,'errors':errors},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faith-logical-close-${{ matrix.width }}
+          path: proof
