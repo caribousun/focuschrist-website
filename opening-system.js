@@ -29,6 +29,21 @@ window.fcContinueLockMetrics=function(opening){
   const openingSelector = '[data-fc-home-cta-lock]';
   const copySelector = '.fc-page-intro-copy, .fc-opening-wide-copy, .fc-opening-compact-copy, [data-fc-main-optional], [data-fc-rich-owner], [data-fc-rich-wide], [data-fc-rich-compact], [data-fc-wide-copy], [data-fc-compact-copy], .fc-prepared-opening-lead, [data-fc-fit-lede], .introcopy, [data-fc-companion-wide], [data-fc-companion-summary], [data-fc-emma-lede], [data-fc-opening-placement="wide"]';
   const retainedSelector = ':is(#fc-opening-retained,[data-fc-fit-new-retained],.fc-authored-retained-mobile,[data-fc-rich-retained]) :is(.fc-prepared-authored-retained,.fc-prepared-retained-lead,.fc-prepared-main-optional-below,.fc-prepared-directory-retained,.fc-prepared-gc-retained-lead,[data-fc-rich-retained], [data-fc-opening-placement="compact"])';
+  const root = document.documentElement;
+  root.setAttribute('data-fc-opening-controller','');
+  let interacted = false, initialReady = false, lockedHeight = 0;
+  let initialTimer;
+  for (const type of ['pointerdown','touchstart','wheel','keydown']) {
+    addEventListener(type, () => { interacted=true; }, {capture:true, passive:true, once:true});
+  }
+  function smallHeight() {
+    const meter=document.createElement('div');
+    Object.assign(meter.style,{position:'fixed',left:'-100000px',top:'0',width:'1px',height:'100svh',visibility:'hidden',pointerEvents:'none'});
+    document.body.append(meter);
+    const height=Math.floor(Math.min(innerHeight,window.visualViewport?.height||innerHeight,meter.getBoundingClientRect().height||innerHeight));
+    meter.remove();
+    return height;
+  }
   const originals = new Map();
   const geometryOriginals=[];
   const mediaOriginals=new Map();
@@ -49,11 +64,7 @@ window.fcContinueLockMetrics=function(opening){
     const hero=document.querySelector('.fc-visual-hero');
     const heroHeight=hero?.getBoundingClientRect().height;
     const openingMin=getComputedStyle(opening).minHeight;
-    const meter=document.createElement('div');
-    Object.assign(meter.style,{position:'fixed',left:'-100000px',top:'0',width:'1px',height:'100svh',visibility:'hidden',pointerEvents:'none'});
-    document.body.append(meter);
-    const height=Math.floor(Math.min(innerHeight,window.visualViewport?.height||innerHeight,meter.getBoundingClientRect().height||innerHeight));
-    meter.remove();
+    const height=smallHeight();lockedHeight=height;
     if(opening.hasAttribute('data-fc-home-cta-lock')){remember(document.body,'--fc-cta-stage-end',height+'px');remember(document.documentElement,'--fc-emma-usable-height',height+'px');remember(opening,'--fc-companion-usable-height',height+'px');}
     else {
       // Older authored openings may sit inside a viewport-sized flex shell.
@@ -132,7 +143,7 @@ window.fcContinueLockMetrics=function(opening){
       const extra=opening.querySelector('[data-fc-opening-placement="wide"]:not([data-fc-emma-lede])');
       root.removeAttribute('data-fc-emma-fit-pending');root.setAttribute('data-fc-emma-fit-ready','');
       root.removeAttribute('data-fc-emma-retain-wide');root.removeAttribute('data-fc-emma-retain-lede');
-      if(!fits()){root.setAttribute('data-fc-emma-retain-wide','');if(!fits())root.setAttribute('data-fc-emma-retain-lede','');}
+      if(mobile||!fits()){root.setAttribute('data-fc-emma-retain-wide','');if(!fits())root.setAttribute('data-fc-emma-retain-lede','');}
       return;
     }
     // Paired full/compact strings or optional second paragraph. Wording remains authored.
@@ -168,7 +179,9 @@ window.fcContinueLockMetrics=function(opening){
     const viewport=window.visualViewport;
     if (viewport && viewport.scale>1.05) return;
     const width=document.documentElement.clientWidth;
-    if(width!==lastWidth){
+    const mobile=width<=700&&matchMedia('(orientation:portrait)').matches;
+    const smaller=mobile&&!interacted&&scrollY===0&&lockedHeight>0&&smallHeight()<lockedHeight-1;
+    if(width!==lastWidth||smaller){
       restore();restoreGeometry();lastWidth=width;forceRetained=false;richFull=false;if(boundaryElement)boundaryElement.removeAttribute("data-fc-opening-boundary");boundaryElement=null;
       const meter=document.createElement('div');Object.assign(meter.style,{position:'fixed',left:'-100000px',top:'0',height:'100lvh',width:'1px',visibility:'hidden'});document.body.append(meter);
       boundaryHeight=Math.max(innerHeight,window.visualViewport?.height||0,meter.getBoundingClientRect().height);meter.remove();
@@ -195,11 +208,64 @@ window.fcContinueLockMetrics=function(opening){
     }
     establishBoundary(opening);
   }
-  function schedule(){if(queued)return;queued=true;queueMicrotask(lock);}
-  const observer=new MutationObserver(schedule);
-  observer.observe(document.documentElement,{childList:true,subtree:true});
-  // Do not subscribe to visualViewport resize: URL bars and pinch zoom are not
-  // new content-layout decisions.
-  addEventListener('resize',()=>{if(document.documentElement.clientWidth!==lastWidth)lock();},{passive:true});
-  document.addEventListener('DOMContentLoaded',()=>{lock();observer.disconnect();},{once:true});
+  // Use the final authored DOM and loaded layout styles, not a partial parser tree.
+  // The CSS keeps the initial text/cue unpainted until the initial choice is ready;
+  // the artwork remains visible throughout.
+  function reveal(){
+    if(initialReady)return;
+    lock();
+    initialReady=true;
+    root.setAttribute('data-fc-opening-ready','');
+    clearTimeout(initialTimer);
+  }
+  function quietStart(){
+    if(initialReady)return;
+    clearTimeout(initialTimer);
+    initialTimer=setTimeout(()=>requestAnimationFrame(reveal),100);
+  }
+  function resize(){
+    if(!initialReady){if(document.readyState!=='loading')quietStart();return;}
+    if(document.documentElement.clientWidth!==lastWidth||(!interacted&&scrollY===0))lock();
+  }
+  function begin(){
+    quietStart();
+    // Fonts can finish after DOMContentLoaded. Recheck before revealing if they
+    // finish during initial startup; never swap copy after a reading gesture.
+    document.fonts?.ready.then(()=>{if(!initialReady)quietStart();});
+    setTimeout(reveal,400);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin,{once:true});
+  else begin();
+  addEventListener('resize',resize,{passive:true});
+  window.visualViewport?.addEventListener('resize',resize,{passive:true});
+  // Handle repeated taps and zero-height authored anchor markers. A native
+  // hash link remains the fallback when the controller is not available.
+  document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const cue=event.target.closest?.(openingSelector+' :is(a.fc-unified-continue,a.timeline-opening-continue,a.scrollcue)');
+    const hash=cue?.getAttribute('href');
+    if(!hash||!hash.startsWith('#')||hash.length<2)return;
+    let id;try{id=decodeURIComponent(hash.slice(1));}catch{return;}
+    const target=document.getElementById(id);
+    if(!target)return;
+    let destination=target;
+    if(target.getBoundingClientRect().height<1){
+      let node=target;
+      while(node&&node!==document.body){
+        const next=node.nextElementSibling;
+        if(next&&next.getBoundingClientRect().height>1){destination=next;break;}
+        if(next){node=next;continue;}node=node.parentElement;
+      }
+    }
+    const nav=document.querySelector('.nav');
+    const navHeight=nav?nav.getBoundingClientRect().height:0;
+    const top=Math.max(0,destination.getBoundingClientRect().top+scrollY-navHeight-8);
+    event.preventDefault();
+    if(location.hash!==hash)history.pushState(null,'',hash);
+    scrollTo({top,behavior:'instant'});
+    if(destination!==document.body){
+      if(!destination.hasAttribute('tabindex'))destination.setAttribute('tabindex','-1');
+      destination.focus({preventScroll:true});
+    }
+  },true);
 })();

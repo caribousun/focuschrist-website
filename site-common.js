@@ -1612,6 +1612,6 @@
 /* Shared opening component fallback for new authored pages. The standard page
    shell includes these same assets in head for first paint. */
 if(document.querySelector('[data-fc-home-cta-lock]')&&!document.querySelector('script[data-fc-opening-system]')){
- if(!document.querySelector('link[data-fc-opening-system]')){let l=document.createElement('link');l.rel='stylesheet';l.href='/opening-system.css?v=sha256-732d2c9312c801bd06ef';l.setAttribute('data-fc-opening-system','');document.head.append(l);}
- let s=document.createElement('script');s.src='/opening-system.js?v=sha256-3eff439ac4acd43a1372';s.setAttribute('data-fc-opening-system','');document.head.append(s);
+ if(!document.querySelector('link[data-fc-opening-system]')){let l=document.createElement('link');l.rel='stylesheet';l.href='/opening-system.css?v=sha256-81701f1fab964a7201db';l.setAttribute('data-fc-opening-system','');document.head.append(l);}
+ let s=document.createElement('script');s.src='/opening-system.js?v=sha256-3c58277915e40b338152';s.setAttribute('data-fc-opening-system','');document.head.append(s);
 }
