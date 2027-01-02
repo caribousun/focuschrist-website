@@ -1,0 +1,103 @@
+name: Scoped rhythm picture source attribution native fixture
+on:
+  push:
+    branches: [qa/rhythm-source-r2-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - name: Actual baseline and patched source chips
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          cat > /tmp/rhythm-source.py <<'PY'
+          import subprocess,threading,http.server,os,re,json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='42f4f58f0f69c9d2a48f6064a1c1ef8e4dd76b0b'
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C
+          src=Path('topic-artwork-details.js').read_text()
+          i=src.index('function recordFor(trigger, index)');j=src.index('function pill(',i)
+          original=src[i:j];patched=original
+          marker="const caption = figure.querySelector('[data-picture-panel-copy]') || figure.querySelector('figcaption, .fc-marriage-era__copy, .fc-foundation-card-copy');"
+          assert patched.count(marker)==1;patched=patched.replace(marker,marker+"\n            const rhythmIllustration = figure.matches('figure.fc-rhythm-inline[id^=\"picture-study-rhythm-\"]');")
+          assert patched.count('if (!record.study) {')==1;patched=patched.replace('if (!record.study) {','if (!rhythmIllustration && !record.study) {')
+          marker="if (document.body.classList.contains('fc-doctrine-study')) {"
+          assert patched.count(marker)==1;patched=patched.replace(marker,"if (!rhythmIllustration && document.body.classList.contains('fc-doctrine-study')) {")
+          patchedJS=src[:i]+patched+src[j:]
+          class Q(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*_):pass
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=server.serve_forever,daemon=True).start()
+          root=f'http://127.0.0.1:{server.server_port}'
+          w=int(os.environ['WIDTH']);h={390:844,1366:848,1920:1000}[w]
+          out=Path('rhythm-source-proof');out.mkdir(exist_ok=True)
+          data=[]
+          doctr='/jesus-christ/doctrine-of-christ.html';evid='/book-of-mormon-evidences.html'
+          restore='/jesus-christ/restoration-and-today.html'
+          cases=[
+            (doctr,'#picture-study-rhythm-dc-return-mercy','explicit-doctrine','https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p17-p24#p17','Luke 15:17–24'),
+            (evid,'#picture-study-rhythm-evidences-annotation','no-source-evidences',None,None),
+            (restore,'#picture-study-rhythm-restore-woods-prayer','explicit-direct','https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p14-p20#p14','Joseph Smith—History 1:14–20'),
+            (doctr,'figure:has(>a[href="/assets/doctrine-of-christ/doctrine-nephi-1.webp"])','old-doctrine',None,None),
+            (evid,'figure[data-enriched-study-art="bom-christwelcome"]','old-explicit',None,None),
+            (restore,'#picture-rt-vision-1832','old-history',None,None)]
+          def inject(text,sel,url,label):
+           fid=sel[1:];pat=r'(<figure\b[^>]*\bid="'+re.escape(fid)+r'"[^>]*>[\s\S]*?)(</figcaption>)'
+           import html
+           text,n=re.subn(pat,lambda m:m.group(1)+'<p class="fc-study-visual-sources"><a href="'+html.escape(url,quote=True)+'">'+html.escape(label)+'</a></p>'+m.group(2),text,count=1)
+           assert n==1
+           return text
+          with sync_playwright() as p:
+           browser=p.chromium.launch(args=['--no-sandbox'])
+           for route,sel,key,url,label in cases:
+            rows=[]
+            for mode in ['baseline','patched']:
+             page=browser.new_page(viewport={'width':w,'height':h})
+             errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
+             if mode=='patched':page.route('**/topic-artwork-details.js*',lambda r:r.fulfill(status=200,content_type='application/javascript',body=patchedJS))
+             if url:
+              body=Path(route.lstrip('/')).read_text()
+              assert url.replace('&','&amp;') in body or url in body
+              body=inject(body,sel,url,label)
+              page.route(root+route,lambda r:r.fulfill(status=200,content_type='text/html',body=body))
+             page.goto(root+route,wait_until='domcontentloaded');page.evaluate("()=>document.fonts.ready")
+             fig=page.locator(sel).first;link=fig.locator(':scope > a[href]').first
+             link.evaluate("e=>e.scrollIntoView({behavior:'instant',block:'center'})")
+             im=link.locator('img').first;im.evaluate("async e=>{e.loading='eager';await e.decode()}")
+             link.click(timeout=10000)
+             d=page.locator('.fc-artwork-detail-dialog[open]');d.wait_for(state='visible',timeout=10000)
+             srcs=d.locator('[data-topic-art-source]').evaluate_all('els=>els.map(e=>({href:e.href,label:e.textContent.trim()}))')
+             page.screenshot(path=str(out/(key+'-'+mode+'.jpg')),quality=85,type='jpeg')
+             title=d.locator('h2').text_content();page.keyboard.press('Escape');d.wait_for(state='hidden',timeout=6000)
+             row={'case':key,'mode':mode,'sources':srcs,'title':title,'focus_return':link.evaluate('e=>document.activeElement===e'),'errors':errs}
+             rows.append(row);data.append(row);(out/'results.json').write_text(json.dumps({'candidate':C,'width':w,'rows':data},indent=2))
+             page.close()
+            assert all(r['focus_return'] and not r['errors'] for r in rows),rows
+            if key.startswith('old-'):assert rows[0]['sources']==rows[1]['sources'],rows
+            elif key=='no-source-evidences':assert len(rows[0]['sources'])>0 and len(rows[1]['sources'])==0,rows
+            elif url:assert [x['href'] for x in rows[1]['sources']]==[url],rows
+           browser.close()
+          (out/'results.json').write_text(json.dumps({'candidate':C,'width':w,'rows':data},indent=2))
+          print(json.dumps(data,indent=2))
+          PY
+          python /tmp/rhythm-source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rhythm-source-${{ matrix.width }}
+          path: rhythm-source-proof
+          retention-days: 5
