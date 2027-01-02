@@ -1,0 +1,104 @@
+name: Emma rebased exact gallery source search native
+on:
+  push:
+    branches: [qa/emma-combined-rebase-native-20270102]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7e4cc06f84fb019c9facd7e43e5ee326b7638650
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git rev-parse HEAD^{tree})" = "e63927db57e1ac24b3d7d1fb8b190a52e88f6444"
+          test "$(git rev-parse HEAD^)" = "d75cae4f75a014c701c3808c20ac31319797802f"
+          git fetch --depth=1 origin 0cccdb2be73b97117b447f7970d1e65b67cac6de
+          python tools/build_site_search.py
+          python tools/build_site_search.py --check
+          pip install playwright
+          playwright install chromium
+      - env:
+          W: ${{ matrix.width }}
+        run: |
+          python - <<'PY'
+          import os,json,threading,http.server,hashlib,subprocess
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          C='7e4cc06f84fb019c9facd7e43e5ee326b7638650';T='e63927db57e1ac24b3d7d1fb8b190a52e88f6444';P='d75cae4f75a014c701c3808c20ac31319797802f';R='0cccdb2be73b97117b447f7970d1e65b67cac6de'
+          W=int(os.environ['W']);H={390:844,1366:900,1920:1080}[W];out=Path('proof');out.mkdir()
+          def git(*args):return subprocess.check_output(['git',*args],text=True)
+          def manifest(c):return json.loads(git('show',c+':art-gallery.json'))['artworks']
+          prior=manifest(P);art=manifest(C);old={a['id']:a for a in prior};new=[a for a in art if a['id'] not in old]
+          assert len(old)==1996 and len(new)==30 and len(art)==2026 and len({a['id'] for a in art})==2026
+          assert {a['id']:a for a in art if a['id'] in old}==old
+          old29={a['id']:a for a in manifest(R) if '/emma-companion-rhythm/' in a['fullImage']};new29={a['id']:a for a in new if '/emma-companion-rhythm/' in a['fullImage']};assert len(old29)==29 and old29==new29
+          paths=git('ls-tree','-r','--name-only',R,'assets/page-art/emma-companion-rhythm').splitlines()
+          paths+=['history/'+x+'.html' for x in ['emma-hymns','emma-last-testimony','emma-relief-society','emma-winter-crossing']]
+          paths+=['art-gallery.html','full-image-viewer.js','full-image-viewer.css','topic-artwork-details.js','topic-artwork-details.css','site-common.js','site-header.css','site-system.css','section-rhythm.css','unified-opening.css','opening-main-first-frame.css','reading-sharpness.css','production-panel-refinement.css','footer-navigation.css','site-search.js','site-search.css']
+          parity={p:[git('rev-parse',R+':'+p).strip(),git('rev-parse',C+':'+p).strip()] for p in paths};assert all(a==b for a,b in parity.values()),[p for p,a in parity.items() if a[0]!=a[1]]
+          class Q(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=srv.serve_forever,daemon=True).start();ROOT=f'http://127.0.0.1:{srv.server_port}'
+          errors=[];http=[];gallery=[];search=[];shots=[]
+          def shot(p,n):
+           p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");f=out/(n+'.jpg');p.screenshot(path=str(f),type='jpeg',quality=83);shots.append(dict(path=f.name,sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+          def bounds(l):
+           return l.evaluate("""async i=>{await i.decode();let r=i.getBoundingClientRect();let fit=getComputedStyle(i).objectFit;return {src:new URL(i.currentSrc).pathname,natural:[i.naturalWidth,i.naturalHeight],box:[r.x,r.y,r.width,r.height],fit:fit}}""")
+          def inside(a,b):return a[0]>=b[0]-1.5 and a[1]>=b[1]-1.5 and a[0]+a[2]<=b[0]+b[2]+1.5 and a[1]+a[3]<=b[1]+b[3]+1.5
+          def openpage(p,path):
+           r=p.goto(ROOT+path,wait_until='domcontentloaded',timeout=60000);assert r.status==200
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(args=['--no-sandbox']);ctx=b.new_context(viewport={'width':W,'height':H},device_scale_factor=1);p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.on('response',lambda r:http.append([r.url,r.status]) if r.status>=400 and r.url.startswith(ROOT) else None)
+           for x in new:
+            s=x['occurrences'][0];r={'id':x['id'],'title':x['title'],'kind':s['kind'],'status':'FAIL'}
+            try:
+             openpage(p,'/art-gallery.html?picture='+x['id']);d=p.locator('#artGalleryDialog[open]');d.wait_for(timeout=15000);l=d.locator('#artGalleryStandaloneImage');l.wait_for(timeout=15000);f=bounds(l);r['image']=f
+             assert f['src']==x['fullImage'] and min(f['natural']+f['box'][2:])>0 and f['fit']=='contain'
+             g=l.evaluate("""i=>{let a=i.getBoundingClientRect(),b=i.parentElement.getBoundingClientRect(),k=Math.min(a.width/i.naturalWidth,a.height/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;return {media:[b.x,b.y,b.width,b.height],object:[a.x+(a.width-w)/2,a.y+(a.height-h)/2,w,h],controls:[...i.parentElement.parentElement.querySelectorAll('.fc-gallery-standalone-actions a,.fc-gallery-standalone-actions button')].filter(x=>x.offsetWidth&&x.offsetHeight).map(x=>{let q=x.getBoundingClientRect();return [q.x,q.y,q.width,q.height]})}}""");r['geometry']=g;shot(p,'gallery-'+x['id'])
+             assert inside(f['box'],g['media']) and inside(g['object'],g['media']) and inside(g['object'],[0,0,W,H]) and all(inside(q,[0,0,W,H]) for q in g['controls']),g
+             full=d.locator('#artGalleryStandaloneFull');assert full.evaluate('e=>e.href')==ROOT+x['fullImage']
+             with ctx.expect_page(timeout=10000) as q:full.click()
+             tab=q.value;tab.wait_for_load_state('domcontentloaded');fd=bounds(tab.locator('img').first);assert fd['src']==x['fullImage'] and fd['natural']==f['natural'];tab.close();r['full']=fd
+             p.keyboard.press('Escape');d.wait_for(state='hidden',timeout=8000);r['closed']=True
+             openpage(p,'/art-gallery.html?picture='+x['id']);d.wait_for();study=d.locator('#artGalleryStandaloneStudy:visible');source=s['sourceHref'];assert study.evaluate('e=>e.href')==ROOT+source;study.click();p.wait_for_url(ROOT+source,timeout=15000);fragment=urlsplit(source).fragment;assert fragment;target=p.locator('[id='+json.dumps(fragment)+']');assert target.count()==1;target.wait_for(state='visible',timeout=10000);target.scroll_into_view_if_needed();r['source']=p.url;r['source_box']=target.bounding_box()
+             if x['id'] in new29:
+              l=target.locator('a[href]').first;assert l.count()==1;href=l.get_attribute('href');assert href==x['fullImage'];topic=l.get_attribute('data-topic-artwork-detail') is not None;r['topic']=topic;l.click()
+              if topic:
+               td=p.locator('#topicArtworkDetailDialog[open]');td.wait_for(timeout=10000);ti=td.locator('.fc-artwork-detail-media img:visible');ti.wait_for(timeout=15000);detail=bounds(ti);assert min(detail['natural']+detail['box'][2:])>0;r['source_detail']=detail;td.locator('[data-full-image-viewer]').first.click()
+              fdialog=p.locator('dialog.fc-full-image-viewer[open]');fdialog.wait_for(timeout=10000);im=fdialog.locator('img:visible');im.wait_for(timeout=15000);src=bounds(im);assert src['src']==x['fullImage'] and src['natural']==f['natural'] and src['fit']=='contain';r['source_full']=src;p.keyboard.press('Escape');fdialog.wait_for(state='hidden',timeout=8000)
+              if topic:p.keyboard.press('Escape');td.wait_for(state='hidden',timeout=8000)
+              p.wait_for_timeout(100);assert l.evaluate('e=>document.activeElement===e')
+             p.go_back(wait_until='domcontentloaded');p.wait_for_url('**/art-gallery.html?picture='+x['id'],timeout=15000);d.wait_for(timeout=15000);r['back']=p.url;r['status']='PASS'
+            except Exception as e:r['error']=repr(e);shot(p,'FAIL-gallery-'+x['id']);p.keyboard.press('Escape');p.keyboard.press('Escape')
+            gallery.append(r)
+           (out/'gallery-interim.json').write_text(json.dumps(dict(candidate=C,tree=T,parent=P,width=W,parity=parity,new_count=len(new),old_count=len(old),gallery=gallery,screenshots=shots,pageerrors=errors,http_errors=http),indent=2))
+           routes={'emma-hale-smith':'Emma Hale Smith','emma-hymns':'Emma and the First Hymnbook','emma-last-testimony':'Emma Later Years Nauvoo','emma-relief-society':'Emma and the Relief Society of Nauvoo','emma-winter-crossing':'Emma Leads Her Children to Quincy'}
+           for route,query in routes.items():
+            dest='/history/'+route+'.html';r={'query':query,'destination':dest,'status':'FAIL'}
+            try:
+             openpage(p,'/search.html');inp=p.locator('#fc-results-query');inp.fill(query);inp.press('Enter');p.wait_for_timeout(1000);links=p.locator('.fc-search-result h2 a').evaluate_all("(a)=>a.map(x=>({title:x.innerText,href:x.getAttribute('href')}))");rank=next((i+1 for i,x in enumerate(links) if x['href']==dest),None);assert rank,links;r['rank']=rank;shot(p,'search-'+route);target=p.locator('.fc-search-result h2 a[href='+json.dumps(dest)+']').first
+             if not target.is_visible():p.locator('details.fc-search-supporting summary').click()
+             target.click();p.wait_for_url('**'+dest,timeout=15000);p.go_back(wait_until='domcontentloaded');p.wait_for_url('**/search.html*',timeout=15000);r['return']=p.url;r['status']='PASS'
+            except Exception as e:r['error']=repr(e);shot(p,'FAIL-search-'+route)
+            search.append(r)
+           (out/'result.json').write_text(json.dumps(dict(candidate=C,tree=T,parent=P,width=W,height=H,index_sha256=hashlib.sha256(Path('site-search-index.json').read_bytes()).hexdigest(),parity=parity,old_count=len(old),new_count=len(new),gallery=gallery,search=search,screenshots=shots,pageerrors=errors,http_errors=http),indent=2));ctx.close();b.close()
+          print('Gallery',sum(r['status']=='PASS' for r in gallery),'Search',sum(r['status']=='PASS' for r in search),'errors',errors,http,flush=True)
+          assert len(gallery)==30 and len(search)==5 and all(r['status']=='PASS' for r in gallery+search) and not errors and not http
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-combined-rebase-native-${{ matrix.width }}
+          path: proof
