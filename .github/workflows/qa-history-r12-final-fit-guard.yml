@@ -1,0 +1,27 @@
+name: Actual exact tightened opening permit guard proof
+on:
+  push:
+    branches: [qa/history-r12-final-fit-guard-20270102]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Actual 18 regression checks and reject stale prior release permit
+        run: |
+          test "$(git rev-parse HEAD^)" = "feed3c3d79238d1daffd94cc4123c4ebc1bce14f"
+          python tools/test_opening_viewport.py
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'tools')
+          from release_permit import special_gate_scope
+          p=json.load(open('docs/release-gate-permit.json'))
+          try: special_gate_scope(p,p['candidate'])
+          except ValueError as e: assert 'usable-viewport' in str(e), str(e); print('Prior permit without short usable viewport evidence rejected:',e)
+          else: raise AssertionError('Stale missing short viewport proof allowed')
+          PY
