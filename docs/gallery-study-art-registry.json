@@ -12488,14 +12488,14 @@
     },
     {
       "title": "Fort Laramie, Wyoming — background",
-      "alt": "A rustic frontier trading shelter and fenced yard",
+      "alt": "Interpretive illustration of a covered wagon wheel, saddle and supply sacks beside a dry riverside trail with leafy cottonwoods.",
       "category": "Pioneers",
       "categories": [
         "Pioneers",
         "Study Backgrounds"
       ],
-      "fullImage": "/assets/page-art/history-rhythm/pioneer-bg-t5-full.webp",
-      "thumbnail": "/assets/page-art/history-rhythm/pioneer-bg-t5-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-bg-t5-summer1847-20270102-full.webp",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-bg-t5-summer1847-20270102-full.webp",
       "occurrence": {
         "id": "source-1e6ab931b3c5",
         "page": "/pioneers.html",
@@ -12505,7 +12505,7 @@
         "title": "Fort Laramie, Wyoming — background",
         "sourceHref": "/pioneers.html#history-r2-scene-T5"
       },
-      "retainedArtId": null
+      "retainedArtId": "art-18e0840b9598"
     },
     {
       "title": "Independence Rock, Wyoming — background",
@@ -12969,8 +12969,8 @@
       "categories": [
         "Pioneers"
       ],
-      "fullImage": "/assets/page-art/history-rhythm/pioneer-fg-t5-full.webp",
-      "thumbnail": "/assets/page-art/history-rhythm/pioneer-fg-t5-full.webp",
+      "fullImage": "/assets/page-art/history-rhythm/pioneer-fg-t5-summer1847-20270102-full.webp",
+      "thumbnail": "/assets/page-art/history-rhythm/pioneer-fg-t5-summer1847-20270102-full.webp",
       "occurrence": {
         "id": "source-260c8fab98a8",
         "page": "/pioneers.html",
@@ -12980,7 +12980,7 @@
         "title": "Fort Laramie, Wyoming",
         "sourceHref": "/pioneers.html#picture-history-rhythm-pioneer-fg-T5"
       },
-      "retainedArtId": null
+      "retainedArtId": "art-fe1a513c6884"
     },
     {
       "title": "Sweetwater River, Wyoming",
@@ -29791,7 +29791,7 @@
       "retainedArtId": null
     },
     {
-      "title": "Early printed translation page, no readable fake",
+      "title": "Handwritten translation manuscript",
       "alt": "An old handwritten-style bound manuscript, a quill and candle on a table.",
       "category": "Gospel Studies",
       "categories": [
@@ -29805,7 +29805,7 @@
         "pageTitle": "Bible & Book of Mormon",
         "category": "Gospel Studies",
         "kind": "gallery-only",
-        "title": "Early printed translation page, no readable fake",
+        "title": "Handwritten translation manuscript",
         "sourceHref": "/answers/bible-and-book-of-mormon-together.html#picture-study-rhythm-bible-rhythm-04"
       },
       "retainedArtId": null
@@ -31031,6 +31031,26 @@
       "retainedArtId": null
     },
     {
+      "title": "Sacred covenants",
+      "alt": "Interpretive exterior detail of limestone pilasters, an arched window and entrance door.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-023-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-023-full.webp",
+      "occurrence": {
+        "id": "source-f258e9a36e9a",
+        "page": "/answers/abrahamic-covenant.html",
+        "pageTitle": "The Abrahamic Covenant",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Sacred covenants",
+        "sourceHref": "/answers/abrahamic-covenant.html#picture-study-rhythm-answers-rhythm-023"
+      },
+      "retainedArtId": null
+    },
+    {
       "title": "Gathering family records",
       "alt": "An anonymous adult examines a handwritten-looking record beside open volumes.",
       "category": "Gospel Studies",
@@ -31631,6 +31651,206 @@
       "retainedArtId": null
     },
     {
+      "title": "Scripture beside the bed",
+      "alt": "An open scripture volume rests on a bedside table beside flowers.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-066-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-066-full.webp",
+      "occurrence": {
+        "id": "source-477af2b3e398",
+        "page": "/answers/prayer-and-personal-revelation.html",
+        "pageTitle": "Prayer & Revelation",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Scripture beside the bed",
+        "sourceHref": "/answers/prayer-and-personal-revelation.html#picture-study-rhythm-answers-rhythm-066"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A place to seek wisdom",
+      "alt": "An empty sunlit path winds through a grove.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-067-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-067-full.webp",
+      "occurrence": {
+        "id": "source-67ca938911ec",
+        "page": "/answers/prayer-and-personal-revelation.html",
+        "pageTitle": "Prayer & Revelation",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A place to seek wisdom",
+        "sourceHref": "/answers/prayer-and-personal-revelation.html#picture-study-rhythm-answers-rhythm-067"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Studying through a question",
+      "alt": "A blank sheet and quill rest on a desk beside a candle.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-069-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-069-full.webp",
+      "occurrence": {
+        "id": "source-a92516e77952",
+        "page": "/answers/prayer-and-personal-revelation.html",
+        "pageTitle": "Prayer & Revelation",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Studying through a question",
+        "sourceHref": "/answers/prayer-and-personal-revelation.html#picture-study-rhythm-answers-rhythm-069"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Studying original sources",
+      "alt": "Open reference books and a blank notebook on a sunlit table.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-070-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-070-full.webp",
+      "occurrence": {
+        "id": "source-cbf5eded036e",
+        "page": "/answers/restored-church-of-jesus-christ.html",
+        "pageTitle": "The restored Church",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Studying original sources",
+        "sourceHref": "/answers/restored-church-of-jesus-christ.html#picture-study-rhythm-answers-rhythm-070"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Offering care",
+      "alt": "Anonymous hands offer a round loaf of bread.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-074-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-074-full.webp",
+      "occurrence": {
+        "id": "source-7e9b51bf1a5b",
+        "page": "/answers/restored-church-of-jesus-christ.html",
+        "pageTitle": "The restored Church",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Offering care",
+        "sourceHref": "/answers/restored-church-of-jesus-christ.html#picture-study-rhythm-answers-rhythm-074"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Sacred commitments",
+      "alt": "Interpretive Nauvoo Temple exterior with a single front tower above limestone walls and an empty path.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-075-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-075-full.webp",
+      "occurrence": {
+        "id": "source-4edaff997c55",
+        "page": "/answers/what-is-eternal-marriage.html",
+        "pageTitle": "Eternal Marriage",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Sacred commitments",
+        "sourceHref": "/answers/what-is-eternal-marriage.html#picture-study-rhythm-answers-rhythm-075"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A shared life",
+      "alt": "Two empty chairs flank a small table in a sunlit room.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-076-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-076-full.webp",
+      "occurrence": {
+        "id": "source-0ef48d21c1f5",
+        "page": "/answers/what-is-eternal-marriage.html",
+        "pageTitle": "Eternal Marriage",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A shared life",
+        "sourceHref": "/answers/what-is-eternal-marriage.html#picture-study-rhythm-answers-rhythm-076"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Sealing in the Lord’s house",
+      "alt": "Interpretive Nauvoo Temple exterior with its tall front tower and glowing arched windows at dusk.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-077-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-077-full.webp",
+      "occurrence": {
+        "id": "source-1ef70e4f61bb",
+        "page": "/answers/what-is-eternal-marriage.html",
+        "pageTitle": "Eternal Marriage",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Sealing in the Lord’s house",
+        "sourceHref": "/answers/what-is-eternal-marriage.html#picture-study-rhythm-answers-rhythm-077"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Marriage and commitment",
+      "alt": "A ring rests beside a blank registry and flowers.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-078-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-078-full.webp",
+      "occurrence": {
+        "id": "source-9b5b47958e86",
+        "page": "/answers/what-is-eternal-marriage.html",
+        "pageTitle": "Eternal Marriage",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Marriage and commitment",
+        "sourceHref": "/answers/what-is-eternal-marriage.html#picture-study-rhythm-answers-rhythm-078"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Individual agency",
+      "alt": "Two anonymous adults walk alongside each other on an open path.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-079-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-079-full.webp",
+      "occurrence": {
+        "id": "source-83ed841378d6",
+        "page": "/answers/what-is-eternal-marriage.html",
+        "pageTitle": "Eternal Marriage",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Individual agency",
+        "sourceHref": "/answers/what-is-eternal-marriage.html#picture-study-rhythm-answers-rhythm-079"
+      },
+      "retainedArtId": null
+    },
+    {
       "title": "A welcoming threshold",
       "alt": "A stone doorway opens into a modest sunlit room.",
       "category": "Gospel Studies",
@@ -31647,6 +31867,26 @@
         "kind": "gallery-only",
         "title": "A welcoming threshold",
         "sourceHref": "/answers/what-is-eternal-marriage.html#picture-study-rhythm-answers-rhythm-081"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Family sealing promises",
+      "alt": "Interpretive Nauvoo Temple exterior with its central tower and stone windows, seen beyond a quiet pathway.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-083-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-083-full.webp",
+      "occurrence": {
+        "id": "source-710b14af42d9",
+        "page": "/answers/why-families-are-important.html",
+        "pageTitle": "Families",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Family sealing promises",
+        "sourceHref": "/answers/why-families-are-important.html#picture-study-rhythm-answers-rhythm-083"
       },
       "retainedArtId": null
     },
@@ -31707,6 +31947,806 @@
         "kind": "gallery-only",
         "title": "Light in confinement",
         "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#picture-study-rhythm-answers-rhythm-087"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Listening with care",
+      "alt": "Two anonymous women talk outdoors beside an open book.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-088-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-088-full.webp",
+      "occurrence": {
+        "id": "source-79235e72221a",
+        "page": "/answers/faith-in-jesus-christ-during-trials.html",
+        "pageTitle": "Faith in Trials",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Listening with care",
+        "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#picture-study-rhythm-answers-rhythm-088"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Faith and worship",
+      "alt": "An open scripture volume rests outdoors near an unoccupied modest chapel.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-089-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-089-full.webp",
+      "occurrence": {
+        "id": "source-0512ae69caf7",
+        "page": "/answers/faith-in-jesus-christ-during-trials.html",
+        "pageTitle": "Faith in Trials",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Faith and worship",
+        "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#picture-study-rhythm-answers-rhythm-089"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Loss and remembrance",
+      "alt": "An empty rocking chair and blanket beside a bright window.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-091-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-091-full.webp",
+      "occurrence": {
+        "id": "source-e9d430b54a5c",
+        "page": "/answers/faith-in-jesus-christ-during-trials.html",
+        "pageTitle": "Faith in Trials",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Loss and remembrance",
+        "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#picture-study-rhythm-answers-rhythm-091"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Strength along the journey",
+      "alt": "An empty mountain path shaded by a broad tree.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-094-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-094-full.webp",
+      "occurrence": {
+        "id": "source-ce90830d050b",
+        "page": "/answers/faith-in-jesus-christ-during-trials.html",
+        "pageTitle": "Faith in Trials",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Strength along the journey",
+        "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#picture-study-rhythm-answers-rhythm-094"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A listening companion",
+      "alt": "Two anonymous women sit together on an outdoor bench.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-095-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-095-full.webp",
+      "occurrence": {
+        "id": "source-f9f20686177f",
+        "page": "/answers/faith-in-jesus-christ-during-trials.html",
+        "pageTitle": "Faith in Trials",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A listening companion",
+        "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#picture-study-rhythm-answers-rhythm-095"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Naming a question",
+      "alt": "An anonymous young man writes in a notebook outdoors.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-097-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-097-full.webp",
+      "occurrence": {
+        "id": "source-135f43bcd7c5",
+        "page": "/answers/stand-forever.html",
+        "pageTitle": "Stand Forever",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Naming a question",
+        "sourceHref": "/answers/stand-forever.html#picture-study-rhythm-answers-rhythm-097"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Gather relevant evidence",
+      "alt": "An anonymous woman compares papers and books at a study desk.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-098-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-098-full.webp",
+      "occurrence": {
+        "id": "source-5461555e6c5f",
+        "page": "/answers/stand-forever.html",
+        "pageTitle": "Stand Forever",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Gather relevant evidence",
+        "sourceHref": "/answers/stand-forever.html#picture-study-rhythm-answers-rhythm-098"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Prayerful study",
+      "alt": "An anonymous woman clasps her hands beside an open book near a window.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-099-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-099-full.webp",
+      "occurrence": {
+        "id": "source-09e17cd73674",
+        "page": "/answers/stand-forever.html",
+        "pageTitle": "Stand Forever",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Prayerful study",
+        "sourceHref": "/answers/stand-forever.html#picture-study-rhythm-answers-rhythm-099"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Remember the promise",
+      "alt": "Anonymous hands follow a passage in an open book.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-100-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-100-full.webp",
+      "occurrence": {
+        "id": "source-80b152ac79fc",
+        "page": "/answers/stand-forever.html",
+        "pageTitle": "Stand Forever",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Remember the promise",
+        "sourceHref": "/answers/stand-forever.html#picture-study-rhythm-answers-rhythm-100"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Compare the passages",
+      "alt": "Three open scripture volumes on a wooden table.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-101-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-101-full.webp",
+      "occurrence": {
+        "id": "source-38a7c74941e8",
+        "page": "/answers/stand-forever.html",
+        "pageTitle": "Stand Forever",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Compare the passages",
+        "sourceHref": "/answers/stand-forever.html#picture-study-rhythm-answers-rhythm-101"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Holding honest questions",
+      "alt": "An anonymous teenager reflects beside an open book; not a portrayal of the actual boy.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-102-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-102-full.webp",
+      "occurrence": {
+        "id": "source-758152bd5579",
+        "page": "/answers/stand-forever.html",
+        "pageTitle": "Stand Forever",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Holding honest questions",
+        "sourceHref": "/answers/stand-forever.html#picture-study-rhythm-answers-rhythm-102"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Following the record",
+      "alt": "An open book rests on an empty bench beside river water.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-103-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-103-full.webp",
+      "occurrence": {
+        "id": "source-315d16137fe3",
+        "page": "/answers/aaronic-priesthood-restoration.html",
+        "pageTitle": "Aaronic Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Following the record",
+        "sourceHref": "/answers/aaronic-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-103"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Reading the historic record",
+      "alt": "An empty wooded riverbank and still water.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-104-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-104-full.webp",
+      "occurrence": {
+        "id": "source-efdda9a0abc9",
+        "page": "/answers/aaronic-priesthood-restoration.html",
+        "pageTitle": "Aaronic Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Reading the historic record",
+        "sourceHref": "/answers/aaronic-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-104"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Scripture and restoration",
+      "alt": "An open unmarked book rests beside river water.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-105-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-105-full.webp",
+      "occurrence": {
+        "id": "source-18081f7e115c",
+        "page": "/answers/aaronic-priesthood-restoration.html",
+        "pageTitle": "Aaronic Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Scripture and restoration",
+        "sourceHref": "/answers/aaronic-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-105"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Recording a witness",
+      "alt": "A blank sheet and quill beside a lit candle.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-108-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-108-full.webp",
+      "occurrence": {
+        "id": "source-fa3f0f237f83",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Recording a witness",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-108"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Study in light",
+      "alt": "An open volume beside an oil lamp in a modest room.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-110-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-110-full.webp",
+      "occurrence": {
+        "id": "source-51c2c5c55a0f",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Study in light",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-110"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Comparing restoration records",
+      "alt": "Quill, rolled unmarked parchments and closed volume at a study desk, no actual historic artifact.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-111-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-111-full.webp",
+      "occurrence": {
+        "id": "source-8f42baa7dd84",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Comparing restoration records",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-111"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Compassionate listening",
+      "alt": "Two anonymous women speak quietly outdoors.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-112-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-112-full.webp",
+      "occurrence": {
+        "id": "source-506991e2a22d",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Compassionate listening",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-112"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Keep a record",
+      "alt": "An open blank journal and quill beside reference volumes.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-113-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-113-full.webp",
+      "occurrence": {
+        "id": "source-e3c65747e69b",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Keep a record",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-113"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Continuing the priesthood study",
+      "alt": "Interpretive Nauvoo Temple exterior and tree-lined fence in daylight.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-114-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-114-full.webp",
+      "occurrence": {
+        "id": "source-4a79536330bb",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Continuing the priesthood study",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-114"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Compare the witnesses",
+      "alt": "Two open historical-looking volumes on a wooden table, symbolic not actual records.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-115-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-115-full.webp",
+      "occurrence": {
+        "id": "source-2367df0610a0",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Compare the witnesses",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#picture-study-rhythm-answers-rhythm-115"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "The risen Savior’s witness",
+      "alt": "Flatbread and fish on a table with pottery.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-119-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-119-full.webp",
+      "occurrence": {
+        "id": "source-4655cac6bd1a",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The risen Savior’s witness",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-119"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Peace in the room",
+      "alt": "An empty ancient doorway opens toward morning light.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-120-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-120-full.webp",
+      "occurrence": {
+        "id": "source-b1c6d2eba412",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Peace in the room",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-120"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A living testimony",
+      "alt": "Open scripture at sunrise.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-121-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-121-full.webp",
+      "occurrence": {
+        "id": "source-c60dcede39f4",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A living testimony",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-121"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "He lives",
+      "alt": "A quiet path at sunrise.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-122-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-122-full.webp",
+      "occurrence": {
+        "id": "source-fe23d67364df",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "He lives",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-122"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "The empty tomb",
+      "alt": "Sunlight enters an imagined empty rock tomb with folded cloth and a rolled stone.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-123-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-123-full.webp",
+      "occurrence": {
+        "id": "source-31453a597448",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The empty tomb",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-123"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "The Savior’s saving work",
+      "alt": "An unoccupied olive grove under moonlight.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-124-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-124-full.webp",
+      "occurrence": {
+        "id": "source-06b4e8f7a84c",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The Savior’s saving work",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-124"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "His prayer to the Father",
+      "alt": "An open scripture volume against a sunrise hillside.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-126-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-126-full.webp",
+      "occurrence": {
+        "id": "source-7629fecab8fd",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "His prayer to the Father",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-126"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "God’s creations",
+      "alt": "A star-filled sky and distant winding river.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-127-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-127-full.webp",
+      "occurrence": {
+        "id": "source-001e9898de62",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "God’s creations",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-127"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "The Good Shepherd",
+      "alt": "A distant anonymous shepherd walks with a flock along a hillside.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-128-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-128-full.webp",
+      "occurrence": {
+        "id": "source-6deb5cc1bef1",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The Good Shepherd",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-128"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Gathering to hear",
+      "alt": "An anonymous crowd gathers near imagined ancient stone buildings; symbolic, not an exact portrayal of Bountiful or the risen Lord.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-129-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-129-full.webp",
+      "occurrence": {
+        "id": "source-48ed8a8aa692",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Gathering to hear",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-129"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "The saving mission",
+      "alt": "An empty cross silhouette on a hill at sunrise.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-130-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-130-full.webp",
+      "occurrence": {
+        "id": "source-f10cf71cdd02",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The saving mission",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-130"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A home in Nazareth",
+      "alt": "An imagined ancient stone home with a simple shaded doorway; no exact historic location claimed.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-131-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-131-full.webp",
+      "occurrence": {
+        "id": "source-14da62c2b20d",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A home in Nazareth",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-131"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Rest for the weary",
+      "alt": "An empty shady olive tree beside a travel bag and winding path.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-132-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-132-full.webp",
+      "occurrence": {
+        "id": "source-3829ad3293c5",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Rest for the weary",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-132"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Considering the encounters",
+      "alt": "Two open books rest on a stone surface under olive branches.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-133-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-133-full.webp",
+      "occurrence": {
+        "id": "source-7de594c9bda7",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Considering the encounters",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-133"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Showing compassion",
+      "alt": "An anonymous caregiver washes a child’s foot beside a stone wall.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-134-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-134-full.webp",
+      "occurrence": {
+        "id": "source-61292804f8de",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Showing compassion",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-134"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Return to the Savior’s mission",
+      "alt": "An open book rests beside olive branches on a stone surface.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-135-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-135-full.webp",
+      "occurrence": {
+        "id": "source-f61b3230cfb0",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Return to the Savior’s mission",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-135"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Study with a friend",
+      "alt": "Two anonymous women read an open book together.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-136-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-136-full.webp",
+      "occurrence": {
+        "id": "source-8a048f015822",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Study with a friend",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-136"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Read the sequence slowly",
+      "alt": "An anonymous parent and child read a book together.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-137-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-137-full.webp",
+      "occurrence": {
+        "id": "source-dc62e6da81b4",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Read the sequence slowly",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-137"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Remember those who feel overlooked",
+      "alt": "An anonymous visitor greets an older woman at her doorway.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-138-640.webp",
+      "fullImage": "/assets/page-art/answers-rhythm-20270102/answers-rhythm-138-full.webp",
+      "occurrence": {
+        "id": "source-4dcbacd0dc33",
+        "page": "/answers/jesus-christ-latter-day-saint-beliefs.html",
+        "pageTitle": "Jesus Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Remember those who feel overlooked",
+        "sourceHref": "/answers/jesus-christ-latter-day-saint-beliefs.html#picture-study-rhythm-answers-rhythm-138"
       },
       "retainedArtId": null
     },
@@ -32091,6 +33131,66 @@
       "retainedArtId": null
     },
     {
+      "title": "Two promises of hope",
+      "alt": "Interpretive Mary and Elisabeth kneel in prayer in a modest ancient courtyard.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-current-two-promises-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-current-two-promises-full.webp",
+      "occurrence": {
+        "id": "source-28fc90f0c3a3",
+        "page": "/come-follow-me.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Two promises of hope",
+        "sourceHref": "/come-follow-me.html#picture-study-rhythm-cfm-current-two-promises"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Gospel witness",
+      "alt": "An unlettered scroll rests beside a window overlooking an imagined ancient temple exterior.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-current-gospel-witness-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-current-gospel-witness-full.webp",
+      "occurrence": {
+        "id": "source-3d8cfa33128c",
+        "page": "/come-follow-me.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Gospel witness",
+        "sourceHref": "/come-follow-me.html#picture-study-rhythm-cfm-current-gospel-witness"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Faithful waiting",
+      "alt": "Interpretive Elisabeth and Zacharias clasp hands in prayer across a modest home table.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-current-faithful-waiting-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-current-faithful-waiting-full.webp",
+      "occurrence": {
+        "id": "source-92025613fa2e",
+        "page": "/come-follow-me.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Faithful waiting",
+        "sourceHref": "/come-follow-me.html#picture-study-rhythm-cfm-current-faithful-waiting"
+      },
+      "retainedArtId": null
+    },
+    {
       "title": "Waiting together",
       "alt": "An anonymous ancient family gathers around an unlettered scroll outdoors.",
       "category": "Come, Follow Me",
@@ -32147,6 +33247,106 @@
         "kind": "gallery-only",
         "title": "Names of the Savior",
         "sourceHref": "/come-follow-me-2026-12-21.html#picture-study-rhythm-cfm-christmas-names"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Samuel’s witness",
+      "alt": "Interpretive Samuel the Lamanite speaks from a stone wall to people gathered below.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-christmas-samuel-witness-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-christmas-samuel-witness-full.webp",
+      "occurrence": {
+        "id": "source-5e88c720ad3f",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Samuel’s witness",
+        "sourceHref": "/come-follow-me-2026-12-21.html#picture-study-rhythm-cfm-christmas-samuel-witness"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Toward Bethlehem",
+      "alt": "Interpretive Mary rides a donkey while Joseph walks beside her on a rocky road; convey donkey as artistic choice, not documented fact.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-christmas-bethlehem-road-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-christmas-bethlehem-road-full.webp",
+      "occurrence": {
+        "id": "source-7b40bf0769c0",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Toward Bethlehem",
+        "sourceHref": "/come-follow-me-2026-12-21.html#picture-study-rhythm-cfm-christmas-bethlehem-road"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Good tidings of great joy",
+      "alt": "An interpretive angel announces the Savior’s birth to shepherds watching their flock at night.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-christmas-shepherds-announcement-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-christmas-shepherds-announcement-full.webp",
+      "occurrence": {
+        "id": "source-ffc60917606c",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Good tidings of great joy",
+        "sourceHref": "/come-follow-me-2026-12-21.html#picture-study-rhythm-cfm-christmas-shepherds-announcement"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Heavenly praise",
+      "alt": "An anonymous shepherd and sheep stand beneath a distant luminous night sky; no named angel or singing depicted.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-christmas-heavenly-host-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-christmas-heavenly-host-full.webp",
+      "occurrence": {
+        "id": "source-57886dd8fff5",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Heavenly praise",
+        "sourceHref": "/come-follow-me-2026-12-21.html#picture-study-rhythm-cfm-christmas-heavenly-host"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Gifts for the young child",
+      "alt": "Interpretive Mary holds the young Jesus as two representative wise visitors bring gifts in a modest ancient home.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-christmas-wise-gifts-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-christmas-wise-gifts-full.webp",
+      "occurrence": {
+        "id": "source-d55c5c9d68cf",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Gifts for the young child",
+        "sourceHref": "/come-follow-me-2026-12-21.html#picture-study-rhythm-cfm-christmas-wise-gifts"
       },
       "retainedArtId": null
     },
@@ -32287,6 +33487,106 @@
         "kind": "gallery-only",
         "title": "Small offerings, growing faith",
         "sourceHref": "/come-follow-me-2026-12-07.html#picture-study-rhythm-cfm-haggai-children-contribution"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A closer relationship",
+      "alt": "An interpretive father and adult daughter walk arm-in-arm toward a temple exterior, seen from behind.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-haggai-father-temple-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-haggai-father-temple-full.webp",
+      "occurrence": {
+        "id": "source-fe1e4d020336",
+        "page": "/come-follow-me-2026-12-07.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "A closer relationship",
+        "sourceHref": "/come-follow-me-2026-12-07.html#picture-study-rhythm-cfm-haggai-father-temple"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Time to reconnect",
+      "alt": "Interpretive father and adult daughter talk together on a garden bench outside a temple, viewed obliquely from behind.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-haggai-father-healing-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-haggai-father-healing-full.webp",
+      "occurrence": {
+        "id": "source-4053eb233462",
+        "page": "/come-follow-me-2026-12-07.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Time to reconnect",
+        "sourceHref": "/come-follow-me-2026-12-07.html#picture-study-rhythm-cfm-haggai-father-healing"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Noticing someone alone",
+      "alt": "Interpretive Sierra notices a boy seated alone at a school party, viewed obliquely.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-haggai-sierra-notices-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-haggai-sierra-notices-full.webp",
+      "occurrence": {
+        "id": "source-616e9f69cd7e",
+        "page": "/come-follow-me-2026-12-07.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Noticing someone alone",
+        "sourceHref": "/come-follow-me-2026-12-07.html#picture-study-rhythm-cfm-haggai-sierra-notices"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Sitting beside him",
+      "alt": "Interpretive Sierra and the boy talk together at the school party table, seen from behind.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-haggai-sierra-sits-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-haggai-sierra-sits-full.webp",
+      "occurrence": {
+        "id": "source-a43b448b9b8b",
+        "page": "/come-follow-me-2026-12-07.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Sitting beside him",
+        "sourceHref": "/come-follow-me-2026-12-07.html#picture-study-rhythm-cfm-haggai-sierra-sits"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A new friendship",
+      "alt": "Interpretive Sierra and the boy part ways in a school hallway after their conversation, seen from behind.",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/cfm-haggai-sierra-friendship-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/cfm-haggai-sierra-friendship-full.webp",
+      "occurrence": {
+        "id": "source-c0acc1e96a0a",
+        "page": "/come-follow-me-2026-12-07.html",
+        "pageTitle": "Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "A new friendship",
+        "sourceHref": "/come-follow-me-2026-12-07.html#picture-study-rhythm-cfm-haggai-sierra-friendship"
       },
       "retainedArtId": null
     },
@@ -32591,6 +33891,86 @@
       "retainedArtId": null
     },
     {
+      "title": "Comparing hair texture",
+      "alt": "Two abstract strands of dark fiber, one wavy and one straight, not historic hair.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/portrait-hair-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/portrait-hair-full.webp",
+      "occurrence": {
+        "id": "source-227124c563ce",
+        "page": "/joseph-smith-portrait-research.html",
+        "pageTitle": "In Search of Joseph’s Likeness",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Comparing hair texture",
+        "sourceHref": "/joseph-smith-portrait-research.html#picture-study-rhythm-portrait-hair"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Preserving records",
+      "alt": "A closed archive box and plain envelope.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/portrait-new-source-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/portrait-new-source-full.webp",
+      "occurrence": {
+        "id": "source-36e7afad0c11",
+        "page": "/joseph-smith-portrait-research.html",
+        "pageTitle": "In Search of Joseph’s Likeness",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Preserving records",
+        "sourceHref": "/joseph-smith-portrait-research.html#picture-study-rhythm-portrait-new-source"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Continuing research",
+      "alt": "An open blank notebook in a sunlit study.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/portrait-care-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/portrait-care-full.webp",
+      "occurrence": {
+        "id": "source-b57b85858408",
+        "page": "/joseph-smith-portrait-research.html",
+        "pageTitle": "In Search of Joseph’s Likeness",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Continuing research",
+        "sourceHref": "/joseph-smith-portrait-research.html#picture-study-rhythm-portrait-care"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A quiet room",
+      "alt": "A closed book and glass lamp beside a chair in an ordinary reading room, not temple interior.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-kirtland-prayer-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-kirtland-prayer-full.webp",
+      "occurrence": {
+        "id": "source-58c1087a72b8",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "A quiet room",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-kirtland-prayer"
+      },
+      "retainedArtId": null
+    },
+    {
       "title": "Light and testimony",
       "alt": "Sunlight streams through clouds above distant trees; no specific vision or location depicted.",
       "category": "Church History",
@@ -32669,6 +34049,2750 @@
         "sourceHref": "/church-history.html#picture-study-rhythm-ch-bank-law"
       },
       "retainedArtId": null
+    },
+    {
+      "title": "Checking the records",
+      "alt": "A magnifying glass lies on an open blank notebook in a library.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-bank-records-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-bank-records-full.webp",
+      "occurrence": {
+        "id": "source-f8f68bd58a84",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Checking the records",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-bank-records"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Dignity in difficult circumstances",
+      "alt": "Two unoccupied chairs on opposite sides of a sunlit doorway.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-richmond-dignity-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-richmond-dignity-full.webp",
+      "occurrence": {
+        "id": "source-06f286bfdabb",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Dignity in difficult circumstances",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-richmond-dignity"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Anguish and hope",
+      "alt": "Sunrise beyond a rough stone window opening; not the actual Liberty Jail.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-liberty-anguish-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-liberty-anguish-full.webp",
+      "occurrence": {
+        "id": "source-06a61619e1d1",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Anguish and hope",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-liberty-anguish"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Remembering a letter",
+      "alt": "Unmarked blank paper and a sealed-looking envelope beside closed books.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-liberty-letter-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-liberty-letter-full.webp",
+      "occurrence": {
+        "id": "source-2e247cee8110",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Remembering a letter",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-liberty-letter"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Gentleness and persuasion",
+      "alt": "Two empty chairs sit beside a small table with flowers.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-liberty-gentleness-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-liberty-gentleness-full.webp",
+      "occurrence": {
+        "id": "source-2890a75164a4",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Gentleness and persuasion",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-liberty-gentleness"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Seeking safety",
+      "alt": "A quiet fenced lane leads toward distant houses.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-legion-protection-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-legion-protection-full.webp",
+      "occurrence": {
+        "id": "source-dbad2a77b205",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Seeking safety",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-legion-protection"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Different perspectives",
+      "alt": "Two paths diverge above a distant settlement, symbolic geography.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-legion-perspectives-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-legion-perspectives-full.webp",
+      "occurrence": {
+        "id": "source-d8c36b7ed80a",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Different perspectives",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-legion-perspectives"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Evidence and portrayal",
+      "alt": "An empty frame stands beside an unmarked archival folder.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-legion-portrait-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-legion-portrait-full.webp",
+      "occurrence": {
+        "id": "source-a80e557942ca",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Evidence and portrayal",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-legion-portrait"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Listening together",
+      "alt": "Empty chairs around a table with a blank notebook.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-relief-listen-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-relief-listen-full.webp",
+      "occurrence": {
+        "id": "source-4bcb02c656be",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Listening together",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-relief-listen"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Practical charity",
+      "alt": "A wrapped bundle and basket of folded blankets at a doorway.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-relief-help-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-relief-help-full.webp",
+      "occurrence": {
+        "id": "source-537019d5b238",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Practical charity",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-relief-help"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A path toward friendship",
+      "alt": "An empty lane leads between modest period-inspired homes.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-porter-friendship-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-porter-friendship-full.webp",
+      "occurrence": {
+        "id": "source-9c8a11f71a67",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "A path toward friendship",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-porter-friendship"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Reading a complicated life",
+      "alt": "An open blank notebook and closed wooden records box.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-porter-careful-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-porter-careful-full.webp",
+      "occurrence": {
+        "id": "source-c74f62139027",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Reading a complicated life",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-porter-careful"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A welcome after hardship",
+      "alt": "An inviting firelit doorway with an empty chair and light snow outside.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-porter-welcome-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-porter-welcome-full.webp",
+      "occurrence": {
+        "id": "source-5266c22106d4",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "A welcome after hardship",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-porter-welcome"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Building with commitment",
+      "alt": "A rough stone block and period-inspired masonry tools on a workbench.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-temple-commitment-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-temple-commitment-full.webp",
+      "occurrence": {
+        "id": "source-8bc8295335b1",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Building with commitment",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-temple-commitment"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Preserving a family memory",
+      "alt": "An unmarked keepsake box, flowers and a face-down photograph.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-temple-memory-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-temple-memory-full.webp",
+      "occurrence": {
+        "id": "source-d5ac851a8f8a",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Preserving a family memory",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-temple-memory"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Reading historical evidence",
+      "alt": "Blank date cards, a closed journal and magnifying glass.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/ch-methodology-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/ch-methodology-full.webp",
+      "occurrence": {
+        "id": "source-db3b44dc76b7",
+        "page": "/church-history.html",
+        "pageTitle": "Church History",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Reading historical evidence",
+        "sourceHref": "/church-history.html#picture-study-rhythm-ch-methodology"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Remembering testimony",
+      "alt": "Two empty period-inspired chairs beside an open unmarked book.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/miller-testimony-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/miller-testimony-full.webp",
+      "occurrence": {
+        "id": "source-f0bd784df47d",
+        "page": "/history/eleazer-miller.html",
+        "pageTitle": "Eleazer Miller: a simple witness and a continuing life",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Remembering testimony",
+        "sourceHref": "/history/eleazer-miller.html#picture-study-rhythm-miller-testimony"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Serving along the trail",
+      "alt": "A leather harness and feed sack beside a wooden wagon wheel.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/miller-camp-service-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/miller-camp-service-full.webp",
+      "occurrence": {
+        "id": "source-3747e2b27385",
+        "page": "/history/eleazer-miller.html",
+        "pageTitle": "Eleazer Miller: a simple witness and a continuing life",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Serving along the trail",
+        "sourceHref": "/history/eleazer-miller.html#picture-study-rhythm-miller-camp-service"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Contributing with faith",
+      "alt": "Three neutral coins beside a closed unmarked record book.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/miller-donation-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/miller-donation-full.webp",
+      "occurrence": {
+        "id": "source-09a74f0a141f",
+        "page": "/history/eleazer-miller.html",
+        "pageTitle": "Eleazer Miller: a simple witness and a continuing life",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Contributing with faith",
+        "sourceHref": "/history/eleazer-miller.html#picture-study-rhythm-miller-donation"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Care for children",
+      "alt": "A shaded garden path with flowers and stone seats, not identified Bountiful.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/children-bountiful-context-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/children-bountiful-context-full.webp",
+      "occurrence": {
+        "id": "source-9864589c66f4",
+        "page": "/art-study/suffer-the-little-children.html",
+        "pageTitle": "Suffer the Little ChildrenJesus and Children",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Care for children",
+        "sourceHref": "/art-study/suffer-the-little-children.html#picture-study-rhythm-children-bountiful-context"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Shelter in the storm",
+      "alt": "Open stone doorway and folded cloth with dark clouds outside.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/still-refuge-context-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/still-refuge-context-full.webp",
+      "occurrence": {
+        "id": "source-4d8d5b679e43",
+        "page": "/art-study/be-still.html",
+        "pageTitle": "Be Still",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Shelter in the storm",
+        "sourceHref": "/art-study/be-still.html#picture-study-rhythm-still-refuge-context"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Morning in the garden",
+      "alt": "Sunlight crosses an unoccupied garden path.",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/living-mary-context-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/living-mary-context-full.webp",
+      "occurrence": {
+        "id": "source-2dbde606e9f8",
+        "page": "/art-study/the-living-christ.html",
+        "pageTitle": "The Living Christ",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Morning in the garden",
+        "sourceHref": "/art-study/the-living-christ.html#picture-study-rhythm-living-mary-context"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Beginning the journey",
+      "alt": "Empty wooden sailing ship deck with coiled rope, not an identified ship.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/handcart-departure-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/handcart-departure-full.webp",
+      "occurrence": {
+        "id": "source-1b9f41e376c9",
+        "page": "/timelines/willie-and-martin-handcart-map.html",
+        "pageTitle": "The Willie & Martin Handcart Journey",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Beginning the journey",
+        "sourceHref": "/timelines/willie-and-martin-handcart-map.html#picture-study-rhythm-handcart-departure"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Leaving late in the season",
+      "alt": "An unoccupied handcart with canvas bundles on a rough trail.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/handcart-late-start-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/handcart-late-start-full.webp",
+      "occurrence": {
+        "id": "source-4a7264b9924c",
+        "page": "/timelines/willie-and-martin-handcart-map.html",
+        "pageTitle": "The Willie & Martin Handcart Journey",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Leaving late in the season",
+        "sourceHref": "/timelines/willie-and-martin-handcart-map.html#picture-study-rhythm-handcart-late-start"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Gathering rescue supplies",
+      "alt": "Folded quilts and sacks of provisions in a covered wagon.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/handcart-rescue-supplies-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/handcart-rescue-supplies-full.webp",
+      "occurrence": {
+        "id": "source-bf0bf3baeb15",
+        "page": "/timelines/willie-and-martin-handcart-map.html",
+        "pageTitle": "The Willie & Martin Handcart Journey",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Gathering rescue supplies",
+        "sourceHref": "/timelines/willie-and-martin-handcart-map.html#picture-study-rhythm-handcart-rescue-supplies"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Finding hope",
+      "alt": "Wagon tracks cross a snowy open trail.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/handcart-rescue-hope-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/handcart-rescue-hope-full.webp",
+      "occurrence": {
+        "id": "source-7f22eb748d18",
+        "page": "/timelines/willie-and-martin-handcart-map.html",
+        "pageTitle": "The Willie & Martin Handcart Journey",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Finding hope",
+        "sourceHref": "/timelines/willie-and-martin-handcart-map.html#picture-study-rhythm-handcart-rescue-hope"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Arrival and relief",
+      "alt": "A lit lantern overlooks a modest settlement road at dusk; not identified Salt Lake City.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/handcart-arrival-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/handcart-arrival-full.webp",
+      "occurrence": {
+        "id": "source-e820be339160",
+        "page": "/timelines/willie-and-martin-handcart-map.html",
+        "pageTitle": "The Willie & Martin Handcart Journey",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Arrival and relief",
+        "sourceHref": "/timelines/willie-and-martin-handcart-map.html#picture-study-rhythm-handcart-arrival"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Begin the story",
+      "alt": "An open blank book near a rural path and modest period-inspired home.",
+      "category": "Church History",
+      "categories": [
+        "Church History"
+      ],
+      "thumbnail": "/assets/page-art/core-rhythm-20270102/timeline-beginnings-640.webp",
+      "fullImage": "/assets/page-art/core-rhythm-20270102/timeline-beginnings-full.webp",
+      "occurrence": {
+        "id": "source-f075077c34bf",
+        "page": "/timelines/latter-day-saint-church-history-timeline.html",
+        "pageTitle": "From a grove in New York to a worldwide faith",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Begin the story",
+        "sourceHref": "/timelines/latter-day-saint-church-history-timeline.html#picture-study-rhythm-timeline-beginnings"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Resurrection, temples and family hopes - Study background",
+      "alt": "A quiet garden path amid blossoming trees",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/answers-course-family-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/answers-course-family-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-46abef961da7",
+        "page": "/answers.html",
+        "pageTitle": "Answers",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Resurrection, temples and family hopes - Study background",
+        "sourceHref": "/answers.html#restored-scene-answers-course-family-bg-20261231"
+      },
+      "retainedArtId": "art-81bb9ca732e6"
+    },
+    {
+      "title": "Christian identity and the Savior’s mission - Study background",
+      "alt": "A stone village overlooking a peaceful hillside",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/answers-course-identity-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/answers-course-identity-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-9cad0c72d66c",
+        "page": "/answers.html",
+        "pageTitle": "Answers",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Christian identity and the Savior’s mission - Study background",
+        "sourceHref": "/answers.html#restored-scene-answers-course-identity-bg-20261231"
+      },
+      "retainedArtId": "art-45115a97e8bc"
+    },
+    {
+      "title": "Read, compare, and reflect - Study background",
+      "alt": "Two open books on a quiet wooden table",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/answers-course-scriptures-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/answers-course-scriptures-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-2ddeb0ed9b35",
+        "page": "/answers.html",
+        "pageTitle": "Answers",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Read, compare, and reflect - Study background",
+        "sourceHref": "/answers.html#restored-scene-answers-course-scriptures-bg-20261231"
+      },
+      "retainedArtId": "art-ac699a56cf27"
+    },
+    {
+      "title": "Covenant commitment — Study background",
+      "alt": "Symbolic quiet river and reeds",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/abrahamic-baptism-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/abrahamic-baptism-20261231.webp",
+      "occurrence": {
+        "id": "source-5591465127c7",
+        "page": "/answers/abrahamic-covenant.html",
+        "pageTitle": "The Abrahamic Covenant",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Covenant commitment — Study background",
+        "sourceHref": "/answers/abrahamic-covenant.html#a-promise-to-live-by"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Abraham and Sarah — Study background",
+      "alt": "Illustrative ancient tents and a winding path",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/abrahamic-family-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/abrahamic-family-20261231.webp",
+      "occurrence": {
+        "id": "source-05ab9f720824",
+        "page": "/answers/abrahamic-covenant.html",
+        "pageTitle": "The Abrahamic Covenant",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Abraham and Sarah — Study background",
+        "sourceHref": "/answers/abrahamic-covenant.html#abraham-and-sarah"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Hagar and Ishmael — Study background",
+      "alt": "Symbolic wilderness path and small stone well",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/abrahamic-hagar-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/abrahamic-hagar-20261231.webp",
+      "occurrence": {
+        "id": "source-aad7bc7f5c4d",
+        "page": "/answers/abrahamic-covenant.html",
+        "pageTitle": "The Abrahamic Covenant",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Hagar and Ishmael — Study background",
+        "sourceHref": "/answers/abrahamic-covenant.html#abraham-and-sarah"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Drawn toward Christ — Study background",
+      "alt": "Winding path through olive trees toward light",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/abrahamic-path-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/abrahamic-path-20261231.webp",
+      "occurrence": {
+        "id": "source-0ac50c93c135",
+        "page": "/answers/abrahamic-covenant.html",
+        "pageTitle": "The Abrahamic Covenant",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Drawn toward Christ — Study background",
+        "sourceHref": "/answers/abrahamic-covenant.html#a-promise-to-live-by"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A promise to live by — Study background",
+      "alt": "Symbolic rainbow over river and hills",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/abrahamic-promise-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/abrahamic-promise-20261231.webp",
+      "occurrence": {
+        "id": "source-d0a0891eaf38",
+        "page": "/answers/abrahamic-covenant.html",
+        "pageTitle": "The Abrahamic Covenant",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A promise to live by — Study background",
+        "sourceHref": "/answers/abrahamic-covenant.html#a-promise-to-live-by"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Promise to Sarah — Study background",
+      "alt": "Symbolic woven cradle and blankets inside a tent",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/abrahamic-sarah-promise-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/abrahamic-sarah-promise-20261231.webp",
+      "occurrence": {
+        "id": "source-910a596a731d",
+        "page": "/answers/abrahamic-covenant.html",
+        "pageTitle": "The Abrahamic Covenant",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Promise to Sarah — Study background",
+        "sourceHref": "/answers/abrahamic-covenant.html#abraham-and-sarah"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A quiet invitation to study - Study background",
+      "alt": "A subdued home room with an empty chair near a window",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/death-study-care-note-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/death-study-care-note-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-388caccafc39",
+        "page": "/answers/death-of-a-child.html",
+        "pageTitle": "Death of a Child",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A quiet invitation to study - Study background",
+        "sourceHref": "/answers/death-of-a-child.html#restored-scene-death-study-care-note-bg-20261231"
+      },
+      "retainedArtId": "art-fa4d9335baa7"
+    },
+    {
+      "title": "Hope and remembrance — Study background",
+      "alt": "Child's quilt, toy and chair beside a sunlit window",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/death-reflection-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/death-reflection-20261231.webp",
+      "occurrence": {
+        "id": "source-0473811f7ba9",
+        "page": "/answers/death-of-a-child.html",
+        "pageTitle": "Finding Hope After the Death of a Child",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Hope and remembrance — Study background",
+        "sourceHref": "/answers/death-of-a-child.html#hope-reflection"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Care and safety — Study background",
+      "alt": "Two empty chairs by a table in a peaceful room",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/divorce-reflection-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/divorce-reflection-20261231.webp",
+      "occurrence": {
+        "id": "source-1b6f1ee3ad83",
+        "page": "/answers/divorce-and-faith.html",
+        "pageTitle": "How Can I Find Hope in Christ During Divorce?",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Care and safety — Study background",
+        "sourceHref": "/answers/divorce-and-faith.html#hope-reflection"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Plant the word - Study background",
+      "alt": "Symbolic illustration: A newly emerged seedling in rich garden soil",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-alma-32-experiment-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-alma-32-experiment-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-5653ae2129af",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Plant the word - Study background",
+        "sourceHref": "/answers/faith.html#alma-32-experiment"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "The word is Christ-centered - Study background",
+      "alt": "Symbolic illustration: An unfurled scroll on a lamplit stone table",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-alma-33-christ-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-alma-33-christ-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-47ec2492be21",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The word is Christ-centered - Study background",
+        "sourceHref": "/answers/faith.html#alma-33-christ"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Faith begins with knowing God - Study background",
+      "alt": "Symbolic illustration: Open scriptures on a stone bench overlooking a quiet lake",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-begin-with-christ-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-begin-with-christ-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-e9f71accec70",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Faith begins with knowing God - Study background",
+        "sourceHref": "/answers/faith.html#begin-with-christ"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Look unto Jesus - Study background",
+      "alt": "Symbolic illustration: Sunlit path beside the Sea of Galilee",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-continue-in-him-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-continue-in-him-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-c4b9ea323e74",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Look unto Jesus - Study background",
+        "sourceHref": "/answers/faith.html#continue-in-him"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Give desire a place - Study background",
+      "alt": "Symbolic illustration: An unplanted seed beside a garden furrow",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-desire-to-believe-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-desire-to-believe-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-4262c97e5680",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Give desire a place - Study background",
+        "sourceHref": "/answers/faith.html#desire-to-believe"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Faith moves our feet - Study background",
+      "alt": "Symbolic illustration: Bread and a folded blanket on a modest doorstep",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-faith-and-works-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-faith-and-works-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-6ef7f935db0e",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Faith moves our feet - Study background",
+        "sourceHref": "/answers/faith.html#faith-and-works"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Carry one another toward Christ - Study background",
+      "alt": "Symbolic illustration: Woven rope and a cloth stretcher beside stone stairs",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-faith-friends-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-faith-friends-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-89c837f3c86f",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Carry one another toward Christ - Study background",
+        "sourceHref": "/answers/faith.html#faith-friends"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Faith when the answer waits - Study background",
+      "alt": "Symbolic illustration: Dawn light after a storm in an olive grove",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-faith-when-answer-waits-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-faith-when-answer-waits-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-82077dd3f065",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Faith when the answer waits - Study background",
+        "sourceHref": "/answers/faith.html#faith-when-answer-waits"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Seven lessons from 1835 - Study background",
+      "alt": "Atmospheric illustration: Kirtland period classroom with quill, papers and plain desks",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-lectures-on-faith-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-lectures-on-faith-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-307c754747bd",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Seven lessons from 1835 - Study background",
+        "sourceHref": "/answers/faith.html#lectures-on-faith"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Faith, hope and charity - Study background",
+      "alt": "Symbolic illustration: Three baskets of fruit and flowers to share",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-moroni-faith-hope-love-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-moroni-faith-hope-love-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-2c766d28c9f0",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Faith, hope and charity - Study background",
+        "sourceHref": "/answers/faith.html#moroni-faith-hope-love"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Nourish what begins to grow - Study background",
+      "alt": "Symbolic illustration: Growing roots near a small earthen watering pitcher",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-nourish-the-seed-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-nourish-the-seed-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-2e9a388f3eaa",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Nourish what begins to grow - Study background",
+        "sourceHref": "/answers/faith.html#nourish-the-seed"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Weak things can become strong - Study background",
+      "alt": "Symbolic illustration: A repaired clay vessel and pottery tools",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/faith-study/faith-weak-things-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/faith-study/faith-weak-things-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-1c3b9f26ce96",
+        "page": "/answers/faith.html",
+        "pageTitle": "Faith: Trusting the Savior and Growing in His Word",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Weak things can become strong - Study background",
+        "sourceHref": "/answers/faith.html#weak-things"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A quiet practice for today - Study background",
+      "alt": "A contemplative garden bench beside a shaded path",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/grief-practice-steps-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/grief-practice-steps-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-76f9bdac879e",
+        "page": "/answers/grief-and-faith.html",
+        "pageTitle": "Grief and Faith",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A quiet practice for today - Study background",
+        "sourceHref": "/answers/grief-and-faith.html#restored-scene-grief-practice-steps-bg-20261231"
+      },
+      "retainedArtId": "art-f4d36c60fbd8"
+    },
+    {
+      "title": "Restoration study — Study background",
+      "alt": "Scriptures and tied letters on simple wooden desk",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/melch-restoration-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/melch-restoration-20261231.webp",
+      "occurrence": {
+        "id": "source-5f4eaedea09a",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Restoration study — Study background",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#restored-scene-melch-restoration-20261231"
+      },
+      "retainedArtId": "art-575df96f3551"
+    },
+    {
+      "title": "Scripture study — Study background",
+      "alt": "Ledger, quill and folded correspondence",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/melch-scripture-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/melch-scripture-20261231.webp",
+      "occurrence": {
+        "id": "source-3302175e43ee",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Scripture study — Study background",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#restored-scene-melch-scripture-20261231"
+      },
+      "retainedArtId": "art-152ea46012dc"
+    },
+    {
+      "title": "Serve with care — Study background",
+      "alt": "Two comfortable chairs beside small table",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/melch-service-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/melch-service-20261231.webp",
+      "occurrence": {
+        "id": "source-5c213b660284",
+        "page": "/answers/melchizedek-priesthood-restoration.html",
+        "pageTitle": "Melchizedek Priesthood",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Serve with care — Study background",
+        "sourceHref": "/answers/melchizedek-priesthood-restoration.html#restored-scene-melch-service-20261231"
+      },
+      "retainedArtId": "art-7bda0a0cd68c"
+    },
+    {
+      "title": "Courage — Study background",
+      "alt": "Stone room with old chain, lamp and sunlight",
+      "category": "Art & Study",
+      "categories": [
+        "Art & Study",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/living-courage-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/living-courage-20261231.webp",
+      "occurrence": {
+        "id": "source-8d610acca479",
+        "page": "/art-study/the-living-christ.html",
+        "pageTitle": "The Living Christ - Art & Study",
+        "category": "Art & Study",
+        "kind": "gallery-only",
+        "title": "Courage — Study background",
+        "sourceHref": "/art-study/the-living-christ.html#living-courage"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Mary's witness — Study background",
+      "alt": "Symbolic empty rock tomb and garden at dawn",
+      "category": "Art & Study",
+      "categories": [
+        "Art & Study",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/living-mary-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/living-mary-20261231.webp",
+      "occurrence": {
+        "id": "source-ba2729582265",
+        "page": "/art-study/the-living-christ.html",
+        "pageTitle": "The Living Christ - Art & Study",
+        "category": "Art & Study",
+        "kind": "gallery-only",
+        "title": "Mary's witness — Study background",
+        "sourceHref": "/art-study/the-living-christ.html#living-mary-witness"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Newness of life — Study background",
+      "alt": "Still river flowing through a sunlit valley",
+      "category": "Art & Study",
+      "categories": [
+        "Art & Study",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/living-newness-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/living-newness-20261231.webp",
+      "occurrence": {
+        "id": "source-cfa405c9b60d",
+        "page": "/art-study/the-living-christ.html",
+        "pageTitle": "The Living Christ - Art & Study",
+        "category": "Art & Study",
+        "kind": "gallery-only",
+        "title": "Newness of life — Study background",
+        "sourceHref": "/art-study/the-living-christ.html#living-newness"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Steady service — Study background",
+      "alt": "Folded blankets and food ready to share",
+      "category": "Art & Study",
+      "categories": [
+        "Art & Study",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/living-service-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/living-service-20261231.webp",
+      "occurrence": {
+        "id": "source-29f4ae63f4c8",
+        "page": "/art-study/the-living-christ.html",
+        "pageTitle": "The Living Christ - Art & Study",
+        "category": "Art & Study",
+        "kind": "gallery-only",
+        "title": "Steady service — Study background",
+        "sourceHref": "/art-study/the-living-christ.html#living-steady-service"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Begin with a sincere question - Study background",
+      "alt": "A quiet modern study desk beside an open book and window",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/chatBox-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/chatBox-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-690b6323c533",
+        "page": "/ask.html",
+        "pageTitle": "Ask",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Begin with a sincere question - Study background",
+        "sourceHref": "/ask.html#chatBox"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "A closed book on a calm study desk - Study background",
+      "alt": "Atmospheric illustration: A closed book on a calm study desk",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/be-still-continue-source-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/be-still-continue-source-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-685f6649e125",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A closed book on a calm study desk - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-be-still-continue-source-bg-20261231"
+      },
+      "retainedArtId": "art-06ff69dd45df"
+    },
+    {
+      "title": "Still mountain lake at sunrise - Study background",
+      "alt": "Atmospheric illustration: Still mountain lake at sunrise",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/be-still-quote-1-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/be-still-quote-1-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-f48befcbd520",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Still mountain lake at sunrise - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-be-still-quote-1-bg-20261231"
+      },
+      "retainedArtId": "art-2fd3e640802e"
+    },
+    {
+      "title": "An olive grove overlooking quiet water - Study background",
+      "alt": "Atmospheric illustration: An olive grove overlooking quiet water",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/be-still-quote-2-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/be-still-quote-2-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-f158eab0f6ae",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "An olive grove overlooking quiet water - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-be-still-quote-2-bg-20261231"
+      },
+      "retainedArtId": "art-194dafab580f"
+    },
+    {
+      "title": "A sunlit rocky alcove - Study background",
+      "alt": "Atmospheric illustration: A sunlit rocky alcove",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/be-still-quote-3-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/be-still-quote-3-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-2a818bedd8ef",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A sunlit rocky alcove - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-be-still-quote-3-bg-20261231"
+      },
+      "retainedArtId": "art-05fd1b1cb5e7"
+    },
+    {
+      "title": "A quiet period room overlooking a village - Study background",
+      "alt": "Atmospheric illustration: A quiet period room overlooking a village",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/be-still-quote-4-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/be-still-quote-4-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-49f0bec19c93",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A quiet period room overlooking a village - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-be-still-quote-4-bg-20261231"
+      },
+      "retainedArtId": "art-226a156fa984"
+    },
+    {
+      "title": "Solid bedrock above a valley - Study background",
+      "alt": "Atmospheric illustration: Solid bedrock above a valley",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/be-still-quote-5-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/be-still-quote-5-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-aa51efcf1a01",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Solid bedrock above a valley - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-be-still-quote-5-bg-20261231"
+      },
+      "retainedArtId": "art-5ed77b1debfb"
+    },
+    {
+      "title": "A modest meetinghouse exterior and path - Study background",
+      "alt": "Atmospheric illustration: A modest meetinghouse exterior and path",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/be-still-quote-6-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/be-still-quote-6-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-7583ad05ed83",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A modest meetinghouse exterior and path - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-be-still-quote-6-bg-20261231"
+      },
+      "retainedArtId": "art-6b074e40cafe"
+    },
+    {
+      "title": "Mountain peaks and gentle morning light - Study background",
+      "alt": "Atmospheric illustration: Mountain peaks and gentle morning light",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/be-still-quote-7-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/be-still-quote-7-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-0c08fef9af0f",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Mountain peaks and gentle morning light - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-be-still-quote-7-bg-20261231"
+      },
+      "retainedArtId": "art-40abcda1d52b"
+    },
+    {
+      "title": "Hear God in stillness - Study background",
+      "alt": "A quiet open landscape in soft sunrise light",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/bsk-ribbon-1-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/bsk-ribbon-1-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-025a2b8c3f9e",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Hear God in stillness - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-bsk-ribbon-1-bg-20261231"
+      },
+      "retainedArtId": "art-a24e12ceb381"
+    },
+    {
+      "title": "The Savior among His people - Study background",
+      "alt": "An ancient stone pathway beside an olive tree",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/bsk-ribbon-2-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/bsk-ribbon-2-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-8cb1088aba24",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The Savior among His people - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-bsk-ribbon-2-bg-20261231"
+      },
+      "retainedArtId": "art-2ce425b22056"
+    },
+    {
+      "title": "Quiet witness - Study background",
+      "alt": "A wooded river valley in gentle morning light",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/bsk-ribbon-3-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/bsk-ribbon-3-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-2d32ce6e35f0",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Quiet witness - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-bsk-ribbon-3-bg-20261231"
+      },
+      "retainedArtId": "art-efb9e2f1644d"
+    },
+    {
+      "title": "Stillness in difficult circumstances - Study background",
+      "alt": "An early nineteenth-century rural road and cabins",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/bsk-ribbon-4-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/bsk-ribbon-4-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-67d38e407e35",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Stillness in difficult circumstances - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-bsk-ribbon-4-bg-20261231"
+      },
+      "retainedArtId": "art-4bfe60d605d4"
+    },
+    {
+      "title": "A steady foundation - Study background",
+      "alt": "A rocky outcrop in peaceful foothills",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/bsk-ribbon-5-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/bsk-ribbon-5-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-d49fe10372b5",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A steady foundation - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-bsk-ribbon-5-bg-20261231"
+      },
+      "retainedArtId": "art-81e7b60e54da"
+    },
+    {
+      "title": "Stillness in daily life - Study background",
+      "alt": "A quiet home reading room overlooking a garden",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/bsk-ribbon-6-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/bsk-ribbon-6-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-83d324d71bc2",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Stillness in daily life - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-bsk-ribbon-6-bg-20261231"
+      },
+      "retainedArtId": "art-26f85e0e89fa"
+    },
+    {
+      "title": "Family study — Study background",
+      "alt": "Small symbolic nativity, scripture book and candle",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/cfm-children-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/cfm-children-20261231.webp",
+      "occurrence": {
+        "id": "source-6c7a626b6353",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Christmas: December 21 to 27 | Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Family study — Study background",
+        "sourceHref": "/come-follow-me-2026-12-21.html#wr-children"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "The gift — Study background",
+      "alt": "Empty straw manger in modest shelter",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/cfm-gift-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/cfm-gift-20261231.webp",
+      "occurrence": {
+        "id": "source-5c35e718d199",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Christmas: December 21 to 27 | Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "The gift — Study background",
+        "sourceHref": "/come-follow-me-2026-12-21.html#wr-gift"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Rejoice — Study background",
+      "alt": "Olive trees and stone ruins in early sunlight",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/cfm-rejoice-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/cfm-rejoice-20261231.webp",
+      "occurrence": {
+        "id": "source-823f2fffe941",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Christmas: December 21 to 27 | Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Rejoice — Study background",
+        "sourceHref": "/come-follow-me-2026-12-21.html#wr-rejoice"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Christmas symbols — Study background",
+      "alt": "Stream and stone wall among olive trees",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/cfm-symbols-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/cfm-symbols-20261231.webp",
+      "occurrence": {
+        "id": "source-f35de512cd65",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Christmas: December 21 to 27 | Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Christmas symbols — Study background",
+        "sourceHref": "/come-follow-me-2026-12-21.html#wr-symbols"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Wonderful — Study background",
+      "alt": "Open scroll beside a glowing oil lamp",
+      "category": "Come, Follow Me",
+      "categories": [
+        "Come, Follow Me",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/cfm-wonderful-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/cfm-wonderful-20261231.webp",
+      "occurrence": {
+        "id": "source-b6ab2a5bd71f",
+        "page": "/come-follow-me-2026-12-21.html",
+        "pageTitle": "Christmas: December 21 to 27 | Come, Follow Me",
+        "category": "Come, Follow Me",
+        "kind": "gallery-only",
+        "title": "Wonderful — Study background",
+        "sourceHref": "/come-follow-me-2026-12-21.html#wr-wonderful"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Crossing Digby Gut - Study background",
+      "alt": "Atmospheric illustration: A schooner in stormy coastal waters beside rocky shoreline",
+      "category": "Church History",
+      "categories": [
+        "Church History",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/millett-digby-gut-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/millett-digby-gut-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-3b08ad91dfa2",
+        "page": "/history/joseph-millett.html",
+        "pageTitle": "Joseph Millett",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Crossing Digby Gut - Study background",
+        "sourceHref": "/history/joseph-millett.html#restored-scene-millett-digby-gut-bg-20261231"
+      },
+      "retainedArtId": "art-699ecfc402be"
+    },
+    {
+      "title": "Welcome in Fourchu - Study background",
+      "alt": "Atmospheric illustration: A weathered coastal cottage beside the Cape Breton shore",
+      "category": "Church History",
+      "categories": [
+        "Church History",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/millett-welcome-fourchu-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/millett-welcome-fourchu-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-c4baaf322cca",
+        "page": "/history/joseph-millett.html",
+        "pageTitle": "Joseph Millett",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Welcome in Fourchu - Study background",
+        "sourceHref": "/history/joseph-millett.html#restored-scene-millett-welcome-fourchu-bg-20261231"
+      },
+      "retainedArtId": "art-bb6bab6009e3"
+    },
+    {
+      "title": "Flour set aside for a neighbor - Study background",
+      "alt": "Atmospheric illustration: A small sack of flour and bowl on a plain wooden table in a pioneer home",
+      "category": "Church History",
+      "categories": [
+        "Church History",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/millett-when-newton-arrived-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/millett-when-newton-arrived-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-f48d21c8ef3f",
+        "page": "/history/joseph-millett.html",
+        "pageTitle": "Joseph Millett",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Flour set aside for a neighbor - Study background",
+        "sourceHref": "/history/joseph-millett.html#restored-scene-millett-when-newton-arrived-bg-20261231"
+      },
+      "retainedArtId": "art-eb5dbb16e380"
+    },
+    {
+      "title": "Giving gladly - Study background",
+      "alt": "A simple period pantry and flour sack",
+      "category": "Church History",
+      "categories": [
+        "Church History",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/picture-millett-given-gladly-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/picture-millett-given-gladly-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-fdae58d6d813",
+        "page": "/history/joseph-millett.html",
+        "pageTitle": "Joseph Millett",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Giving gladly - Study background",
+        "sourceHref": "/history/joseph-millett.html#picture-millett-given-gladly"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Traveling west - Study background",
+      "alt": "A wide prairie valley and winding trail",
+      "category": "Church History",
+      "categories": [
+        "Church History",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/picture-millett-going-west-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/picture-millett-going-west-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-34f95c3d2364",
+        "page": "/history/joseph-millett.html",
+        "pageTitle": "Joseph Millett",
+        "category": "Church History",
+        "kind": "gallery-only",
+        "title": "Traveling west - Study background",
+        "sourceHref": "/history/joseph-millett.html#picture-millett-going-west"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Welcome to focusChrist - Study background",
+      "alt": "Atmospheric illustration: An open scripture volume, candle and notebook on a warm wooden table",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/core-study-backgrounds/index-fc-opening-retained-20261231.webp",
+      "thumbnail": "/assets/page-art/core-study-backgrounds/index-fc-opening-retained-20261231.webp",
+      "occurrence": {
+        "id": "source-c010f0e5aefa",
+        "page": "/",
+        "pageTitle": "Home",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Welcome to focusChrist - Study background",
+        "sourceHref": "/#fc-opening-retained"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Preparing to serve - Study background",
+      "alt": "A quiet reading desk, open scripture book and window",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/mission-beside-his-missionaries-reflection-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/mission-beside-his-missionaries-reflection-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-d8754a401392",
+        "page": "/missionary.html",
+        "pageTitle": "Missionary",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Preparing to serve - Study background",
+        "sourceHref": "/missionary.html#restored-scene-mission-beside-his-missionaries-reflection-bg-20261231"
+      },
+      "retainedArtId": "art-4df7105e8e93"
+    },
+    {
+      "title": "A welcoming conversation - Study background",
+      "alt": "A humble doorway and simple chairs in warm light",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/mission-peace-to-this-house-reflection-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/mission-peace-to-this-house-reflection-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-c8bfa68b600b",
+        "page": "/missionary.html",
+        "pageTitle": "Missionary",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A welcoming conversation - Study background",
+        "sourceHref": "/missionary.html#restored-scene-mission-peace-to-this-house-reflection-bg-20261231"
+      },
+      "retainedArtId": "art-e30ce953c852"
+    },
+    {
+      "title": "An invitation to come and see - Study background",
+      "alt": "An ancient stone well beside a hillside path",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/mission-samaritans-stay-reflection-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/mission-samaritans-stay-reflection-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-eb50726ee5f5",
+        "page": "/missionary.html",
+        "pageTitle": "Missionary",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "An invitation to come and see - Study background",
+        "sourceHref": "/missionary.html#restored-scene-mission-samaritans-stay-reflection-bg-20261231"
+      },
+      "retainedArtId": "art-b8a630feb4a8"
+    },
+    {
+      "title": "Joy in service - Study background",
+      "alt": "An ancient landscape path and distant village at dusk",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/mission-seventy-return-reflection-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/mission-seventy-return-reflection-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-03512a762b88",
+        "page": "/missionary.html",
+        "pageTitle": "Missionary",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Joy in service - Study background",
+        "sourceHref": "/missionary.html#restored-scene-mission-seventy-return-reflection-bg-20261231"
+      },
+      "retainedArtId": "art-a2ce8cc7dcd5"
+    },
+    {
+      "title": "Closed books and lantern beside a window - Study background",
+      "alt": "Atmospheric illustration: Closed books and lantern beside a window",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-continue-source-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-continue-source-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-23e126e55495",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Closed books and lantern beside a window - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-continue-source-bg-20261231"
+      },
+      "retainedArtId": "art-ef4b6c2842b3"
+    },
+    {
+      "title": "Gathering storm over a grassy valley - Study background",
+      "alt": "Atmospheric illustration: Gathering storm over a grassy valley",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-quote-1-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-quote-1-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-cb30333063db",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Gathering storm over a grassy valley - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-quote-1-bg-20261231"
+      },
+      "retainedArtId": "art-1154637d49e6"
+    },
+    {
+      "title": "A sturdy tree rooted on a rocky ledge - Study background",
+      "alt": "Atmospheric illustration: A sturdy tree rooted on a rocky ledge",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-quote-2-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-quote-2-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-69a37465cfb7",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A sturdy tree rooted on a rocky ledge - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-quote-2-bg-20261231"
+      },
+      "retainedArtId": "art-eee522276934"
+    },
+    {
+      "title": "A path beside a low stone wall - Study background",
+      "alt": "Atmospheric illustration: A path beside a low stone wall",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-quote-3-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-quote-3-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-2591543a5674",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A path beside a low stone wall - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-quote-3-bg-20261231"
+      },
+      "retainedArtId": "art-c6770378e0c4"
+    },
+    {
+      "title": "An open book beside an oil lamp - Study background",
+      "alt": "Atmospheric illustration: An open book beside an oil lamp",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-quote-4-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-quote-4-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-323631f1a390",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "An open book beside an oil lamp - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-quote-4-bg-20261231"
+      },
+      "retainedArtId": "art-de426d192f14"
+    },
+    {
+      "title": "A garden path near a distant columned building - Study background",
+      "alt": "Atmospheric illustration: A garden path near a distant columned building",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-quote-5-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-quote-5-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-6f65e11eb0b3",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A garden path near a distant columned building - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-quote-5-bg-20261231"
+      },
+      "retainedArtId": "art-07da19d0c141"
+    },
+    {
+      "title": "A woodland path as sunlight breaks through clouds - Study background",
+      "alt": "Atmospheric illustration: A woodland path as sunlight breaks through clouds",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-quote-6-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-quote-6-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-10114cf885a8",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A woodland path as sunlight breaks through clouds - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-quote-6-bg-20261231"
+      },
+      "retainedArtId": "art-87fb58f04fa6"
+    },
+    {
+      "title": "A stone path ascending a grassy hill - Study background",
+      "alt": "Atmospheric illustration: A stone path ascending a grassy hill",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-quote-7-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-quote-7-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-c8eb5d20b649",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A stone path ascending a grassy hill - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-quote-7-bg-20261231"
+      },
+      "retainedArtId": "art-1802a0b2037c"
+    },
+    {
+      "title": "Facing the winds - Study background",
+      "alt": "Wind-swept grasses and trees beneath gathering clouds",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-1-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-1-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-ba8b3c08babe",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Facing the winds - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-ribbon-1-bg-20261231"
+      },
+      "retainedArtId": "art-70d6bda52f4d"
+    },
+    {
+      "title": "Growth through challenges - Study background",
+      "alt": "A mountain path illuminated after a storm",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-2-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-2-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-c11d94be1060",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Growth through challenges - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-ribbon-2-bg-20261231"
+      },
+      "retainedArtId": "art-624ad1a00f32"
+    },
+    {
+      "title": "A foundation in Christ - Study background",
+      "alt": "Sturdy trees rooted beside a rocky cliff",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-3-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-3-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-0fa810ab4335",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A foundation in Christ - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-ribbon-3-bg-20261231"
+      },
+      "retainedArtId": "art-62ce535e9e42"
+    },
+    {
+      "title": "Staying true - Study background",
+      "alt": "A path alongside a low stone wall",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-4-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-4-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-a61aafa5ba25",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Staying true - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-ribbon-4-bg-20261231"
+      },
+      "retainedArtId": "art-f4946383bb99"
+    },
+    {
+      "title": "Read and remember counsel - Study background",
+      "alt": "An open scripture book beneath a study lamp",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-5-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-5-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-e3c2d8091f21",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Read and remember counsel - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-ribbon-5-bg-20261231"
+      },
+      "retainedArtId": "art-7ffc909d164a"
+    },
+    {
+      "title": "Holy places - Study background",
+      "alt": "A peaceful blossoming garden and reflecting water",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-6-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-6-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-14ba209a6b18",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Holy places - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-ribbon-6-bg-20261231"
+      },
+      "retainedArtId": "art-1223bab03711"
+    },
+    {
+      "title": "Hope and promise - Study background",
+      "alt": "A quiet path through hills under sunrise",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-7-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-ribbon-7-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-1c9127699471",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Hope and promise - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-ribbon-7-bg-20261231"
+      },
+      "retainedArtId": "art-6ea36618911c"
+    },
+    {
+      "title": "Studying geographical possibilities - Study background",
+      "alt": "A neutral records desk with an abstract map and compass",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/map-americas-location-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/map-americas-location-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-747cba467958",
+        "page": "/timelines/life-of-christ-journey-map.html",
+        "pageTitle": "Life of Christ Journey Map",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Studying geographical possibilities - Study background",
+        "sourceHref": "/timelines/life-of-christ-journey-map.html#restored-scene-map-americas-location-bg-20261231"
+      },
+      "retainedArtId": "art-51e5ff593574"
+    },
+    {
+      "title": "Reading the Savior’s journey - Study background",
+      "alt": "A hillside stone path in an ancient Galilean-style landscape",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/map-reading-guide-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/map-reading-guide-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-266ecdff9aa3",
+        "page": "/timelines/life-of-christ-journey-map.html",
+        "pageTitle": "Life of Christ Journey Map",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Reading the Savior’s journey - Study background",
+        "sourceHref": "/timelines/life-of-christ-journey-map.html#restored-scene-map-reading-guide-bg-20261231"
+      },
+      "retainedArtId": "art-42fac2a2a867"
+    },
+    {
+      "title": "Studying sources - Study background",
+      "alt": "A neutral reference table with books and scrolls",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/map-sources-certainty-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/map-sources-certainty-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-8b8738368f82",
+        "page": "/timelines/life-of-christ-journey-map.html",
+        "pageTitle": "Life of Christ Journey Map",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Studying sources - Study background",
+        "sourceHref": "/timelines/life-of-christ-journey-map.html#restored-scene-map-sources-certainty-bg-20261231"
+      },
+      "retainedArtId": "art-d8a8b557a82f"
+    },
+    {
+      "title": "The Living Christ - Study background",
+      "alt": "An open scripture book on a warmly lit table",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/watch-path-visual-continue-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/watch-path-visual-continue-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-315b84b71eef",
+        "page": "/watch.html",
+        "pageTitle": "Watch",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The Living Christ - Study background",
+        "sourceHref": "/watch.html#restored-scene-watch-path-visual-continue-bg-20261231"
+      },
+      "retainedArtId": "art-a232ffd345e0"
+    },
+    {
+      "title": "Study the Savior - Study background",
+      "alt": "A quiet Galilean-style hillside at dawn",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/watch-path-visual-study-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/watch-path-visual-study-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-c5a7a2a4e815",
+        "page": "/watch.html",
+        "pageTitle": "Watch",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Study the Savior - Study background",
+        "sourceHref": "/watch.html#restored-scene-watch-path-visual-study-bg-20261231"
+      },
+      "retainedArtId": "art-0268542eaf2f"
+    },
+    {
+      "title": "The Savior’s life - Study background",
+      "alt": "An ancient countryside path and stone village",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/watch-path-visual-watch-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/watch-path-visual-watch-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-6c584b380273",
+        "page": "/watch.html",
+        "pageTitle": "Watch",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The Savior’s life - Study background",
+        "sourceHref": "/watch.html#restored-scene-watch-path-visual-watch-bg-20261231"
+      },
+      "retainedArtId": "art-e4d267d07c04"
+    },
+    {
+      "title": "Compassion and ministry — Study background",
+      "alt": "Symbolic valley and morning light, not an identified site in the Book of Mormon",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-angels-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-angels-20261231.webp",
+      "occurrence": {
+        "id": "source-44f64b2a7836",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Compassion and ministry — Study background",
+        "sourceHref": "/watch.html#video-angels"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Because of Him — Study background",
+      "alt": "Symbolic empty stone tomb at dawn",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-because-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-because-20261231.webp",
+      "occurrence": {
+        "id": "source-bd16b283b34b",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Because of Him — Study background",
+        "sourceHref": "/watch.html#video-because"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Book of Mormon — Study background",
+      "alt": "Two open books on a wooden desk",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-bom-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-bom-20261231.webp",
+      "occurrence": {
+        "id": "source-c3a06daff7d8",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Book of Mormon — Study background",
+        "sourceHref": "/watch.html#restored-scene-watch-bom-20261231"
+      },
+      "retainedArtId": "art-f9cc7944bde1"
+    },
+    {
+      "title": "Family — Study background",
+      "alt": "Simple family table set with bread and fruit",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-family-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-family-20261231.webp",
+      "occurrence": {
+        "id": "source-5957d06c4b47",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Family — Study background",
+        "sourceHref": "/watch.html#video-family"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Story of service — Study background",
+      "alt": "Wooden workbench and hand tools",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-mitch-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-mitch-20261231.webp",
+      "occurrence": {
+        "id": "source-8a51dc30f635",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Story of service — Study background",
+        "sourceHref": "/watch.html#video-mitch"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Pioneers — Study background",
+      "alt": "Open prairie and wagon trail in morning light",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-pioneers-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-pioneers-20261231.webp",
+      "occurrence": {
+        "id": "source-3c2a50a95d26",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Pioneers — Study background",
+        "sourceHref": "/watch.html#video-pioneers"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Prayer and revelation — Study background",
+      "alt": "Quiet room, stool and book in sunlight",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-prayer-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-prayer-20261231.webp",
+      "occurrence": {
+        "id": "source-90a4468bfe4a",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Prayer and revelation — Study background",
+        "sourceHref": "/watch.html#restored-scene-watch-prayer-20261231"
+      },
+      "retainedArtId": "art-798604cbf3da"
+    },
+    {
+      "title": "The risen Christ — Study background",
+      "alt": "Symbolic rock-cut tomb entrance with light",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-resurrected-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-resurrected-20261231.webp",
+      "occurrence": {
+        "id": "source-1470598e60c4",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The risen Christ — Study background",
+        "sourceHref": "/watch.html#video-resurrected"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "The Good Samaritan — Study background",
+      "alt": "Journey supplies and blanket beside a stone road",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-samaritan-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-samaritan-20261231.webp",
+      "occurrence": {
+        "id": "source-17332e24964b",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "The Good Samaritan — Study background",
+        "sourceHref": "/watch.html#video-samaritan"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Sacred song — Study background",
+      "alt": "Hymnbook and sheet music beside piano",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-song-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-song-20261231.webp",
+      "occurrence": {
+        "id": "source-e8bb60bf9eac",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Sacred song — Study background",
+        "sourceHref": "/watch.html#video-song"
+      },
+      "retainedArtId": null
+    },
+    {
+      "title": "Preparing for priesthood study - Study background",
+      "alt": "A calm rural river clearing and distant log cabin",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/aaronic-retained-lead-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/aaronic-retained-lead-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-0fe6e875bf6c",
+        "page": "/answers/aaronic-priesthood-restoration.html",
+        "pageTitle": "Aaronic Priesthood Restoration",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Preparing for priesthood study - Study background",
+        "sourceHref": "/answers/aaronic-priesthood-restoration.html#restored-scene-aaronic-retained-lead-bg-20261231"
+      },
+      "retainedArtId": "art-9f438f556e28"
+    },
+    {
+      "title": "Read for compassion, not comparison — Study background",
+      "alt": "Quiet chair beside a lit lamp",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/trials-compassion-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/trials-compassion-20261231.webp",
+      "occurrence": {
+        "id": "source-cbd0b2532e72",
+        "page": "/answers/faith-in-jesus-christ-during-trials.html",
+        "pageTitle": "How Can Faith in Jesus Christ Help During Trials?",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Read for compassion, not comparison — Study background",
+        "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#restored-scene-trials-compassion-20261231"
+      },
+      "retainedArtId": "art-c50fca8113ac"
+    },
+    {
+      "title": "A prayer from distress — Study background",
+      "alt": "Stone room with a small lamp and open grated window",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/trials-distress-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/trials-distress-20261231.webp",
+      "occurrence": {
+        "id": "source-533b6a7be4a3",
+        "page": "/answers/faith-in-jesus-christ-during-trials.html",
+        "pageTitle": "How Can Faith in Jesus Christ Help During Trials?",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "A prayer from distress — Study background",
+        "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#restored-scene-trials-distress-20261231"
+      },
+      "retainedArtId": "art-55c94be0d580"
+    },
+    {
+      "title": "Help before circumstances change — Study background",
+      "alt": "Bread, fruit and a folded blanket by a doorway",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/trials-help-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/trials-help-20261231.webp",
+      "occurrence": {
+        "id": "source-7f7f828f6d70",
+        "page": "/answers/faith-in-jesus-christ-during-trials.html",
+        "pageTitle": "How Can Faith in Jesus Christ Help During Trials?",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Help before circumstances change — Study background",
+        "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#restored-scene-trials-help-20261231"
+      },
+      "retainedArtId": "art-b0df28eecd0d"
+    },
+    {
+      "title": "Hope when endurance feels small — Study background",
+      "alt": "Rocky uphill path beneath a sunrise",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/trials-hope-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/trials-hope-20261231.webp",
+      "occurrence": {
+        "id": "source-898e5ade1c44",
+        "page": "/answers/faith-in-jesus-christ-during-trials.html",
+        "pageTitle": "How Can Faith in Jesus Christ Help During Trials?",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Hope when endurance feels small — Study background",
+        "sourceHref": "/answers/faith-in-jesus-christ-during-trials.html#restored-scene-trials-hope-20261231"
+      },
+      "retainedArtId": "art-a04352fbab9c"
+    },
+    {
+      "title": "The sheep beyond the present fold — Study background",
+      "alt": "Symbolic flock on grassy hillside, not identified ancient American geography",
+      "category": "Art & Study",
+      "categories": [
+        "Art & Study",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/shepherd-other-fold-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/shepherd-other-fold-20261231.webp",
+      "occurrence": {
+        "id": "source-a76c36eecb3b",
+        "page": "/art-study/the-good-shepherd.html",
+        "pageTitle": "The Good Shepherd - Art & Study",
+        "category": "Art & Study",
+        "kind": "gallery-only",
+        "title": "The sheep beyond the present fold — Study background",
+        "sourceHref": "/art-study/the-good-shepherd.html#restored-scene-shepherd-other-fold-20261231"
+      },
+      "retainedArtId": "art-02eeb2051ca0"
+    },
+    {
+      "title": "The Resurrection reaches beyond one morning — Study background",
+      "alt": "Symbolic interior of an empty tomb with folded cloth",
+      "category": "Art & Study",
+      "categories": [
+        "Art & Study",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/living-resurrection-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/living-resurrection-20261231.webp",
+      "occurrence": {
+        "id": "source-e1eecc17dff9",
+        "page": "/art-study/the-living-christ.html",
+        "pageTitle": "The Living Christ - Art & Study",
+        "category": "Art & Study",
+        "kind": "gallery-only",
+        "title": "The Resurrection reaches beyond one morning — Study background",
+        "sourceHref": "/art-study/the-living-christ.html#restored-scene-living-resurrection-20261231"
+      },
+      "retainedArtId": "art-ccf9dcfd92b9"
+    },
+    {
+      "title": "Continue studying - Study background",
+      "alt": "A notebook and books on a softly lit study desk",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/be-still-source-scene-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/be-still-source-scene-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-b2de565801ed",
+        "page": "/be-still-and-know.html",
+        "pageTitle": "Be Still and Know",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Continue studying - Study background",
+        "sourceHref": "/be-still-and-know.html#restored-scene-be-still-source-scene-bg-20261231"
+      },
+      "retainedArtId": "art-16351efe21de"
+    },
+    {
+      "title": "Keep studying - Study background",
+      "alt": "A clear mountain path with distant hills",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/whirlwinds-source-scene-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/whirlwinds-source-scene-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-28387f17616b",
+        "page": "/spiritual-whirlwinds.html",
+        "pageTitle": "Spiritual Whirlwinds",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Keep studying - Study background",
+        "sourceHref": "/spiritual-whirlwinds.html#restored-scene-whirlwinds-source-scene-bg-20261231"
+      },
+      "retainedArtId": "art-2d06a586cd41"
+    },
+    {
+      "title": "Watch and continue studying - Study background",
+      "alt": "A quiet modern study table with a blank-screen tablet and open books",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/presentation-study-bg/watch-channel-intro-bg-20261231.webp",
+      "thumbnail": "/assets/page-art/presentation-study-bg/watch-channel-intro-bg-20261231.webp",
+      "occurrence": {
+        "id": "source-5355bc10a9d6",
+        "page": "/watch.html",
+        "pageTitle": "Watch",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Watch and continue studying - Study background",
+        "sourceHref": "/watch.html#restored-scene-watch-channel-intro-bg-20261231"
+      },
+      "retainedArtId": "art-24875630c8c0"
+    },
+    {
+      "title": "Life of Christ — Study background",
+      "alt": "Sunrise over Galilee-like lake and rocky shore",
+      "category": "Gospel Studies",
+      "categories": [
+        "Gospel Studies",
+        "Study Backgrounds"
+      ],
+      "fullImage": "/assets/page-art/reading-scene-refinements/watch-life-20261231.webp",
+      "thumbnail": "/assets/page-art/reading-scene-refinements/watch-life-20261231.webp",
+      "occurrence": {
+        "id": "source-e96932a3b09f",
+        "page": "/watch.html",
+        "pageTitle": "Watch & Study Jesus Christ: Videos, Scripture & Hope",
+        "category": "Gospel Studies",
+        "kind": "gallery-only",
+        "title": "Life of Christ — Study background",
+        "sourceHref": "/watch.html#restored-scene-watch-life-20261231"
+      },
+      "retainedArtId": "art-91ce62321378"
     }
   ],
   "identityMigrations": [
