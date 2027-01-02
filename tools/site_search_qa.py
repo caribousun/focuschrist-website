@@ -54,11 +54,11 @@ for route in ('/history/emma-hale-smith.html',):
     doc=cache[route]
     wide=[n for n in doc.root.walk() if n.tag=='p' and n.attrs.get('data-fc-opening-placement')=='wide']
     compact=[n for n in doc.root.walk() if n.tag=='p' and n.attrs.get('data-fc-opening-placement')=='compact']
-    assert len(wide)==len(compact)==1,route
-    phrase=' '.join(visible(wide[0]).split())
-    assert phrase and not visible(compact[0]),route
+    assert len(wide)==len(compact)==2,route
+    phrases=[' '.join(visible(n).split()) for n in wide]
+    assert all(phrases) and len(set(phrases))==len(phrases) and all(not visible(n) for n in compact),route
     page=next(r for r in data['records'] if r['url']==route)
-    assert page['text'].count(phrase)==1,(route,phrase)
+    assert all(page['text'].count(phrase)==1 for phrase in phrases),(route,phrases)
 
 print(f'SEARCH QA PASS: {len(data["pages"])} public pages, {len(data["records"])} valid destinations; hidden/internal content excluded')
 
