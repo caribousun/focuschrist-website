@@ -1,0 +1,62 @@
+name: BOM Evidences actual scrolled original artwork R1 isolation
+on:
+  push:
+    branches: [qa/bom-evidences-old-art-scroll-r1-20270102]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - name: Actual old figure scroll and computed image state
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          cat > /tmp/bom-old.py <<'PY'
+          import os,hashlib,json,subprocess,threading,http.server
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='55a6ae3caa46287c542bf38c81a70b42c1d76398';assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C
+          T=subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip();lane=int(os.environ['LANE'])
+          out=Path('bom-old-art-scroll');out.mkdir()
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=s.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{s.server_port}'
+          JS="""e=>{const b=x=>{if(!x)return null;const r=x.getBoundingClientRect(),s=getComputedStyle(x);return {box:[r.x,r.y,r.width,r.height],display:s.display,visibility:s.visibility,opacity:s.opacity,contentVisibility:s.contentVisibility,background:s.backgroundImage,hidden:x.hidden,ariaHidden:x.getAttribute('aria-hidden')}};const a=e.querySelector('a'),im=e.querySelector('img');return {figure:b(e),anchor:b(a),image:b(im),src:im?.currentSrc||null,declared:im?.getAttribute('src')||null,natural:[im?.naturalWidth||0,im?.naturalHeight||0],href:a?.getAttribute('href')||null,html:e.outerHTML.slice(0,2500),ancestor:[...function*(){for(let q=e;q;q=q.parentElement)yield q}()].slice(0,6).map(q=>({tag:q.tagName,id:q.id,style:b(q)}))}}"""
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox']);pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1);pg.goto(origin+'/book-of-mormon-evidences.html',wait_until='networkidle',timeout=60000);pg.evaluate('document.fonts.ready')
+           inv=pg.evaluate("""()=>[...document.querySelectorAll('main figure')].filter(e=>e.querySelector('img')&&!e.id.startsWith('picture-study-rhythm-')).map((e,i)=>{e.dataset.r1OldFigure='old-'+(i+1);return {id:'old-'+(i+1),existing_id:e.id,enriched:e.getAttribute('data-enriched-study-art'),exclusive:e.getAttribute('data-exclusive-artwork'),caption:e.querySelector('figcaption h3')?.textContent.trim()||'',selector:'[data-r1-old-figure="old-'+(i+1)+'"]'}})""")
+           (out/'inventory.json').write_text(json.dumps({'candidate':C,'tree':T,'route':'/book-of-mormon-evidences.html','width':390,'height':844,'inventory':inv},indent=2))
+           for it in inv[lane-1::3]:
+            r=dict(it);f=pg.locator(it['selector'])
+            try:
+             r['initial']=f.evaluate(JS);f.scroll_into_view_if_needed(timeout=10000);pg.wait_for_timeout(180)
+             im=f.locator('img').first
+             if im.count():im.evaluate("async e=>{e.loading='eager';try{await e.decode()}catch{}}")
+             pg.wait_for_timeout(150);r['settled']=f.evaluate(JS)
+             pic=out/(it['id']+'.jpg');pg.screenshot(path=str(pic),type='jpeg',quality=78);r['screenshot']={'path':pic.name,'sha256':hashlib.sha256(pic.read_bytes()).hexdigest()}
+             r['loaded_visible']=r['settled']['image'] is not None and r['settled']['image']['box'][2]>0 and r['settled']['image']['box'][3]>0 and r['settled']['natural'][0]>0
+            except Exception as e:r['issue']=str(e)[:500];r['loaded_visible']=False
+            (out/(it['id']+'.json')).write_text(json.dumps(r,indent=2));print(it['id'],it['caption'],r.get('loaded_visible'),r.get('issue',''),flush=True)
+           b.close()
+          
+          PY
+          python /tmp/bom-old.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bom-old-art-scroll-${{ matrix.lane }}
+          path: bom-old-art-scroll
+          retention-days: 5
