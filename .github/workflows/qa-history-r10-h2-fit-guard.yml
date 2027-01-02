@@ -1,0 +1,29 @@
+name: Mandatory usable viewport gate regression QA
+on:
+  push:
+    branches: [qa/history-r10-h2-fit-guard-20270102]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact tightened guard regressions and prior permit rejection
+        run: |
+          test "$(git rev-parse HEAD^)" = "8ea296b2f427ad043d044d9bd51dd95d549114af"
+          python tools/test_opening_viewport.py
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'tools')
+          from release_permit import special_gate_scope
+          p=json.load(open('docs/release-gate-permit.json'))
+          try: special_gate_scope(p,p['candidate'])
+          except ValueError as e: assert 'usable-viewport' in str(e),str(e); print('Prior permit without short usable viewport proof rejected:',e)
+          else: raise AssertionError('Stale missing short viewport proof allowed')
+          PY
