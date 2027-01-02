@@ -1,0 +1,99 @@
+name: Faith exact mobile reading order and depth viewer native proof
+on:
+  push:
+    branches: [qa/faith-mobile-order-native-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+        mode: [candidate,baseline]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5183f265d0ba455c5fd774fba098cbf4415a32d2
+      - run: |
+          git fetch --depth=1 origin 5c2aa6671d45d323f9e67c8097d6bcd112f567e9
+          git show 5c2aa6671d45d323f9e67c8097d6bcd112f567e9:answers/faith.html > /tmp/faith-baseline.html
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/server.log 2>&1 &
+          sleep 2
+          WIDTH=${{ matrix.width }} MODE=${{ matrix.mode }} python - <<'PY'
+          import json,os,pathlib,hashlib
+          from playwright.sync_api import sync_playwright
+          w=int(os.environ['WIDTH']);h=844 if w==390 else 900 if w==1366 else 1000
+          mode=os.environ['MODE'];out=pathlib.Path('proof');out.mkdir()
+          page_bytes=pathlib.Path('answers/faith.html').read_bytes() if mode=='candidate' else pathlib.Path('/tmp/faith-baseline.html').read_bytes()
+          measure="""e=>{const f=e.querySelector(':scope>.faith-stage-art,:scope>.faith-figure');const copy=[...e.children].find(x=>x!==f&&getComputedStyle(x).display!=='none');const box=x=>{if(!x)return null;let r=x.getBoundingClientRect(),s=getComputedStyle(x);return {x:r.x,y:r.y,w:r.width,h:r.height,order:s.order,text:x.innerText,visible:!!x.getClientRects().length}};const im=f?.querySelector('img');return {id:e.id||f?.id,figure:box(f),copy:box(copy),art:im?.currentSrc,natural:[im?.naturalWidth,im?.naturalHeight],figureAfter:!!(f&&copy&&f.getBoundingClientRect().top>=copy.getBoundingClientRect().bottom-.5)}}"""
+          rows=[];errors=[]
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox'])
+           page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=(w==390),has_touch=(w==390))
+           page.on('pageerror',lambda e:errors.append(str(e)))
+           if mode=='baseline':
+            page.route('**/answers/faith.html',lambda r:r.fulfill(status=200,content_type='text/html; charset=utf-8',body=page_bytes))
+           page.goto('http://127.0.0.1:8765/answers/faith.html',wait_until='domcontentloaded')
+           page.evaluate('document.fonts.ready');page.wait_for_timeout(200)
+           def grab(name):
+            file=out/(name+'.jpg');page.screenshot(path=str(file),type='jpeg',quality=85);return {'file':file.name,'sha256':hashlib.sha256(file.read_bytes()).hexdigest()}
+           grab('opening')
+           # Major stage and ordinary reading-row actual native geometry/screens; only top-level visible units, not hidden panel markup.
+           units=page.locator('.faith-stage-opening,.faith-illustrated').all()
+           for idx,u in enumerate(units):
+            if not u.is_visible():continue
+            u.scroll_into_view_if_needed();u.locator(':scope>.faith-stage-art img,:scope>.faith-figure img').first.evaluate("async e=>{try{await e.decode()}catch(_){}}")
+            m=u.evaluate(measure);m['kind']='stage' if u.evaluate("e=>e.classList.contains('faith-stage-opening')") else 'story'
+            m['screenshot']=grab(f'body-{idx:02d}-{m["id"] or "unit"}');rows.append(m)
+           # Every single native reader teaching, actual modal selection and artwork open/close; navigation tests between consecutive panels.
+           groups=page.locator('.faith-depth').all()
+           depth=[]
+           for group in groups:
+            gid=group.get_attribute('id');summary=group.locator(':scope>summary');summary.scroll_into_view_if_needed();summary.click()
+            dialog=page.locator('#'+gid+'-reader');dialog.wait_for(state='visible')
+            ids=group.locator('[data-faith-reading-panel]').evaluate_all("xs=>xs.map(x=>x.id)")
+            for i,id in enumerate(ids):
+             tile=dialog.locator(f'.faith-depth-tile[data-faith-reading="{id}"]')
+             panel=dialog.locator('#'+id)
+             if not panel.is_visible():
+              if not tile.is_visible():
+               allbtn=dialog.locator('[data-faith-all]')
+               if allbtn.is_visible():allbtn.click()
+              tile.click()
+             panel.wait_for(state='visible')
+             unit=panel.locator('.faith-depth-reading-grid').first if panel.locator('.faith-depth-reading-grid').count() else panel
+             img=unit.locator('figure.faith-figure img').first
+             img.evaluate("async e=>{try{await e.decode()}catch(_){}}")
+             m=unit.evaluate(measure);m['id']=id;m['group']=gid;m['kind']='depth';m['reader_visible']=dialog.is_visible();m['progress']=dialog.locator('.faith-reader-progress').inner_text()
+             m['prev_enabled']=dialog.locator('[data-faith-prev]').is_enabled();m['next_enabled']=dialog.locator('[data-faith-next]').is_enabled();m['reading_screenshot']=grab('depth-'+id+'-reading')
+             art=unit.locator('figure.faith-figure a[data-full-image-viewer],figure.faith-figure a[data-topic-artwork-detail]').first
+             art.scroll_into_view_if_needed();m['art_screenshot']=grab('depth-'+id+'-art-order')
+             # Test actual opened viewer and full art decode; no script-forced visual state.
+             art.click()
+             viewer=page.locator('dialog.fc-full-image-viewer[open]')
+             viewer.wait_for(state='visible',timeout=10000)
+             vimg=viewer.locator('img').first;vimg.evaluate("async e=>{try{await e.decode()}catch(_){}}")
+             m['viewer']=vimg.evaluate("e=>{let r=e.getBoundingClientRect();return {natural:[e.naturalWidth,e.naturalHeight],rect:[r.x,r.y,r.width,r.height],src:e.currentSrc,visible:!!e.getClientRects().length}}")
+             m['viewer_screenshot']=grab('depth-'+id+'-viewer')
+             viewer.locator('.fc-full-image-close').click();viewer.wait_for(state='hidden')
+             m['returns_selected']=panel.is_visible() and dialog.is_visible()
+             # Validate next actually selects the next panel where available; all teachings and close also verified.
+             if i+1<len(ids) and dialog.locator('[data-faith-next]').is_visible():
+              dialog.locator('[data-faith-next]').click();m['next_reaches']=dialog.locator('#'+ids[i+1]).is_visible()
+              dialog.locator('[data-faith-prev]').click();m['prev_returns']=panel.is_visible()
+             if dialog.locator('[data-faith-all]').is_visible():
+              dialog.locator('[data-faith-all]').click();m['all_returns']=tile.is_visible()
+             depth.append(m)
+            dialog.locator('.faith-reader-x').click();dialog.wait_for(state='hidden');depth[-1]['group_close_returns']=summary.is_visible() and summary.get_attribute('aria-expanded')=='false'
+           b.close()
+          (out/'result.json').write_text(json.dumps({'candidate':'5183f265d0ba455c5fd774fba098cbf4415a32d2','candidate_tree':'de0ebbd33cf7ca0e880f9bc984a801cd089ca990','baseline':'5c2aa6671d45d323f9e67c8097d6bcd112f567e9','width':w,'mode':mode,'source_sha256':hashlib.sha256(page_bytes).hexdigest(),'body':rows,'depth':depth,'errors':errors},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faith-mobile-order-${{ matrix.mode }}-${{ matrix.width }}
+          path: proof
