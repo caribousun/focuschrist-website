@@ -1,0 +1,82 @@
+name: Exact Doctrine R3 restored scenic backgrounds and Evidences old artwork sizing
+on:
+  push:
+    branches: [qa/doctrine-r3-background-evidences-20270102]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390,1366,1920]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - name: Restored scene actual native paint and old illustration geometry
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          cat > /tmp/r3.py <<'PY'
+          import json,subprocess,threading,http.server,hashlib,os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='42f4f58f0f69c9d2a48f6064a1c1ef8e4dd76b0b';T='b4baed202e2eebed9cdd40c782ef07aa9b3612e8'
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C
+          assert subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip()==T
+          W=int(os.environ['WIDTH']);H={390:844,1366:848,1920:1000}[W]
+          out=Path('r3-native');out.mkdir(exist_ok=True)
+          class Q(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*_):pass
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=server.serve_forever,daemon=True).start()
+          root=f'http://127.0.0.1:{server.server_port}';rows=[]
+          assets={'smith-family-bg-20261231.webp':'4b5f70631d4afed397fda2a9578dd31bed587f3d','hale-family-bg-20261231.webp':'45b009e9deb1aaf19086bb9aead8ad314bfc5a88','joseph-emma-children-bg-20261231.webp':'4f7d39fe7e3fb4b46c9c0496782ece47357eecaf','life-remembrance-bg-20261231.webp':'8e15ace6eae934dc4ab51355ecac372739ca39a9','joseph-family-records-bg-20261231.webp':'a63771fc7ac28678f1fa3cb798ca706ea76e6137'}
+          def shot(page,name):
+           f=out/(name+'.jpg');page.screenshot(path=str(f),quality=85,type='jpeg');return {'file':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+          with sync_playwright() as p:
+           browser=p.chromium.launch(args=['--no-sandbox'])
+           page=browser.new_page(viewport={'width':W,'height':H});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+           page.goto(root+'/answers/who-was-joseph-smith.html',wait_until='domcontentloaded');page.evaluate("()=>document.fonts.ready")
+           for name,blob in assets.items():
+            path='/assets/page-art/presentation-study-bg/'+name
+            assert subprocess.check_output(['git','rev-parse',C+':'+path[1:]],text=True).strip()==blob
+            matches=page.evaluate("""path=>Array.from(document.querySelectorAll('main,main *')).filter(e=>{let r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).backgroundImage.includes(path)&&!e.closest('[hidden]')}).map(e=>{let r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,cls:e.className,background:getComputedStyle(e).backgroundImage,top:r.top+scrollY,width:r.width,height:r.height}})""",path)
+            assert matches,(name,'no visible computed background')
+            url=root+path;response=page.request.get(url);assert response.ok
+            size=page.evaluate("""async url=>{let im=new Image;im.src=url;await im.decode();return [im.naturalWidth,im.naturalHeight]}""",url);assert min(size)>0
+            page.evaluate("y=>scrollTo({top:Math.max(0,y-90),behavior:'instant'})",matches[0]['top']);page.wait_for_timeout(200)
+            rows.append({'type':'background','asset':name,'blob':blob,'sha256':hashlib.sha256(response.body()).hexdigest(),'matches':matches,'size':size,'shot':shot(page,name),'pass':True})
+           page.close()
+           page=browser.new_page(viewport={'width':W,'height':H});page.on('pageerror',lambda e:errors.append(str(e)))
+           page.goto(root+'/book-of-mormon-evidences.html',wait_until='domcontentloaded');page.evaluate("()=>document.fonts.ready")
+           figs=page.locator('figure.fc-study-visual[data-exclusive-artwork]:not(.bom-visual-guide):not(.jj-art):not(.fc-priesthood-scene):not(.fc-study-visual--panel):not(.fc-stand-series-art)')
+           assert figs.count()>0
+           def state(img):
+            return img.evaluate("""e=>{let r=e.getBoundingClientRect(),a=e.parentElement.getBoundingClientRect(),f=e.closest('figure').getBoundingClientRect();return {src:e.currentSrc,natural:[e.naturalWidth,e.naturalHeight],img:[r.width,r.height],anchor:[a.width,a.height],figure:[f.width,f.height],loading:e.loading}}""")
+           init=[state(f.locator('img').first) for f in figs.all()]
+           for i,fig in enumerate(figs.all()):
+            im=fig.locator('img').first;name=fig.get_attribute('data-exclusive-artwork');fig.evaluate("e=>e.scrollIntoView({behavior:'instant',block:'center'})")
+            page.wait_for_function("""name=>{let f=Array.from(document.querySelectorAll('figure[data-exclusive-artwork]')).find(e=>e.dataset.exclusiveArtwork===name);let i=f&&f.querySelector('img');return i&&i.complete&&i.naturalWidth>0&&i.getBoundingClientRect().width>50&&i.getBoundingClientRect().height>50}""",arg=name,timeout=10000)
+            final=state(im)
+            assert final['natural'][0]>0 and final['img'][0]>50 and final['img'][1]>50
+            if W<=700:assert abs(final['anchor'][0]-final['figure'][0])<8,(name,final)
+            rows.append({'type':'old-art','id':name,'initial':init[i],'settled':final,'shot':shot(page,name),'pass':True})
+           page.close();browser.close()
+          assert not errors,errors
+          (out/'results.json').write_text(json.dumps({'candidate':C,'tree':T,'width':W,'rows':rows,'errors':errors},indent=2))
+          print('native exact',W,len(rows),flush=True)
+          PY
+          python /tmp/r3.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doctrine-r3-native-${{ matrix.width }}
+          path: r3-native
+          retention-days: 5
