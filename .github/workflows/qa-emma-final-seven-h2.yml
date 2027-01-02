@@ -1,0 +1,73 @@
+name: Emma final final exact H2 usable viewport proof
+on:
+  push:
+    branches: [qa/emma-final-seven-h2-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7e4cc06f84fb019c9facd7e43e5ee326b7638650
+      - run: |
+          pip install playwright
+          playwright install chromium
+          python -m http.server 8765 >/tmp/server.log 2>&1 &
+          sleep 2
+          SHARD=${{ matrix.shard }} python - <<'PY'
+          import json,os,pathlib,hashlib
+          from playwright.sync_api import sync_playwright
+          route=['art-gallery.html','search.html','history/emma-hale-smith.html','history/emma-hymns.html','history/emma-last-testimony.html','history/emma-relief-society.html','history/emma-winter-crossing.html'][int(os.environ['SHARD'])]
+          out=pathlib.Path('proof');out.mkdir()
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          sizes=[(320,620),(360,680),(390,700),(390,733),(430,780),(390,844),(320,780),(360,780),(390,780),(414,780)]
+          sequence=[(390,844),(390,780),(390,733),(390,700),(390,844)]
+          snap="""()=>{const vv=visualViewport;const els=[...document.querySelectorAll('.fc-unified-continue,.fc-scroll-cue,.scrollcue')];const visible=e=>!!(e&&e.getClientRects().length&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&+getComputedStyle(e).opacity>0);const c=els.find(visible)||null;const o=c?.closest('[data-unified-opening],.fc-life-opening,.fc-page-intro,.cfm-hero,.gc-intro,.heroband')||c?.parentElement;const h=[...document.querySelectorAll('.fc-visual-hero,.fc-life-hero')].find(visible);const t=o?.querySelector('h1');const r=c?.getBoundingClientRect();const vt=vv?.offsetTop||0,vl=vv?.offsetLeft||0;const top=vt,bottom=vt+Math.min(innerHeight,vv?.height||innerHeight),left=vl,right=vl+Math.min(innerWidth,vv?.width||innerWidth);const copy=o?.innerText||'';const bounds=e=>{if(!e)return null;let b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height]};return {ready:document.readyState,viewport:[innerWidth,innerHeight],opening_continue:!!c,geometry:r?{usable_top:top,usable_bottom:bottom,usable_left:left,usable_right:right,cta_top:r.top,cta_bottom:r.bottom,cta_left:r.left,cta_right:r.right,visible:visible(c)}:null,copy,copyParts:o?[...o.querySelectorAll('h1,p,.lede,.fc-topic-subtitle')].filter(visible).map(e=>({text:e.innerText,rect:bounds(e)})):[],title:t?.innerText||null,cueCount:els.length,hero:bounds(h),opening:bounds(o),visual:[vv?.width,vv?.height,vt,vl,vv?.scale],href:c?.getAttribute('href')||null}}"""
+          trace="""(()=>{window.__h2trace=[];const s="""+snap+""";let last='';function f(){const x=s();if(x.ready!=='loading'){const k=JSON.stringify([x.geometry,x.copy,x.hero,x.opening,x.visual]);if(k!==last){last=k;window.__h2trace.push({ms:performance.now(),...x})}}if(performance.now()<10000)requestAnimationFrame(f)}requestAnimationFrame(f)})()"""
+          def shot(page,name):
+           file=out/(name+'.jpg');page.screenshot(path=str(file),type='jpeg',quality=86);return {'file':file.name,'sha256':sha(file.read_bytes())}
+          def capture(page,label,w,h,resize=False):
+           page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+           cold=page.evaluate(snap);cp=shot(page,label+'-cold');cold_after=page.evaluate(snap)
+           page.evaluate('document.fonts.ready');page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');page.wait_for_timeout(120)
+           settled=page.evaluate(snap);sp=shot(page,label+'-settled');after=page.evaluate(snap)
+           trace=page.evaluate('window.__h2trace||[]')
+           def stable(a,b):
+            if a['opening_continue']!=b['opening_continue'] or a['copy']!=b['copy']:return False
+            if a['geometry'] is None:return b['geometry'] is None
+            return all(abs(a['geometry'][k]-b['geometry'][k])<=1 for k in ('cta_top','cta_bottom','cta_left','cta_right')) and a['geometry']['visible']==b['geometry']['visible']
+           # Trace includes earlier cold paint; any visible CTA/copy change before settled is retained for reviewer.
+           relevant=[x for x in trace if x['opening_continue'] and x['copy'] and x['viewport']==[w,h]]
+           # During resize, stale same-size traces from previous step are excluded by resetting trace immediately before set_viewport_size.
+           text_flash=any(x['copy']!=settled['copy'] for x in relevant) or cold['copy']!=settled['copy']
+           late=not stable(cold,settled) or not stable(cold,cold_after) or not stable(settled,after) or any(not stable(x,settled) for x in relevant)
+           state={'viewport':[w,h],'capture_kind':'actual_native','opening_continue':settled['opening_continue'],'cold_screenshot_sha256':cp['sha256'],'settled_screenshot_sha256':sp['sha256'],'screenshot_sha256':sp['sha256'],'cold_screenshot':cp['file'],'settled_screenshot':sp['file'],'cold':cold['geometry'],'settled':settled['geometry'],'cold_copy_sha256':sha(cold['copy'].encode()),'settled_copy_sha256':sha(settled['copy'].encode()),'text_flash':text_flash,'late_layout_shift':late,'raw':{'cold':cold,'settled':settled,'cold_after':cold_after,'after':after,'trace':relevant}}
+           return state
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox']);states=[];resizes=[];errors=[]
+           for w,h in sizes:
+            page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=True,has_touch=True)
+            page.on('pageerror',lambda e:errors.append(str(e)));page.add_init_script(trace)
+            page.goto('http://127.0.0.1:8765/'+route,wait_until='domcontentloaded')
+            states.append(capture(page,f'{w}x{h}',w,h))
+            page.close()
+           if states[0]['opening_continue']:
+            page=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True);page.on('pageerror',lambda e:errors.append(str(e)));page.add_init_script(trace);page.goto('http://127.0.0.1:8765/'+route,wait_until='domcontentloaded');page.evaluate('document.fonts.ready')
+            for i,(w,h) in enumerate(sequence):
+             page.evaluate('window.__h2trace=[]');page.set_viewport_size({'width':w,'height':h});resizes.append(capture(page,f'resize-{i}-{w}x{h}',w,h,True))
+            page.close()
+           b.close()
+          proof={'candidate_commit':'7e4cc06f84fb019c9facd7e43e5ee326b7638650','candidate_tree':'e63927db57e1ac24b3d7d1fb8b190a52e88f6444','route':route,'source_blob_sha256':sha(pathlib.Path(route).read_bytes()),'opening_continue':states[0]['opening_continue'],'cold_states':states,'resize_states':resizes,'errors':errors}
+          (out/'result.json').write_text(json.dumps(proof,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emma-final-seven-h2-${{ matrix.shard }}
+          path: proof
