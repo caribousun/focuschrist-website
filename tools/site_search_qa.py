@@ -60,5 +60,12 @@ for route in ('/history/emma-hale-smith.html',):
     page=next(r for r in data['records'] if r['url']==route)
     assert page['text'].count(phrase)==1,(route,phrase)
 
+# Authored note copies only suppress the exact same wide source text.
+fixture=Document();fixture.feed('<main><p data-fc-authored-responsive-copy><span data-fc-wide-copy>Exact note words.</span><span data-fc-compact-copy>Different concise words.</span></p><p data-fc-authored-note-copy>Exact note words.</p><p data-fc-authored-note-copy>Distinct note words.</p><div hidden><p data-fc-authored-responsive-copy><span data-fc-wide-copy>Only hidden wide words.</span></p></div><p data-fc-authored-note-copy>Only hidden wide words.</p></main>')
+text=visible(fixture.root)
+assert text.count('Exact note words.')==1
+assert 'Different concise words.' in text and 'Distinct note words.' in text
+assert text.count('Only hidden wide words.')==1
+
 print(f'SEARCH QA PASS: {len(data["pages"])} public pages, {len(data["records"])} valid destinations; hidden/internal content excluded')
 

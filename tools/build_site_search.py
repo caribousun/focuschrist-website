@@ -46,8 +46,32 @@ def _identical_authored_compact_paragraph(n):
             return True
     return False
 
+def _identical_authored_note_copy(n):
+    """Suppress only an explicitly authored mobile note that repeats the exact
+    visible-in-source wide span of this same document. Distinct notes remain."""
+    if n.tag != 'p' or 'data-fc-authored-note-copy' not in n.attrs:
+        return False
+    text = clean(_authored_source_text(n))
+    if not text:
+        return False
+    root = n
+    while root.parent is not None:
+        root = root.parent
+    for wide in root.walk():
+        if wide.tag != 'span' or 'data-fc-wide-copy' not in wide.attrs or clean(_authored_source_text(wide)) != text:
+            continue
+        parent = wide.parent
+        if parent is None or parent.tag != 'p' or 'data-fc-authored-responsive-copy' not in parent.attrs:
+            continue
+        ancestor = wide
+        while ancestor is not None and not source_hidden(ancestor):
+            ancestor = ancestor.parent
+        if ancestor is None:
+            return True
+    return False
+
 def hidden(n):
-    return source_hidden(n) or _identical_authored_compact_paragraph(n)
+    return source_hidden(n) or _identical_authored_compact_paragraph(n) or _identical_authored_note_copy(n)
 
 def visible(n):
     if hidden(n): return ''
@@ -61,6 +85,25 @@ def category(path):
     if path.startswith('/history/') or path in {'/church-history.html', '/joseph-smith-likeness.html', '/pioneers.html'}: return 'History'
     if path == '/watch.html': return 'Watch'
     return 'Study'
+
+# These two route documents intentionally have a client-populated event-pane
+# <main>; their authored heading and overview sit outside it. Only index that
+# existing public HTML, never the dynamic event payload or a new answer source.
+_AUTHORED_TIMELINE_OVERVIEWS = {
+    '/timelines/latter-day-saint-church-history-timeline.html': 'history-journey-overview',
+    '/timelines/life-of-christ-journey-map.html': 'life-journey-overview',
+}
+
+def page_search_text(path, main, nodes):
+    if path not in _AUTHORED_TIMELINE_OVERVIEWS:
+        return clean(visible(main))
+    headers = [n for n in nodes if n.tag == 'header' and
+               {'fc-page-intro', 'timeline-life-intro'} <= set(n.attrs.get('class', '').split())]
+    overviews = [n for n in nodes if n.tag == 'section' and
+                 n.attrs.get('id') == _AUTHORED_TIMELINE_OVERVIEWS[path]]
+    if len(headers) != 1 or len(overviews) != 1:
+        raise ValueError('Authored timeline heading/overview changed: ' + path)
+    return clean(' '.join((visible(headers[0]), visible(overviews[0]), visible(main))))
 
 def build():
     pages = sorted({('/index.html' if urlsplit(x.text).path in {'','/'} else urlsplit(x.text).path) for x in ET.parse(ROOT/'sitemap.xml').getroot().findall('{*}url/{*}loc')})
@@ -102,7 +145,7 @@ def build():
                     search_keywords += ' ' + m.group(2) + ' ' + m.group(1).replace('-',' ') + ' schedule'
                     break
         base = {'url':path, 'title':title, 'pageTitle':title, 'category':category(path), 'keywords':clean(Path(path).stem.replace('-',' ') + ' ' + search_keywords)}
-        records.append(dict(base, text=clean(visible(main)), excerpt=clean(meta)))
+        records.append(dict(base, text=page_search_text(path, main, nodes), excerpt=clean(meta)))
         used = set()
         for heading in nodes:
             if heading.tag not in {'h2','h3'}: continue
