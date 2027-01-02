@@ -356,6 +356,7 @@
             const figure = trigger.closest('figure, .fc-marriage-era, .fc-foundation-card');
 
             const caption = figure.querySelector('[data-picture-panel-copy]') || figure.querySelector('figcaption, .fc-marriage-era__copy, .fc-foundation-card-copy');
+            const rhythmIllustration = figure.matches('figure.fc-rhythm-inline[id^="picture-study-rhythm-"]');
 
             const target = readingTarget(figure, index);
 
@@ -381,7 +382,7 @@
 
             let sources = officialLinks(caption);
 
-            if (!record.study) {
+            if (!rhythmIllustration && !record.study) {
 
                 if (!sources.length) sources = officialLinks(figure.closest('.fc-marriage-era'));
 
@@ -395,7 +396,7 @@
 
             }
 
-            if (document.body.classList.contains('fc-doctrine-study')) {
+            if (!rhythmIllustration && document.body.classList.contains('fc-doctrine-study')) {
                 const chapter = figure.closest('.dc-chapter');
                 const witness = figure.closest('.dc-scene');
                 const localSection = figure.closest('.dc-canon-panel, .dc-invite');
@@ -650,7 +651,8 @@
 
         pictures.forEach(function (trigger, index) {
             const record = recordFor(trigger, index);
-            if ((!record.sources.length && !record.study) || !record.paragraphs.length) return;
+            const rhythmIllustration = trigger.closest('figure.fc-rhythm-inline[id^="picture-study-rhythm-"]');
+            if ((!record.sources.length && !record.study && !rhythmIllustration) || !record.paragraphs.length) return;
             connectOpener(trigger, record);
             if (heroOpener && trigger.parentElement.id === heroOpener.dataset.sacredHeroArt) {
                 connectOpener(heroOpener, record);

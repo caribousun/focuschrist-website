@@ -17,7 +17,7 @@ def sha(s,n):return isinstance(s,str) and bool(re.fullmatch(r'[0-9a-f]{'+str(n)+
 def check(ok,err):
     if not ok:raise ValueError(err)
 def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
-GUARD_ONLY={'tools/release_permit.py','tools/hero_preservation.py','tools/story_coverage.py','tools/likeness_evidence.py'}
+GUARD_ONLY={'tools/release_permit.py','tools/hero_preservation.py','tools/story_coverage.py','tools/likeness_evidence.py','tools/test_home_alignment.py'}
 # These two generated Worker source files are not browser route dependencies.
 # They remain in the cumulative Pages diff/permit. Only a separately deployed,
 # unchanged Worker carry-forward may narrow browser route impact.
@@ -99,6 +99,87 @@ def proof_scope(r,c):
 # cannot certify first paint or a fully visible Continue control.
 OPENING_SHORT_VIEWPORTS=((320,620),(320,780),(360,680),(360,780),(390,700),(390,733),(390,780),(414,780),(430,780),(390,844))
 OPENING_RESIZE_SEQUENCE=((390,844),(390,780),(390,733),(390,700),(390,844))
+# Wyatt's mandatory Home-coordinate rule. Reference must be measured on
+# the exact candidate Home, not inferred from CSS or a previous screenshot.
+HOME_ALIGNMENT_VIEWPORTS=OPENING_SHORT_VIEWPORTS+((650,360),(736,360),(844,390),(915,360),(1366,900),(1920,1080))
+HOME_ALIGNMENT_TOLERANCE=0.5
+def home_alignment_proof(proof,c,keys,verify_git=False):
+    check(isinstance(proof,dict) and proof.get('policy')=='FC-HOME-CONTINUE-ALIGNMENT-v1' and proof.get('result')=='PASS','mandatory Home Continue alignment proof missing/failed')
+    check(proof.get('candidate_commit')==c['commit'] and proof.get('candidate_tree')==c['tree'],'stale Home alignment candidate')
+    check(proof.get('reviewer')=='visual_answers' and sha(proof.get('native_evidence_sha256'),64) and sha(proof.get('reviewer_receipt_sha256'),64),'missing independent Home alignment evidence')
+    ref=proof.get('reference');check(isinstance(ref,dict) and ref.get('route')=='index.html' and ref.get('opening_continue') is True,'Home itself must supply actual Continue reference')
+    def bind(row):
+        check(sha(row.get('source_blob_sha256'),64),'no exact alignment source hash')
+        if verify_git:check(hashlib.sha256(subprocess.check_output(['git','show',c['commit']+':'+row['route']])).hexdigest()==row['source_blob_sha256'],'alignment source hash differs from exact candidate: '+row['route'])
+    required=HOME_ALIGNMENT_VIEWPORTS
+    def finite(x):return type(x) in (int,float) and math.isfinite(x)
+    def verify_states(row,field,seq,required_order=False):
+        vals=row.get(field);check(isinstance(vals,list) and len(vals)==len(seq),'incomplete Home alignment state census: '+row['route'])
+        pairs=[tuple(x.get('viewport',[])) for x in vals];check(pairs==list(seq) if required_order else sorted(pairs)==sorted(seq),'wrong Home alignment viewport sequence: '+row['route'])
+        for x in vals:
+            check(x.get('capture_kind')=='actual_native' and sha(x.get('cold_screenshot_sha256'),64) and sha(x.get('settled_screenshot_sha256'),64),'missing actual Home alignment screenshots')
+            check(x.get('text_flash') is False and x.get('late_layout_shift') is False and x.get('opening_continue') is row['opening_continue'],'missing/changed CTA or initial movement')
+            if row['opening_continue'] is False:
+                check(x.get('cold') is None and x.get('settled') is None,'no-CTA disposition contradicts actual rectangle')
+                continue
+            for phase in ('cold','settled'):
+                r=x.get(phase);check(isinstance(r,dict) and all(finite(r.get(k)) for k in ('cta_top','cta_bottom','cta_left','cta_right','usable_top','usable_bottom','usable_left','usable_right')),'invalid measured Home alignment geometry')
+                vw,vh=x['viewport']
+                check(0<=r['usable_top']<r['usable_bottom']<=vh+1 and 0<=r['usable_left']<r['usable_right']<=vw+1,'invalid measured alignment visualViewport bounds')
+                check(r.get('visible') is True and r['cta_right']>r['cta_left'] and r['cta_bottom']>r['cta_top'],'hidden or invalid Continue')
+                check(r['cta_left']>=r['usable_left'] and r['cta_right']<=r['usable_right'],'horizontal Continue clipping')
+                within=r['cta_top']>=r['usable_top'] and r['usable_bottom']-r['cta_bottom']>=8
+                below=r['cta_top']>=r['usable_bottom']
+                short_landscape=vw>vh and vh<=500
+                check(within or (short_landscape and below and x.get('reachable_whole') is True and x.get('continue_clicked') is True and sha(x.get('reachable_screenshot_sha256'),64)),'Continue clipped or not actually reachable')
+            check(all(abs(x['cold'][k]-x['settled'][k])<=HOME_ALIGNMENT_TOLERANCE for k in ('cta_top','cta_bottom','cta_left','cta_right')),'Continue moved between initial and settled paint')
+            check(sha(x.get('cold_copy_sha256'),64) and x['cold_copy_sha256']==x.get('settled_copy_sha256'),'opening copy moved or disappeared')
+        return vals
+    # Every authored or dynamically installed Continue control needs a named
+    # native disposition, including section/reader/detail controls, not just the
+    # opening class selector. In-flow navigation stays in its semantic section;
+    # only opening/section-entry controls align to the Home viewport reference.
+    inventory=proof.get('continue_control_inventory')
+    check(isinstance(inventory,dict) and inventory.get('reviewer')=='visual_answers' and inventory.get('result')=='PASS','missing independently reviewed all-Continue census')
+    check(sha(inventory.get('native_events_sha256'),64) and sha(inventory.get('reviewer_receipt_sha256'),64),'missing native controls census evidence')
+    ir=inventory.get('routes')
+    check(isinstance(ir,list) and len(ir)==len(keys) and {r.get('route') for r in ir}==keys,'missing Continue control audit route')
+    for route in ir:
+        bind(route)
+        check(route.get('unreviewed_controls')==0 and route.get('unreviewed_sections')==0 and route.get('unresolved_misalignment')==0,'unreviewed or failed Continue section control')
+        controls=route.get('controls')
+        check(isinstance(controls,list) and route.get('control_count')==len(controls),'incomplete exact Continue control inventory')
+        identities=set()
+        for entry in controls:
+            check(isinstance(entry,dict) and isinstance(entry.get('identity'),str) and entry['identity'] and entry['identity'] not in identities,'duplicate or missing Continue control identity')
+            identities.add(entry['identity'])
+            check(entry.get('role') in ('opening','section-entry','in-content-navigation','reader-navigation','artwork-navigation'),'missing actual Continue semantic role')
+            check(entry.get('capture_kind')=='actual_native' and sha(entry.get('evidence_sha256'),64) and entry.get('whole_reachable') is True and entry.get('target_verified') is True,'unverified Continue control geometry/action')
+            check(entry.get('alignment_pass') is True,'misaligned Continue control')
+    bind(ref);home=verify_states(ref,'cold_states',required);resize=verify_states(ref,'resize_states',OPENING_RESIZE_SEQUENCE,True)
+    for state in home+resize:
+        vw,vh=state['viewport']
+        for phase in ('cold','settled'):
+            r=state[phase];cx=(r['cta_left']+r['cta_right'])/2
+            check(abs(cx-(r['usable_left']+r['usable_right'])/2)<=HOME_ALIGNMENT_TOLERANCE and abs(r['cta_right']-r['cta_left']-151.390625)<=HOME_ALIGNMENT_TOLERANCE and abs(r['cta_bottom']-r['cta_top']-44)<=HOME_ALIGNMENT_TOLERANCE,'Home reference pill changed center or dimensions')
+            if not(vw>vh and vh<=500):
+                check(abs(r['usable_bottom']-r['cta_bottom']-21)<=HOME_ALIGNMENT_TOLERANCE,'Home normal reference vertical coordinate changed')
+    rows=proof.get('routes');check(isinstance(rows,list) and len(rows)==len(keys) and {x.get('route') for x in rows}==keys,'missing exact Home alignment route coverage')
+    def match(rows,base,ordered=False):
+        if not ordered:rows=sorted(rows,key=lambda x:tuple(x['viewport']));base=sorted(base,key=lambda x:tuple(x['viewport']))
+        for x,y in zip(rows,base):
+            for phase in ('cold','settled'):
+                a,b=x[phase],y[phase]
+                ac=(a['cta_left']+a['cta_right'])/2;bc=(b['cta_left']+b['cta_right'])/2
+                check(abs(ac-bc)<=HOME_ALIGNMENT_TOLERANCE and abs((a['cta_right']-a['cta_left'])-(b['cta_right']-b['cta_left']))<=HOME_ALIGNMENT_TOLERANCE and abs(a['cta_top']-b['cta_top'])<=HOME_ALIGNMENT_TOLERANCE and abs(a['cta_bottom']-b['cta_bottom'])<=HOME_ALIGNMENT_TOLERANCE,'opening Continue position differs from actual Home reference: '+str(x['viewport']))
+    for row in rows:
+        check(type(row.get('opening_continue')) is bool,'missing observed Continue disposition');bind(row)
+        states=verify_states(row,'cold_states',required)
+        if row['opening_continue']:
+            match(states,home);match(verify_states(row,'resize_states',OPENING_RESIZE_SEQUENCE,True),resize,True)
+        else:
+            check(row.get('resize_states') in (None,[]),'unexpected no-CTA resize data')
+    return True
 def opening_usable_viewport_proof(proof,c,keys,verify_git=False):
     check(isinstance(proof,dict) and proof.get('policy')=='FC-OPENING-VIEWPORT-v1' and proof.get('result')=='PASS','missing mandatory usable-viewport CTA/first paint evidence')
     check(proof.get('candidate_commit')==c['commit'] and proof.get('candidate_tree')==c['tree'],'stale opening viewport proof')
@@ -137,6 +218,7 @@ def hero_proof(h,c,verify_git=False):
     check(h.get('geometry_unauthorized')==0 and h.get('focal_clipping_unresolved')==0 and h.get('reviewer')=='visual_art','hero gate unresolved or wrong independent reviewer')
     check(h.get('first_paint_unresolved')==0 and sha(h.get('cold_native_sha256'),64) and h.get('first_paint_reviewer')=='visual_core','unresolved hero initial text flash or missing independent cold-load review')
     opening_usable_viewport_proof(h.get('usable_viewport_fit'),c,keys,verify_git)
+    home_alignment_proof(h.get('home_alignment'),c,keys,verify_git)
     return keys
 def story_proof(s,c):
     keys=proof_scope(s,c)

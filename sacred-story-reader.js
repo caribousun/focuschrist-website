@@ -59,10 +59,33 @@
     reader.querySelector('figcaption').textContent=source.textContent;
     const words=reader.querySelector('[data-reader-body]');
     words.replaceChildren();
-    for(const p of article.querySelectorAll(':scope > p:not(.fc-sacred-retelling-source)')){
-      const para=document.createElement('p');
-      para.textContent=p.textContent;
-      words.append(para);
+    const inline = article.querySelector(':scope > figure.fc-sacred-story-inline');
+    const originalLink = article.querySelector(':scope > figure[data-story-art-original] > a[data-full-image-viewer]');
+    const previousOriginalLink = img.closest('.fc-story-reader__original-link');
+    if (originalLink) {
+      const link = originalLink.cloneNode(false);
+      link.className = 'fc-story-reader__original-link';
+      link.removeAttribute('id');
+      if (previousOriginalLink) previousOriginalLink.replaceWith(link);
+      else img.replaceWith(link);
+      link.append(img);
+    } else if (previousOriginalLink) {
+      previousOriginalLink.replaceWith(img);
+    }
+    if (inline) reader.dataset.inlineStory = '';
+    else delete reader.dataset.inlineStory;
+    for(const node of article.querySelectorAll(':scope > p:not(.fc-sacred-retelling-source), :scope > figure.fc-sacred-story-inline')){
+      if (node.matches('p')) {
+        const para=document.createElement('p');
+        para.textContent=node.textContent;
+        words.append(para);
+      } else {
+        const scene=node.cloneNode(true);
+        scene.dataset.storyReaderFigure=node.id || node.dataset.storyArtOriginal || '';
+        scene.removeAttribute('id');
+        scene.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+        words.append(scene);
+      }
     }
     const actions=reader.querySelector('[data-reader-actions]');
     actions.replaceChildren();
