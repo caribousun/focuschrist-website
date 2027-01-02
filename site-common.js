@@ -193,6 +193,8 @@
         const briefTopic = briefSensitiveTopic(value);
         const urgentSafety = matchesAny(normalized, [
             /\b(?:sexual abuse|sexually abused|rape|raped|molest|molested|assaulted)\b/,
+            /\b(?:someone|somebody|a person|he|she|they) (?:has )?(?:touched|is touching|keeps touching) me (?:without (?:my )?consent|against my will)\b/,
+            /\bi was touched (?:without (?:my )?consent|against my will)\b/,
             /\b(?:immediate danger|being threatened|threatening me|hurting me|kill me|being abused)\b/
         ]) || (/\bhurt me\b/.test(normalized) && !pastHurtForgivenessRelease(normalized));
         if (urgentSafety) {
@@ -241,6 +243,21 @@
 
         const reviewedBranch = reviewedSensitiveBranchQuestion(value);
         if (profanity || supportIntent.prohibited || (explicitSexual && !supportIntent.support && !briefTopic && !reviewedBranch) || groupAttack || structuredGroupAttack) {
+            // Only the existing sensitive-only stop gets supportive wording and the original reviewed starting questions.
+            // This remains a stop; no direct answer can be served by this branch.
+            if (window.location.pathname === '/ask.html' && explicitSexual && !supportIntent.support && !briefTopic && !reviewedBranch
+                && !profanity && !supportIntent.prohibited && !groupAttack && !structuredGroupAttack) {
+                const subject = /\b(?:porn|pornography)\b/.test(normalized) ? 'pornography'
+                    : /\b(?:sexual orientation|same sex attraction)\b/.test(normalized) ? 'sexual orientation'
+                    : /\bsexual health\b/.test(normalized) ? 'sexual health'
+                    : /\bsexual feelings\b/.test(normalized) ? 'sexual feelings'
+                    : /\bmasturbat(?:e|ion|ing)\b/.test(normalized) ? 'masturbation'
+                    : /\b(?:sex|sexual)\b/.test(normalized) ? 'sex' : '';
+                const starting = subject && briefSensitiveTopic(subject);
+                if (starting) return { allowed: false, kind: 'respect-boundary',
+                    response: 'This is a sensitive subject, and this site answers it in a reviewed, non-explicit form. Choose one of the starting questions for this subject, or rephrase your question without explicit details. You do not need to share private details.',
+                    options: starting.options };
+            }
             return { allowed: false, kind: 'respect-boundary', response: RESPECTFUL_QUESTION_RESPONSE };
         }
         if (briefTopic) return briefTopic;

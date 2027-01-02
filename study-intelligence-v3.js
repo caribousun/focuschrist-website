@@ -563,7 +563,7 @@
         const previous = safety.evaluate(user.content);
         if (previous.kind !== 'brief-sensitive-topic' || assistant.content !== previous.response) return query;
         const key = String(query || '').trim().toLowerCase().replace(/[?.!]+$/, '').trim().replace(/\s+/g, ' ');
-        const keys = [ ['understand church teachings', 'understanding church teachings', 'church teachings', 'teachings'], ['find support', 'finding support', 'support'], ['support someone else', 'supporting someone else'] ];
+        const keys = [ ['understand church teachings', 'understanding church teachings', 'church teachings', 'teachings'], ['find support', 'finding support', 'support'], ['support someone else', 'supporting someone else', 'someone else'] ];
         const index = keys.findIndex(function (choices) { return choices.indexOf(key) !== -1; });
         return index !== -1 && previous.options[index] ? previous.options[index].question : query;
     }
@@ -581,6 +581,28 @@
                 return Object.assign({}, branch, {profile: 'high-stakes', contextEntryId: branch.bankRecordId, contextQuestion: branch.canonicalQuestion || null});
             }
             return {answer: 'I do not have a reviewed answer for that exact question yet. You can choose another starting question or talk with a trusted qualified person.', sources: [], profile: 'high-stakes'};
+        }
+
+        if (currentMode() === 'ask' && topicSafety && topicSafety.kind === 'non-explicit-support') {
+            // Non-explicit support remains a bank stop; a local care response must not invoke the model or serve a guessed record.
+            const word = String(query || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+            const safetyService = window.focusChristQuestionSafety;
+            if (/\b(?:groom(?:ing)?|coerc(?:e|ing)|forc(?:e|ing)|exploit(?:ing)?|manipulat(?:e|ing))\b/.test(word)) {
+                return { answer: safetyService.urgentSafetyResponse, sources: [], profile: 'high-stakes' };
+            }
+            const healthOrIdentity = /\b(?:sexual health|sexual orientation|same sex|consent|pressure|medical|sexual feelings)\b/.test(word);
+            const recovery = !healthOrIdentity && /\b(?:porn|pornography|masturbat(?:e|ion|ing)|compulsive habits?|explicit content)\b/.test(word);
+            if (recovery) return {
+                answer: "You do not have to carry this alone, and help is real. A bishop can counsel with you in confidence and help you find more support, and the Church's Addiction Recovery Program offers free, confidential support groups. If you are young, a parent or another trusted adult belongs in that circle too. If distress ever turns toward hopelessness or thoughts of harming yourself, call or text 988 in the US at any time, and in immediate danger call 911 or your local emergency number.",
+                sources: [{text:"Church Addiction Recovery Program",url:"https://addictionrecovery.churchofjesuschrist.org/what-is-an-addiction-recovery-support-group?lang=eng"},{text:"988 and emergency help (SAMHSA)",url:"https://www.samhsa.gov/find-support/in-crisis"}], profile:'high-stakes'
+            };
+            // Do not imply that a health, identity, feelings, or consent concern is an addiction.
+            const subject = /\b(?:sexual orientation|same sex)\b/.test(word) ? 'sexual orientation'
+                : /\bsexual health\b/.test(word) ? 'sexual health'
+                : /\bsexual feelings\b/.test(word) ? 'sexual feelings' : 'sex';
+            const starting = safetyService.evaluate(subject);
+            return { answer: 'This is a sensitive subject, and this site answers it in a reviewed, non-explicit form. Choose one of the starting questions for this subject, or rephrase your question without explicit details. You do not need to share private details.',
+                sources: [], clarification:true, sensitiveBranchClarification:true, clarificationOptions:starting.options, profile:'high-stakes' };
         }
 
         // Resolve an incomplete identity from the visitor's words only. A local
@@ -1015,6 +1037,8 @@
             if (!safety.allowed) {
                 input.value = '';
                 window.addMessage(safety.response || 'Please rephrase the question respectfully.', false, []);
+                if (safety.kind === 'respect-boundary' && Array.isArray(safety.options) && safety.options.length)
+                    appendClarificationOptions({clarification:true,sensitiveBranchClarification:true,clarificationOptions:safety.options},box,input);
                 try { input.focus({ preventScroll: true }); } catch (_error) { input.focus(); }
                 return;
             }
