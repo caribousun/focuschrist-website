@@ -112,7 +112,7 @@ body.fc-site.fc-timeline-experience .timeline-life-overview > .timeline-navigati
 body.fc-site.fc-timeline-experience .timeline-life-overview > .timeline-navigation .timeline-return{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;width:auto;max-width:100%;min-height:44px;margin:0;padding:8px 16px;line-height:1.5;text-align:center}
 @media(max-width:700px){
  body.fc-site.fc-timeline-experience .timeline-life-intro[data-unified-opening][data-unified-opening]{gap:17.5px!important}
- body.fc-site.fc-timeline-experience .timeline-life-intro[data-unified-opening][data-unified-opening]:not(:has(> .fc-page-intro-copy)){gap:22px!important}
+ body.fc-site.fc-timeline-experience .timeline-life-intro[data-unified-opening][data-unified-opening]:not(:has(> .fc-page-intro-copy:not([data-fc-opening-placement="wide"]))){gap:22px!important}
 }
 
 /* Keep story navigation separate from its title, metadata and first paragraph. */
