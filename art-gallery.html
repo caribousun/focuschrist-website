@@ -67,7 +67,168 @@
 <link rel="preload" as="image" href="/assets/heroes/mobile-scene/art-20260920.webp" media="(max-width:700px)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/heroes/art.webp" media="(min-width:701px)" fetchpriority="high">
 <link rel="stylesheet" href="/footer-navigation.css?v=sha256-b607988bb61caef09576" data-focuschrist-footer-navigation><link rel="stylesheet" href="/section-rhythm.css?v=sha256-5cfe8319c82120d371">
-<style id="fc-gallery-standalone-contain-fit">#artGalleryStandalone .fc-gallery-standalone-media{position:relative;min-width:0;min-height:0}#artGalleryStandalone .fc-gallery-standalone-media>img{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center}</style></head>
+<style id="fc-gallery-standalone-contain-fit">#artGalleryStandalone .fc-gallery-standalone-media{position:relative;min-width:0;min-height:0}#artGalleryStandalone .fc-gallery-standalone-media>img{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center}</style><style id="fc-home-cta-local-adapter">/* Owner mandate: one Home Continue coordinate. Only opening flow and the cue box are governed.
+   No hero dimension, source, crop, mask, fade, title typography, or body navigation rule. */
+html body.fc-site{--fc-cta-stage-end:100svh;--fc-cta-nav:52px}
+@supports(height:100dvh){html body.fc-site{--fc-cta-stage-end:100dvh}}
+@media(max-width:1020px){html body.fc-site{--fc-cta-nav:62px}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:700px){html body.fc-site{--fc-cta-stage-end:calc(66.6667vw + 265px)}}
+@media(orientation:landscape) and (max-height:500px) and (min-width:701px){html body.fc-site{--fc-cta-stage-end:calc(37.5vw + 245px)}}
+html body.fc-site [data-fc-home-cta-lock]{--fc-cta-actual-top:var(--unified-opening-top,0px);--fc-cta-bottom-padding:20px}
+@media(max-width:700px){
+ html body.fc-site [data-fc-home-cta-lock][data-fc-prepared-topic]{--fc-cta-actual-top:calc(var(--unified-opening-top) + 1px)}
+ html body.fc-site.fc-doctrine-study [data-fc-home-cta-lock]{--fc-cta-actual-top:var(--unified-opening-top)}
+}
+@media(min-width:701px) and (max-width:1020px) and (max-height:500px){
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="main"]{--fc-cta-actual-top:calc(var(--unified-opening-top) - 1px)}
+}
+html body.fc-site [data-fc-home-cta-lock]:is([data-fc-home-cta-profile="emma"],[data-fc-home-cta-profile="cfm"],[data-fc-home-cta-profile="conference"]){--fc-cta-bottom-padding:21px}
+html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="art"]{--fc-cta-actual-top:calc(var(--fc-cta-nav) + 33.3984375vw);--fc-cta-bottom-padding:21px}
+@media(max-width:700px){html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="art"]{--fc-cta-actual-top:calc(62px + var(--fc-mobile-hero-height))}}
+html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="timeline"]{--fc-cta-actual-top:calc(var(--fc-cta-nav) + 33.3984375vw);--fc-cta-bottom-padding:21px}
+@media(max-width:700px){html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="timeline"]{--fc-cta-actual-top:calc(77px + var(--fc-mobile-hero-height))}}
+@media(min-width:701px) and (max-width:1020px) and (max-height:500px){
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="timeline"]{--fc-cta-actual-top:217px}
+}
+html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+ min-height:max(0px,calc(var(--fc-cta-stage-end) - var(--fc-cta-actual-top)))!important;
+ height:auto!important;max-height:none!important;padding-bottom:var(--fc-cta-bottom-padding)!important;overflow:visible!important
+}
+html body.fc-site :is(.fc-topic-opening,.gc-page-opening):has(>[data-fc-home-cta-lock]):has(>[data-fc-home-cta-lock]):has(>[data-fc-home-cta-lock]){
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+ min-height:calc(var(--fc-cta-stage-end) - var(--fc-cta-stage-top,var(--fc-cta-nav)))!important;height:auto!important
+}
+html body.fc-site :is(.fc-topic-opening,.gc-page-opening):has(>[data-fc-home-cta-lock])>:is(.fc-visual-hero,.gc-intro-visual){flex:0 0 auto!important}
+html body.fc-site :is(.fc-topic-opening,.gc-page-opening)>[data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{
+ min-height:0!important;flex:1 0 auto!important
+}
+html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock] > :is(.fc-unified-continue,.timeline-opening-continue,.scrollcue){
+ display:inline-flex!important;position:static!important;box-sizing:border-box!important;width:151.390625px!important;min-width:151.390625px!important;max-width:151.390625px!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;align-self:center!important;justify-content:center!important;align-items:center!important;flex:0 0 auto!important;margin:auto 0 0!important
+}
+/* World/scripture bespoke stage already encloses the exact hero and introduction. */
+html body.fc-site .topsec:has(.intro[data-fc-home-cta-lock]){min-height:calc(var(--fc-cta-stage-end) - var(--fc-cta-stage-top,var(--fc-cta-nav)))!important}
+html body.fc-site .topsec:has(.intro[data-fc-home-cta-lock])>main{padding-bottom:21px!important}
+html body.fc-site .topsec .intro[data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{flex:1!important;min-height:0!important;padding-bottom:0!important}
+
+/* These existing six legacy openings used the old fitter's same approved settled short-wide
+   geometry. Author that exact source/contain/fade state from first paint instead of shrinking
+   after the user sees it. No normal portrait or desktop hero rules. */
+@media(min-width:701px) and (max-width:1000px) and (max-height:500px) and (min-aspect-ratio:2/1){
+ html body.fc-site[data-fc-home-preserve-wide-fit]{--fc-home-preserved-fit-height:max(140px,calc(100svh - 206px))}
+ html body.fc-site[data-fc-home-preserve-wide-fit="timeline"]{--fc-home-preserved-fit-height:140px}
+ html body.fc-site[data-fc-home-preserve-wide-fit="research"]{--fc-home-preserved-fit-height:max(140px,calc(100svh - 207px))}
+ html body.fc-site[data-fc-home-preserve-wide-fit] .fc-visual-hero.fc-visual-hero.fc-visual-hero.fc-visual-hero{
+  height:var(--fc-home-preserved-fit-height)!important;min-height:var(--fc-home-preserved-fit-height)!important;max-height:var(--fc-home-preserved-fit-height)!important;aspect-ratio:auto!important
+ }
+ html body.fc-site[data-fc-home-preserve-wide-fit] .fc-visual-hero::before{
+  left:50%!important;right:auto!important;width:min(100%,calc(var(--fc-home-preserved-fit-height) * 3))!important;max-width:none!important;transform:translateX(-50%)!important;background-size:contain!important;background-position:center!important;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)
+ }
+ html body.fc-site[data-fc-home-preserve-wide-fit] .fc-visual-hero :is(img,picture img){object-fit:contain!important}
+ html body.fc-site[data-fc-home-preserve-wide-fit] .fc-visual-hero>img,html body.fc-site[data-fc-home-preserve-wide-fit] .fc-visual-hero>picture>img{
+  left:50%!important;right:auto!important;width:min(100%,calc(var(--fc-home-preserved-fit-height) * 3))!important;height:100%!important;max-width:none!important;transform:translateX(-50%)!important;object-position:center!important;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)
+ }
+}
+/* A few source-measured short openings need only existing vertical breathing space tightened.
+   All title typography, exact sentences, hero and control dimensions remain intact. */
+@media(max-width:330px) and (max-height:700px){
+ html body.fc-site [data-fc-home-cta-tight="shortest"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{gap:4px!important;padding-top:8px!important}
+ html body.fc-site [data-fc-home-cta-tight="shortest"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]>.fc-container--standard{gap:4px!important}
+}
+@media(max-width:430px) and (max-height:780px){
+ html body.fc-site [data-fc-home-cta-tight="portrait"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{gap:4px!important;padding-top:8px!important}
+ html body.fc-site [data-fc-home-cta-tight="portrait"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]>.fc-container--standard{gap:4px!important}
+}
+
+@media(min-width:1021px) and (max-height:920px){
+ html body.fc-site [data-fc-home-cta-tight="desktop"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{gap:6px!important}
+}
+
+@media(max-width:430px) and (max-height:780px),(orientation:landscape) and (max-width:1000px) and (max-height:500px){
+ html body.fc-site [data-fc-home-cta-tight="life"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{gap:4px!important;padding-top:8px!important}
+ html body.fc-site [data-fc-home-cta-tight="life"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]>.fc-container--standard{gap:4px!important}
+}
+/* General Conference's existing mobile shell has a trailing 12px padding
+   below its reordered hero/intro. The canonical stage accounts for the bottom
+   cushion inside the intro, so remove only that duplicate shell padding. */
+@media(max-width:700px){
+ html body.fc-site .gc-page-opening:has(>[data-fc-home-cta-lock]):has(>[data-fc-home-cta-lock]):has(>[data-fc-home-cta-lock]){padding-bottom:0!important}
+}
+/* Native residuals: timeline compact headers inherited a 22px gap between
+   three text lines and Continue, consuming 15px more than the Home interval.
+   Preserve every word/font/frame, restore 17px only on measured short widths. */
+@media(max-width:430px) and (max-height:780px){
+ html body.fc-site.fc-timeline-experience .timeline-life-intro[data-fc-home-cta-profile="timeline"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{gap:17px!important}
+}
+/* Three roomy Emma companions have original wide copy exactly 1.77px over
+   the Home cue coordinate. Keep the approved full text, title and 4px gap;
+   recover 2px from only that paragraph's 10px trailing margin. */
+@media(min-width:1021px) and (max-height:920px){
+ html body.fc-site.fc-emma-study [data-fc-home-cta-tight="desktop"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]>.fc-page-intro-copy[data-fc-opening-placement="wide"]{margin-bottom:8px!important}
+}
+/* In the deliberate common below-fold landscape stage, keep the original
+   first reading block adjacent to its art; spare vertical room belongs
+   before the common Continue, not between the art and the title. */
+@media(orientation:landscape) and (max-height:500px){
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock] > :is(.fc-container--standard,.jj-wrap,.fc-eyebrow):first-child{margin-block-start:0!important}
+}
+
+@media(max-width:330px) and (max-height:700px){
+ html body.fc-site.fc-timeline-experience .timeline-life-intro[data-fc-home-cta-profile="timeline"][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{gap:12px!important}
+}
+/* Native viewport-derived opening tops for source profiles whose frame and
+   margins are already authored. No script value can go stale on resize. */
+html body.fc-site [data-fc-home-cta-lock]:is([data-fc-home-cta-profile="lives"],[data-fc-home-cta-profile="research"],[data-fc-home-cta-profile="covenant"]){--fc-cta-actual-top:calc(var(--fc-cta-nav) + 33.3984375vw);--fc-cta-bottom-padding:21px}
+@media(max-width:700px){
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="lives"]{--fc-cta-actual-top:calc(62px + var(--fc-mobile-hero-height) - 1px)}
+ html body.fc-site [data-fc-home-cta-lock]:is([data-fc-home-cta-profile="research"],[data-fc-home-cta-profile="covenant"]){--fc-cta-actual-top:calc(62px + var(--fc-mobile-hero-height))}
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="timeline"]{--fc-cta-actual-top:calc(77px + var(--fc-mobile-hero-height) - 1px)}
+ html body.fc-site .timeline-handcart-intro[data-fc-home-cta-lock]{--fc-cta-actual-top:calc(77px + var(--fc-mobile-hero-height))}
+}
+@media(min-width:701px) and (max-width:1000px) and (max-height:500px) and (min-aspect-ratio:2/1){
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="lives"]{--fc-cta-actual-top:calc(62px + var(--fc-home-preserved-fit-height) - 1px)}
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="research"]{--fc-cta-actual-top:calc(62px + var(--fc-home-preserved-fit-height))}
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-profile="timeline"]{--fc-cta-actual-top:216px}
+ html body.fc-site .timeline-handcart-intro[data-fc-home-cta-lock]{--fc-cta-actual-top:217px}
+}
+/* Exact Home label typography and inset. Decorative arrows are aria-hidden
+   and take no flex space; no Continue label can split inside the fixed pill. */
+html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock] > :is(.fc-unified-continue,.timeline-opening-continue,.scrollcue){
+ font:600 13.6px/17px InterVariable,Verdana,sans-serif!important;
+ letter-spacing:2.176px!important;padding:10px 20px!important;white-space:nowrap!important;text-wrap:nowrap!important;gap:0!important
+}
+html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock] > :is(.fc-unified-continue,.timeline-opening-continue,.scrollcue)>[aria-hidden="true"]{display:none!important}
+html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock] > :is(.fc-unified-continue,.timeline-opening-continue,.scrollcue) > :is(.continue-label,.fc-continue-label){font:inherit!important;letter-spacing:inherit!important;white-space:nowrap!important;text-wrap:nowrap!important}
+/* The legacy unified opening has a nine-class-specificity desktop auto
+   margin. Beat it only in the deliberately scrollable landscape stage. */
+@media(orientation:landscape) and (max-height:500px){
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock]{justify-content:flex-start!important}
+ html body.fc-site [data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock][data-fc-home-cta-lock] > :is(.fc-container--standard,.jj-wrap,.fc-eyebrow):first-child{margin-block-start:0!important}
+}
+</style><script id="fc-home-cta-local-metric">/* Parser-time geometry only. Called after hero and title, before the authored Continue exists.
+   No text, hero, layout wrapper, source or DOM relocation. Recalculate only on real viewport resize. */
+(function(){'use strict';
+const installed=new WeakSet();
+window.fcContinueLockMetrics=function(opening){
+ if(!opening||installed.has(opening))return;
+ installed.add(opening);
+ const visual=window.visualViewport;
+ const stage=opening.closest('.fc-topic-opening,.gc-page-opening,.topsec');
+ const staticTop=['main','cfm','lives','research','covenant','timeline'].includes(opening.dataset.fcHomeCtaProfile);
+ function measure(){
+  if(visual&&visual.scale>1.05)return;
+  const top=opening.getBoundingClientRect().top+scrollY;
+  if(!stage&&!staticTop&&opening.style.getPropertyValue('--fc-cta-actual-top')!==top+'px')opening.style.setProperty('--fc-cta-actual-top',top+'px');
+  const border=parseFloat(getComputedStyle(opening).borderBottomWidth)||0;
+  opening.style.setProperty('--fc-cta-bottom-padding',(21-border)+'px');
+ }
+ measure();addEventListener('resize',measure,{passive:true});
+ if(visual)visual.addEventListener('resize',measure,{passive:true});
+ if(!stage&&!staticTop&&window.ResizeObserver){const observer=new ResizeObserver(measure);document.querySelectorAll('.nav,.fc-visual-hero,[data-covenant-hero-slot],.cfm-desktop-picture,.gc-intro-visual').forEach(e=>{if(!opening.contains(e))observer.observe(e)});}
+};
+})();
+</script></head>
 <body data-reading-sharpness class="fc-site fc-main-opening fc-gallery-format" data-page-finish="art-gallery">
     <nav class="nav" data-focuschrist-header="standard" aria-label="Primary navigation">
         <a href="index.html" class="nav-logo">focusChrist</a>
@@ -97,13 +258,13 @@
     </nav>
 <main class="fc-gallery-main" id="main-content">
 <a class="fc-visual-hero fc-visual-hero--christ fc-visual-hero--art fc-gallery-hero" href="art.html" aria-label="Explore the Art &amp; Study opening artwork"></a>
-<section class="fc-page-intro fc-gallery-opening" aria-labelledby="fc-gallery-title" data-fc-opening-prepared="" data-unified-opening="" data-fc-prepared-main="art-gallery" data-fc-prepared-gallery="">
+<section class="fc-page-intro fc-gallery-opening" aria-labelledby="fc-gallery-title" data-fc-opening-prepared="" data-unified-opening="" data-fc-prepared-main="art-gallery" data-fc-prepared-gallery="" data-fc-home-cta-lock="" data-fc-home-cta-profile="main">
   <div class="fc-container--standard">
     <p class="fc-eyebrow">Art from across focusChrist</p>
     <h1 class="fc-display" id="fc-gallery-title">The focusChrist Art Gallery</h1>
     <p class="fc-page-intro-copy">Find a familiar picture, or discover one you have not seen. Enjoy it up close, explore the available study links, and visit its original page.</p>
   </div>
-  <a class="fc-unified-continue" href="#fc-opening-next">Continue</a></section>
+  <script data-fc-home-cta-metrics>if(window.fcContinueLockMetrics)window.fcContinueLockMetrics(document.currentScript.parentElement.closest("[data-fc-home-cta-lock]"));</script><a class="fc-unified-continue" href="#fc-opening-next">Continue</a></section>
 <div class="fc-gallery-results">
 <div id="fc-opening-next" class="fc-mobile-scroll-target">
 <div class="fc-gallery-tools" role="search" aria-label="Find artwork">
