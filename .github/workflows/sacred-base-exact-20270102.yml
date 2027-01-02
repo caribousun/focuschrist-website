@@ -1,0 +1,96 @@
+name: Sacred exact native base inventory and artwork-card story entry
+on:
+  push:
+    branches: [qa/sacred-base-exact-20270102]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - name: Exact base inventory and all original cards
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          cat > /tmp/sacred-base.py <<'PY'
+          import os,hashlib,json,subprocess,threading,http.server,urllib.parse,re
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          C='cfeedf3ae9dbe86fca87e23e73b67c326ecf38ee';T='9b736bed6bd8189f2f8f6dfe8aa61235968a5e91'
+          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==C
+          assert subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip()==T
+          lane=int(os.environ['LANE']);out=Path('sacred-base');out.mkdir()
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=server.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{server.server_port}';route='/art-study/sacred-stories.html';url=origin+route
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          with sync_playwright() as p:
+           b=p.chromium.launch(args=['--no-sandbox']);pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
+           pg.goto(url,wait_until='networkidle',timeout=60000);pg.evaluate('document.fonts.ready')
+           ids=pg.locator('.fc-sacred-card[id]').evaluate_all("(a)=>a.map(x=>x.id).sort()");assert len(set(ids))==141
+           if lane==1:
+            pg.evaluate("""async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,10))}scrollTo(0,0);await new Promise(r=>setTimeout(r,200))}""")
+            pg.evaluate("""async()=>{const ims=[...document.querySelectorAll('.fc-sacred-card img:not([aria-hidden=true])')];await Promise.all(ims.map(async e=>{e.loading='eager';try{await e.decode()}catch{}}))}""")
+            raw=pg.evaluate("""()=>{const root=document.body,sel=e=>{if(e.id&&document.querySelectorAll('#'+CSS.escape(e.id)).length===1)return '#'+CSS.escape(e.id);let a=[];for(let x=e;x&&x!==document.body;x=x.parentElement){a.unshift(x.tagName.toLowerCase()+':nth-child('+([...x.parentElement.children].indexOf(x)+1)+')');if(x.parentElement?.id){a.unshift('#'+CSS.escape(x.parentElement.id));break;}}return a.join('>')};const vis=e=>{let r=e.getBoundingClientRect();let c=getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&!e.closest('[hidden],[aria-hidden="true"]')};const box=e=>{let r=e.getBoundingClientRect();return{x:r.x,y:r.y+scrollY,w:r.width,h:r.height}};const lines=e=>{let ys=[];let w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(w.nextNode()){let n=w.currentNode;if(!n.textContent.trim())continue;let r=document.createRange();r.selectNodeContents(n);for(let b of r.getClientRects())if(b.width>0&&b.height>0&&!ys.some(v=>Math.abs(v-b.top)<3))ys.push(b.top)}return ys.length};
+          const inv=[...root.querySelectorAll('article.fc-sacred-retelling[aria-labelledby]')].map(a=>({state_id:'#'+a.getAttribute('aria-labelledby'),kind:'story-hash',selector:sel(a),initially_open:false,summary:a.querySelector('h3')?.textContent.trim()}));
+          for(const e of root.querySelectorAll('details,[aria-haspopup=dialog],.fc-sacred-card>a[data-topic-study]')){
+           const story=e.closest('article.fc-sacred-retelling')?.getAttribute('aria-labelledby');
+           inv.push({state_id:sel(e),selector:sel(e),kind:e.matches('details')?'native-details':'artwork-viewer-control',story_state:story?'#'+story:null,initially_visible:vis(e),summary:e.getAttribute('aria-label')||e.querySelector('img')?.alt||e.innerText?.slice(0,120)||'',source:e.getAttribute('href')||null});
+          }
+          const rows=[...root.querySelectorAll('p,figure,img,h2,h3,h4')].map((e,i)=>{
+           const tag=e.tagName.toLowerCase(),story=e.closest('article.fc-sacred-retelling')?.getAttribute('aria-labelledby'),ctx=e.closest('figure,article,section,details,[id]');if(tag==='img'&&e.closest('figure'))return null;
+           let k=tag,t=e;const r={event_id:sel(e),stable_selector:sel(e),dom_index:i,context:ctx?sel(ctx):null,story_state:story?'#'+story:null,proposed_exclusion:e.closest('.fc-sacred-card')?'nav-gallery-card':e.closest('header,nav,footer')?'header-nav-footer':e.closest('figcaption')?'caption':null};
+           if(tag==='figure'||tag==='img'){let im=tag==='img'?e:e.querySelector('img:not([aria-hidden=true])');if(!im)return null;k='foreground-candidate';t=im;r.natural_width=im.naturalWidth;r.natural_height=im.naturalHeight;r.actual_src=im.currentSrc||im.getAttribute('src');}
+           else if(tag==='p'){let txt=(e.innerText||e.textContent||'').replace(/\\s+/g,' ').trim();r.words=txt.split(/\\s+/).filter(Boolean).length;r.text=txt;r.phone_text_lines=lines(e);r.phone_text_height=box(e).h;}
+           else{k='heading';r.text=(e.innerText||e.textContent||'').trim();}
+           r.kind=k;r.visible=vis(t);r.doc_box=box(t);return r;
+          }).filter(Boolean);return {expanded_inventory:inv,ordered_census:rows}}""")
+            rows=raw['ordered_census'];rows.sort(key=lambda q:(q['doc_box']['y'] if q['visible'] else 1e12,q['dom_index']))
+            for x in rows:
+             if x['kind']=='foreground-candidate' and x['visible'] and x.get('actual_src','').startswith(origin):x['source_sha256']=sha(pg.request.get(x['actual_src']).body())
+             x['identity_sha256']=sha(json.dumps(x,sort_keys=True,separators=(',',':')).encode())
+            assert len(set(x['state_id'] for x in raw['expanded_inventory']))==len(raw['expanded_inventory'])
+            assert len(set(x['event_id'] for x in rows))==len(rows)
+            raw.update(candidate_commit=C,candidate_tree=T,route=route,width=390,height=844,state='base',paragraph_census=[x for x in rows if x['kind']=='p'])
+            (out/'base.json').write_text(json.dumps(raw,indent=2));pg.screenshot(path=str(out/'base-opening.jpg'),type='jpeg',quality=80)
+           for cid in ids[lane-1::15]:
+            result={'id':cid,'candidate_commit':C,'candidate_tree':T,'width':390,'height':844,'state_id':'#'+cid}
+            try:
+             pg.evaluate("()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
+             card=pg.locator('#'+cid+'>a').first;card.scroll_into_view_if_needed();card.focus();card.click(timeout=10000)
+             viewer=pg.locator('dialog[open]:not(.fc-story-reader)').last;viewer.wait_for(state='visible',timeout=15000)
+             links=viewer.locator('a[href*="#story-"]');result['read_href']=links.first.get_attribute('href') if links.count() else None
+             result['viewer_title']=viewer.locator('h2,h3').first.inner_text() if viewer.locator('h2,h3').count() else None
+             im=viewer.locator('img:visible').first;im.wait_for(state='visible',timeout=15000);im.evaluate('async e=>await e.decode()')
+             result['image']=im.evaluate('e=>({src:e.currentSrc,w:e.naturalWidth,h:e.naturalHeight})')
+             f=out/(cid+'-artwork.jpg');pg.screenshot(path=str(f),type='jpeg',quality=78);result['screenshot']={'name':f.name,'sha256':sha(f.read_bytes())}
+             if links.count():
+              links.first.click(timeout=10000);reader=pg.locator('dialog.fc-story-reader[open]');reader.wait_for(state='visible',timeout=15000)
+              result['story_title']=reader.locator('h2').inner_text();result['story_id_match']=result['read_href'].endswith('#'+cid.replace('sacred-','story-'))
+              source=pg.locator('#'+cid.replace('sacred-','story-'));result['title_match']=source.inner_text()==result['story_title']
+              reader.locator('[data-reader-close]').first.click();reader.wait_for(state='hidden',timeout=10000)
+              pg.wait_for_timeout(100);result['reader_closed']=True
+             result['pass']=bool(result.get('story_id_match') and result.get('title_match') and result.get('reader_closed') and result['image']['w']>0)
+            except Exception as e:result['error']=str(e)[:500];result['pass']=False
+            (out/(cid+'.json')).write_text(json.dumps(result,indent=2));print(cid,result.get('pass'),result.get('error',''),flush=True)
+           b.close()
+          
+          PY
+          python /tmp/sacred-base.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sacred-base-exact-${{ matrix.lane }}
+          path: sacred-base
+          retention-days: 5
