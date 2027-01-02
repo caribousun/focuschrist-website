@@ -1305,6 +1305,10 @@
             function shortText(selector, text, retainBelow) {
                 const element = intro.querySelector(selector);
                 if (!element) return;
+                // Authored responsive variants use critical CSS from the first paint.
+                // Already approved long copy is authored below the mobile opening.
+                // Never replace visible text or reparent its authored children.
+                if (element.hasAttribute('data-fc-authored-responsive-copy')) return;
                 const original = Array.from(element.childNodes);
                 const accessibleName = element.getAttribute('aria-label');
                 const label = element.textContent.trim();
@@ -1499,7 +1503,7 @@
             // Measure only after the opening stylesheet is ready. A failed stylesheet
             // leaves the established page opening intact instead of applying half a layout.
             openingStyle.addEventListener('load', function () {
-                appendScript(relativeAssetHref(['/joseph-smith-portrait-research.html','/joseph-smith-likeness.html','/history/lives-of-faith-and-service.html'].includes(window.location.pathname) ? 'unified-opening.js?v=20261229-compact-openings-2' : 'unified-opening.js?v=20261006-introductions-1'), 'data-focuschrist-unified-opening');
+                appendScript(relativeAssetHref(['/joseph-smith-portrait-research.html','/joseph-smith-likeness.html','/history/lives-of-faith-and-service.html'].includes(window.location.pathname) ? 'unified-opening.js?v=20270101-authored-retention-1' : 'unified-opening.js?v=20270101-authored-retention-1'), 'data-focuschrist-unified-opening');
             }, { once: true });
             document.head.appendChild(openingStyle);
         }

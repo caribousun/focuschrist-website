@@ -1,0 +1,11 @@
+/* Only explicitly enrolled authored openings; no hero, title, font, or pill style rules. */
+@media(max-width:700px){
+html[data-fc-fit-profile] body.fc-site [data-fc-fit-opening][data-unified-opening][data-unified-opening]{min-height:max(0px,calc(var(--fc-fit-usable-height,100svh) - var(--unified-opening-top,0px)))!important}
+html[data-fc-fit-compact] body.fc-site [data-fc-fit-opening] :is([data-fc-main-optional],.fc-page-intro-copy,.fc-prepared-opening-lead){display:none!important}
+html[data-fc-fit-compact] body.fc-site :is(.fc-prepared-main-optional-below,.fc-prepared-authored-retained,.fc-prepared-retained-lead){display:block!important;max-width:850px;margin:0 auto 16px;color:var(--fc-muted);text-align:center}
+html[data-fc-fit-compact] body.fc-site:has([data-fc-prepared-optional-copy][data-fc-fit-opening]) .fc-unified-opening-continuation#fc-opening-retained{display:flex!important;height:auto!important;overflow:visible!important;padding:24px 20px!important;margin-inline:auto!important}
+html body.fc-site [data-fc-fit-trials-retained]{display:none!important}
+html[data-fc-fit-compact] body.fc-site [data-fc-fit-trials-retained]{display:block!important}
+}
+@media(min-width:701px){html body.fc-site [data-fc-fit-trials-retained]{display:none!important}}
+@media(max-width:700px) and (orientation:landscape){html body.fc-site.fc-site [data-fc-fit-opening][data-fc-fit-natural-scroll][data-fc-fit-natural-scroll]>.fc-unified-continue{margin-top:var(--fc-fit-natural-scroll-gap,0px)!important;margin-block-start:var(--fc-fit-natural-scroll-gap,0px)!important}}
