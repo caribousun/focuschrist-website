@@ -109,17 +109,17 @@ window.fcContinueLockMetrics=function(opening){
     boundaryElement=next;next.setAttribute("data-fc-opening-boundary","");
   }
 
-  function selectCopy(opening,width) {
+  function selectCopy(opening,width,refit) {
     const root=document.documentElement;
     const cue=opening.querySelector('.fc-unified-continue,.timeline-opening-continue,.scrollcue');
     if(!cue)return;
     const mobile=width<=700&&matchMedia('(orientation:portrait)').matches;
     const meter=document.createElement('div');Object.assign(meter.style,{position:'fixed',left:'-100000px',top:'0',height:'var(--fc-cta-stage-end,100svh)',width:'1px',visibility:'hidden'});document.body.append(meter);const stage=meter.getBoundingClientRect().height||innerHeight;meter.remove();
-    function fits(){
+    function fits(gap=8){
       const r=cue.getBoundingClientRect();
       const visible=[...opening.querySelectorAll('h1,p,.lede,.introcopy')].filter(e=>getComputedStyle(e).display!=='none'&&e.getClientRects().length);
-      const bottom=Math.max(0,...visible.map(e=>e.getBoundingClientRect().bottom));
-      return r.bottom+scrollY<=stage-21+.75&&r.top-bottom>=8;
+      const bottom=Math.max(...visible.map(e=>e.getBoundingClientRect().bottom));
+      return r.bottom+scrollY<=stage-21+.75&&r.top-bottom>=gap;
     }
     function display(element,value){if(element)remember(element,'display',value);}
     // A companion reading introduction has authored full, first-sentence and short choices.
@@ -140,8 +140,15 @@ window.fcContinueLockMetrics=function(opening){
       const lead=opening.querySelector('[data-fc-emma-lede][data-fc-opening-placement="wide"]');
       const extra=opening.querySelector('[data-fc-opening-placement="wide"]:not([data-fc-emma-lede])');
       root.removeAttribute('data-fc-emma-fit-pending');root.setAttribute('data-fc-emma-fit-ready','');
+      const retainedWide=refit&&root.hasAttribute('data-fc-emma-retain-wide');
+      const retainedLead=refit&&root.hasAttribute('data-fc-emma-retain-lede');
       root.removeAttribute('data-fc-emma-retain-wide');root.removeAttribute('data-fc-emma-retain-lede');
-      if(!fits()){root.setAttribute('data-fc-emma-retain-wide','');if(!fits())root.setAttribute('data-fc-emma-retain-lede','');}
+      // Reserve breathing room while the mobile browser chrome settles. Do not
+      // upgrade an already-displayed compact variant on a height-only correction.
+      if(retainedWide||!fits(mobile&&!refit?72:8)){
+        root.setAttribute('data-fc-emma-retain-wide','');
+        if(retainedLead||!fits())root.setAttribute('data-fc-emma-retain-lede','');
+      }
       return;
     }
     // Paired full/compact strings or optional second paragraph. Wording remains authored.
@@ -180,6 +187,7 @@ window.fcContinueLockMetrics=function(opening){
     const mobile=width<=700&&matchMedia('(orientation:portrait)').matches;
     const smaller=mobile&&mayRefit()&&lockedHeight>0&&smallHeight()<lockedHeight-1;
     if(width!==lastWidth||smaller){
+      const refit=width===lastWidth;
       restore();restoreGeometry();lastWidth=width;forceRetained=false;richFull=false;if(boundaryElement)boundaryElement.removeAttribute("data-fc-opening-boundary");boundaryElement=null;
       const meter=document.createElement('div');Object.assign(meter.style,{position:'fixed',left:'-100000px',top:'0',height:'100lvh',width:'1px',visibility:'hidden'});document.body.append(meter);
       boundaryHeight=Math.max(innerHeight,window.visualViewport?.height||0,meter.getBoundingClientRect().height);meter.remove();
@@ -192,8 +200,8 @@ window.fcContinueLockMetrics=function(opening){
           const cs=getComputedStyle(child);
           for(const property of child.matches('.fc-container--standard,.jj-wrap')?['row-gap','padding-top','padding-bottom']:['font-size','line-height','margin-top','margin-bottom','letter-spacing'])remember(child,property,cs.getPropertyValue(property));
         }
-        selectCopy(opening,width);
-      }else{selectCopy(opening,width);}
+        selectCopy(opening,width,refit);
+      }else{selectCopy(opening,width,refit);}
     }
     const nodes=[...opening.querySelectorAll(copySelector),...document.querySelectorAll(retainedSelector)]
       .filter(e=>!originals.has(e));
@@ -241,8 +249,8 @@ window.fcContinueLockMetrics=function(opening){
   addEventListener('pageshow',resize,{passive:true});
   // Handle repeated taps and zero-height authored anchor markers. A native
   // hash link remains the fallback when the controller is not available.
-  document.addEventListener('click',event=>{
-    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  window.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button>0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     const cue=event.target.closest?.(openingSelector+' :is(a.fc-unified-continue,a.timeline-opening-continue,a.scrollcue)');
     const hash=cue?.getAttribute('href');
     if(!hash||!hash.startsWith('#')||hash.length<2)return;
@@ -258,16 +266,29 @@ window.fcContinueLockMetrics=function(opening){
         if(next){node=next;continue;}node=node.parentElement;
       }
     }
-    const nav=document.querySelector('.nav');
-    const navHeight=nav?nav.getBoundingClientRect().height:0;
-    const top=Math.max(0,destination.getBoundingClientRect().top+scrollY-navHeight-8);
-    event.preventDefault();event.stopPropagation();
-    window.FocusContinueScroll?.cancel();
-    if(location.hash!==hash)history.pushState(null,'',hash);
-    scrollTo({top,behavior:'instant'});
-    if(destination!==document.body){
-      if(!destination.hasAttribute('tabindex')){destination.setAttribute('tabindex','-1');destination.addEventListener('blur',()=>destination.removeAttribute('tabindex'),{once:true});}
-      destination.focus({preventScroll:true});
+    event.preventDefault();event.stopImmediatePropagation();
+    // Synthetic markers do not replace the article bookmark. Same-URL history
+    // preserves native Back/Forward reading position instead of re-scrolling an
+    // empty marker via a legacy hash listener.
+    const synthetic=target.hasAttribute('data-fc-home-continue-target');
+    try{
+      if(synthetic){
+        const state=history.state&&typeof history.state==='object'?history.state:{};
+        if(state.fcOpeningContinue!==id)history.pushState({...state,fcOpeningContinue:id},'',location.href);
+      }else if(location.hash!==hash)history.pushState(null,'',hash);
+    }catch{if(!synthetic&&location.hash!==hash)location.hash=hash;}
+    // The existing shared animation owns the only smooth Continue motion.
+    // The header module no longer cancels it on a height-only browser-toolbar
+    // resize. Native smooth anchor scrolling is the no-module fallback.
+    if(window.FocusContinueScroll?.to) {
+      window.FocusContinueScroll.to(destination,{from:cue});
+    } else {
+      if(!destination.hasAttribute('tabindex')){
+        destination.setAttribute('tabindex','-1');
+        destination.addEventListener('blur',()=>destination.removeAttribute('tabindex'),{once:true});
+      }
+      try{destination.focus({preventScroll:true});}catch{}
+      destination.scrollIntoView({block:'start',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     }
   },true);
 })();

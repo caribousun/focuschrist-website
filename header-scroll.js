@@ -161,9 +161,14 @@
         if (link && isContinue(link)) cancelLanding();
         else cancelMotion();
     }, true);
-    ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'popstate', 'hashchange', 'resize'].forEach(function (type) {
+    ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'popstate', 'hashchange'].forEach(function (type) {
         window.addEventListener(type, cancelMotion, { capture: true, passive: true });
     });
+    var motionWidth = document.documentElement.clientWidth;
+    window.addEventListener('resize', function () {
+        var width = document.documentElement.clientWidth;
+        if (width !== motionWidth) { motionWidth = width; cancelMotion(); }
+    }, { passive: true });
     window.addEventListener('keydown', function (event) {
         if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Tab','Escape'].indexOf(event.key) !== -1) cancelMotion();
     }, true);
@@ -255,6 +260,13 @@
         if (isContinue(link)) {
             var continuation = targetForHash(url.hash);
             if (!continuation) return;
+            if (link.closest('[data-fc-home-cta-lock]') && (!continuation.getClientRects().length || continuation.getBoundingClientRect().height < 1)) {
+                for (var node = continuation; node && node !== document.body;) {
+                    var next = node.nextElementSibling;
+                    if (next && next.getBoundingClientRect().height > 1) { continuation = next; break; }
+                    node = next || node.parentElement;
+                }
+            }
             event.preventDefault();
             if (location.hash !== url.hash) history.pushState(null, '', url.hash);
             continueTo(continuation, { from: link });

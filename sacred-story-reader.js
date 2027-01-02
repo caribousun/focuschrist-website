@@ -23,11 +23,13 @@
   desktopReader.addEventListener('change',syncReadingFocus);
   tallPhoneReader.addEventListener('change',syncReadingFocus);
   syncReadingFocus();
-  let previous;
+  let previous, dismissedId;
   reader.querySelectorAll('[data-reader-close]').forEach(b=>b.addEventListener('click',()=>reader.close()));
   reader.addEventListener('close', () => {
     if (previous?.isConnected) previous.focus({preventScroll:true});
     previous = null;
+    dismissedId=reader.dataset.storyId;
+    delete reader.dataset.storyId;
   });
   function applyRoles() {
     const panel = document.querySelector('#topicArtworkDetailDialog');
@@ -49,8 +51,11 @@
   function show(id, opener) {
     const source=document.getElementById(id), figure=document.getElementById(id.replace(/^story-/,'sacred-'));
     const article=source?.closest('article'), artwork=figure?.querySelector('img'), label=figure?.querySelector('.fc-sacred-label')?.textContent.trim();
-    if(!article||!artwork||!label||reader.open)return false;
-    previous=opener;
+    if(!article||!artwork||!label)return false;
+    dismissedId=null;
+    if(reader.open&&reader.dataset.storyId===id)return true;
+    if(!reader.open)previous=opener;
+    reader.dataset.storyId=id;
     reader.dataset.theme=mood(label);
     reader.querySelector('[data-reader-label]').textContent=label;
     heading.textContent=source.textContent;
@@ -59,10 +64,33 @@
     reader.querySelector('figcaption').textContent=source.textContent;
     const words=reader.querySelector('[data-reader-body]');
     words.replaceChildren();
-    for(const p of article.querySelectorAll(':scope > p:not(.fc-sacred-retelling-source)')){
-      const para=document.createElement('p');
-      para.textContent=p.textContent;
-      words.append(para);
+    const inline = article.querySelector(':scope > figure.fc-sacred-story-inline');
+    const originalLink = article.querySelector(':scope > figure[data-story-art-original] > a[data-full-image-viewer]');
+    const previousOriginalLink = img.closest('.fc-story-reader__original-link');
+    if (originalLink) {
+      const link = originalLink.cloneNode(false);
+      link.className = 'fc-story-reader__original-link';
+      link.removeAttribute('id');
+      if (previousOriginalLink) previousOriginalLink.replaceWith(link);
+      else img.replaceWith(link);
+      link.append(img);
+    } else if (previousOriginalLink) {
+      previousOriginalLink.replaceWith(img);
+    }
+    if (inline) reader.dataset.inlineStory = '';
+    else delete reader.dataset.inlineStory;
+    for(const node of article.querySelectorAll(':scope > p:not(.fc-sacred-retelling-source), :scope > figure.fc-sacred-story-inline')){
+      if (node.matches('p')) {
+        const para=document.createElement('p');
+        para.textContent=node.textContent;
+        words.append(para);
+      } else {
+        const scene=node.cloneNode(true);
+        scene.dataset.storyReaderFigure=node.id || node.dataset.storyArtOriginal || '';
+        scene.removeAttribute('id');
+        scene.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+        words.append(scene);
+      }
     }
     const actions=reader.querySelector('[data-reader-actions]');
     actions.replaceChildren();
@@ -72,7 +100,7 @@
       if (actions.childNodes.length) actions.append(document.createTextNode(' '));
       actions.append(link);
     }
-    reader.showModal();
+    if(!reader.open)reader.showModal();
     reader.querySelector('.fc-story-reader__grid').scrollTop=0;
     readingPage.scrollTop=0;
     heading.focus({preventScroll:true});
@@ -82,10 +110,12 @@
   const archive = document.querySelector('.fc-sacred-retellings');
   function openBookmarkedStory() {
     const id = location.hash.slice(1);
+    if(id!==dismissedId)dismissedId=null;
+    if(id===dismissedId)return;
     if (!/^story-[a-z]+-\d+$/.test(id)) return;
     const opener = document.getElementById(id.replace(/^story-/, 'sacred-'))?.querySelector('a');
     const fallback = document.querySelector('a[href="#sacred-collection"]');
-    if (!reader.open) show(id, opener?.getClientRects().length ? opener : fallback);
+    show(id, opener?.getClientRects().length ? opener : fallback);
   }
   if (archive) archive.hidden = true;
   window.addEventListener('hashchange', openBookmarkedStory);

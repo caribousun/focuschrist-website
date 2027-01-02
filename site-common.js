@@ -1518,7 +1518,7 @@
         scriptureStyle.rel = 'stylesheet';
         scriptureStyle.href = relativeAssetHref('scripture-reader.css?v=sha256-a97e0a2fb44807a38a78');
         document.head.appendChild(scriptureStyle);
-        appendScript(relativeAssetHref('header-scroll.js?v=20261202-single-continue'), 'data-focuschrist-header-scroll');
+        appendScript(relativeAssetHref('header-scroll.js?v=sha256-ea915f6eff8f7bc8bb1b'), 'data-focuschrist-header-scroll');
         ensureMainLandmark();
         normalizeFooterIdentity();
         if (!/[?&]gallery-embed=1(?:&|$)/.test(location.search)) {
@@ -1613,5 +1613,5 @@
    shell includes these same assets in head for first paint. */
 if(document.querySelector('[data-fc-home-cta-lock]')&&!document.querySelector('script[data-fc-opening-system]')){
  if(!document.querySelector('link[data-fc-opening-system]')){let l=document.createElement('link');l.rel='stylesheet';l.href='/opening-system.css?v=sha256-760383d94e53cd6a6e8d';l.setAttribute('data-fc-opening-system','');document.head.append(l);}
- let s=document.createElement('script');s.src='/opening-system.js?v=sha256-305f7f5fedaa3acc0e81';s.setAttribute('data-fc-opening-system','');document.head.append(s);
+ let s=document.createElement('script');s.src='/opening-system.js?v=sha256-8fbf561d69d8eea50fdc';s.setAttribute('data-fc-opening-system','');document.head.append(s);
 }
